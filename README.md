@@ -26,31 +26,3 @@ SDK는 내부 요청 형식과 타입만 제공합니다. `src/demo/client.ts`�
 node --experimental-strip-types --test src/demo/*.test.ts src/components/auth/login-screen/*.test.*
 npm run build
 ```
-
-## Storybook
-
-Install dependencies (includes Storybook dev dependencies):
-
-```bash
-yarn install
-```
-
-Storybook 10 requires Node.js 20.19+ or 22.12+.
-
-Run Storybook:
-
-```bash
-yarn storybook
-```
-
-If you need a different port, set `STORYBOOK_PORT`:
-
-```bash
-STORYBOOK_PORT=6008 yarn storybook
-```
-
-Build Storybook (static output):
-
-```bash
-yarn build-storybook
-```

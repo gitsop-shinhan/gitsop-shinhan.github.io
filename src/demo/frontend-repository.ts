@@ -27,7 +27,7 @@ This repository operates within a Git-based collaboration workflow.
 ## ⚙️ CI/CD
 
 - Automated component builds and tests
-- Automated Storybook deployment
+- Automated deployment of component previews
 - Code quality checks (lint, type check)
 
 ## 📌 Notes
@@ -36,7 +36,7 @@ This repository operates within a Git-based collaboration workflow.
 - Some features and resources may be restricted by organizational policies.`;
 
 const changes = [
-  ['stories', 'e7a2d4c', 'chore: set up Storybook and add initial stories', 0, 5],
+  ['examples', 'e7a2d4c', 'feat: add an interactive modal example', 0, 5],
   ['public', 'b4e12c7', 'chore: optimize image assets', 13, 3],
   ['src', 'c6e13d8', 'feat: initial setup of core UI component structure', 360, 1],
   ['styles', 'af25c19', 'feat: define base gray color tokens', 480, 4],
@@ -114,15 +114,25 @@ export function Modal({ title, children, onClose }: ModalProps) {
   --text: var(--gray-900);
 }
 `,
-  'stories/Modal.stories.tsx': `import { Modal } from '../src/components/Modal';
+  'examples/ModalExample.tsx': `import { useState } from 'react';
+import { Modal } from '../src/components/Modal';
 
-export default { title: 'Components/Modal', component: Modal };
+export function ModalExample() {
+  const [open, setOpen] = useState(false);
 
-export const Default = {
-  args: { title: 'Confirm changes', children: 'Save these changes?', onClose: () => {} },
-};
+  return (
+    <>
+      <button onClick={() => setOpen(true)}>Preview modal</button>
+      {open && (
+        <Modal title="Preview" onClose={() => setOpen(false)}>
+          This is a preview of the shared modal component.
+        </Modal>
+      )}
+    </>
+  );
+}
 `,
-  'docs/design-system.md': '# Design System Guide\n\n## Components\n\nStart with an existing component and check its Storybook examples.\n\n## Tokens\n\nUse the shared color, typography, spacing and radius tokens in src/tokens.',
+  'docs/design-system.md': '# Design System Guide\n\n## Components\n\nStart with an existing component and check the usage examples in the examples folder.\n\n## Tokens\n\nUse the shared color, typography, spacing and radius tokens in src/tokens.',
   'figma/components.json': JSON.stringify({ library: 'GitSOP Design System', components: ['Modal', 'Button', 'File tree'] }, null, 2),
   'README.md': readme,
 };

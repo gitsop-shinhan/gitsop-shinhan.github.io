@@ -13,7 +13,6 @@ const config = [
       'node_modules/**',
       'out/**',
       'export/**',
-      'storybook-static/**',
       'next-env.d.ts',
       'lib/*-sdk/src/**',
       'lib/*-sdk/dist/**',

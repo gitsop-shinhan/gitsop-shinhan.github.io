@@ -16,11 +16,6 @@ const mrDetailActionsSource = readFileSync(
   'utf8',
 );
 
-const mrDetailFixtureSource = readFileSync(
-  join(process.cwd(), 'src/components/merge-requests/mr-detail-screen/fixture.ts'),
-  'utf8',
-);
-
 test('mr detail defaults delete source branch after merge to false', () => {
   assert.match(
     mrDetailActionsSource,
@@ -33,9 +28,5 @@ test('mr detail defaults delete source branch after merge to false', () => {
   assert.match(
     mrDetailScreenSource,
     /resolvedData\.ui\.mergeOptions\?\.deleteSourceBranchAfterMerge \?\? false,/,
-  );
-  assert.match(
-    mrDetailFixtureSource,
-    /mergeOptions:\s*\{[\s\S]*deleteSourceBranchAfterMerge: false,/,
   );
 });

@@ -19,14 +19,6 @@ const css = readFileSync(
   'utf8',
 );
 
-const storySource = readFileSync(
-  join(
-    process.cwd(),
-    'src/stories/projects/ProjectDetailScreen.stories.tsx',
-  ),
-  'utf8',
-);
-
 test('project detail screen keeps ant components unstyled and removes member role chrome', () => {
   assert.doesNotMatch(tsx, /from ['"]@\/components\/common\/back-button['"]/);
   assert.doesNotMatch(tsx, /from ['"]@\/components\/common\/sol-breadcrumb['"]/);
@@ -37,11 +29,6 @@ test('project detail screen keeps ant components unstyled and removes member rol
   assert.doesNotMatch(tsx, /styles\.memberRole/);
   assert.doesNotMatch(tsx, /member\.roleLabel/);
   assert.doesNotMatch(css, /:global\(\.ant-/);
-});
-
-test('project detail stories include a dark theme verification surface', () => {
-  assert.match(storySource, /HappyPathDark/);
-  assert.match(storySource, /themeMode=\{themeMode\}/);
 });
 
 test('project detail title row keeps the back button, title, and PMS tag together with aligned meta spacing', () => {

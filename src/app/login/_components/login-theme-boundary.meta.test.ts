@@ -13,11 +13,6 @@ const boundarySource = readFileSync(
   'utf8',
 );
 
-const storySource = readFileSync(
-  join(process.cwd(), 'src/stories/auth/LoginScreen.stories.tsx'),
-  'utf8',
-);
-
 test('theme override provider supports route-level forced theme sync', () => {
   assert.match(providerSource, /const \[routeThemeMode, setRouteThemeModeState\]/);
   assert.match(providerSource, /setRouteThemeMode: \(mode: AppThemeOverrideMode \| null\) => void;/);
@@ -30,11 +25,4 @@ test('login theme boundary forces the route into light mode through the shared p
   assert.match(boundarySource, /setRouteThemeMode\('light'\);/);
   assert.match(boundarySource, /setRouteThemeMode\(null\);/);
   assert.doesNotMatch(boundarySource, /<ConfigProvider/);
-});
-
-test('login screen stories cover a dark outer environment while the route stays forced light', () => {
-  assert.match(storySource, /themeMode\?: 'light' \| 'dark'/);
-  assert.match(storySource, /<LoginThemeBoundary>/);
-  assert.match(storySource, /HappyPathDarkEnvironment/);
-  assert.match(storySource, /ErrorDarkEnvironment/);
 });

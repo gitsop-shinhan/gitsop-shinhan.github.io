@@ -27,14 +27,6 @@ const appHeaderSource = readFileSync(
   'utf8',
 );
 
-const headerProfileMenuScenarioSource = readFileSync(
-  join(
-    process.cwd(),
-    'src/stories/scenarios/headerProfileMenu.scenarios.ts',
-  ),
-  'utf8',
-);
-
 test('header profile menu removes theme quick editor actions and related wiring', () => {
   assert.doesNotMatch(headerProfileMenuSource, /themeEditorActions/);
   assert.doesNotMatch(headerProfileMenuSource, /themeEditorLightButton/);
@@ -55,10 +47,4 @@ test('header profile menu removes theme quick editor actions and related wiring'
   assert.doesNotMatch(appHeaderSource, /resolvedThemeMode=\{resolvedThemeMode\}/);
   assert.doesNotMatch(appHeaderSource, /<BasicModal/);
   assert.doesNotMatch(appHeaderSource, /THEME_JSON_TEMPLATE/);
-
-  assert.doesNotMatch(headerProfileMenuScenarioSource, /themeEditorLightButton/);
-  assert.doesNotMatch(headerProfileMenuScenarioSource, /themeEditorDarkButton/);
-  assert.doesNotMatch(headerProfileMenuScenarioSource, /onThemeEditorClick/);
-  assert.doesNotMatch(headerProfileMenuScenarioSource, /activeThemeEditorMode/);
-  assert.doesNotMatch(headerProfileMenuScenarioSource, /resolvedThemeMode/);
 });

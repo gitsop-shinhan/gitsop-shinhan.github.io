@@ -44,11 +44,6 @@ const mrDetailPageSource = readFileSync(
   'utf8',
 );
 
-const pipelineListScenarioSource = readFileSync(
-  join(process.cwd(), 'src/stories/scenarios/pipelineList.scenarios.ts'),
-  'utf8',
-);
-
 test('shared pipeline list actions and table expose job selection for log navigation', () => {
   assert.match(pipelineListActionsSource, /onSelectJob:\s*\(pipelineIid:\s*string,\s*jobId:\s*string\)/);
   assert.match(pipelineListTableSource, /onSelectJob\?:\s*\(pipelineIid:\s*string,\s*jobId:\s*string\)\s*=>\s*void;/);
@@ -59,7 +54,6 @@ test('repository pipelines screen forwards the shared job selection action', () 
   assert.match(pipelineListScreenSource, /<PipelineListTable[\s\S]*onSelectJob=\{actions\.onSelectJob\}/);
   assert.match(pipelineListPageActionsSource, /onSelectJob:\s*\(pipelineIid:\s*string,\s*jobId:\s*string\)\s*=>\s*\{/);
   assert.match(pipelineListPageActionsSource, /options\.push\(buildJobLogPath\(payload,\s*pipelineIid,\s*jobId,\s*\{/);
-  assert.match(pipelineListScenarioSource, /const baseActions:\s*PipelineListActions\s*=\s*\{[\s\S]*onSelectJob:\s*\(\)\s*=>\s*\{\}/);
 });
 
 test('MR pipelines tab forwards job selection and routes it to the pipeline job log page', () => {

@@ -10,7 +10,7 @@ function get(path: string, query = {}) {
 
 test('Files shows the design system root, with a distinct commit for each entry', () => {
   const root: typeof frontendFiles = get('tree').files;
-  assert.deepEqual(root.map(file => file.name), ['src', 'public', 'styles', 'stories', 'docs', 'figma', 'README.md']);
+  assert.deepEqual(root.map(file => file.name), ['src', 'public', 'styles', 'examples', 'docs', 'figma', 'README.md']);
   assert.equal(new Set(root.map(file => file.blame.commitVo.id)).size, root.length);
   for (const entry of root) {
     const { id, title } = entry.blame.commitVo;
@@ -33,7 +33,7 @@ test('every folder opens and every file has the same content by path and blob ID
   }
 });
 
-test('the default branch, tag and successful pipeline share the Storybook commit', () => {
+test('the default branch, tag and successful pipeline share the latest example commit', () => {
   const dev = get('branches').branches[0];
   assert.equal(dev.name, 'dev');
   assert.equal(dev.def, true);

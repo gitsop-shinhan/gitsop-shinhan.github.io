@@ -14,11 +14,6 @@ const koMessages = JSON.parse(
   readFileSync(join(process.cwd(), 'messages/ko.json'), 'utf8'),
 ) as ActivityMessages;
 
-const activityRenderTypeScenarioSource = readFileSync(
-  join(process.cwd(), 'src/stories/scenarios/activityRenderTypes.scenarios.ts'),
-  'utf8',
-);
-
 test('Korean activity templates reflect the synced sheet wording for supported keys', () => {
   assert.equal(
     koMessages.activity.dashboardEventTemplates.MR_MERGED.summary,
@@ -392,8 +387,4 @@ test('Korean activity templates reflect the synced sheet wording for supported k
     koMessages.activity.dashboardEventTemplates.REPOSITORY_CHANGED.summary,
     '{userLabel}님이 운영관리에서 저장소{repositoryLabel}를 변경했습니다.',
   );
-});
-
-test('activity render type scenarios do not hardcode summaryText for synced activity fixtures', () => {
-  assert.doesNotMatch(activityRenderTypeScenarioSource, /summaryText:/);
 });
