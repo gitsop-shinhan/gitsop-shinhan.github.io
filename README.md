@@ -40,6 +40,8 @@ npm run preview:pages
 
 - `src/demo/static-params.ts`에서 데모 데이터에 맞춰 저장소, 커밋, 파일, 티켓 등 상세 주소를 생성합니다. 새 데이터나 경로를 추가하면 다시 빌드합니다.
 - 빌드 마지막 단계에서 `scripts/verify-pages.mjs`가 주요 경로와 정적 자산을 검증합니다. 파일명으로 끝나는 주소의 화면 전환에 필요한 데이터와 `.nojekyll`도 생성합니다.
-- GitHub에 워크플로가 반영되면 **Settings → Pages → Source**에서 **GitHub Actions**를 선택합니다. **Actions → Deploy GitSOP to GitHub Pages → Run workflow**에서 배포할 브랜치를 선택합니다. 워크플로는 수동 실행 시에만 `out/`을 배포합니다.
+- 최초 설정 시 **Settings → Pages → Build and deployment → Source**에서 **GitHub Actions**를 선택합니다.
+- `main`에 푸시하면 자동으로 빌드하고 검증을 통과한 `out/`을 배포합니다.
+- 수동으로 다시 배포하려면 **Actions → Deploy GitSOP to GitHub Pages → Run workflow**에서 `main`을 선택하고 실행합니다.
 
 배포된 정적 파일은 로그인 없이도 내려받을 수 있습니다. 심사 로그인은 데모 화면 전환용이며 실제 인증이나 접근 제어를 제공하지 않습니다.
