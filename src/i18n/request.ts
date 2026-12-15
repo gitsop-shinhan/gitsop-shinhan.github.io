@@ -1,17 +1,9 @@
 import { getRequestConfig } from 'next-intl/server';
-import { cookies } from 'next/headers';
 import { routing } from './routing';
 
-export default getRequestConfig(async () => {
-  const cookieStore = await cookies();
-  const localeCookie = cookieStore.get('NEXT_LOCALE')?.value;
-
-  const locale = localeCookie && routing.locales.includes(localeCookie as typeof routing.locales[number])
-    ? localeCookie
-    : routing.defaultLocale;
-
-  return {
-    locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
-  };
-});
+// Static markup always starts in English. The browser restores the language preference.
+export default getRequestConfig(async () => ({
+  locale: routing.defaultLocale,
+  messages: (await import('../../messages/en.json')).default,
+  timeZone: 'Asia/Seoul',
+}));

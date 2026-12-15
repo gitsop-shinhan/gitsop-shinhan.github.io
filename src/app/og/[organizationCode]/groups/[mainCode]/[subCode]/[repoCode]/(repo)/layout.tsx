@@ -93,7 +93,7 @@ export default function RepoLayout({
   children: React.ReactNode;
 }) {
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, '');
   const searchParams = useSearchParams();
   const {
     organizationCode,

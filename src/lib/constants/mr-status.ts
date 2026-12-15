@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/utils/site-path';
 import type { AppIconName } from '@/components/common/icons';
 import type {
   MergeRequestState,
@@ -115,7 +116,7 @@ export const pipelineStatusConfig: Record<
   running: {
     badgeStatus: 'processing',
     i18nKey: 'running',
-    iconSrc: '/assets/images/progress-circle-filled.svg',
+    iconSrc: sitePath('/assets/images/progress-circle-filled.svg'),
     bgColor: '#E6ECFF',
     textColor: '#354C99',
   },
@@ -138,14 +139,14 @@ export const pipelineStatusConfig: Record<
   canceled: {
     badgeStatus: 'warning',
     i18nKey: 'canceled',
-    iconSrc: '/assets/images/stop-circle-filled.svg',
+    iconSrc: sitePath('/assets/images/stop-circle-filled.svg'),
     bgColor: '#D6DBE1',
     textColor: '#000000',
   },
   pending: {
     badgeStatus: 'default',
     i18nKey: 'pending',
-    iconSrc: '/assets/images/pause-circle-filled.svg',
+    iconSrc: sitePath('/assets/images/pause-circle-filled.svg'),
     bgColor: '#FFF1B8',
     textColor: '#AD6800',
   },

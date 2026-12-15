@@ -35,7 +35,7 @@ const approvalDiff = {
 
 // Generate the rest of a repository's history only when it is opened.
 // The dashboard keeps its original set of assigned reviews.
-function repositoryHistory(projectId: string) {
+export function repositoryHistory(projectId: string) {
   const repo = repositories.find(item => item.projectId === projectId);
   if (!repo) return [];
   const history = requests.filter(item => item.prjId === projectId);

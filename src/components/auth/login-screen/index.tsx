@@ -1,5 +1,6 @@
 'use client';
 
+import { sitePath } from '@/lib/utils/site-path';
 import { useEffect, useRef, useState } from 'react';
 import type { DragEvent, KeyboardEvent, MouseEvent } from 'react';
 import Image from 'next/image';
@@ -225,7 +226,7 @@ export default function LoginScreen({
       <div className={styles.stage}>
         <div className={styles.logoWrap}>
           <Image
-            src="/assets/images/solgit-logo-full.svg"
+            src={sitePath('/assets/images/solgit-logo-full.svg')}
             alt="GitSOP"
             width={468}
             height={110}

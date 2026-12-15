@@ -44,7 +44,7 @@
   }
 
   .brand img {
-    content: url('/assets/images/solgit-logo-symbol.svg');
+    content: var(--brand-symbol);
     width: 36px;
   }
 }

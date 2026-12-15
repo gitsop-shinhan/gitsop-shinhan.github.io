@@ -25,7 +25,7 @@ test('forest header buttons follow the figma button structure', () => {
   assert.match(source, /BellOutlined/);
   assert.match(source, /icon=\{<BellOutlined \/>\}/);
   assert.match(source, /className=\{joinClassNames\(styles\.headerActionButton, styles\.headerSwitchButton\)\}/);
-  assert.match(source, /const FOREST_SWITCH_BUTTON_ICON_SRC = '\/assets\/images\/my-forest\/forest-switch-button-icon\.svg';/);
+  assert.match(source, /const FOREST_SWITCH_BUTTON_ICON_SRC = sitePath\('\/assets\/images\/my-forest\/forest-switch-button-icon\.svg'\);/);
   assert.match(source, /src=\{FOREST_SWITCH_BUTTON_ICON_SRC\}/);
   assert.match(source, /className=\{styles\.switchButtonIconWrap\}/);
 

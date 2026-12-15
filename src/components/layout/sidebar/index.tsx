@@ -39,7 +39,7 @@ interface SidebarProps {
 export default function Sidebar({ collapsed, onCollapsedChange }: SidebarProps) {
   const [openKeys, setOpenKeys] = useState<string[]>([]);
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, '');
   const params = useParams();
   const t = useTranslations('nav');
   const organizationCode = params.organizationCode as string;

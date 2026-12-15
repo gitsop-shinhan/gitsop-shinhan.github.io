@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/utils/site-path';
 import type { ItemType } from 'antd/es/breadcrumb/Breadcrumb';
 import type { CSSProperties } from 'react';
 import { createElement } from 'react';
@@ -28,7 +29,7 @@ export function toAntdBreadcrumbItems(items: BreadcrumbItemInput[]): ItemType[] 
 
     return {
       title,
-      href: item.href,
+      href: item.href && sitePath(item.href),
       onClick: onClick ? () => onClick() : undefined,
     };
   });

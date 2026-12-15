@@ -29,7 +29,7 @@ export default function OrganizationLayout({
   const tNav = useTranslations('nav');
   const tCommon = useTranslations('common');
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, '');
   const queryClient = useQueryClient();
   const params = useParams();
   const { token } = theme.useToken();

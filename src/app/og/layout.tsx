@@ -1,19 +1,11 @@
-'use client';
+import type { ReactNode } from 'react';
+import { DEMO_ORGANIZATION } from '@/demo/team';
+import DemoLayout from './DemoLayout';
 
-import { useEffect, type ReactNode } from 'react';
-import { useRouter } from 'next/navigation';
-import { useAuth } from '@/lib/providers/auth-provider';
-import { buildLoginUrlWithCallback } from '@/lib/utils/callback-url';
+export function generateStaticParams() {
+  return [{ organizationCode: DEMO_ORGANIZATION }];
+}
 
-export default function DemoLayout({ children }: { children: ReactNode }) {
-  const { user, isLoading } = useAuth();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (isLoading || user) return;
-    const { pathname, search } = window.location;
-    router.replace(buildLoginUrlWithCallback(pathname === '/og' ? null : pathname + search));
-  }, [isLoading, router, user]);
-
-  return user ? children : null;
+export default function OrganizationRoutes({ children }: { children: ReactNode }) {
+  return <DemoLayout>{children}</DemoLayout>;
 }

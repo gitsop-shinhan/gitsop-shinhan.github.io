@@ -3,7 +3,7 @@ import { frontendBranches, frontendId } from './frontend-repository.ts';
 import { branches, repositories, servers } from './repositories.ts';
 import { currentUser } from './team.ts';
 
-const stages = ['Build', 'Test', 'Review', 'Deploy'].map((name, i) => ({
+export const stages = ['Build', 'Test', 'Review', 'Deploy'].map((name, i) => ({
   id: String(i + 1), name, stage: name, status: 'success', duration: 50, durationMillis: 50000,
   startTimeMillis: Date.parse(date(0, 10 - i)), created_at: date(0, 10 - i),
   started_at: date(0, 10 - i), finished_at: date(0, 9 - i),

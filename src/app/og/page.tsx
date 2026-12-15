@@ -1,6 +1,6 @@
-import { redirect } from 'next/navigation';
+import RedirectTo from '@/app/RedirectTo';
 import { DASHBOARD_PATH } from '@/demo/team';
 
 export default function OgRedirectPage() {
-  redirect(DASHBOARD_PATH);
+  return <RedirectTo path={DASHBOARD_PATH} />;
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { sitePath } from '@/lib/utils/site-path';
 import { useMemo, useState, useCallback } from 'react';
 import Image from 'next/image';
 import { App, Button, Dropdown } from 'antd';
@@ -366,7 +367,7 @@ export default function ContentsHeader({
         </Dropdown>
       )}
       <Button
-        icon={<Image src="/icons/icon-vscode.png" alt="" width={18} height={18} />}
+        icon={<Image src={sitePath('/icons/icon-vscode.png')} alt="" width={18} height={18} />}
         aria-disabled
       >
         VS Code

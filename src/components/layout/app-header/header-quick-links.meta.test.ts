@@ -23,11 +23,11 @@ test('header quick links always append the legacy mattermost shortcut last', () 
   assert.match(source, /imageSrc:\s*HeaderQuickLinkPowerImage/);
   assert.match(source, /\.\.\.items,\s*\{\s*\.\.\.LEGACY_MATTERMOST_QUICK_LINK,\s*href:\s*legacyMattermostHref,?\s*\}/);
   assert.doesNotMatch(source, /import\s+Link\s+from\s+'next\/link';/);
-  assert.match(source, /<a[\s\S]+href=\{item\.href\}/);
+  assert.match(source, /<a[\s\S]+href=\{sitePath\(item\.href\)\}/);
 });
 
 test('header quick link environment actions use antd button href navigation instead of window.open', () => {
-  assert.match(source, /<Button[\s\S]+href=\{button\.url\}/);
+  assert.match(source, /<Button[\s\S]+href=\{button\.url && sitePath\(button\.url\)\}/);
   assert.match(source, /target=\{button\.url \? '_blank' : undefined\}/);
   assert.match(source, /rel=\{button\.url \? 'noopener noreferrer' : undefined\}/);
   assert.doesNotMatch(source, /window\.open\(button\.url,\s*'_blank',\s*'noopener,noreferrer'\)/);

@@ -1,4 +1,4 @@
-import { redirect } from 'next/navigation';
+import RedirectTo from '@/app/RedirectTo';
 import { buildGroupsHomePath } from '@/lib/utils/group-route';
 
 export default async function LegacyGroupPage({
@@ -7,5 +7,7 @@ export default async function LegacyGroupPage({
   params: Promise<{ organizationCode: string }>;
 }) {
   const { organizationCode } = await params;
-  redirect(buildGroupsHomePath(organizationCode));
+  return <RedirectTo path={buildGroupsHomePath(organizationCode)} />;
 }
+
+export { groupParams as generateStaticParams } from '@/demo/static-params';

@@ -1,5 +1,6 @@
 'use client';
 
+import { sitePath } from '@/lib/utils/site-path';
 import Image from 'next/image';
 import { useState, useTransition, type CSSProperties } from 'react';
 import { Button, Flex, Spin, theme } from 'antd';
@@ -35,16 +36,16 @@ const GameCanvas = dynamic(() => import('@/components/gamification/game-canvas')
 });
 
 const CHARACTER_ASSET_BY_VARIANT = {
-  points0To100: '/assets/images/my-forest/character-0-100.png',
-  points101To250: '/assets/images/my-forest/character-101-250.png',
-  points251To500: '/assets/images/my-forest/character-251-500.png',
-  points501To750: '/assets/images/my-forest/character-501-750.png',
-  points751Plus: '/assets/images/my-forest/character-751-plus.png',
+  points0To100: sitePath('/assets/images/my-forest/character-0-100.png'),
+  points101To250: sitePath('/assets/images/my-forest/character-101-250.png'),
+  points251To500: sitePath('/assets/images/my-forest/character-251-500.png'),
+  points501To750: sitePath('/assets/images/my-forest/character-501-750.png'),
+  points751Plus: sitePath('/assets/images/my-forest/character-751-plus.png'),
 } as const;
 
 const MONTH_MARKER_OFFSET_PX = 39;
-const FOREST_SWITCH_BUTTON_ICON_SRC = '/assets/images/my-forest/forest-switch-button-icon.svg';
-const GAMIFICATION_POINT_BUTTON_ICON_SRC = '/assets/images/my-forest/stat-view.svg';
+const FOREST_SWITCH_BUTTON_ICON_SRC = sitePath('/assets/images/my-forest/forest-switch-button-icon.svg');
+const GAMIFICATION_POINT_BUTTON_ICON_SRC = sitePath('/assets/images/my-forest/stat-view.svg');
 
 const GAMIFICATION_TUTORIAL_STEPS = [
   { key: 'movement', imageSrc: tutorialStep1ImageUrl },

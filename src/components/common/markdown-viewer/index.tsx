@@ -1,5 +1,6 @@
 'use client';
 
+import { sitePath } from '@/lib/utils/site-path';
 import { isValidElement } from 'react';
 import type { ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
@@ -87,14 +88,14 @@ export default function MarkdownViewer({
       return (
         <a
           {...props}
-          href={resolveMarkdownLinkHref({
+          href={sitePath(resolveMarkdownLinkHref({
             href,
             basePath: linkContext?.basePath,
             currentFilePath: linkContext?.currentFilePath,
             currentBranch: linkContext?.currentBranch,
             currentTag: linkContext?.currentTag,
             currentSha: linkContext?.currentSha,
-          })}
+          }) ?? '')}
         >
           {children}
         </a>

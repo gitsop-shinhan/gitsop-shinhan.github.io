@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/utils/site-path';
 import Image from 'next/image';
 import { Button, Flex, Result } from 'antd';
 import { useTranslations } from 'next-intl';
@@ -46,7 +47,7 @@ export default function NotFound() {
           padding: '32px 24px',
         }}
         extra={
-          <Button type="primary" href="/">
+          <Button type="primary" href={sitePath('/')}>
             {t('goHome')}
           </Button>
         }

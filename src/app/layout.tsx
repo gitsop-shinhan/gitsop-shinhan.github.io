@@ -1,8 +1,9 @@
+import { sitePath } from '@/lib/utils/site-path';
 import type { Metadata } from 'next';
 import { AntdRegistry } from '@ant-design/nextjs-registry';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
-import { NextIntlClientProvider } from 'next-intl';
-import { getLocale, getMessages } from 'next-intl/server';
+import { Suspense } from 'react';
+import LocaleProvider from '@/i18n/locale-provider';
 import Providers from './providers';
 import './globals.css';
 import localFont from 'next/font/local'
@@ -26,30 +27,27 @@ export const metadata: Metadata = {
   title: 'GitSop',
   description: 'A GitLab-like project management platform',
   icons: {
-    icon: '/assets/images/solgit-logo-symbol.svg',
+    icon: sitePath('/assets/images/solgit-logo-symbol.svg'),
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const locale = await getLocale();
-  const messages = await getMessages();
-
   return (
-    <html lang={locale} className={`${pretendard.className} ${pretendard.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${pretendard.className} ${pretendard.variable} ${jetbrainsMono.variable}`}>
       <body>
-        <NuqsAdapter>
-          <NextIntlClientProvider messages={messages}>
-            <AntdRegistry hashPriority="high">
-              <Providers>
-                {children}
-              </Providers>
-            </AntdRegistry>
-          </NextIntlClientProvider>
-        </NuqsAdapter>
+        <Suspense fallback={null}>
+          <NuqsAdapter>
+            <LocaleProvider>
+              <AntdRegistry hashPriority="high">
+                <Providers>{children}</Providers>
+              </AntdRegistry>
+            </LocaleProvider>
+          </NuqsAdapter>
+        </Suspense>
       </body>
     </html>
   );

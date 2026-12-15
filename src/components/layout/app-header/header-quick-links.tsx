@@ -1,5 +1,6 @@
 'use client';
 
+import { sitePath } from '@/lib/utils/site-path';
 import type { CSSProperties } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import Image, { type StaticImageData } from 'next/image';
@@ -232,7 +233,7 @@ export default function HeaderQuickLinks({
                 style={slotStyle}
               >
                 <a
-                  href={item.href}
+                  href={sitePath(item.href)}
                   className={styles.itemButton}
                   style={{
                     background: shiColorQuickLinkPowerBg ?? neutralItemBackground,
@@ -325,7 +326,7 @@ export default function HeaderQuickLinks({
                         size="small"
                         className={styles.envButton}
                         disabled={button.disabled}
-                        href={button.url}
+                        href={button.url && sitePath(button.url)}
                         target={button.url ? '_blank' : undefined}
                         rel={button.url ? 'noopener noreferrer' : undefined}
                         onClick={() => {

@@ -1,5 +1,6 @@
 'use client';
 
+import { sitePath } from '@/lib/utils/site-path';
 import Image from 'next/image';
 import { Button, Flex, Result } from 'antd';
 import { useTranslations } from 'next-intl';
@@ -56,7 +57,7 @@ export default function Error({
           <Button type="primary" key="retry" onClick={reset}>
             {t('retry')}
           </Button>,
-          <Button type="primary" key="home" href="/">
+          <Button type="primary" key="home" href={sitePath('/')}>
             {t('goHome')}
           </Button>,
         ]}

@@ -122,7 +122,7 @@ const contents: Record<string, string> = {
   '.gitlab-ci.yml': 'stages:\n  - test\n  - build\n',
 };
 
-const files = ['docs', 'src', ...Object.keys(contents)].map((path, i) => ({
+export const files = ['docs', 'src', ...Object.keys(contents)].map((path, i) => ({
   id: sha(i + 10), name: path.split('/').pop(), path, type: i < 2 ? 'tree' : 'blob',
   mode: i < 2 ? '040000' : '100644', blame: { commitVo: commits[i % commits.length] },
 }));

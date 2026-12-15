@@ -1,12 +1,14 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { sitePath } from '@/lib/utils/site-path';
+import { useCallback, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Dropdown, Flex, theme } from 'antd';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import ShiHeaderDividerVertical from '@/assets/icons/hddn/ShiHeaderDividerVertical.svg';
+import { useChangeLocale } from '@/i18n/locale-provider';
 import { routing } from '@/i18n/routing';
 import { DownOutlined } from '@/components/common/icons';
 import { useThemeOverride } from '@/lib/providers/theme-override-provider';
@@ -82,10 +84,7 @@ export default function AppHeader({
     ?? (searchExperimentModeProp !== undefined || rawSearchExperiment !== null);
   const activeSearchExperimentMode = searchExperimentMode ?? 'baseline';
 
-  const handleLocaleChange = (nextLocale: string) => {
-    document.cookie = `NEXT_LOCALE=${nextLocale}; path=/; max-age=31536000`;
-    router.refresh();
-  };
+  const handleLocaleChange = useChangeLocale();
 
   const replaceSearchExperiment = useCallback((nextMode: SearchExperimentMode | null) => {
     const nextSearchParams = new URLSearchParams(searchParams.toString());
@@ -131,16 +130,17 @@ export default function AppHeader({
             display: 'flex',
             alignItems: 'center',
             gap: token.marginXS,
+            '--brand-symbol': `url("${sitePath('/assets/images/solgit-logo-symbol.svg')}")`,
             paddingLeft: `var(--toolbar-inset, ${collapsed ? 20 : 24}px)`,
             flexShrink: 0,
             transition: 'padding-left 0.2s ease',
             position: 'relative',
             zIndex: 1,
-          }}
+          } as CSSProperties}
         >
           {collapsed ? (
             <Image
-              src="/assets/images/solgit-logo-symbol.svg"
+              src={sitePath('/assets/images/solgit-logo-symbol.svg')}
               alt="GitSOP"
               width={HEADER_LOGO_SYMBOL_WIDTH}
               height={32}
@@ -148,7 +148,7 @@ export default function AppHeader({
             />
           ) : (
             <Image
-              src="/assets/images/solgit-logo-full.svg"
+              src={sitePath('/assets/images/solgit-logo-full.svg')}
               alt="GitSOP"
               width={HEADER_LOGO_FULL_WIDTH}
               height={32}

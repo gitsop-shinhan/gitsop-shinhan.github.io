@@ -23,7 +23,7 @@ export const projects = [
   status: i === 3 ? 'PENDING' : 'APPROVED', useMattermost: false, linkedPms: false,
 }));
 
-const milestones = ['Planning and Design', 'Core Development', 'Integration Testing and Release'].map((name, i) => ({
+export const milestones = ['Planning and Design', 'Core Development', 'Integration Testing and Release'].map((name, i) => ({
   name, description: 'Track the schedule and progress for ' + name + '.',
   milestoneId: i + 1, creatorUserId: currentUser.userId, statusColumnId: [4, 2, 1][i],
   startDate: day(35 - i * 24), endDate: day(12 - i * 24), createdAt: date(35), updatedAt: date(i),
@@ -35,7 +35,7 @@ const taskNames = [
   'Review translations', 'Validate form fields', 'Test on different mobile screen sizes', 'Map the user journey',
 ];
 
-const tasks = taskNames.map((title, i) => ({
+export const tasks = taskNames.map((title, i) => ({
   taskId: i + 1, title, description: title + '. Verify the changes and share the results with the team.',
   type: ['TASK', 'BUG', 'EPIC'][i % 3], priority: 'P' + (1 + i % 4), severity: 'S' + (1 + i % 3),
   statusColumnId: 1 + i % 4, orderNo: i + 1, milestoneId: [2, 2, 3, 1][i % 4],
@@ -46,6 +46,9 @@ const tasks = taskNames.map((title, i) => ({
 const templates = ['Agile Sprint', 'Service Operations', 'New Project'].map((name, i) => ({
   templateId: i + 1, name, description: name + ' template',
 }));
+
+// Each project owns a distinct range of ticket and milestone IDs.
+export const projectIdOffset = (pmsId: number) => (pmsId - 1) * 100;
 
 export function projectData(path: string, query: Query) {
   const [, resource, key, section, id] = path.split('/');
@@ -60,9 +63,8 @@ export function projectData(path: string, query: Query) {
   }
   if (!key) return projects.filter(p => !query.status || p.status === query.status);
   if (key === 'check-pms-code') return { exists: false, available: true };
-  // Each project owns a distinct range of ticket and milestone IDs.
   const pmsId = key === 'tasks' ? Math.floor(Number(section) / 100) + 1 : Number(key);
-  const offset = (pmsId - 1) * 100;
+  const offset = projectIdOffset(pmsId);
   const project = projects.find(item => item.pmsId === pmsId);
   const withProject = <T extends object>(item: T) => ({ ...item, pmsId });
   if (section === 'columns') return columns.map(withProject);

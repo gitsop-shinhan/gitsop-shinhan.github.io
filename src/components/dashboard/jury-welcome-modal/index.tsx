@@ -1,5 +1,6 @@
 'use client';
 
+import { sitePath } from '@/lib/utils/site-path';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import BasicModal from '@/components/layout/basic-modal';
@@ -35,7 +36,7 @@ export default function JuryWelcomeModal({ open, onStart }: JuryWelcomeModalProp
       }}
       title={
         <div className={styles.heading}>
-          <Image src="/assets/images/gitsop-jury-logo.svg" width={196} height={43} alt="" unoptimized />
+          <Image src={sitePath('/assets/images/gitsop-jury-logo.svg')} width={196} height={43} alt="" unoptimized />
           <h2>{t('title')}</h2>
         </div>
       }

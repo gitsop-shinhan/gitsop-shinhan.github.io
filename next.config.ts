@@ -18,7 +18,17 @@ const isSvgRuleCandidate = (rule: unknown): rule is SvgRuleCandidate => {
   return candidate.test instanceof RegExp && candidate.test.test('.svg');
 };
 
+const pagesBuild = process.env.PAGES_BUILD === '1';
+const basePath = pagesBuild ? (process.env.PAGES_BASE_PATH ?? '/gitsop') : '';
+
 const nextConfig: NextConfig = {
+  basePath,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  ...(pagesBuild && {
+    output: 'export',
+    trailingSlash: true,
+    images: { unoptimized: true },
+  }),
   distDir: process.env.NEXT_DIST_DIR ?? '.next',
   typescript: { tsconfigPath: 'tsconfig.app.json' },
   transpilePackages: ['@gitsop/api-sdk', '@gitsop/pms-sdk', '@gitsop/mattermost-sdk'],

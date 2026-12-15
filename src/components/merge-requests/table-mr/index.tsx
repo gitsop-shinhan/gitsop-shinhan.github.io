@@ -1,5 +1,6 @@
 'use client';
 
+import { sitePath } from '@/lib/utils/site-path';
 import type { CSSProperties } from 'react';
 import { useMemo } from 'react';
 import Image from 'next/image';
@@ -270,7 +271,7 @@ export default function TableMR({
               }}
             >
               <Image
-                src="/assets/images/rino.svg"
+                src={sitePath('/assets/images/rino.svg')}
                 alt={t('table.jikirino')}
                 width={jikirinoIconSize}
                 height={jikirinoIconSize}
