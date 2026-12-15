@@ -1,0 +1,173 @@
+.formRoot {
+  width: 100%;
+}
+
+.formBody {
+  gap: 32px;
+}
+
+.formBody :global(.ant-form-item) {
+  margin-bottom: 0;
+}
+
+.inputBlock {
+  gap: 12px;
+}
+
+.sectionBlock {
+  gap: 16px;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.sectionHeaderMain {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.sectionTitle {
+  margin: 0 !important;
+}
+
+.subsectionTitle {
+  margin: 0 !important;
+}
+
+.sectionDescription {
+  margin: 0 !important;
+}
+
+.previewCard :global(.ant-card-body) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+}
+
+.previewValue {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+.grid4,
+.grid3,
+.mappingGrid,
+.jenkinsRow {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  align-items: end;
+}
+
+.grid4,
+.mappingGrid,
+.jenkinsRow {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cardStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settingsCard {
+  width: 100%;
+}
+
+.mappingCard {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.mappingToolField {
+  max-width: calc((100% - 48px) / 4);
+}
+
+.jenkinsAction {
+  display: flex;
+  align-items: center;
+  padding-top: 30px;
+  margin-bottom: var(--ant-margin-lg, 24px);
+}
+
+.toggleField {
+  min-width: 0;
+}
+
+.toggleValue {
+  min-height: var(--ant-control-height);
+  display: flex;
+  align-items: center;
+}
+
+.resizableTextArea {
+  resize: vertical;
+}
+
+.actionButtons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 0;
+}
+
+.actionButton {
+  min-width: 120px;
+}
+
+.divider {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .mappingToolField {
+    max-width: none;
+  }
+
+  .grid4,
+  .mappingGrid,
+  .jenkinsRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .grid3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .settingsCard :global(.ant-card-body) {
+    padding: 16px;
+  }
+
+  .grid4,
+  .mappingGrid,
+  .jenkinsRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .actionButtons {
+    flex-direction: column;
+  }
+
+  .actionButton {
+    width: 100%;
+  }
+}

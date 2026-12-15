@@ -1,0 +1,92 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.searchSelect {
+  width: 100%;
+}
+
+.searchSelect :global(.ant-select-selection-wrap),
+.searchSelect :global(.ant-select-selection-overflow) {
+  align-items: center;
+}
+
+.searchSelect :global(.ant-select-selection-search-input) {
+  height: 22px;
+}
+
+.searchIcon {
+  font-size: 14px;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.selectedListCard :global(.ant-card-body) {
+  padding: 0;
+}
+
+.selectedListRow {
+  padding: 16px 20px;
+}
+
+.selectedListRowMain {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.selectedListRowMain :global(.ant-avatar) {
+  flex-shrink: 0;
+}
+
+.selectedListDivider {
+  margin: 0;
+}
+
+.selectedCardList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.selectedCardBody {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+}
+
+.selectedCardItem :global(.ant-card-body) {
+  padding: 12px;
+}
+
+.selectedCardBody :global(.ant-avatar) {
+  flex-shrink: 0;
+}
+
+.memberMeta {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.removeButton {
+  flex-shrink: 0;
+}
+
+.emptyState {
+  padding: 32px 16px;
+}
+
+.loadingState {
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+}

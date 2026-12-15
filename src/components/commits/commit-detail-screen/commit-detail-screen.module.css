@@ -1,0 +1,264 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--commit-detail-gap);
+  width: 100%;
+  min-width: 0;
+}
+
+.metaSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--commit-detail-gap);
+  padding-top: 8px;
+}
+
+.headerSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--commit-detail-meta-gap);
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--commit-detail-header-gap);
+}
+
+.iconButton {
+  width: var(--commit-detail-icon-button-size);
+  min-width: var(--commit-detail-icon-button-size);
+  height: var(--commit-detail-icon-button-size);
+  flex: 0 0 auto;
+}
+
+.titleBlock {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.title {
+  margin: 0 !important;
+}
+
+.metaLine {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.metaContent {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 4px;
+  min-width: 0;
+}
+
+.metaPrimary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.commitTagGroup {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.commitShaInline {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.commitShaText {
+  display: inline-block;
+  font-family: var(--font-family-code-stack);
+  font-size: var(--ant-font-size-sm);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.inlineCopyButton {
+  padding-inline: 4px;
+}
+
+.authorMeta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.relationsCard {
+  overflow: hidden;
+}
+
+.relationsLoading {
+  display: flex;
+  flex-direction: column;
+}
+
+.relationRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--commit-detail-row-gap);
+  min-height: var(--commit-detail-row-min-height);
+  padding: var(--commit-detail-card-padding-block) var(--commit-detail-card-padding-inline);
+}
+
+.relationRow + .relationRow {
+  border-top: 1px solid var(--ant-color-split, var(--ant-color-border-secondary, #f0f0f0));
+}
+
+.relationLabel {
+  width: 220px;
+  min-width: 220px;
+}
+
+.relationContent {
+  display: flex;
+  align-items: center;
+  gap: var(--commit-detail-chip-gap);
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.relationValueSide {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.relationIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.relationTitle {
+  font-weight: 500;
+}
+
+.relationValues {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--commit-detail-value-gap);
+}
+
+.relationChip {
+  --shi-tag-padding-block: 2px;
+  --shi-tag-padding-inline: 6px;
+  --shi-tag-font-size: 11px;
+  --shi-tag-line-height: 16px;
+  --shi-tag-icon-size: 12px;
+}
+
+.relationPlainValue {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-family-code-stack);
+  font-size: var(--ant-font-size-sm);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.relationEmptyText {
+  line-height: 1.2;
+}
+
+.pipelineRow {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pipelineSummary {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pipelineStatusIcon {
+  flex: 0 0 auto;
+}
+
+.pipelineTextBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pipelineHeadline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pipelineLabel,
+.pipelineStatusText {
+  font-size: var(--ant-font-size-lg);
+  font-weight: 600;
+  line-height: var(--ant-line-height-lg);
+}
+
+.pipelineLink {
+  font-size: var(--ant-font-size-lg);
+  font-weight: 600;
+  line-height: var(--ant-line-height-lg);
+}
+
+.pipelineTimeText {
+  line-height: 1.2;
+}
+
+.pipelineStages {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.changesSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--commit-detail-section-gap);
+  padding-bottom: 32px;
+}
+
+.sectionTitle {
+  margin: 0 !important;
+}
+
+.changesPanel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--commit-detail-section-gap);
+}
+
+.emptyCard {
+  min-height: var(--commit-detail-empty-min-height);
+}
+
+.emptyCard :global(.ant-card-body) {
+  min-height: var(--commit-detail-empty-min-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,113 @@
+/* Keep the compact input as the header's centering anchor when the list opens. */
+.root {
+  position: relative;
+  width: min(var(--header-search-width, 520px), calc(100vw - 24px));
+  max-width: 100%;
+  margin-inline: auto;
+  height: 36px;
+}
+
+.panel {
+  position: absolute;
+  inset: 0 0 auto;
+  padding-bottom: 6px;
+  border-radius: 18px;
+  background: var(--header-search-bg);
+  color: var(--header-search-text);
+  box-shadow: 0 6px 8px #00000014, 0 3px 3px #0000001f, 0 9px 16px #00000008;
+}
+
+.input {
+  font-family: var(--font-family);
+  color: var(--header-search-text);
+}
+
+.searchIcon {
+  font-size: 16px;
+  color: var(--header-search-text);
+  pointer-events: none;
+}
+
+.inputElement::placeholder {
+  color: var(--header-search-input-placeholder);
+}
+
+.shortcutBadge {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius-xs);
+  background: var(--header-search-shortcut-bg);
+  color: var(--header-search-shortcut-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.emptyState {
+  min-height: 100px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family);
+  font-size: 14px;
+  line-height: 22px;
+  text-align: center;
+}
+
+.loadingState {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.popup {
+  margin-top: 4px;
+  padding: 4px 10px;
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.sectionTitle {
+  padding: 7px 12px;
+  color: var(--header-search-title);
+  overflow-wrap: anywhere;
+}
+
+.loadingState :global(.ant-spin-dot-item) {
+  color: var(--color-text-tertiary);
+  background: var(--color-primary);
+}
+
+.optionButton {
+  display: block;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 24px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.optionButton[aria-selected='true'] {
+  background: var(--header-search-highlight);
+}

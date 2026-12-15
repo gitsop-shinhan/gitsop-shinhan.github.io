@@ -1,0 +1,29 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  vertical-align: bottom;
+}
+
+.root :global(svg) {
+  width: 1em;
+  height: 1em;
+  display: block;
+  fill: currentColor;
+}
+
+.spinLayer {
+  display: inline-flex;
+  animation: hddnIconSpin 1s linear infinite;
+}
+
+@keyframes hddnIconSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}

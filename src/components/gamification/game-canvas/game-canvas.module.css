@@ -1,0 +1,37 @@
+.root {
+  width: var(--game-canvas-size);
+  height: var(--game-canvas-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  scroll-margin-top: var(--forest-controls-height, 76px);
+  overflow: hidden;
+  border: 1px solid var(--game-canvas-border);
+  border-radius: var(--game-canvas-radius);
+  background: var(--game-canvas-surface);
+  box-shadow: var(--game-canvas-shadow);
+  cursor: pointer;
+  outline: none;
+}
+
+.rootFocused {
+  box-shadow:
+    inset 0 0 0 1px var(--game-canvas-focus-ring),
+    var(--game-canvas-shadow);
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.canvas[hidden] {
+  display: none;
+}
+
+.loadError {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}

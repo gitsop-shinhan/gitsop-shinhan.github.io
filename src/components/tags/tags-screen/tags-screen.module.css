@@ -1,0 +1,105 @@
+.screen {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 0 0 24px;
+}
+
+.content {
+  width: 100%;
+}
+
+.toolbar {
+}
+
+.searchInput {
+  flex: 1 1 320px;
+  max-width: 430px;
+  min-width: 0;
+}
+
+.sortSelect {
+  flex: 0 0 155px;
+}
+
+.sortSelect :global(.ant-select-selection-item),
+.sortSelect :global(.ant-select-selection-placeholder) {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-text-primary) !important;
+}
+
+.sortSelect :global(.ant-select-suffix),
+.sortSelect :global(.ant-select-suffix .anticon),
+.sortSelect :global(.ant-select-suffix .anticon svg) {
+  width: 16px !important;
+  height: 16px !important;
+  font-size: 16px !important;
+  line-height: 16px !important;
+  color: var(--color-text-primary) !important;
+}
+
+.sortSelect:hover :global(.ant-select-selection-item),
+.sortSelect:hover :global(.ant-select-selection-placeholder),
+.sortSelect:global(.ant-select-open) :global(.ant-select-selection-item),
+.sortSelect:global(.ant-select-open) :global(.ant-select-selection-placeholder),
+.sortSelect:global(.ant-select-focused) :global(.ant-select-selection-item),
+.sortSelect:global(.ant-select-focused) :global(.ant-select-selection-placeholder),
+.sortSelect:hover :global(.ant-select-suffix),
+.sortSelect:hover :global(.ant-select-suffix .anticon),
+.sortSelect:hover :global(.ant-select-suffix .anticon svg),
+.sortSelect:global(.ant-select-open) :global(.ant-select-suffix),
+.sortSelect:global(.ant-select-open) :global(.ant-select-suffix .anticon),
+.sortSelect:global(.ant-select-open) :global(.ant-select-suffix .anticon svg),
+.sortSelect:global(.ant-select-focused) :global(.ant-select-suffix),
+.sortSelect:global(.ant-select-focused) :global(.ant-select-suffix .anticon),
+.sortSelect:global(.ant-select-focused) :global(.ant-select-suffix .anticon svg) {
+  color: var(--color-primary) !important;
+}
+
+.listContainer {
+  min-height: 0;
+}
+
+.rowText {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.rowDescription {
+  display: block;
+  width: 100%;
+}
+
+.rowMeta {
+  white-space: nowrap;
+}
+
+.metaText {
+  white-space: nowrap;
+}
+
+.shaLabel {
+  max-width: 220px;
+}
+
+@media (max-width: 900px) {
+  .toolbar {
+    justify-content: flex-start;
+  }
+
+  .searchInput {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .sortSelect {
+    flex: 1 1 155px;
+  }
+
+  .rowMeta {
+    white-space: normal;
+  }
+}

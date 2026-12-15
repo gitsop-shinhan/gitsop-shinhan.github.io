@@ -1,0 +1,123 @@
+.screen {
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.searchInput {
+  width: 360px;
+  flex: 0 0 360px;
+  min-width: 360px;
+}
+
+.tableWrap {
+  border: 1px solid var(--ant-color-border);
+  overflow: hidden;
+  border-radius: var(--ant-border-radius-lg, var(--border-radius));
+}
+
+.branchCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.branchNameButton {
+  max-width: 220px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.branchNameButton:focus-visible {
+  outline: 2px solid var(--ant-color-primary);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.branchNameButton:hover .branchNameText {
+  color: var(--ant-color-primary);
+}
+
+.branchNameText {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-code-stack);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.shaLabel {
+  vertical-align: middle;
+}
+
+.commitTitle {
+  color: inherit;
+}
+
+.authorCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.authorCell :global(.ant-avatar) {
+  background: var(--color-bg-avatar);
+  color: var(--color-text-inverse);
+  font-size: 11px;
+}
+
+.authorName {
+  flex: 1;
+  min-width: 0;
+}
+
+.modalDescription {
+  margin: 0 0 14px;
+  color: #8a9099;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.deleteModalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.deleteTargetName {
+  color: #1f1f1f;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.deleteTargetInput :global(input) {
+  background: #fff1f0;
+  color: #bfbfbf;
+}

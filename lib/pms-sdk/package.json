@@ -1,0 +1,24 @@
+{
+  "name": "@gitsop/pms-sdk",
+  "version": "0.260409.1256",
+  "x-generated-at": "2026-04-09T03:56:07.958Z",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/esm-fix.mjs"
+  }
+}

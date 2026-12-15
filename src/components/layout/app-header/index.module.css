@@ -1,0 +1,58 @@
+/* Reserve the logo and action widths before sizing the centered search column. */
+.header {
+  --header-search-width: 520px;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, var(--header-search-width)) minmax(max-content, 1fr);
+  column-gap: 12px;
+}
+
+.searchSlot {
+  grid-column: 2 / 3;
+}
+
+.actions {
+  grid-column: -2 / -1;
+  justify-self: end;
+}
+
+.profileDetails {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 839px) {
+  .header {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: 64px 36px;
+  }
+
+  .searchSlot {
+    grid-column: 1 / -1;
+    grid-row: 2 / 3;
+  }
+}
+
+@media (max-width: 680px) {
+  .header {
+    --toolbar-inset: 8px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 8px;
+  }
+
+  .brand {
+    max-width: 100%;
+  }
+
+  .brand img {
+    content: url('/assets/images/solgit-logo-symbol.svg');
+    width: 36px;
+  }
+}
+
+@media (max-width: 500px) {
+  .actions .profileChevron,
+  .profileDetails,
+  .divider {
+    display: none;
+  }
+}

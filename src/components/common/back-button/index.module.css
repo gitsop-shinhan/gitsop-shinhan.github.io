@@ -1,0 +1,45 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--back-button-gap);
+  height: var(--back-button-height);
+  width: var(--back-button-height);
+  min-width: var(--back-button-height);
+  padding-inline: 0;
+  border-color: var(--back-button-border-color);
+  border-radius: var(--back-button-radius);
+  background: var(--back-button-bg);
+  color: var(--back-button-color);
+  box-shadow: none;
+  font-size: var(--back-button-font-size);
+}
+
+.root:not(:disabled):hover {
+  border-color: var(--back-button-border-color);
+  background: var(--back-button-bg-hover);
+  color: var(--back-button-color);
+}
+
+.root:not(:disabled):active {
+  border-color: var(--back-button-border-color);
+  background: var(--back-button-bg-active);
+  color: var(--back-button-color);
+}
+
+.root:focus-visible {
+  outline: var(--back-button-focus-width) solid var(--back-button-focus-color);
+  outline-offset: 2px;
+}
+
+.root:disabled {
+  border-color: var(--back-button-border-color);
+  background: var(--back-button-bg);
+  color: var(--back-button-color-disabled);
+  opacity: var(--back-button-disabled-opacity);
+}
+
+.root :global(.ant-btn-icon) {
+  font-size: var(--back-button-icon-size);
+  color: inherit;
+}

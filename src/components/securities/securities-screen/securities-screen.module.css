@@ -1,0 +1,204 @@
+.screen {
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.titleBlock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filtersRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.searchControlWrap {
+  width: 360px;
+  max-width: 100%;
+}
+
+.title {
+  margin: 0 !important;
+}
+
+.runSecurityPipelineButton {
+  min-width: 136px;
+}
+
+.branchSelect {
+  width: 140px;
+}
+
+.scanTabs {
+  margin-top: 4px;
+}
+
+.scanTabs :global(.ant-tabs-nav) {
+  margin-bottom: 0;
+}
+
+.scanTabs :global(.ant-tabs-nav::before) {
+  border-bottom: 1px solid var(--ant-color-border-secondary, var(--ant-color-border)) !important;
+}
+
+.scanTabs :global(.ant-tabs-tab) {
+  border-radius: 10px 10px 0 0 !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  padding: 10px 16px !important;
+  height: 42px !important;
+  margin-right: 0 !important;
+}
+
+.scanTabs :global(.ant-tabs-tab + .ant-tabs-tab) {
+  border-left: none !important;
+}
+
+.scanTabs :global(.ant-tabs-tab-active) {
+  background: var(--ant-color-bg-container, #ffffff) !important;
+  border: 1px solid var(--ant-color-border-secondary, var(--ant-color-border)) !important;
+  border-bottom-color: transparent !important;
+}
+
+.scanTabs :global(.ant-tabs-tab-btn) {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.searchInput {
+  width: 100%;
+}
+
+.overviewGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.resultsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.resultArea {
+  width: 100%;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.tableWrap {
+  width: 100%;
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius-lg, var(--border-radius));
+  overflow: hidden;
+}
+
+.tableWrap :global(.ant-table-wrapper) {
+  width: 100%;
+}
+
+.loadMore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0 8px;
+}
+
+.loadMoreSentinel {
+  width: 100%;
+  height: 1px;
+}
+
+.detectedAtCellButton {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+}
+
+.severityGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.severityItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.severityValue {
+  white-space: nowrap;
+}
+
+.loadingWrap,
+.emptyWrap {
+  width: 100%;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius-lg, 12px);
+}
+
+.emptyWrapPlain {
+  width: 100%;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0 40px;
+}
+
+.emptyDescription {
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--ant-color-text-secondary, #6c747e);
+}
+
+.errorAlert {
+  width: 100%;
+  margin: 0;
+}
+
+.runDialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+.runDialogSelect {
+  width: 100%;
+}
+
+.runDialogFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

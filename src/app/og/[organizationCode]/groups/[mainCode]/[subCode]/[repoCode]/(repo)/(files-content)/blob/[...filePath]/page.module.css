@@ -1,0 +1,67 @@
+.filePanel {
+  overflow: hidden;
+}
+
+.fileHeader {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 9px 20px;
+  background: var(--color-table-header-bg);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.fileHeaderName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.codeBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.validationAlert {
+  margin: 0 0 12px;
+}
+
+.validationDetailSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.validationDetailBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.validationDetailLabel {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--color-text-secondary);
+}
+
+.validationDetailList {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.validationDetailItem {
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--color-text-primary);
+  word-break: break-word;
+}
+
+.markdownBody {
+  padding: 24px;
+}

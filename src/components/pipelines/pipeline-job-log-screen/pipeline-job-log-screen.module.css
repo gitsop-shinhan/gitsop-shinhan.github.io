@@ -1,0 +1,322 @@
+.screen {
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: transparent;
+  color: var(--pipeline-job-log-text);
+}
+
+.panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--ant-border-radius-lg, var(--border-radius));
+  background: transparent;
+  overflow: hidden;
+}
+
+.panelHeader {
+  padding: 0 0 12px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.backButton {
+  flex-shrink: 0;
+}
+
+.title {
+  margin: 0 !important;
+}
+
+.panelBody {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.contentGrid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 360px);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.logCard {
+  height: min(100%, calc(100vh - 230px));
+  max-height: calc(100vh - 230px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--ant-border-radius-lg, var(--border-radius)) !important;
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  box-shadow: none;
+}
+
+.logCard :global(.ant-card-head) {
+  min-height: 56px;
+  padding: 9px 12px;
+  background: var(--pipeline-job-log-surface-muted);
+  border-bottom: 1px solid var(--pipeline-job-log-border-secondary);
+}
+
+.logCard :global(.ant-card-head-title) {
+  color: var(--pipeline-job-log-text);
+}
+
+.logCard :global(.ant-card-body) {
+  flex: 1;
+  min-height: 0;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+.logCardHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.searchInput {
+  width: 100%;
+  max-width: 360px;
+}
+
+.matchInfo {
+  min-width: 48px;
+  text-align: right;
+  color: var(--pipeline-job-log-text-secondary);
+}
+
+.logViewport {
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  background: var(--pipeline-job-log-terminal-bg);
+  padding: 8px 9px;
+  overflow: auto;
+  border-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+.logPre {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-code-stack);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--pipeline-job-log-terminal-text);
+  white-space: pre;
+  min-width: max-content;
+}
+
+.logLine {
+  border-radius: 4px;
+}
+
+.logLineCurrent {
+  background: var(--pipeline-job-log-terminal-highlight);
+}
+
+.logEmpty {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pipeline-job-log-terminal-text-secondary);
+}
+
+.metaPanel {
+  min-height: 0;
+  border: 1px solid var(--pipeline-job-log-border-secondary);
+  border-radius: var(--ant-border-radius-lg, var(--border-radius));
+  background: var(--pipeline-job-log-panel-bg);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.metaLabel {
+  color: var(--pipeline-job-log-text) !important;
+  font-weight: 700;
+}
+
+.metaDivider {
+  height: 1px;
+  background: var(--pipeline-job-log-border-secondary);
+  margin: 4px 0;
+}
+
+.metaSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metaInfoLabel {
+  max-width: min(100%, 190px);
+}
+
+.pipelineLinkButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pipeline-job-log-primary);
+  font: inherit;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.pipelineLinkButton:disabled {
+  color: var(--pipeline-job-log-text-tertiary);
+  cursor: default;
+}
+
+.pipelineMetaRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pipelineStatusButton {
+  padding: 0 !important;
+  height: auto !important;
+  color: inherit !important;
+}
+
+.pipelineForText {
+  color: var(--pipeline-job-log-text-secondary);
+}
+
+.commitTitle {
+  width: 100%;
+  color: var(--pipeline-job-log-text-secondary);
+  line-height: 1.4;
+}
+
+.stageSelect {
+  width: 100%;
+}
+
+.stageJobList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: var(--ant-border-radius-lg, var(--border-radius));
+  background: var(--pipeline-job-log-surface-muted);
+  padding: 6px;
+  overflow: hidden;
+}
+
+.stageJobButton {
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--pipeline-job-log-text);
+  text-align: left;
+  padding: 8px 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.stageJobButtonContent {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stageJobButton:hover,
+.stageJobButton:focus-visible {
+  background: var(--pipeline-job-log-surface-subtle);
+  outline: none;
+}
+
+.stageJobButtonActive {
+  background: var(--pipeline-job-log-primary-bg);
+}
+
+.stageJobCheckIcon {
+  flex-shrink: 0;
+  color: var(--pipeline-job-log-text);
+}
+
+@media (max-width: 768px) {
+  .screen {
+    padding: 0 0 18px;
+  }
+
+  .panelHeader {
+    padding: 0 0 10px;
+  }
+
+  .titleRow {
+    align-items: flex-start;
+  }
+
+  .panelBody {
+    padding: 0;
+  }
+
+  .logCardHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .logCard {
+    height: min(100%, calc(100vh - 260px));
+    max-height: calc(100vh - 260px);
+  }
+
+  .searchInput {
+    width: 100%;
+  }
+
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .metaPanel {
+    max-height: 320px;
+  }
+}

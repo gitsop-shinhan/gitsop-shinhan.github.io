@@ -1,0 +1,151 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--commit-screen-gap);
+  padding-top: var(--commit-screen-top-padding);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--commit-screen-toolbar-gap);
+  align-items: center;
+}
+
+.leftControls {
+  display: flex;
+  align-items: center;
+  gap: var(--commit-screen-control-gap);
+  min-width: 0;
+}
+
+.branchSelect {
+  width: 121px;
+}
+
+.branchSelect :global(.ant-select-selection-item),
+.branchSelect :global(.ant-select-selection-placeholder),
+.authorSelect :global(.ant-select-selection-item),
+.authorSelect :global(.ant-select-selection-placeholder) {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-text-primary) !important;
+}
+
+.branchSelect :global(.ant-select-suffix),
+.branchSelect :global(.ant-select-suffix .anticon),
+.branchSelect :global(.ant-select-suffix .anticon svg),
+.authorSelect :global(.ant-select-suffix),
+.authorSelect :global(.ant-select-suffix .anticon),
+.authorSelect :global(.ant-select-suffix .anticon svg) {
+  width: 16px !important;
+  height: 16px !important;
+  font-size: 16px !important;
+  line-height: 16px !important;
+  color: var(--color-text-primary) !important;
+}
+
+.rightControls {
+  display: flex;
+  align-items: center;
+  gap: var(--commit-screen-control-gap);
+}
+
+.authorSelect {
+  width: 106px;
+}
+
+.branchSelect:hover :global(.ant-select-selection-item),
+.branchSelect:hover :global(.ant-select-selection-placeholder),
+.branchSelect:global(.ant-select-open) :global(.ant-select-selection-item),
+.branchSelect:global(.ant-select-open) :global(.ant-select-selection-placeholder),
+.branchSelect:global(.ant-select-focused) :global(.ant-select-selection-item),
+.branchSelect:global(.ant-select-focused) :global(.ant-select-selection-placeholder),
+.branchSelect:hover :global(.ant-select-suffix),
+.branchSelect:hover :global(.ant-select-suffix .anticon),
+.branchSelect:hover :global(.ant-select-suffix .anticon svg),
+.branchSelect:global(.ant-select-open) :global(.ant-select-suffix),
+.branchSelect:global(.ant-select-open) :global(.ant-select-suffix .anticon),
+.branchSelect:global(.ant-select-open) :global(.ant-select-suffix .anticon svg),
+.branchSelect:global(.ant-select-focused) :global(.ant-select-suffix),
+.branchSelect:global(.ant-select-focused) :global(.ant-select-suffix .anticon),
+.branchSelect:global(.ant-select-focused) :global(.ant-select-suffix .anticon svg),
+.authorSelect:hover :global(.ant-select-selection-item),
+.authorSelect:hover :global(.ant-select-selection-placeholder),
+.authorSelect:global(.ant-select-open) :global(.ant-select-selection-item),
+.authorSelect:global(.ant-select-open) :global(.ant-select-selection-placeholder),
+.authorSelect:global(.ant-select-focused) :global(.ant-select-selection-item),
+.authorSelect:global(.ant-select-focused) :global(.ant-select-selection-placeholder),
+.authorSelect:hover :global(.ant-select-suffix),
+.authorSelect:hover :global(.ant-select-suffix .anticon),
+.authorSelect:hover :global(.ant-select-suffix .anticon svg),
+.authorSelect:global(.ant-select-open) :global(.ant-select-suffix),
+.authorSelect:global(.ant-select-open) :global(.ant-select-suffix .anticon),
+.authorSelect:global(.ant-select-open) :global(.ant-select-suffix .anticon svg),
+.authorSelect:global(.ant-select-focused) :global(.ant-select-suffix),
+.authorSelect:global(.ant-select-focused) :global(.ant-select-suffix .anticon),
+.authorSelect:global(.ant-select-focused) :global(.ant-select-suffix .anticon svg) {
+  color: var(--color-primary) !important;
+}
+
+.searchInput {
+  width: 280px;
+}
+
+.scopeFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--commit-screen-filter-gap);
+}
+
+.scopeTag {
+  margin: 0;
+}
+
+.card {
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.initialLoadingWrap {
+  display: flex;
+  justify-content: center;
+  padding: var(--commit-screen-loading-padding) 0;
+}
+
+.loadMoreWrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: var(--commit-screen-load-more-margin);
+}
+
+.loadMoreSentinel {
+  height: 1px;
+}
+
+@media (max-width: 1080px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rightControls {
+    width: 100%;
+  }
+
+  .searchInput {
+    flex: 1;
+    width: auto;
+  }
+
+  .scopeFilters {
+    width: 100%;
+  }
+
+  .loadMoreWrap {
+    justify-content: center;
+  }
+}

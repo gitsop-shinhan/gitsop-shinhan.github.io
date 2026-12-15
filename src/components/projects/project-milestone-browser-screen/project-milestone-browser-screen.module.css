@@ -1,0 +1,1813 @@
+.screen {
+  font-family: var(--milestone-font-family, var(--font-family));
+}
+
+.contentArea {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 24px 40px;
+}
+
+.topSection {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.topSectionMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--milestone-top-section-row-gap);
+}
+
+.pageTitle {
+  margin: 0 !important;
+}
+
+.projectSelect {
+  width: 260px;
+}
+
+.headerActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--milestone-top-section-row-gap);
+}
+
+.createActionSlot {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.sectionTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+
+.sectionTitle {
+  margin: 0 !important;
+  font-size: 22px !important;
+}
+
+.listSection,
+.timelineSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.listToolbar,
+.timelineToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.listSearchInput {
+  width: 360px;
+}
+
+.tableCard {
+  overflow: hidden;
+  border: 1px solid var(--milestone-border-color);
+  border-radius: 20px;
+  background: var(--milestone-panel-bg);
+}
+
+.table :global(.ant-table) {
+  background: transparent;
+}
+
+.table :global(.ant-table-thead > tr > th) {
+  background: var(--milestone-panel-subtle-bg);
+}
+
+.table :global(.ant-table-tbody > tr:hover > td) {
+  background: var(--milestone-row-hover-bg) !important;
+}
+
+.tableHeaderLabel {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nameCell {
+  display: flex;
+  align-items: center;
+  min-height: 22px;
+}
+
+.nameText {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  color: inherit;
+}
+
+.clickableRow {
+  cursor: pointer;
+}
+
+.progressWrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progressTrack {
+  --milestone-progress-rail: var(--milestone-panel-subtle-bg);
+  flex: 1 1 auto;
+  width: 100%;
+  margin: 0;
+}
+
+.progressTrackActive {
+  --milestone-progress-rail: color-mix(in srgb, var(--milestone-timeline-bar-fill) 10%, var(--milestone-panel-subtle-bg));
+}
+
+.progressTrackCompleted {
+  --milestone-progress-rail: color-mix(in srgb, var(--milestone-timeline-bar-fill) 16%, var(--milestone-panel-subtle-bg));
+}
+
+.progressTrackIdle {
+  --milestone-progress-rail: var(--milestone-panel-subtle-bg);
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--milestone-timeline-bar-fill);
+}
+
+.progressValue {
+  width: 36px;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: right;
+}
+
+.loadMoreState {
+  display: flex;
+  justify-content: center;
+  padding: 12px 16px 18px;
+}
+
+.loadMoreSentinel {
+  height: 2px;
+}
+
+.timelinePeriodGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timelineCard {
+  overflow: hidden;
+  border-top: 1px solid var(--milestone-border-color);
+  border-radius: var(--milestone-item-radius);
+  border-top-right-radius: 0;
+}
+
+.timelineCardTopRow {
+  display: grid;
+  grid-template-columns: var(--milestone-sidebar-width) minmax(0, 1fr);
+}
+
+.timelineCardTopRowCollapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.timelinePanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  min-height: var(--milestone-toolbar-height);
+  padding: var(--milestone-toolbar-padding-block) 16px;
+  background: var(--milestone-sidebar-bg);
+  border-right: 1px solid var(--milestone-border-color);
+  position: relative;
+  z-index: 3;
+  box-shadow: var(--milestone-sidebar-separator-shadow, none);
+}
+
+.timelinePanelHeaderCollapsed {
+  padding: var(--milestone-toolbar-padding-block) 16px;
+  background: var(--milestone-panel-bg);
+  border-right: 0;
+}
+
+.timelinePanelTitle {
+  margin: 0 !important;
+  overflow: hidden;
+  font-size: 18px !important;
+  line-height: 28px !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timelinePanelToggleButton {
+  flex: 0 0 auto;
+}
+
+.timelinePanelToggleIcon {
+  font-size: 18px;
+}
+
+.timelinePanelToggleIconCollapsed {
+  transform: scaleX(-1);
+}
+
+.timelineToolbarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: var(--milestone-toolbar-height);
+  padding:
+    var(--milestone-toolbar-padding-block)
+    var(--milestone-toolbar-padding-inline-end)
+    var(--milestone-toolbar-padding-block)
+    var(--milestone-toolbar-padding-inline-start);
+  border-bottom: 1px solid var(--milestone-border-color);
+}
+
+.timelineToolbarHeaderCollapsed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  min-height: var(--milestone-toolbar-height);
+  padding:
+    var(--milestone-toolbar-padding-block)
+    var(--milestone-toolbar-padding-inline-end)
+    var(--milestone-toolbar-padding-block)
+    var(--milestone-toolbar-padding-inline-start);
+  border-bottom: 1px solid var(--milestone-border-color);
+}
+
+.timelineToolbarTitleCluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.timelineSearchInput {
+  width: 100%;
+}
+
+.timelineSplitBody {
+  display: grid;
+  grid-template-columns: var(--milestone-sidebar-width) minmax(0, 1fr);
+}
+
+.timelineSplitBodyCollapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.timelineSidebarPane {
+  min-width: 0;
+  background: var(--milestone-sidebar-bg);
+  position: relative;
+  z-index: 3;
+  box-shadow: var(--milestone-sidebar-separator-shadow, none);
+}
+
+.timelineSidebarRows {
+  display: flex;
+  flex-direction: column;
+}
+
+.timelineTable {
+  position: relative;
+}
+
+.timelineHeaderRow,
+.timelineRow {
+  display: grid;
+  grid-template-columns: var(--milestone-sidebar-width) minmax(0, 1fr);
+}
+
+.timelineHeaderRowCollapsed,
+.timelineRowCollapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.timelineHeaderSidebar,
+.timelineSidebarRow {
+  position: sticky;
+  left: 0;
+  background: var(--milestone-sidebar-bg);
+  border-right: 1px solid var(--milestone-border-color);
+}
+
+.timelineHeaderSidebar {
+  z-index: 4;
+  border-bottom: 1px solid var(--milestone-border-color);
+}
+
+.timelineHeaderSidebarInner {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 72px;
+  padding: 10px 16px;
+}
+
+.timelineHeaderMain {
+  min-width: 0;
+}
+
+.timelineSidebarRow {
+  height: var(--milestone-row-height);
+  min-height: var(--milestone-row-height);
+  box-sizing: border-box;
+  border-top: 1px solid var(--milestone-border-color);
+  background: var(--milestone-sidebar-bg);
+  z-index: 2;
+}
+
+.timelineSidebarRows > .timelineSidebarRow:first-child {
+  border-top: 0;
+}
+
+.timelineSidebarRowDropTarget {
+  background: var(--milestone-panel-subtle-bg);
+  background: color-mix(in srgb, var(--milestone-timeline-bar-bg) 48%, var(--milestone-sidebar-bg));
+}
+
+.timelineSidebarMilestoneRow {
+  height: var(--milestone-row-height);
+  min-height: var(--milestone-row-height);
+}
+
+.timelineSidebarRowContent {
+  display: grid;
+  grid-template-columns: 12px 16px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 8px;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 100%;
+  padding: 0 16px;
+}
+
+.timelineSidebarRowContentClickable {
+  cursor: pointer;
+}
+
+.timelineSidebarRowContentClickable:hover {
+  background: var(--milestone-panel-subtle-bg);
+  background: color-mix(in srgb, var(--milestone-timeline-bar-bg) 18%, var(--milestone-sidebar-bg));
+}
+
+.timelineSidebarRowContentClickable:focus-visible {
+  outline: 2px solid var(--milestone-primary-icon);
+  outline: 2px solid color-mix(in srgb, var(--milestone-primary-icon) 52%, transparent);
+  outline-offset: -2px;
+}
+
+.timelineToggleButton,
+.timelineToggleSpacer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+}
+
+.timelineToggleButton {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--milestone-text-secondary);
+  cursor: pointer;
+}
+
+.timelineSidebarIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.timelineSidebarIcon.timelineSidebarMilestoneIcon {
+  color: var(--milestone-primary-icon);
+}
+
+.timelineSidebarIcon.timelineSidebarTicketIcon {
+  color: var(--milestone-sidebar-ticket-icon);
+}
+
+.timelineSidebarIcon.timelineSidebarSummaryIcon {
+  color: var(--milestone-ticket-blue);
+}
+
+.timelineSidebarTextGroup {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+}
+
+.timelineSidebarMilestoneButton,
+.timelineSidebarText {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  color: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.timelineSidebarMilestoneButton {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.timelineSidebarTicketButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.timelineSidebarTicketTitle {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timelineSidebarTicketCode {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--milestone-text-tertiary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timelineCountBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--milestone-badge-bg);
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--milestone-text-secondary);
+}
+
+.timelineSidebarEmpty,
+.timelineEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+}
+
+.timelineSidebarEmpty {
+  border-top: 1px solid var(--milestone-border-color);
+}
+
+.timelineScroller {
+  overflow: auto hidden;
+  background: var(--milestone-grid-bg);
+}
+
+.timelineHeader {
+  position: relative;
+  background: var(--milestone-header-bg);
+  border-bottom: 1px solid var(--milestone-border-color);
+}
+
+.timelineHeaderGroups {
+  display: flex;
+  min-height: 32px;
+}
+
+.timelineHeaderGroup {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.timelineHeaderCells {
+  display: flex;
+}
+
+.timelineHeaderCell {
+  display: flex;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 10px;
+  font-size: 10px;
+  line-height: 20px;
+  color: currentColor;
+  color: color-mix(in srgb, currentColor 80%, transparent);
+}
+
+.timelineHeaderCellDaily {
+  align-items: center;
+  padding: 0;
+}
+
+.timelineHeaderCellInterval {
+  align-items: flex-start;
+}
+
+.timelineHeaderCellWeekend {
+  color: color-mix(in srgb, var(--milestone-grid-sunday) 56%, currentColor);
+}
+
+.timelineHeaderCellMonth {
+}
+
+.timelineHeaderCellMonthWeekDivider {
+}
+
+.timelineHeaderCellSunday {
+  color: color-mix(in srgb, var(--milestone-grid-sunday) 72%, currentColor);
+}
+
+.timelineHeaderCellSaturday {
+  color: color-mix(in srgb, var(--milestone-grid-saturday) 72%, currentColor);
+}
+
+.timelineHeaderCellToday {
+  font-weight: 700;
+}
+
+.timelineHeaderCellLabel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+}
+
+.timelineHeaderCellTodayLabel {
+  background: var(--milestone-grid-today);
+  color: var(--milestone-today-label-text);
+}
+
+.timelineHeaderCellBlank {
+  padding: 0;
+}
+
+.timelineBody {
+  position: relative;
+}
+
+.timelineEmptyBody {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+  border-top: 1px solid var(--milestone-border-color);
+}
+
+.timelineTodayLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: var(--milestone-grid-today);
+  pointer-events: none;
+}
+
+.timelineTodayLine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--milestone-grid-today);
+  transform: translate(-50%, -50%);
+}
+
+.timelineTodayLineHitArea {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 16px;
+  transform: translateX(-50%);
+  z-index: 5;
+  cursor: default;
+}
+
+.timelineBodyRow {
+  position: relative;
+  height: var(--milestone-row-height);
+  min-height: var(--milestone-row-height);
+  box-sizing: border-box;
+  border-top: 1px solid var(--milestone-border-color);
+}
+
+.timelinePlaceholderRow {
+  pointer-events: none;
+}
+
+.timelineBody > .timelineBodyRow:first-child {
+  border-top: 0;
+}
+
+.timelineBodyRowDropTarget {
+  background: var(--milestone-panel-subtle-bg);
+  background: color-mix(in srgb, var(--milestone-timeline-bar-bg) 38%, transparent);
+}
+
+.timelineOffscreenJumpButton {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  transform: translateY(-50%);
+  border: 1px solid var(--milestone-border-color);
+  border-radius: 999px;
+  background: var(--milestone-panel-bg);
+  color: var(--milestone-text-secondary);
+  cursor: pointer;
+}
+
+.timelineOffscreenJumpButtonLeft {
+}
+
+.timelineOffscreenJumpButtonRight {
+}
+
+.timelineOffscreenJumpButton:hover {
+  background: var(--milestone-panel-subtle-bg);
+}
+
+.timelineOffscreenJumpButton:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--milestone-primary-icon) 42%, transparent);
+  outline-offset: 1px;
+}
+
+.timelineBodyGrid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, var(--milestone-grid-line) 1px, transparent 1px);
+}
+
+.timelineBarDuration,
+.timelineBarContentShell {
+  position: absolute;
+  top: 50%;
+}
+
+.timelineBarDuration {
+  z-index: 1;
+  min-width: 4px;
+  height: var(--milestone-milestone-bar-height);
+  transform: translateY(-50%);
+  border-radius: var(--milestone-item-radius);
+  transition: left 140ms ease, width 140ms ease;
+  pointer-events: none;
+}
+
+.timelineBarContentShell {
+  z-index: 2;
+  transform: translateY(-50%);
+}
+
+.timelineBarContent {
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  height: var(--milestone-milestone-bar-height);
+  gap: 8px;
+  min-width: 18px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--milestone-item-radius);
+  padding: 0 var(--milestone-milestone-bar-padding-inline);
+  background: transparent;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.timelineMilestoneBar {
+  position: relative;
+  justify-content: space-between;
+  color: var(--milestone-timeline-bar-text);
+  font-family: inherit;
+  overflow: visible;
+  cursor: default;
+}
+
+.timelineMilestoneTooltipHost {
+  position: relative;
+  display: inline-flex;
+}
+
+.timelineMilestoneTooltipAnchor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.timelineMilestoneMoveHandle {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  z-index: 1;
+  touch-action: none;
+}
+
+.timelineMilestoneMoveHandleIdle,
+.timelineMilestoneMoveHandlePressing {
+  cursor: default;
+}
+
+.timelineMilestoneMoveHandleArmed {
+  cursor: grabbing;
+}
+
+.timelineMilestoneMoveHandleDragging {
+  cursor: grabbing;
+}
+
+.timelineMilestoneResizeStartHandle {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: var(--milestone-milestone-bar-height);
+  z-index: 3;
+  cursor: ew-resize;
+  touch-action: none;
+  transform: translateY(-50%);
+}
+
+.timelineMilestoneResizeHandle {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  height: var(--milestone-milestone-bar-height);
+  z-index: 3;
+  cursor: ew-resize;
+  touch-action: none;
+  transform: translateY(-50%);
+}
+
+.timelineMilestoneBarDuration {
+  background: var(--milestone-timeline-bar-bg);
+}
+
+.timelineTicketBar,
+.timelineSummaryBar {
+  gap: var(--milestone-gap-compact);
+  padding: 0 var(--milestone-milestone-bar-padding-inline-compact);
+}
+
+.timelineTicketBar {
+  color: var(--milestone-timeline-bar-text);
+}
+
+.timelineTicketBarDuration {
+  background: var(--milestone-timeline-ticket-bg);
+}
+
+.timelineSummaryBar {
+  color: var(--milestone-timeline-bar-text);
+}
+
+.timelineSummaryBarDuration {
+  background: var(--milestone-timeline-completed-bg);
+}
+
+.timelineBarContentDraggable {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.timelineBarContentDraggable:focus,
+.timelineBarContentDraggable:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.timelineBarLabel,
+.timelineBarValue,
+.timelineBarLabelMuted {
+  overflow: visible;
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 16px;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.timelineBarLabel {
+  font-weight: 600;
+}
+
+.timelineBarValue {
+  flex: 0 0 auto;
+}
+
+.timelineBarLabelMuted {
+  color: currentColor;
+  color: color-mix(in srgb, currentColor 76%, transparent);
+}
+
+.timelineInlineStatusIcon {
+  flex: 0 0 auto;
+  font-size: var(--milestone-task-icon-size);
+}
+
+.timelineInlineStatusIcon.timelineInlineStatusIconTicket {
+  color: var(--milestone-ticket-purple);
+}
+
+.timelineInlineStatusIcon.timelineInlineStatusIconSummary {
+  color: var(--milestone-ticket-blue);
+}
+
+.timelineTaskBarLabel {
+  overflow: visible;
+  min-width: auto;
+  flex: 0 0 auto;
+  font-family: inherit;
+  font-size: var(--milestone-task-font-size);
+  line-height: var(--milestone-task-line-height);
+  color: var(--milestone-timeline-bar-text);
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.timelineMilestoneBarStart {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.timelineMilestoneBarFull {
+  gap: 8px;
+}
+
+.timelineMilestoneBarCompact,
+.timelineMilestoneBarTight {
+  justify-content: flex-start;
+  padding: 0 var(--milestone-milestone-bar-padding-inline-compact);
+}
+
+.timelineMilestoneBarCompact {
+  gap: 6px;
+}
+
+.timelineMilestoneBarTight {
+  gap: var(--milestone-gap-compact);
+}
+
+.timelineMilestoneBarCompact .timelineMilestoneBarMeta {
+  gap: 6px;
+  width: 96px;
+}
+
+.timelineMilestoneBarCompact .timelineMilestoneBarStart,
+.timelineMilestoneBarTight .timelineMilestoneBarStart {
+  flex: 0 0 auto;
+  gap: var(--milestone-gap-compact);
+  min-width: auto;
+}
+
+.timelineMilestoneBarCompact .timelineMilestoneBarIdentity,
+.timelineMilestoneBarTight .timelineMilestoneBarIdentity {
+  flex: 0 0 auto;
+  min-width: auto;
+}
+
+.timelineMilestoneBarDivider {
+  width: var(--milestone-milestone-divider-width);
+  height: var(--milestone-milestone-divider-height);
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: var(--milestone-timeline-bar-divider);
+}
+
+.timelineMilestoneBarIdentity {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--milestone-gap-compact);
+  min-width: 0;
+}
+
+.timelineMilestoneBarIdentity .timelineMilestoneBarIcon {
+  flex: 0 0 auto;
+  color: var(--milestone-primary-icon);
+  font-size: var(--milestone-milestone-icon-size);
+}
+
+.timelineMilestoneBarLabel,
+.timelineMilestoneBarValue {
+  font-size: var(--milestone-milestone-font-size);
+  line-height: var(--milestone-milestone-line-height);
+}
+
+.timelineMilestoneBarLabel {
+  color: var(--milestone-timeline-bar-text);
+  font-weight: var(--milestone-font-weight-strong);
+}
+
+.timelineMilestoneBarValue {
+  color: var(--milestone-timeline-bar-fill);
+  font-weight: var(--milestone-font-weight-strong);
+}
+
+.timelineMilestoneBarMetaGroup {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+}
+
+.timelineMilestoneBarMeta {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  width: 115px;
+}
+
+.timelineMilestoneBarDividerEnd {
+  align-self: center;
+}
+
+.timelineMilestoneProgressTrack {
+  flex: 1 1 auto;
+  min-width: 48px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--milestone-timeline-bar-progress-track);
+}
+
+.timelineMilestoneProgressFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--milestone-timeline-bar-fill);
+}
+
+.detailDrawer :global(.ant-drawer-content) {
+  background: var(--milestone-drawer-bg, var(--milestone-panel-bg));
+}
+
+.detailDrawer :global(.ant-drawer-body) {
+  padding: 0;
+  background: var(--milestone-drawer-bg, var(--milestone-panel-bg));
+}
+
+.detailDrawerContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.detailDrawerEditForm {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detailDrawerDateGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.detailDrawerDatePicker {
+  width: 100%;
+}
+
+.detailDrawerEditActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.detailDrawerHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.detailDrawerHeaderMain {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detailDrawerTitle {
+  margin: 0 !important;
+}
+
+.detailDrawerMetaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.detailDrawerMetaDivider {
+  color: currentColor;
+  color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.detailDrawerHeaderActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.detailDrawerCloseButton {
+  flex: 0 0 auto;
+}
+
+.detailDrawerSummaryCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--milestone-border-color);
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.detailDrawerTableCard {
+  border: 1px solid var(--milestone-border-color);
+  border-radius: 24px;
+  background: var(--milestone-panel-bg);
+}
+
+.detailDrawerProgressSection {
+  display: grid;
+  grid-template-columns: 52px 306px auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.detailDrawerProgressHeader {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.detailDrawerProgressLabel {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.detailDrawerProgressBar {
+  --milestone-detail-drawer-progress-rail: var(--milestone-panel-subtle-bg);
+  display: flex;
+  align-items: center;
+  width: 306px;
+  max-width: 306px;
+  min-width: 306px;
+  height: 22px;
+  margin: 0;
+}
+
+@supports (color: color-mix(in srgb, white 50%, black)) {
+  .detailDrawerProgressBar {
+    --milestone-detail-drawer-progress-rail: color-mix(
+      in srgb,
+      var(--milestone-timeline-bar-fill) 14%,
+      transparent
+    );
+  }
+}
+
+.detailDrawerProgressBarFill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--milestone-timeline-bar-fill);
+}
+
+.detailDrawerProgressValue {
+  font-size: 12px;
+  line-height: 20px;
+  text-align: left;
+}
+
+.detailDrawerInfoGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.detailDrawerInfoItem {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.detailDrawerInfoLabel {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.detailDrawerInfoValue {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.detailDrawerInfoItem[data-tone='secondary'] .detailDrawerInfoValue {
+  color: var(--milestone-text-secondary);
+}
+
+.detailDrawerDescription {
+  margin: 0;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.detailDrawerTableCard {
+  overflow: hidden;
+}
+
+.detailDrawerEmptyState {
+  min-height: 280px;
+  padding: 32px 16px 12px;
+}
+
+.detailDrawerEmptyState :global(.ant-empty-image) {
+  margin-bottom: 20px;
+}
+
+.detailDrawerEmptyStateDescription {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  text-align: center;
+  color: color-mix(in srgb, currentColor 72%, transparent);
+}
+
+.detailDrawerTableCard :global(.ant-table) {
+  background: transparent;
+}
+
+.detailDrawerTableCard :global(.ant-table-thead > tr > th) {
+  background: var(--milestone-panel-subtle-bg);
+}
+
+.detailTicketNameCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detailTicketNameButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: var(--milestone-timeline-bar-text);
+}
+
+.detailTicketNameButton:focus-visible {
+  outline: 2px solid var(--milestone-timeline-bar-fill);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.detailTicketName {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.detailTicketCode {
+  font-size: 12px;
+  line-height: 20px;
+  color: currentColor;
+  color: color-mix(in srgb, currentColor 72%, transparent);
+}
+
+.detailTicketTagTrigger {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.detailTicketTagTrigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.56;
+}
+
+.detailAssigneeCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.detailAssigneeAvatar {
+  background: var(--milestone-panel-subtle-bg);
+  background: color-mix(in srgb, var(--milestone-timeline-bar-fill) 16%, transparent);
+  color: inherit;
+}
+
+.detailAssigneeName {
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.ticketDetailDrawer :global(.ant-drawer-content) {
+  background: var(--milestone-drawer-bg, var(--milestone-panel-bg));
+}
+
+.ticketDetailDrawer :global(.ant-drawer-body) {
+  padding: 0;
+  background: var(--milestone-drawer-bg, var(--milestone-panel-bg));
+}
+
+.ticketDetailContent {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 24px 28px 28px;
+  box-sizing: border-box;
+  gap: 16px;
+}
+
+.ticketDetailEditForm {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 24px 28px 28px;
+  box-sizing: border-box;
+  gap: 4px;
+}
+
+.ticketDetailEditTitle {
+  margin: 0;
+  color: var(--milestone-timeline-bar-text);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 38px;
+}
+
+.ticketDetailEditDescription {
+  margin: 0;
+  color: var(--milestone-text-secondary);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.ticketDetailEditGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ticketDetailEditActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.ticketDetailLayout {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  border-top: 1px solid var(--milestone-border-color);
+  padding-top: 16px;
+}
+
+.ticketDetailMain {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ticketDetailSidebar {
+  width: 292px;
+  min-width: 292px;
+  padding-left: 24px;
+  border-left: 1px solid var(--milestone-border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ticketDetailHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ticketDetailHeaderMain {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  row-gap: 8px;
+  align-items: flex-start;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ticketDetailHeaderMainNoLeading {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ticketDetailHeaderLeading {
+  grid-column: 1;
+  grid-row: 1;
+  flex: 0 0 auto;
+}
+
+.ticketDetailHeaderTitleWrap {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.ticketDetailHeaderMainNoLeading .ticketDetailHeaderTitleWrap {
+  grid-column: 1;
+}
+
+.ticketDetailHeaderText {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ticketDetailTitle {
+  margin: 0 !important;
+}
+
+.ticketDetailMetaLine {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 0;
+  color: var(--milestone-text-tertiary);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.ticketDetailHeaderActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.ticketDetailCloseButton {
+  flex: 0 0 auto;
+}
+
+.ticketDetailMetaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+
+.ticketDetailField,
+.ticketDetailSidebarSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ticketDetailLabel {
+  color: var(--milestone-timeline-bar-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.ticketDetailValue {
+  color: var(--milestone-timeline-bar-text);
+  font-size: 14px;
+  line-height: 22px;
+  word-break: break-word;
+}
+
+.ticketDetailLinkedMrTag {
+  align-self: flex-start;
+}
+
+.ticketDetailDescriptionBlock {
+  display: flex;
+}
+
+.ticketDetailDescription {
+  margin: 0;
+  color: var(--milestone-timeline-bar-text);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.ticketDetailSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ticketDetailSectionTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.ticketDetailActivitySection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ticketDetailActivityFilter {
+  width: 132px;
+  flex: 0 0 auto;
+}
+
+.ticketDetailSelectIcon {
+  font-size: 16px;
+}
+
+.ticketDetailActivityList {
+  display: flex;
+  flex-direction: column;
+}
+
+.ticketDetailActivityThreadList {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.ticketDetailActivityItem {
+  display: flex;
+  gap: 12px;
+}
+
+.ticketDetailActivityRail {
+  position: relative;
+  width: 20px;
+  flex: 0 0 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.ticketDetailActivityRail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: -24px;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: var(--milestone-border-color);
+}
+
+.ticketDetailActivityItem:last-child .ticketDetailActivityRail::before {
+  bottom: 0;
+}
+
+.ticketDetailActivityDot {
+  position: relative;
+  z-index: 1;
+  margin-top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--milestone-text-tertiary);
+  box-shadow: 0 0 0 4px var(--milestone-panel-bg);
+}
+
+.ticketDetailActivityAvatar {
+  position: relative;
+  z-index: 1;
+  margin-top: 2px;
+  background: var(--milestone-panel-subtle-bg);
+  color: var(--milestone-timeline-bar-text);
+}
+
+.ticketDetailActivityBody {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ticketDetailActivityTitleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ticketDetailActivityTitle {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--milestone-timeline-bar-text);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.ticketDetailActivityTime {
+  flex: 0 0 auto;
+  color: var(--milestone-text-tertiary);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.ticketDetailCommentCard {
+  border: 1px solid var(--milestone-border-color);
+  border-radius: 12px;
+  background: var(--milestone-panel-bg);
+  padding: 16px;
+}
+
+.ticketDetailCommentMarkdown {
+  color: var(--milestone-timeline-bar-text);
+}
+
+.ticketDetailCommentMarkdown :global(.markdown) {
+  color: var(--milestone-timeline-bar-text);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.ticketDetailCommentMarkdown :global(.markdown h1),
+.ticketDetailCommentMarkdown :global(.markdown h2),
+.ticketDetailCommentMarkdown :global(.markdown h3) {
+  margin-bottom: 10px;
+}
+
+.ticketDetailCommentMarkdown :global(.markdown p:last-child),
+.ticketDetailCommentMarkdown :global(.markdown ul:last-child),
+.ticketDetailCommentMarkdown :global(.markdown ol:last-child) {
+  margin-bottom: 0;
+}
+
+.ticketDetailCommandRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.ticketDetailCommandChip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: var(--milestone-panel-subtle-bg);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--milestone-text-secondary);
+}
+
+.ticketDetailActivityEmpty,
+.ticketDetailLinkedMilestoneEmpty {
+  min-height: 120px;
+  border: 1px dashed var(--milestone-border-color);
+  border-radius: 16px;
+  background: var(--milestone-panel-subtle-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.ticketDetailEmptyText {
+  margin: 0;
+  color: var(--milestone-text-tertiary);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.ticketDetailComposer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ticketDetailAssigneeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+
+.ticketDetailAssigneeItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ticketDetailAssigneeAvatar {
+  background: var(--milestone-panel-subtle-bg);
+  color: var(--milestone-timeline-bar-text);
+  flex: 0 0 auto;
+}
+
+.ticketDetailAssigneeName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.ticketDetailMilestoneCard {
+  border: 1px solid var(--milestone-border-color);
+  border-radius: 12px;
+  background: var(--milestone-grid-bg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ticketDetailMilestoneRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ticketDetailMilestoneLabel {
+  width: 60px;
+  flex: 0 0 auto;
+  color: var(--milestone-timeline-bar-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.ticketDetailMilestoneHeader {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.ticketDetailMilestoneLink {
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--milestone-timeline-bar-fill);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ticketDetailMilestoneProgressWrap {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.ticketDetailMilestoneProgressTrack {
+  flex: 1 1 auto;
+  width: 100%;
+  margin: 0;
+}
+
+.ticketDetailMilestoneProgressFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--milestone-timeline-bar-fill);
+}
+
+.ticketDetailMilestoneProgressValue,
+.ticketDetailMilestoneValue {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--milestone-text-secondary);
+}
+
+.ticketDetailMilestoneEndWrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ticketDetailMilestoneOverdue {
+  font-size: 14px;
+  line-height: 22px;
+}

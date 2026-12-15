@@ -1,0 +1,69 @@
+.tagRoot {
+  margin-inline-end: 0 !important;
+}
+
+/* Ant Tag adds baseline and text margins for inline SVGs. Flex handles both here. */
+:global(.ant-tag).tagRoot > svg.tagIcon {
+  margin-block-end: 0;
+  width: var(--pipeline-status-icon-size);
+  height: var(--pipeline-status-icon-size);
+  display: block;
+  flex-shrink: 0;
+}
+
+:global(.ant-tag).tagRoot > svg.tagIcon + span {
+  margin-inline-start: 0;
+}
+
+.iconGlyph {
+  width: var(--pipeline-status-icon-size);
+  height: var(--pipeline-status-icon-size);
+  display: block;
+  flex-shrink: 0;
+}
+
+.tagLabel {
+  display: inline-block;
+  margin-left: 0;
+  color: inherit;
+  line-height: var(--pipeline-status-line-height);
+  white-space: nowrap;
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.tagInteractive:hover .tagLabel,
+.tagHovered .tagLabel {
+  text-decoration: underline;
+}
+
+.iconOnly {
+  width: var(--pipeline-status-height);
+  height: var(--pipeline-status-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--pipeline-status-padding-block);
+  border: 1px solid transparent;
+  border-radius: var(--pipeline-status-radius);
+  background: var(--pipeline-status-bg);
+  box-sizing: border-box;
+  vertical-align: middle;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.iconOnly svg {
+  width: var(--pipeline-status-icon-size);
+  height: var(--pipeline-status-icon-size);
+  display: block;
+  flex-shrink: 0;
+}
+
+.iconInteractive:hover,
+.iconHovered {
+  background: var(--pipeline-status-hover-bg);
+  border-color: var(--pipeline-status-hover-border);
+}

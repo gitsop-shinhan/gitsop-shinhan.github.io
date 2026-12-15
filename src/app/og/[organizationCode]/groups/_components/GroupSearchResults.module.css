@@ -1,0 +1,37 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sectionTitle {
+  margin: 0 !important;
+}
+
+.card {
+  overflow: hidden;
+}
+
+.state {
+  padding: 60px 0;
+}
+
+.cardEmptyState {
+  min-height: 320px;
+}
+
+.emptyText {
+  color: var(--color-text-primary);
+  font-size: 14px;
+}
+
+.pagination {
+  padding: 20px 24px;
+  border-top: 1px solid var(--color-border-divider);
+}

@@ -1,0 +1,87 @@
+.mrContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ant-margin-xs, 8px);
+  height: 100%;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--ant-padding, 16px);
+  flex-wrap: wrap;
+}
+
+.tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tabs :global(.ant-tabs-nav) {
+  margin: 0 !important;
+}
+
+.tabs :global(.ant-tabs-nav::before) {
+  display: none !important;
+}
+
+.tabs :global(.ant-tabs-ink-bar) {
+  display: none !important;
+}
+
+.tabLabel {
+  gap: var(--ant-margin-xxs, 4px);
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ant-margin-sm, 12px);
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  max-width: 100%;
+}
+
+.searchInput {
+  width: 360px;
+  max-width: 100%;
+  flex: 0 0 360px;
+}
+
+.createButton {
+  flex-shrink: 0;
+}
+
+.paginationWrap {
+  display: flex;
+  justify-content: center;
+  padding: var(--ant-padding-md, 20px) 0 0;
+}
+
+@media (max-width: 1024px) {
+  .headerRight {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .headerRow {
+    align-items: stretch;
+  }
+
+  .headerRight {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .searchInput {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  .createButton {
+    width: 100%;
+  }
+}

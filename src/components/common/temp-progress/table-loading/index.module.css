@@ -1,0 +1,24 @@
+.wrapper {
+  width: 100%;
+  padding: 0;
+  line-height: 0;
+}
+
+.bar {
+  margin: 0;
+}
+
+.bar :global(.ant-progress-outer) {
+  padding: 0;
+}
+
+.bar :global(.ant-progress-inner) {
+  border-radius: 0;
+  height: 3px !important;
+}
+
+.bar :global(.ant-progress-bg) {
+  border-radius: 0;
+  height: 3px !important;
+  transition: width 0.3s ease;
+}

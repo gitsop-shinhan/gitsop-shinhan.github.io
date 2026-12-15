@@ -1,0 +1,14 @@
+.previewBody {
+  min-height: 408px;
+  overflow-y: auto;
+  -ms-overflow-style: auto;
+  scrollbar-width: auto;
+}
+
+.previewBody :global(p:first-child) {
+  margin-top: 0;
+}
+
+.previewBody :global(p:last-child) {
+  margin-bottom: 0;
+}

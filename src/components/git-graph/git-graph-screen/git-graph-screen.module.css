@@ -1,0 +1,186 @@
+.screen {
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.leftControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rightControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.summaryText {
+  font-size: 12px;
+}
+
+.tableWrap {
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius-lg);
+  overflow: hidden;
+}
+
+.alert {
+  margin-bottom: 10px;
+}
+
+.tableContainer {
+  position: relative;
+  isolation: isolate;
+}
+
+.graphOverlay {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  border-right: 1px solid var(--git-graph-divider-color);
+  background: var(--git-graph-overlay-bg);
+}
+
+.graphCellTd {
+  position: relative;
+  border-right: 1px solid var(--git-graph-divider-color);
+}
+
+.graphCellPlaceholder {
+  width: 100%;
+  height: 100%;
+}
+
+.inlineLink {
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tagActionButton {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.shaLabel {
+  max-width: none;
+}
+
+.authorCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.authorAvatar {
+  background: var(--color-bg-avatar);
+  color: var(--color-text-inverse);
+}
+
+.authorName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.loadMoreWrap {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+
+.loadMoreSentinel {
+  height: 1px;
+}
+
+.refLabelGroup {
+  position: absolute;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100% - 8px);
+}
+
+.refChip,
+.refChipCount {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 10px;
+  line-height: 16px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.refChip {
+  min-width: 40px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 7px;
+  color: var(--git-graph-ref-text);
+  background: var(--git-graph-ref-bg);
+  border-color: var(--git-graph-ref-border);
+}
+
+.refChipCount {
+  padding: 0 6px;
+  color: var(--git-graph-ref-count-text);
+  background: var(--git-graph-ref-count-bg);
+  border-color: var(--git-graph-ref-count-border);
+}
+
+.laneGuide {
+  stroke: var(--git-graph-lane-color);
+  stroke-width: 1;
+}
+
+.mainEdge {
+  stroke: var(--git-graph-main-edge-color);
+  stroke-width: 1.8;
+  fill: none;
+}
+
+.mergeEdge {
+  stroke: var(--git-graph-merge-edge-color);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+  fill: none;
+}
+
+.commitDot {
+  fill: var(--git-graph-dot-fill);
+  stroke: var(--git-graph-dot-stroke);
+  stroke-width: 2;
+}
+
+@media (max-width: 1200px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rightControls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

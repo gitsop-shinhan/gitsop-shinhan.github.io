@@ -1,0 +1,101 @@
+.cellPlaceholder {
+  width: 1px;
+  height: 16px;
+  visibility: hidden;
+}
+
+.stageRows {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stageStatusIcon {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.stageIconRow {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.stageIconButton {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+  box-shadow: none;
+  border-radius: 0;
+  line-height: 0;
+}
+
+.stageIconButton:focus,
+.stageIconButton:focus-visible,
+.stageIconButton:active {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+
+.stageConnector {
+  width: 4px;
+  height: 2px;
+  margin: 0;
+  padding: 0;
+  background: var(--ant-color-text-tertiary, #8c98aa);
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.stageJobsPopover :global(.ant-popover-inner) {
+  border-radius: 10px;
+  padding: 0;
+  min-width: 220px;
+}
+
+.stageJobsPopup {
+  padding: 10px 12px;
+}
+
+.stageJobsPopupTitle {
+  font-weight: 600;
+  font-size: 13px;
+  color: #1f2d45;
+  margin-bottom: 6px;
+}
+
+.stageJobsPopupList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stageJobsPopupItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #2d3748;
+}
+
+.stageJobsPopupItemButton {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stageJobsPopupEmpty {
+  color: #8b96a6;
+  font-size: 12px;
+}

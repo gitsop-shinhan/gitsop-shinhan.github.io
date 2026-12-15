@@ -1,0 +1,2687 @@
+Subject: [PATCH] Add OpenSource component and version screens with actions, fixtures, and tests
+---
+Index: messages/en.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/messages/en.json b/messages/en.json
+--- a/messages/en.json	(revision c6aec36e38cc4233ece45b40eb1fe7404de99c03)
++++ b/messages/en.json	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -1142,6 +1142,55 @@
+           "deployCodeRequired": "Please enter the deploy code."
+         }
+       },
++      "opensource": {
++        "versionDescription": "Review OpenSource scan results by project version.",
++        "summary": {
++          "componentCount": "Components",
++          "vulnerabilityCount": "Vulnerabilities",
++          "remediationCount": "Needs remediation",
++          "completeCount": "Reviewed"
++        },
++        "versionTable": {
++          "projectVersionName": "Version",
++          "distribution": "Distribution",
++          "phase": "Phase",
++          "lastScanCreateTime": "Last scanned at",
++          "componentCount": "Components",
++          "vulnerabilityCount": "Vulnerabilities"
++        },
++        "componentTable": {
++          "securitySummary": "Security summary",
++          "componentName": "Component",
++          "componentVersionName": "Component version",
++          "licenseDisplay": "License",
++          "usages": "Usage",
++          "remediationType": "Remediation",
++          "securityReview": "Security review"
++        },
++        "detail": {
++          "sectionTitle": "Component detail",
++          "projectId": "Project ID",
++          "versionId": "Version ID",
++          "tool": "Tool",
++          "componentName": "Component",
++          "componentVersionName": "Component version",
++          "licenseDisplay": "License",
++          "licenseNames": "License names",
++          "usages": "Usage",
++          "matchtypes": "Match types",
++          "totalFileMatchCount": "File matches",
++          "securityCounts": "Security counts",
++          "cveCounts": "CVE counts",
++          "operational": "Operational state",
++          "operationalCounts": "Operational counts",
++          "remediationType": "Remediation",
++          "remediationComment": "Remediation comment",
++          "remediationTime": "Remediation time",
++          "securityReview": "Security review"
++        },
++        "emptyVersionDescription": "No OpenSource versions were found.",
++        "emptyComponentDescription": "No OpenSource components were found."
++      },
+       "detailPage": {
+         "backButton": "Go back",
+         "table": {
+Index: messages/ko.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/messages/ko.json b/messages/ko.json
+--- a/messages/ko.json	(revision c6aec36e38cc4233ece45b40eb1fe7404de99c03)
++++ b/messages/ko.json	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -1142,6 +1142,55 @@
+           "deployCodeRequired": "Deploy Code를 입력해 주세요."
+         }
+       },
++      "opensource": {
++        "versionDescription": "프로젝트 버전 단위로 OpenSource 점검 결과를 확인합니다.",
++        "summary": {
++          "componentCount": "컴포넌트 수",
++          "vulnerabilityCount": "취약점 수",
++          "remediationCount": "조치 대상",
++          "completeCount": "검토 완료"
++        },
++        "versionTable": {
++          "projectVersionName": "버전명",
++          "distribution": "배포 범위",
++          "phase": "단계",
++          "lastScanCreateTime": "최근 스캔 일시",
++          "componentCount": "컴포넌트 수",
++          "vulnerabilityCount": "취약점 수"
++        },
++        "componentTable": {
++          "securitySummary": "보안 요약",
++          "componentName": "컴포넌트명",
++          "componentVersionName": "컴포넌트 버전",
++          "licenseDisplay": "라이선스",
++          "usages": "사용 방식",
++          "remediationType": "조치 유형",
++          "securityReview": "보안 검토"
++        },
++        "detail": {
++          "sectionTitle": "컴포넌트 상세",
++          "projectId": "Project ID",
++          "versionId": "Version ID",
++          "tool": "도구",
++          "componentName": "컴포넌트명",
++          "componentVersionName": "컴포넌트 버전",
++          "licenseDisplay": "라이선스",
++          "licenseNames": "라이선스 목록",
++          "usages": "사용 방식",
++          "matchtypes": "매칭 유형",
++          "totalFileMatchCount": "파일 매칭 수",
++          "securityCounts": "보안 카운트",
++          "cveCounts": "CVE 카운트",
++          "operational": "운영 상태",
++          "operationalCounts": "운영 영향도",
++          "remediationType": "조치 유형",
++          "remediationComment": "조치 메모",
++          "remediationTime": "조치 시각",
++          "securityReview": "보안 검토"
++        },
++        "emptyVersionDescription": "발견된 OpenSource 버전 정보가 없습니다.",
++        "emptyComponentDescription": "발견된 OpenSource 컴포넌트가 없습니다."
++      },
+       "detailPage": {
+         "backButton": "이전 화면으로 이동",
+         "table": {
+Index: src/app/og/[organizationCode]/groups/[mainCode]/[subCode]/[repoCode]/(repo)/securities/[secId]/_components/SecurityExecutionPageContent.tsx
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/app/og/[organizationCode]/groups/[mainCode]/[subCode]/[repoCode]/(repo)/securities/[secId]/_components/SecurityExecutionPageContent.tsx b/src/app/og/[organizationCode]/groups/[mainCode]/[subCode]/[repoCode]/(repo)/securities/[secId]/_components/SecurityExecutionPageContent.tsx
+--- a/src/app/og/[organizationCode]/groups/[mainCode]/[subCode]/[repoCode]/(repo)/securities/[secId]/_components/SecurityExecutionPageContent.tsx	(revision c6aec36e38cc4233ece45b40eb1fe7404de99c03)
++++ b/src/app/og/[organizationCode]/groups/[mainCode]/[subCode]/[repoCode]/(repo)/securities/[secId]/_components/SecurityExecutionPageContent.tsx	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -5,6 +5,12 @@
+ import { useQuery } from '@tanstack/react-query';
+ import { Flex, Spin } from 'antd';
+ import { useTranslations } from 'next-intl';
++import OpenSourceComponentScreen from '@/components/securities/opensource-component-screen';
++import { createOpenSourceComponentScreenActions } from '@/components/securities/opensource-component-screen/actions';
++import {
++  buildOpenSourceComponentCsv,
++  formatOpenSourceExportTimestamp,
++} from '@/components/securities/opensource-component-screen/opensource-component-screen.export';
+ import SecurityExecutionScreen from '@/components/securities/security-execution-screen';
+ import { createSecurityExecutionScreenActions } from '@/components/securities/security-execution-screen/actions';
+ import { resolveSecurityCommentModalState } from '@/components/securities/security-execution-screen/security-comment-modal-state';
+@@ -20,7 +26,13 @@
+ import {
+   normalizeSecurityExecutionDetail,
+   pickSecurityVulnerability,
++  type SecurityExecutionDetail,
+ } from '@/lib/normalizers/security';
++import {
++  normalizeOpenSourceComponentRows,
++  pickOpenSourceComponent,
++  summarizeOpenSourceComponentRows,
++} from '@/lib/normalizers/opensource-security';
+ import { downloadTextFile } from '@/lib/utils/download-file';
+ import { resolveProfilesByUserIds } from '@/lib/utils/user-profile-avatar';
+ import {
+@@ -40,6 +52,40 @@
+   veryLow: 'var(--color-severity-very-low)',
+ } as const;
+ 
++const EMPTY_SECURITY_DETAIL: SecurityExecutionDetail = {
++  secId: '',
++  executionId: '',
++  deployCode: '',
++  detectedAt: '',
++  projectName: '',
++  vulnType: '',
++  status: 'passed',
++  severity: {
++    critical: 0,
++    veryHigh: 0,
++    high: 0,
++    medium: 0,
++    low: 0,
++    veryLow: 0,
++  },
++  vulnerabilities: [],
++  checkerSummary: '-',
++  branchName: '',
++};
++
++const toScanType = (value: string | null): 'sast' | 'opensource' | 'dast' | 'container' => {
++  if (value === 'dast') {
++    return 'dast';
++  }
++  if (value === 'opensource') {
++    return 'opensource';
++  }
++  if (value === 'container') {
++    return 'container';
++  }
++  return 'sast';
++};
++
+ const toDetailView = (
+   value: ReturnType<typeof pickSecurityVulnerability>,
+ ): SecurityExecutionVulnerabilityDetail | null => {
+@@ -78,13 +124,18 @@
+ export default function SecurityExecutionPageContent({ secId }: SecurityExecutionPageContentProps) {
+   const t = useTranslations('repository.securityPage.detailPage');
+   const tList = useTranslations('repository.securityPage');
++  const tOpenSource = useTranslations('repository.securityPage.opensource');
+   const searchParams = useSearchParams();
+   const router = useRouter();
+   const { basePath, organizationCode, projectId, isProjectIdResolving } = useRepoParams();
+ 
+   const decodedSecId = decodeURIComponent(secId);
++  const scanType = toScanType(searchParams.get('scanType') ?? searchParams.get('vulnType'));
+   const selectedBranch = searchParams.get('branch') ?? '';
+   const vulnDataId = searchParams.get('vulnDataId');
++  const componentId = searchParams.get('componentId');
++  const openSourceProjectId = searchParams.get('projectId') ?? '';
++  const openSourceVersionId = searchParams.get('versionId') ?? decodedSecId;
+   const currentQueryString = searchParams.toString();
+   const [visibleCount, setVisibleCount] = useState(CHUNK_SIZE);
+ 
+@@ -94,21 +145,50 @@
+     isError,
+     isFetching,
+   } = useQuery({
+-    queryKey: ['security-execution-detail', projectId, decodedSecId],
+-    enabled: projectId > 0,
++    queryKey: ['security-execution-detail', projectId, decodedSecId, scanType, openSourceProjectId, openSourceVersionId],
++    enabled: scanType === 'opensource'
++      ? Boolean(openSourceVersionId) && (Boolean(openSourceProjectId) || projectId > 0)
++      : projectId > 0,
+     queryFn: () => getMngtSecSecId(getApiClient(), {
+-      pathParams: { secId: decodedSecId },
+-      query: {
+-        prjId: String(projectId),
+-      },
++      pathParams: {
++        secId: scanType === 'opensource' ? openSourceVersionId : decodedSecId,
++      },
++      query: (scanType === 'opensource'
++        ? {
++          prjId: openSourceProjectId || String(projectId),
++          projectId: openSourceProjectId || undefined,
++          versionId: openSourceVersionId,
++          vulnType: 'opensource',
++        }
++        : {
++          prjId: String(projectId),
++        }) as never,
+     }),
+   });
+ 
+-  const detail = useMemo(() => normalizeSecurityExecutionDetail(
+-    decodedSecId,
+-    securityDetailResponse,
+-    selectedBranch,
+-  ), [decodedSecId, securityDetailResponse, selectedBranch]);
++  const detail = useMemo(() => (
++    scanType === 'opensource'
++      ? EMPTY_SECURITY_DETAIL
++      : normalizeSecurityExecutionDetail(
++        decodedSecId,
++        securityDetailResponse,
++        selectedBranch,
++      )
++  ), [decodedSecId, scanType, securityDetailResponse, selectedBranch]);
++
++  const openSourceRows = useMemo(
++    () => (scanType === 'opensource' ? normalizeOpenSourceComponentRows(securityDetailResponse) : []),
++    [scanType, securityDetailResponse],
++  );
++  const selectedOpenSourceComponent = useMemo(
++    () => pickOpenSourceComponent(openSourceRows, componentId),
++    [componentId, openSourceRows],
++  );
++  const openSourceSummaryCounts = useMemo(
++    () => summarizeOpenSourceComponentRows(openSourceRows),
++    [openSourceRows],
++  );
++  const openSourceHeaderRow = openSourceRows[0];
+ 
+   const systemEnvForPipeline = detail.systemEnv || undefined;
+   const pipelineBuildId = detail.jenkinsId;
+@@ -117,7 +197,7 @@
+     data: securityPipelineSnapshot,
+   } = useQuery({
+     queryKey: ['security-pipeline-build', projectId, pipelineBuildId, systemEnvForPipeline],
+-    enabled: projectId > 0 && Boolean(pipelineBuildId),
++    enabled: scanType !== 'opensource' && projectId > 0 && Boolean(pipelineBuildId),
+     queryFn: () => fetchSecurityPipelineSnapshotByBuildId(projectId, pipelineBuildId ?? '', systemEnvForPipeline),
+     retry: false,
+   });
+@@ -221,6 +301,39 @@
+     vulnerabilities,
+   ]);
+ 
++  const openSourceData = useMemo(() => ({
++    summary: {
++      projectId: openSourceProjectId || openSourceHeaderRow?.projectId || '',
++      versionId: openSourceVersionId,
++      projectName: openSourceHeaderRow?.projectName || '-',
++      projectVersionName: openSourceHeaderRow?.projectVersionName || openSourceVersionId || '-',
++      ...openSourceSummaryCounts,
++    },
++    rows: openSourceRows,
++    selectedComponent: selectedOpenSourceComponent,
++    isLoading: isFetching && openSourceRows.length === 0,
++    errorMessage: !openSourceProjectId && projectId <= 0
++      ? tList('projectIdMissing')
++      : isError
++        ? tList('error')
++        : undefined,
++    emptyDescription: tOpenSource('emptyComponentDescription'),
++  }), [
++    isError,
++    isFetching,
++    openSourceHeaderRow?.projectId,
++    openSourceHeaderRow?.projectName,
++    openSourceHeaderRow?.projectVersionName,
++    openSourceProjectId,
++    openSourceRows,
++    openSourceSummaryCounts,
++    openSourceVersionId,
++    projectId,
++    selectedOpenSourceComponent,
++    tList,
++    tOpenSource,
++  ]);
++
+   const actions = useMemo(
+     () => createSecurityExecutionScreenActions({
+       onBack: async () => {
+@@ -379,6 +492,56 @@
+     ],
+   );
+ 
++  const openSourceActions = useMemo(
++    () => createOpenSourceComponentScreenActions({
++      onBack: async () => {
++        const nextQuery = new URLSearchParams(currentQueryString);
++        nextQuery.delete('prjId');
++        nextQuery.delete('gitType');
++
++        if (nextQuery.has('componentId')) {
++          nextQuery.delete('componentId');
++          const query = nextQuery.toString();
++          router.replace(`${basePath}/securities/${encodeURIComponent(openSourceVersionId)}${query ? `?${query}` : ''}`);
++          return;
++        }
++
++        nextQuery.delete('projectId');
++        nextQuery.delete('versionId');
++        const query = nextQuery.toString();
++        router.push(`${basePath}/securities${query ? `?${query}` : ''}`);
++      },
++      onSelectComponent: async (nextComponentId) => {
++        const nextQuery = new URLSearchParams(currentQueryString);
++        nextQuery.set('componentId', nextComponentId);
++        const query = nextQuery.toString();
++        router.push(`${basePath}/securities/${encodeURIComponent(openSourceVersionId)}${query ? `?${query}` : ''}`);
++      },
++      onExportCsv: async () => {
++        const csv = buildOpenSourceComponentCsv(openSourceRows);
++        const timestamp = formatOpenSourceExportTimestamp(new Date());
++
++        downloadTextFile({
++          content: csv,
++          filename: `opensource-components-${openSourceVersionId}-${timestamp}.csv`,
++          mimeType: 'text/csv;charset=utf-8',
++          includeUtf8Bom: true,
++        });
++      },
++      onRetry: async () => {
++        await refetch();
++      },
++    }),
++    [
++      basePath,
++      currentQueryString,
++      openSourceRows,
++      openSourceVersionId,
++      refetch,
++      router,
++    ],
++  );
++
+   if (isProjectIdResolving) {
+     return (
+       <Flex justify="center" align="center" style={{ padding: '60px 0' }}>
+@@ -387,5 +550,9 @@
+     );
+   }
+ 
++  if (scanType === 'opensource') {
++    return <OpenSourceComponentScreen data={openSourceData} actions={openSourceActions} />;
++  }
++
+   return <SecurityExecutionScreen data={data} actions={actions} />;
+ }
+Index: src/app/og/[organizationCode]/groups/[mainCode]/[subCode]/[repoCode]/(repo)/securities/_components/SecuritiesPageContent.tsx
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/app/og/[organizationCode]/groups/[mainCode]/[subCode]/[repoCode]/(repo)/securities/_components/SecuritiesPageContent.tsx b/src/app/og/[organizationCode]/groups/[mainCode]/[subCode]/[repoCode]/(repo)/securities/_components/SecuritiesPageContent.tsx
+--- a/src/app/og/[organizationCode]/groups/[mainCode]/[subCode]/[repoCode]/(repo)/securities/_components/SecuritiesPageContent.tsx	(revision c6aec36e38cc4233ece45b40eb1fe7404de99c03)
++++ b/src/app/og/[organizationCode]/groups/[mainCode]/[subCode]/[repoCode]/(repo)/securities/_components/SecuritiesPageContent.tsx	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -5,14 +5,20 @@
+ import { useQuery } from '@tanstack/react-query';
+ import { Flex, Spin } from 'antd';
+ import { useTranslations } from 'next-intl';
++import OpenSourceVersionScreen from '@/components/securities/opensource-version-screen';
++import { createOpenSourceVersionScreenActions } from '@/components/securities/opensource-version-screen/actions';
+ import SecuritiesScreen from '@/components/securities/securities-screen';
+ import { buildSecurityPipelineMapKey, useSecurityPipelineMap } from '@/components/securities/use-security-pipeline-map';
+ import type { SecurityLevel, SecurityOverviewItem, SecurityScanType } from '@/components/securities/securities-screen';
+ import { createSecuritiesScreenActions } from '@/components/securities/securities-screen/actions';
+ import { useRepoParams } from '@/hooks/useRepoParams';
++import {
++  normalizeOpenSourceVersionRows,
++  summarizeOpenSourceVersionRows,
++} from '@/lib/normalizers/opensource-security';
+ import { normalizeSecurityExecutionList } from '@/lib/normalizers/security';
+ import { getDefaultSecurityPipelineImageTag } from '@/components/securities/securities-screen/securities-screen.presentation';
+-import { buildSecurityPipelineDetailPath } from '@/lib/utils/security-route';
++import { buildSecurityExecutionPath, buildSecurityPipelineDetailPath } from '@/lib/utils/security-route';
+ import { triggerSecurityPipeline } from '@/services/security-pipeline';
+ import {
+   getApiClient,
+@@ -132,6 +138,14 @@
+   }, [branchesResponse?.result?.branches, selectedBranchFromQuery]);
+ 
+   const selectedBranch = selectedBranchFromQuery || branchOptions[0] || '';
++  const openSourceRows = useMemo(
++    () => (scanType === 'opensource' ? normalizeOpenSourceVersionRows(securityListResponse) : []),
++    [scanType, securityListResponse],
++  );
++  const openSourceSummary = useMemo(
++    () => summarizeOpenSourceVersionRows(openSourceRows),
++    [openSourceRows],
++  );
+ 
+   const normalizedRows = useMemo(() => {
+     const normalized = normalizeSecurityExecutionList(
+@@ -250,6 +264,28 @@
+     t,
+   ]);
+ 
++  const openSourceData = useMemo(() => ({
++    title: t('title'),
++    activeScanType: scanType,
++    showScanTypeTabs: true,
++    summary: openSourceSummary,
++    rows: openSourceRows,
++    emptyDescription: t('opensource.emptyVersionDescription'),
++    emptyStateVariant: 'plain' as const,
++    errorMessage: projectId <= 0
++      ? t('projectIdMissing')
++      : (isSecurityListError ? t('error') : undefined),
++    isLoading: isSecurityListFetching && openSourceRows.length === 0,
++  }), [
++    isSecurityListError,
++    isSecurityListFetching,
++    openSourceRows,
++    openSourceSummary,
++    projectId,
++    scanType,
++    t,
++  ]);
++
+   const actions = useMemo(
+     () => createSecuritiesScreenActions({
+       onBranchChange: async (branch) => {
+@@ -326,6 +362,53 @@
+     ],
+   );
+ 
++  const openSourceActions = useMemo(
++    () => createOpenSourceVersionScreenActions({
++      onScanTypeChange: async (nextScanType) => {
++        const nextQuery = new URLSearchParams(currentQueryString);
++        nextQuery.set('scanType', nextScanType);
++        const query = nextQuery.toString();
++        router.push(`${basePath}/securities${query ? `?${query}` : ''}`, { scroll: false });
++      },
++      onSelectVersion: async (versionId) => {
++        const target = openSourceRows.find((row) => row.versionId === versionId);
++        if (!target) {
++          throw new Error(t('actionFailed'));
++        }
++
++        router.push(buildSecurityExecutionPath({
++          organizationCode,
++          routeInfo: {
++            mainCode,
++            subCode,
++            repoCode,
++          },
++          secId: target.versionId,
++          scanType: 'opensource',
++          branchName: selectedBranchFromQuery || undefined,
++          projectId: target.projectId,
++          versionId: target.versionId,
++        }));
++      },
++      onRetry: async () => {
++        await refetchSecurityList();
++      },
++    }),
++    [
++      basePath,
++      currentQueryString,
++      mainCode,
++      openSourceRows,
++      organizationCode,
++      refetchSecurityList,
++      repoCode,
++      router,
++      selectedBranchFromQuery,
++      subCode,
++      t,
++    ],
++  );
++
+   if (isProjectIdResolving) {
+     return (
+       <Flex justify="center" align="center" style={{ padding: '60px 0' }}>
+@@ -334,5 +417,9 @@
+     );
+   }
+ 
++  if (scanType === 'opensource') {
++    return <OpenSourceVersionScreen data={openSourceData} actions={openSourceActions} />;
++  }
++
+   return <SecuritiesScreen data={data} actions={actions} />;
+ }
+Index: src/app/og/[organizationCode]/securities/[scanType]/_components/OrganizationSecuritiesPageContent.tsx
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/app/og/[organizationCode]/securities/[scanType]/_components/OrganizationSecuritiesPageContent.tsx b/src/app/og/[organizationCode]/securities/[scanType]/_components/OrganizationSecuritiesPageContent.tsx
+--- a/src/app/og/[organizationCode]/securities/[scanType]/_components/OrganizationSecuritiesPageContent.tsx	(revision c6aec36e38cc4233ece45b40eb1fe7404de99c03)
++++ b/src/app/og/[organizationCode]/securities/[scanType]/_components/OrganizationSecuritiesPageContent.tsx	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -5,11 +5,17 @@
+ import { useQuery, useQueryClient } from '@tanstack/react-query';
+ import { Flex, Spin } from 'antd';
+ import { useTranslations } from 'next-intl';
++import OpenSourceVersionScreen from '@/components/securities/opensource-version-screen';
++import { createOpenSourceVersionScreenActions } from '@/components/securities/opensource-version-screen/actions';
+ import SecuritiesScreen from '@/components/securities/securities-screen';
+ import { buildSecurityPipelineMapKey, useSecurityPipelineMap } from '@/components/securities/use-security-pipeline-map';
+ import type { SecurityLevel, SecurityOverviewItem, SecurityScanType } from '@/components/securities/securities-screen';
+ import { createSecuritiesScreenActions } from '@/components/securities/securities-screen/actions';
+ import { createGroupSearchActions } from '@/app/og/[organizationCode]/groups/_actions/group-search.actions';
++import {
++  normalizeOpenSourceVersionRows,
++  summarizeOpenSourceVersionRows,
++} from '@/lib/normalizers/opensource-security';
+ import { normalizeSecurityExecutionList } from '@/lib/normalizers/security';
+ import { resolveRepoRouteInfoByProjectId } from '@/lib/utils/repo-route';
+ import { buildSecurityExecutionPath } from '@/lib/utils/security-route';
+@@ -136,6 +142,20 @@
+   }, [securityListResponse?.result?.secList, selectedBranchFromQuery]);
+ 
+   const selectedBranch = selectedBranchFromQuery || branchOptions[0] || 'dev';
++  const openSourceRows = useMemo(() => {
++    if (scanType !== 'opensource') {
++      return [];
++    }
++
++    return normalizeOpenSourceVersionRows(securityListResponse).map((row) => ({
++      ...row,
++      repositoryName: row.repositoryName || undefined,
++    }));
++  }, [scanType, securityListResponse]);
++  const openSourceSummary = useMemo(
++    () => summarizeOpenSourceVersionRows(openSourceRows),
++    [openSourceRows],
++  );
+ 
+   const rows = useMemo<OrganizationSecurityRow[]>(() => {
+     const normalized = normalizeSecurityExecutionList(securityListResponse, selectedBranch);
+@@ -241,6 +261,34 @@
+     t,
+   ]);
+ 
++  const openSourceData = useMemo(() => ({
++    title: scanType.toUpperCase(),
++    activeScanType: scanType,
++    showScanTypeTabs: false,
++    showRepositoryColumn: true,
++    repositoryColumnTitle: t('table.repositoryName'),
++    summary: openSourceSummary,
++    rows: openSourceRows.map((row) => ({
++      ...row,
++      repositoryName: row.repositoryName || '-',
++    })),
++    emptyDescription: hasSelectedProject
++      ? t('opensource.emptyVersionDescription')
++      : t('selectRepositoryDescription'),
++    emptyPromptDescription: hasSelectedProject ? undefined : t('selectRepositoryPromptDescription'),
++    emptyStateVariant: hasSelectedProject ? 'boxed' as const : 'repositoryPrompt' as const,
++    errorMessage: isSecurityListError ? t('error') : undefined,
++    isLoading: isSecurityListFetching && openSourceRows.length === 0,
++  }), [
++    hasSelectedProject,
++    isSecurityListError,
++    isSecurityListFetching,
++    openSourceRows,
++    openSourceSummary,
++    scanType,
++    t,
++  ]);
++
+   const actions = useMemo(
+     () => createSecuritiesScreenActions({
+       onBranchChange: async (branch) => {
+@@ -326,6 +374,64 @@
+     [currentQueryString, organizationCode, queryClient, router, scanType],
+   );
+ 
++  const openSourceActions = useMemo(
++    () =>
++      createOpenSourceVersionScreenActions({
++        onScanTypeChange: async (nextScanType) => {
++          const nextQuery = new URLSearchParams(currentQueryString);
++          const query = nextQuery.toString();
++          router.replace(`/og/${encodeURIComponent(organizationCode)}/securities/${nextScanType}${query ? `?${query}` : ''}`, { scroll: false });
++        },
++        onSelectVersion: async (versionId) => {
++          const target = openSourceRows.find((row) => row.versionId === versionId);
++          if (!target) {
++            throw new Error(t('actionFailed'));
++          }
++
++          if (!hasSelectedProject) {
++            throw new Error(t('projectIdMissing'));
++          }
++
++          const routeInfo = await resolveRepoRouteInfoByProjectId(selectedProjectId, organizationCode);
++          const mainCode = routeInfo?.mainCode ?? '';
++          const subCode = routeInfo?.subCode ?? '-';
++          const repoCode = (routeInfo?.repoCode ?? target.repositoryName ?? '').trim();
++
++          if (!mainCode || !repoCode) {
++            throw new Error(t('error'));
++          }
++
++          router.push(buildSecurityExecutionPath({
++            organizationCode,
++            routeInfo: {
++              mainCode,
++              subCode,
++              repoCode,
++            },
++            secId: target.versionId,
++            scanType: 'opensource',
++            branchName: selectedBranchFromQuery || undefined,
++            projectId: target.projectId,
++            versionId: target.versionId,
++          }));
++        },
++        onRetry: async () => {
++          await refetchSecurityList();
++        },
++      }),
++    [
++      currentQueryString,
++      hasSelectedProject,
++      openSourceRows,
++      organizationCode,
++      refetchSecurityList,
++      router,
++      selectedBranchFromQuery,
++      selectedProjectId,
++      t,
++    ],
++  );
++
+   if (!organizationCode) {
+     return (
+       <Flex justify="center" align="center" style={{ padding: '60px 0' }}>
+@@ -334,6 +440,20 @@
+     );
+   }
+ 
++  if (scanType === 'opensource') {
++    return (
++      <OpenSourceVersionScreen
++        data={openSourceData}
++        actions={openSourceActions}
++        customSearchControl={(
++          <OrganizationSastRepositorySearchControl
++            actions={groupSearchActions}
++          />
++        )}
++      />
++    );
++  }
++
+   return (
+     <SecuritiesScreen
+       data={data}
+Index: src/app/og/__tests__/opensource-security-screen.source.test.ts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/app/og/__tests__/opensource-security-screen.source.test.ts b/src/app/og/__tests__/opensource-security-screen.source.test.ts
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/app/og/__tests__/opensource-security-screen.source.test.ts	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,44 @@
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import { join } from 'node:path';
++import test from 'node:test';
++
++const repoListSource = readFileSync(
++  join(
++    process.cwd(),
++    'src/app/og/[organizationCode]/groups/[mainCode]/[subCode]/[repoCode]/(repo)/securities/_components/SecuritiesPageContent.tsx',
++  ),
++  'utf8',
++);
++
++const orgListSource = readFileSync(
++  join(
++    process.cwd(),
++    'src/app/og/[organizationCode]/securities/[scanType]/_components/OrganizationSecuritiesPageContent.tsx',
++  ),
++  'utf8',
++);
++
++const detailSource = readFileSync(
++  join(
++    process.cwd(),
++    'src/app/og/[organizationCode]/groups/[mainCode]/[subCode]/[repoCode]/(repo)/securities/[secId]/_components/SecurityExecutionPageContent.tsx',
++  ),
++  'utf8',
++);
++
++test('repo security page routes opensource scans through the OpenSource version screen', () => {
++  assert.match(repoListSource, /import OpenSourceVersionScreen from '@\/components\/securities\/opensource-version-screen';/);
++  assert.match(repoListSource, /if \(scanType === 'opensource'\)[\s\S]*<OpenSourceVersionScreen data=\{openSourceData\} actions=\{openSourceActions\} \/>/);
++});
++
++test('organization security page routes opensource scans through the OpenSource version screen', () => {
++  assert.match(orgListSource, /import OpenSourceVersionScreen from '@\/components\/securities\/opensource-version-screen';/);
++  assert.match(orgListSource, /if \(scanType === 'opensource'\)[\s\S]*<OpenSourceVersionScreen[\s\S]*customSearchControl=/);
++});
++
++test('security execution page routes opensource scans through the OpenSource component screen with componentId query state', () => {
++  assert.match(detailSource, /import OpenSourceComponentScreen from '@\/components\/securities\/opensource-component-screen';/);
++  assert.match(detailSource, /const componentId = searchParams\.get\('componentId'\);/);
++  assert.match(detailSource, /if \(scanType === 'opensource'\)[\s\S]*<OpenSourceComponentScreen data=\{openSourceData\} actions=\{openSourceActions\} \/>/);
++});
+Index: src/components/securities/opensource-component-screen/actions.ts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/components/securities/opensource-component-screen/actions.ts b/src/components/securities/opensource-component-screen/actions.ts
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/components/securities/opensource-component-screen/actions.ts	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,16 @@
++export type OpenSourceComponentScreenActions = {
++  onBack: () => Promise<void> | void;
++  onSelectComponent: (componentId: string) => Promise<void> | void;
++  onExportCsv: () => Promise<void> | void;
++  onRetry: () => Promise<void> | void;
++};
++
++export const createOpenSourceComponentScreenActions = (
++  overrides: Partial<OpenSourceComponentScreenActions> = {},
++): OpenSourceComponentScreenActions => ({
++  onBack: async () => {},
++  onSelectComponent: async () => {},
++  onExportCsv: async () => {},
++  onRetry: async () => {},
++  ...overrides,
++});
+Index: src/components/securities/opensource-component-screen/fixture.ts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/components/securities/opensource-component-screen/fixture.ts b/src/components/securities/opensource-component-screen/fixture.ts
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/components/securities/opensource-component-screen/fixture.ts	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,85 @@
++import type { OpenSourceComponentRow } from '@/lib/normalizers/opensource-security';
++import type { OpenSourceComponentScreenData } from './types';
++
++const rows: OpenSourceComponentRow[] = [
++  {
++    id: 'component-1',
++    componentId: 'component-1',
++    projectId: 'project-1',
++    versionId: 'version-1',
++    projectName: 'test0001',
++    projectVersionName: '1',
++    componentName: 'abs-svg-path',
++    componentVersionName: '0.1.1',
++    licenseDisplay: 'MIT License',
++    licenseNames: 'MIT License',
++    usages: 'DYNAMICALLY_LINKED',
++    matchtypes: 'FILE_DEPENDENCY_TRANSITIVE',
++    totalFileMatchCount: 1,
++    remediationType: '4',
++    remediationComment: undefined,
++    remediationTime: undefined,
++    securityReview: '0',
++    operational: 'IN_USE',
++    tool: 'Opensource',
++    securityCounts: { critical: 0, high: 2, medium: 3, low: 1, unknown: 0 },
++    cveCounts: { critical: 0, high: 1, medium: 0, low: 0, unknown: 0 },
++    operationalCounts: { critical: 0, high: 0, medium: 1, low: 0, unknown: 0 },
++  },
++  {
++    id: 'component-2',
++    componentId: 'component-2',
++    projectId: 'project-1',
++    versionId: 'version-1',
++    projectName: 'test0001',
++    projectVersionName: '1',
++    componentName: 'brace-expansion',
++    componentVersionName: '1.1.11',
++    licenseDisplay: 'MIT License',
++    licenseNames: 'MIT License',
++    usages: 'STATICALLY_LINKED',
++    matchtypes: 'FILE_DEPENDENCY_DIRECT',
++    totalFileMatchCount: 2,
++    remediationType: '4',
++    remediationComment: 'upgrade scheduled',
++    remediationTime: '2026-04-15T10:20:00Z',
++    securityReview: '1',
++    operational: 'IN_USE',
++    tool: 'Opensource',
++    securityCounts: { critical: 1, high: 0, medium: 0, low: 0, unknown: 0 },
++    cveCounts: { critical: 0, high: 0, medium: 1, low: 0, unknown: 0 },
++    operationalCounts: { critical: 0, high: 0, medium: 0, low: 1, unknown: 0 },
++  },
++];
++
++export const mockOpenSourceComponentScreenData: OpenSourceComponentScreenData = {
++  summary: {
++    projectId: 'project-1',
++    versionId: 'version-1',
++    projectName: 'test0001',
++    projectVersionName: '1',
++    componentCount: 2,
++    vulnerabilityCount: 7,
++    remediationCount: 2,
++    completeCount: 1,
++  },
++  rows,
++  selectedComponent: null,
++  emptyDescription: '발견된 OpenSource 컴포넌트가 없습니다.',
++};
++
++export const mockOpenSourceComponentScreenDetailData: OpenSourceComponentScreenData = {
++  ...mockOpenSourceComponentScreenData,
++  selectedComponent: rows[0]!,
++};
++
++export const mockOpenSourceComponentScreenEmptyData: OpenSourceComponentScreenData = {
++  ...mockOpenSourceComponentScreenData,
++  rows: [],
++};
++
++export const mockOpenSourceComponentScreenErrorData: OpenSourceComponentScreenData = {
++  ...mockOpenSourceComponentScreenData,
++  rows: [],
++  errorMessage: 'OpenSource 컴포넌트 정보를 불러오지 못했습니다.',
++};
+Index: src/components/securities/opensource-component-screen/index.ts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/components/securities/opensource-component-screen/index.ts b/src/components/securities/opensource-component-screen/index.ts
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/components/securities/opensource-component-screen/index.ts	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,11 @@
++export { default } from './opensource-component-screen';
++export type { OpenSourceComponentScreenProps } from './opensource-component-screen';
++export type { OpenSourceComponentScreenData, OpenSourceComponentDetail } from './types';
++export type { OpenSourceComponentScreenActions } from './actions';
++export { createOpenSourceComponentScreenActions } from './actions';
++export {
++  mockOpenSourceComponentScreenData,
++  mockOpenSourceComponentScreenDetailData,
++  mockOpenSourceComponentScreenEmptyData,
++  mockOpenSourceComponentScreenErrorData,
++} from './fixture';
+Index: src/components/securities/opensource-component-screen/opensource-component-screen.export.ts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/components/securities/opensource-component-screen/opensource-component-screen.export.ts b/src/components/securities/opensource-component-screen/opensource-component-screen.export.ts
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/components/securities/opensource-component-screen/opensource-component-screen.export.ts	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,46 @@
++import type { OpenSourceComponentRow } from '@/lib/normalizers/opensource-security';
++
++export const formatOpenSourceExportTimestamp = (date: Date) => {
++  const year = date.getFullYear();
++  const month = `${date.getMonth() + 1}`.padStart(2, '0');
++  const day = `${date.getDate()}`.padStart(2, '0');
++  const hours = `${date.getHours()}`.padStart(2, '0');
++  const minutes = `${date.getMinutes()}`.padStart(2, '0');
++  const seconds = `${date.getSeconds()}`.padStart(2, '0');
++  return `${year}${month}${day}-${hours}${minutes}${seconds}`;
++};
++
++const escapeCsvValue = (value: string | number) => {
++  const text = String(value ?? '');
++  if (text.includes(',') || text.includes('"') || text.includes('\n')) {
++    return `"${text.replaceAll('"', '""')}"`;
++  }
++  return text;
++};
++
++export const buildOpenSourceComponentCsv = (rows: OpenSourceComponentRow[]) => {
++  const header = [
++    'componentName',
++    'componentVersionName',
++    'licenseDisplay',
++    'usages',
++    'remediationType',
++    'securityReview',
++    'tool',
++  ];
++
++  const body = rows.map((row) => [
++    row.componentName,
++    row.componentVersionName,
++    row.licenseDisplay,
++    row.usages,
++    row.remediationType,
++    row.securityReview,
++    row.tool,
++  ]);
++
++  return [
++    header.join(','),
++    ...body.map((columns) => columns.map(escapeCsvValue).join(',')),
++  ].join('\n');
++};
+Index: src/components/securities/opensource-component-screen/opensource-component-screen.module.css
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/components/securities/opensource-component-screen/opensource-component-screen.module.css b/src/components/securities/opensource-component-screen/opensource-component-screen.module.css
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/components/securities/opensource-component-screen/opensource-component-screen.module.css	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,151 @@
++.root {
++  display: flex;
++  flex-direction: column;
++  gap: 24px;
++}
++
++.header {
++  display: flex;
++  justify-content: space-between;
++  align-items: flex-start;
++  gap: 16px;
++}
++
++.headerTitle {
++  display: flex;
++  flex-direction: column;
++  gap: 8px;
++}
++
++.headerMeta {
++  display: flex;
++  align-items: center;
++  gap: 8px;
++  flex-wrap: wrap;
++}
++
++.headerActions {
++  display: flex;
++  align-items: center;
++  gap: 12px;
++}
++
++.metaChip {
++  display: inline-flex;
++  align-items: center;
++  min-height: 32px;
++  padding: 0 12px;
++  border-radius: 999px;
++  border: 1px solid var(--ant-colorBorderSecondary);
++  color: var(--ant-colorTextSecondary);
++  font-size: 13px;
++  line-height: 20px;
++}
++
++.summaryGrid {
++  display: grid;
++  grid-template-columns: repeat(4, minmax(0, 1fr));
++  gap: 12px;
++}
++
++.summaryCard {
++  display: flex;
++  flex-direction: column;
++  border-radius: var(--ant-border-radius-lg, 12px);
++  border: 1px solid var(--ant-colorBorderSecondary);
++  background: var(--ant-colorBgContainer);
++  overflow: hidden;
++}
++
++.summaryCardHeader {
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  min-height: 40px;
++  padding-inline: 12px;
++  background: var(--ant-colorFillAlter);
++  border-bottom: 1px solid var(--ant-colorBorderSecondary);
++}
++
++.summaryLabel {
++  color: var(--ant-colorTextSecondary);
++  font-size: 12px;
++  line-height: 20px;
++}
++
++.summaryCardBody {
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  min-height: 42px;
++  padding-inline: 12px;
++  background: var(--ant-colorBgContainer);
++}
++
++.summaryValue {
++  color: var(--ant-colorText);
++  font-size: 18px;
++  font-weight: 700;
++  line-height: 28px;
++}
++
++.componentButton {
++  display: inline-flex;
++  align-items: center;
++  width: 100%;
++  padding: 0;
++  border: 0;
++  background: transparent;
++  color: inherit;
++  font: inherit;
++  cursor: pointer;
++}
++
++.componentButton:hover {
++  color: var(--ant-colorPrimary);
++}
++
++.severitySummary {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 6px;
++}
++
++.severityPill {
++  display: inline-flex;
++  align-items: center;
++  min-height: 24px;
++  padding: 0 8px;
++  border-radius: 999px;
++  background: var(--ant-colorFillTertiary);
++  color: var(--ant-colorText);
++  font-size: 12px;
++  line-height: 18px;
++}
++
++.detailCard {
++  border-radius: 20px;
++  border: 1px solid var(--ant-colorBorderSecondary);
++  background: var(--ant-colorBgContainer);
++  padding: 24px;
++}
++
++.detailTitle {
++  margin-bottom: 16px;
++}
++
++@media (max-width: 1200px) {
++  .summaryGrid {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++}
++
++@media (max-width: 768px) {
++  .header {
++    flex-direction: column;
++  }
++
++  .summaryGrid {
++    grid-template-columns: minmax(0, 1fr);
++  }
++}
+Index: src/components/securities/opensource-component-screen/opensource-component-screen.source.test.ts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/components/securities/opensource-component-screen/opensource-component-screen.source.test.ts b/src/components/securities/opensource-component-screen/opensource-component-screen.source.test.ts
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/components/securities/opensource-component-screen/opensource-component-screen.source.test.ts	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,16 @@
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import { join } from 'node:path';
++import test from 'node:test';
++
++const source = readFileSync(
++  join(process.cwd(), 'src/components/securities/opensource-component-screen/opensource-component-screen.tsx'),
++  'utf8',
++);
++
++test('OpenSource component screen does not render comment or pipeline controls from the SAST detail screen', () => {
++  assert.doesNotMatch(source, /commentAction/);
++  assert.doesNotMatch(source, /PipelineStatusTag/);
++  assert.doesNotMatch(source, /onLoadCommentState/);
++  assert.doesNotMatch(source, /onOpenPipeline/);
++});
+Index: src/components/securities/opensource-component-screen/opensource-component-screen.tsx
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/components/securities/opensource-component-screen/opensource-component-screen.tsx b/src/components/securities/opensource-component-screen/opensource-component-screen.tsx
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/components/securities/opensource-component-screen/opensource-component-screen.tsx	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,290 @@
++'use client';
++
++import { ExportOutlined } from '@ant-design/icons';
++import { useMemo } from 'react';
++import BackButton from '@/components/common/back-button';
++import RepositoryEmptyStateImage from '@/components/common/repository-empty-state-image';
++import { Alert, Button, Descriptions, Empty, Spin, Table, Typography, message, theme } from 'antd';
++import type { TableColumnsType } from 'antd';
++import { useTranslations } from 'next-intl';
++import {
++  formatOpenSourceSeveritySummary,
++  type OpenSourceComponentRow,
++} from '@/lib/normalizers/opensource-security';
++import type { OpenSourceComponentScreenActions } from './actions';
++import type { OpenSourceComponentScreenData } from './types';
++import sharedStyles from '../security-execution-screen/security-execution-screen.module.css';
++import styles from './opensource-component-screen.module.css';
++
++const { Title } = Typography;
++
++export interface OpenSourceComponentScreenProps {
++  data: OpenSourceComponentScreenData;
++  actions: OpenSourceComponentScreenActions;
++}
++
++const toDescriptionItems = (
++  t: ReturnType<typeof useTranslations>,
++  row: OpenSourceComponentRow,
++) => [
++  { key: 'componentName', label: t('detail.componentName'), children: row.componentName },
++  { key: 'componentVersionName', label: t('detail.componentVersionName'), children: row.componentVersionName },
++  { key: 'licenseDisplay', label: t('detail.licenseDisplay'), children: row.licenseDisplay },
++  { key: 'licenseNames', label: t('detail.licenseNames'), children: row.licenseNames || '-' },
++  { key: 'usages', label: t('detail.usages'), children: row.usages },
++  { key: 'matchtypes', label: t('detail.matchtypes'), children: row.matchtypes },
++  { key: 'totalFileMatchCount', label: t('detail.totalFileMatchCount'), children: row.totalFileMatchCount.toLocaleString() },
++  { key: 'securityCounts', label: t('detail.securityCounts'), children: formatOpenSourceSeveritySummary(row.securityCounts) },
++  { key: 'cveCounts', label: t('detail.cveCounts'), children: formatOpenSourceSeveritySummary(row.cveCounts) },
++  { key: 'operational', label: t('detail.operational'), children: row.operational },
++  { key: 'operationalCounts', label: t('detail.operationalCounts'), children: formatOpenSourceSeveritySummary(row.operationalCounts) },
++  { key: 'remediationType', label: t('detail.remediationType'), children: row.remediationType },
++  { key: 'remediationComment', label: t('detail.remediationComment'), children: row.remediationComment || '-' },
++  { key: 'remediationTime', label: t('detail.remediationTime'), children: row.remediationTime || '-' },
++  { key: 'securityReview', label: t('detail.securityReview'), children: row.securityReview },
++];
++
++export default function OpenSourceComponentScreen({
++  data,
++  actions,
++}: OpenSourceComponentScreenProps) {
++  const tList = useTranslations('repository.securityPage');
++  const t = useTranslations('repository.securityPage.opensource');
++  const { token } = theme.useToken();
++  const [, contextHolder] = message.useMessage();
++
++  const columns = useMemo<TableColumnsType<OpenSourceComponentRow>>(() => ([
++    {
++      title: t('componentTable.securitySummary'),
++      dataIndex: 'securityCounts',
++      key: 'securityCounts',
++      width: 200,
++      render: (_value, row) => (
++        <div className={styles.severitySummary}>
++          {[
++            ['C', row.securityCounts.critical],
++            ['H', row.securityCounts.high],
++            ['M', row.securityCounts.medium],
++            ['L', row.securityCounts.low],
++            ['U', row.securityCounts.unknown],
++          ].map(([label, count]) => (
++            <span key={label} className={styles.severityPill}>
++              {label} {count}
++            </span>
++          ))}
++        </div>
++      ),
++    },
++    {
++      title: t('componentTable.componentName'),
++      dataIndex: 'componentName',
++      key: 'componentName',
++      width: 240,
++      render: (_value, row) => (
++        <button
++          type="button"
++          className={styles.componentButton}
++          onClick={() => {
++            void actions.onSelectComponent(row.componentId);
++          }}
++        >
++          {row.componentName}
++        </button>
++      ),
++    },
++    {
++      title: t('componentTable.componentVersionName'),
++      dataIndex: 'componentVersionName',
++      key: 'componentVersionName',
++      width: 160,
++    },
++    {
++      title: t('componentTable.licenseDisplay'),
++      dataIndex: 'licenseDisplay',
++      key: 'licenseDisplay',
++      width: 180,
++    },
++    {
++      title: t('componentTable.usages'),
++      dataIndex: 'usages',
++      key: 'usages',
++      width: 200,
++    },
++    {
++      title: t('componentTable.remediationType'),
++      dataIndex: 'remediationType',
++      key: 'remediationType',
++      width: 140,
++    },
++    {
++      title: t('componentTable.securityReview'),
++      dataIndex: 'securityReview',
++      key: 'securityReview',
++      width: 140,
++    },
++    {
++      title: tList('table.tool'),
++      dataIndex: 'tool',
++      key: 'tool',
++      width: 120,
++    },
++  ]), [actions, t, tList]);
++
++  const summaryCards = [
++    ['componentCount', data.summary.componentCount],
++    ['vulnerabilityCount', data.summary.vulnerabilityCount],
++    ['remediationCount', data.summary.remediationCount],
++    ['completeCount', data.summary.completeCount],
++  ] as const;
++
++  const detailItems = data.selectedComponent
++    ? toDescriptionItems(t, data.selectedComponent)
++    : [];
++
++  return (
++    <div className={sharedStyles.screen}>
++      {contextHolder}
++
++      <div className={sharedStyles.titleRow}>
++        <div className={sharedStyles.titleMain}>
++          <BackButton
++            ariaLabel={tList('detailPage.backButton')}
++            onClick={() => {
++              void actions.onBack();
++            }}
++          />
++          <Title level={3} className={sharedStyles.title}>
++            {data.selectedComponent?.componentName ?? data.summary.projectVersionName}
++          </Title>
++        </div>
++        <div className={sharedStyles.titleActions}>
++          <Button
++            icon={<ExportOutlined />}
++            className={sharedStyles.exportActionButton}
++            onClick={() => {
++              void actions.onExportCsv();
++            }}
++          >
++            {tList('detailPage.export')}
++          </Button>
++        </div>
++      </div>
++
++      <div className={sharedStyles.metaBlock}>
++        <div className={sharedStyles.executionRow}>
++          <span>{data.summary.projectName}</span>
++          <span className={sharedStyles.executionDivider}>·</span>
++          <span>{t('detail.projectId')}: {data.summary.projectId}</span>
++          <span className={sharedStyles.executionDivider}>·</span>
++          <span>{t('detail.versionId')}: {data.summary.versionId}</span>
++        </div>
++        <div className={sharedStyles.summaryBadges}>
++          <span className={styles.metaChip}>{data.summary.projectVersionName}</span>
++          {data.selectedComponent ? (
++            <span className={styles.metaChip}>{t('detail.tool')}: {data.selectedComponent.tool}</span>
++          ) : null}
++          <span className={sharedStyles.summaryBadge}>
++            {t('summary.componentCount')} {data.summary.componentCount}
++          </span>
++          <span className={sharedStyles.summaryBadge}>
++            {t('summary.vulnerabilityCount')} {data.summary.vulnerabilityCount}
++          </span>
++        </div>
++      </div>
++
++      <div className={styles.summaryGrid}>
++        {summaryCards.map(([key, value]) => (
++          <div
++            key={key}
++            className={styles.summaryCard}
++            style={{
++              borderColor: token.colorBorderSecondary,
++              background: token.colorBgContainer,
++            }}
++          >
++            <div className={styles.summaryCardHeader}>
++              <span className={styles.summaryLabel}>{t(`summary.${key}`)}</span>
++            </div>
++            <div className={styles.summaryCardBody}>
++              <span className={styles.summaryValue}>{value.toLocaleString()}</span>
++            </div>
++          </div>
++        ))}
++      </div>
++
++      {data.errorMessage ? (
++        <Alert
++          type="error"
++          showIcon
++          message={data.errorMessage}
++          action={(
++            <Button size="small" type="default" onClick={() => { void actions.onRetry(); }}>
++              {tList('retry')}
++            </Button>
++          )}
++          className={sharedStyles.errorAlert}
++        />
++      ) : null}
++
++      {data.selectedComponent ? (
++        <div
++          className={sharedStyles.detailWrap}
++        >
++          <div
++            className={styles.detailCard}
++          style={{
++            borderColor: token.colorBorderSecondary,
++            background: token.colorBgContainer,
++          }}
++        >
++          <Title level={4} className={styles.detailTitle}>
++            {t('detail.sectionTitle')}
++          </Title>
++          <Descriptions
++            bordered
++            column={{ xs: 1, sm: 1, md: 2 }}
++            size="small"
++            className={sharedStyles.detailDescriptions}
++            items={detailItems}
++          />
++        </div>
++        </div>
++      ) : (
++        <>
++          {data.isLoading ? (
++            <div className={sharedStyles.loadingWrap}>
++              <Spin />
++            </div>
++          ) : data.rows.length === 0 ? (
++            <div className={sharedStyles.emptyWrap}>
++              <Empty
++                image={(<RepositoryEmptyStateImage />)}
++                description={(
++                  <span className={sharedStyles.emptyDescription}>
++                    {data.emptyDescription ?? t('emptyComponentDescription')}
++                  </span>
++                )}
++              />
++            </div>
++          ) : (
++            <div className={sharedStyles.tableWrap}>
++              <Table<OpenSourceComponentRow>
++                rowKey="id"
++                columns={columns}
++                dataSource={data.rows}
++                pagination={false}
++                size="middle"
++                onRow={(record) => ({
++                  onClick: () => {
++                    void actions.onSelectComponent(record.componentId);
++                  },
++                })}
++                scroll={{ x: 1280 }}
++              />
++            </div>
++          )}
++        </>
++      )}
++    </div>
++  );
++}
+Index: src/components/securities/opensource-component-screen/types.ts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/components/securities/opensource-component-screen/types.ts b/src/components/securities/opensource-component-screen/types.ts
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/components/securities/opensource-component-screen/types.ts	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,20 @@
++import type {
++  OpenSourceComponentRow,
++  OpenSourceVersionSummary,
++} from '@/lib/normalizers/opensource-security';
++
++export type OpenSourceComponentDetail = OpenSourceComponentRow;
++
++export type OpenSourceComponentScreenData = {
++  summary: OpenSourceVersionSummary & {
++    projectId: string;
++    versionId: string;
++    projectName: string;
++    projectVersionName: string;
++  };
++  rows: OpenSourceComponentRow[];
++  selectedComponent: OpenSourceComponentDetail | null;
++  emptyDescription?: string;
++  errorMessage?: string;
++  isLoading?: boolean;
++};
+Index: src/components/securities/opensource-version-screen/actions.ts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/components/securities/opensource-version-screen/actions.ts b/src/components/securities/opensource-version-screen/actions.ts
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/components/securities/opensource-version-screen/actions.ts	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,16 @@
++import type { SecurityScanType } from '../securities-screen/types';
++
++export type OpenSourceVersionScreenActions = {
++  onScanTypeChange: (scanType: SecurityScanType) => Promise<void> | void;
++  onSelectVersion: (versionId: string) => Promise<void> | void;
++  onRetry: () => Promise<void> | void;
++};
++
++export const createOpenSourceVersionScreenActions = (
++  overrides: Partial<OpenSourceVersionScreenActions> = {},
++): OpenSourceVersionScreenActions => ({
++  onScanTypeChange: async () => {},
++  onSelectVersion: async () => {},
++  onRetry: async () => {},
++  ...overrides,
++});
+Index: src/components/securities/opensource-version-screen/fixture.ts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/components/securities/opensource-version-screen/fixture.ts b/src/components/securities/opensource-version-screen/fixture.ts
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/components/securities/opensource-version-screen/fixture.ts	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,60 @@
++import type { OpenSourceVersionRow, OpenSourceVersionSummary } from '@/lib/normalizers/opensource-security';
++import type { OpenSourceVersionScreenData } from './types';
++
++const summary: OpenSourceVersionSummary = {
++  componentCount: 104,
++  vulnerabilityCount: 17,
++  remediationCount: 6,
++  completeCount: 98,
++};
++
++const rows: OpenSourceVersionRow[] = [
++  {
++    id: 'version-1',
++    projectId: 'project-1',
++    versionId: 'version-1',
++    repositoryName: 'aic-bpt-backend-com',
++    projectVersionName: 'dev',
++    distribution: 'EXTERNAL',
++    phase: 'RELEASED',
++    lastScanCreateTime: '2026-04-15T03:20:00Z',
++    componentCount: 82,
++    vulnerabilityCount: 12,
++    remediationCount: 4,
++    completeCount: 78,
++  },
++  {
++    id: 'version-2',
++    projectId: 'project-2',
++    versionId: 'version-2',
++    repositoryName: 'payments-api-gateway',
++    projectVersionName: 'release-2026.04',
++    distribution: 'INTERNAL',
++    phase: 'DEVELOPMENT',
++    lastScanCreateTime: '2026-04-14T10:10:00Z',
++    componentCount: 22,
++    vulnerabilityCount: 5,
++    remediationCount: 2,
++    completeCount: 20,
++  },
++];
++
++export const mockOpenSourceVersionScreenData: OpenSourceVersionScreenData = {
++  title: 'Opensource',
++  activeScanType: 'opensource',
++  showScanTypeTabs: true,
++  summary,
++  rows,
++  emptyDescription: '발견된 OpenSource 버전 정보가 없습니다.',
++};
++
++export const mockOpenSourceVersionScreenEmptyData: OpenSourceVersionScreenData = {
++  ...mockOpenSourceVersionScreenData,
++  rows: [],
++};
++
++export const mockOpenSourceVersionScreenErrorData: OpenSourceVersionScreenData = {
++  ...mockOpenSourceVersionScreenData,
++  rows: [],
++  errorMessage: 'OpenSource 버전 정보를 불러오지 못했습니다.',
++};
+Index: src/components/securities/opensource-version-screen/index.ts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/components/securities/opensource-version-screen/index.ts b/src/components/securities/opensource-version-screen/index.ts
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/components/securities/opensource-version-screen/index.ts	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,10 @@
++export { default } from './opensource-version-screen';
++export type { OpenSourceVersionScreenProps } from './opensource-version-screen';
++export type { OpenSourceVersionScreenData } from './types';
++export type { OpenSourceVersionScreenActions } from './actions';
++export { createOpenSourceVersionScreenActions } from './actions';
++export {
++  mockOpenSourceVersionScreenData,
++  mockOpenSourceVersionScreenEmptyData,
++  mockOpenSourceVersionScreenErrorData,
++} from './fixture';
+Index: src/components/securities/opensource-version-screen/opensource-version-screen.module.css
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/components/securities/opensource-version-screen/opensource-version-screen.module.css b/src/components/securities/opensource-version-screen/opensource-version-screen.module.css
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/components/securities/opensource-version-screen/opensource-version-screen.module.css	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,99 @@
++.root {
++  display: flex;
++  flex-direction: column;
++  gap: 24px;
++}
++
++.toolbar {
++  display: flex;
++  justify-content: space-between;
++  align-items: flex-start;
++  gap: 16px;
++}
++
++.toolbarActions {
++  display: flex;
++  align-items: center;
++  gap: 12px;
++  flex-wrap: wrap;
++}
++
++.summaryGrid {
++  display: grid;
++  grid-template-columns: repeat(4, minmax(0, 1fr));
++  gap: 12px;
++}
++
++.summaryCard {
++  display: flex;
++  flex-direction: column;
++  border-radius: var(--ant-border-radius-lg, 12px);
++  border: 1px solid var(--ant-colorBorderSecondary);
++  background: var(--ant-colorBgContainer);
++  overflow: hidden;
++}
++
++.summaryCardHeader {
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  min-height: 40px;
++  padding-inline: 12px;
++  background: var(--ant-colorFillAlter);
++  border-bottom: 1px solid var(--ant-colorBorderSecondary);
++}
++
++.summaryLabel {
++  color: var(--ant-colorTextSecondary);
++  font-size: 12px;
++  line-height: 20px;
++}
++
++.summaryCardBody {
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  min-height: 42px;
++  padding-inline: 12px;
++  background: var(--ant-colorBgContainer);
++}
++
++.summaryValue {
++  color: var(--ant-colorText);
++  font-size: 18px;
++  font-weight: 700;
++  line-height: 28px;
++}
++
++.versionButton {
++  display: inline-flex;
++  align-items: center;
++  justify-content: flex-start;
++  width: 100%;
++  padding: 0;
++  border: 0;
++  background: transparent;
++  color: inherit;
++  font: inherit;
++  cursor: pointer;
++}
++
++.versionButton:hover {
++  color: var(--ant-colorPrimary);
++}
++
++@media (max-width: 1200px) {
++  .summaryGrid {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++}
++
++@media (max-width: 768px) {
++  .toolbar {
++    flex-direction: column;
++  }
++
++  .summaryGrid {
++    grid-template-columns: minmax(0, 1fr);
++  }
++}
+Index: src/components/securities/opensource-version-screen/opensource-version-screen.tsx
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/components/securities/opensource-version-screen/opensource-version-screen.tsx b/src/components/securities/opensource-version-screen/opensource-version-screen.tsx
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/components/securities/opensource-version-screen/opensource-version-screen.tsx	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,236 @@
++'use client';
++
++import { useCallback, useMemo } from 'react';
++import type { ReactNode } from 'react';
++import { Alert, Button, Empty, Spin, Table, Tabs, Typography, message, theme } from 'antd';
++import type { TableColumnsType } from 'antd';
++import { useTranslations } from 'next-intl';
++import RepositoryEmptyStateImage from '@/components/common/repository-empty-state-image';
++import type { OpenSourceVersionRow } from '@/lib/normalizers/opensource-security';
++import type { SecurityScanType } from '../securities-screen/types';
++import { resolveSecuritiesEmptyState } from '../securities-screen/securities-screen.empty-state';
++import type { OpenSourceVersionScreenActions } from './actions';
++import type { OpenSourceVersionScreenData } from './types';
++import sharedStyles from '../securities-screen/securities-screen.module.css';
++import styles from './opensource-version-screen.module.css';
++
++const { Title } = Typography;
++
++export interface OpenSourceVersionScreenProps {
++  data: OpenSourceVersionScreenData;
++  actions: OpenSourceVersionScreenActions;
++  customSearchControl?: ReactNode;
++}
++
++const SCAN_TYPE_ORDER = ['sast', 'opensource', 'dast', 'container'] as const;
++
++export default function OpenSourceVersionScreen({
++  data,
++  actions,
++  customSearchControl,
++}: OpenSourceVersionScreenProps) {
++  const t = useTranslations('repository.securityPage');
++  const tOpenSource = useTranslations('repository.securityPage.opensource');
++  const { token } = theme.useToken();
++  const [messageApi, contextHolder] = message.useMessage();
++
++  const handleScanTypeChange = async (nextKey: string) => {
++    try {
++      await actions.onScanTypeChange(nextKey as SecurityScanType);
++    } catch (error) {
++      messageApi.error(error instanceof Error ? error.message : t('actionFailed'));
++    }
++  };
++
++  const handleSelectVersion = useCallback(async (row: OpenSourceVersionRow) => {
++    try {
++      await actions.onSelectVersion(row.versionId);
++    } catch (error) {
++      messageApi.error(error instanceof Error ? error.message : t('actionFailed'));
++    }
++  }, [actions, messageApi, t]);
++
++  const columns = useMemo<TableColumnsType<OpenSourceVersionRow>>(() => {
++    const nextColumns: TableColumnsType<OpenSourceVersionRow> = [];
++
++    if (data.showRepositoryColumn) {
++      nextColumns.push({
++        title: data.repositoryColumnTitle ?? t('table.repositoryName'),
++        dataIndex: 'repositoryName',
++        key: 'repositoryName',
++        width: 220,
++        render: (value: string | undefined) => value || '-',
++      });
++    }
++
++    nextColumns.push(
++      {
++        title: tOpenSource('versionTable.projectVersionName'),
++        dataIndex: 'projectVersionName',
++        key: 'projectVersionName',
++        width: 220,
++        render: (_value: string, row) => (
++          <button
++            type="button"
++            className={styles.versionButton}
++            onClick={() => {
++              void handleSelectVersion(row);
++            }}
++          >
++            {row.projectVersionName}
++          </button>
++        ),
++      },
++      {
++        title: tOpenSource('versionTable.distribution'),
++        dataIndex: 'distribution',
++        key: 'distribution',
++        width: 160,
++      },
++      {
++        title: tOpenSource('versionTable.phase'),
++        dataIndex: 'phase',
++        key: 'phase',
++        width: 160,
++      },
++      {
++        title: tOpenSource('versionTable.lastScanCreateTime'),
++        dataIndex: 'lastScanCreateTime',
++        key: 'lastScanCreateTime',
++        width: 180,
++      },
++      {
++        title: tOpenSource('versionTable.componentCount'),
++        dataIndex: 'componentCount',
++        key: 'componentCount',
++        width: 140,
++      },
++      {
++        title: tOpenSource('versionTable.vulnerabilityCount'),
++        dataIndex: 'vulnerabilityCount',
++        key: 'vulnerabilityCount',
++        width: 160,
++      },
++    );
++
++    return nextColumns;
++  }, [data.repositoryColumnTitle, data.showRepositoryColumn, handleSelectVersion, t, tOpenSource]);
++
++  const summaryCards = [
++    ['componentCount', data.summary.componentCount],
++    ['vulnerabilityCount', data.summary.vulnerabilityCount],
++    ['remediationCount', data.summary.remediationCount],
++    ['completeCount', data.summary.completeCount],
++  ] as const;
++  const emptyStateVariant = data.emptyStateVariant ?? 'boxed';
++  const emptyState = resolveSecuritiesEmptyState({
++    emptyStateVariant: data.emptyStateVariant,
++    emptyDescription: data.emptyDescription ?? tOpenSource('emptyVersionDescription'),
++    emptyPromptDescription: data.emptyPromptDescription,
++  });
++
++  return (
++    <div className={sharedStyles.screen}>
++      {contextHolder}
++
++      <div className={sharedStyles.titleRow}>
++        <div className={sharedStyles.titleBlock}>
++          <Title level={2} className={sharedStyles.title}>
++            {data.title ?? t('tabs.opensource')}
++          </Title>
++        </div>
++      </div>
++
++      {customSearchControl ? (
++        <div className={sharedStyles.filtersRow}>
++          <div className={sharedStyles.searchControlWrap}>
++            {customSearchControl}
++          </div>
++        </div>
++      ) : null}
++
++      <div className={sharedStyles.overviewGrid}>
++        {summaryCards.map(([key, value]) => (
++          <div
++            key={key}
++            className={styles.summaryCard}
++            style={{
++              borderColor: token.colorBorderSecondary,
++              background: token.colorBgContainer,
++            }}
++          >
++            <div className={styles.summaryCardHeader}>
++              <span className={styles.summaryLabel}>{tOpenSource(`summary.${key}`)}</span>
++            </div>
++            <div className={styles.summaryCardBody}>
++              <span className={styles.summaryValue}>{value.toLocaleString()}</span>
++            </div>
++          </div>
++        ))}
++      </div>
++
++      <div className={sharedStyles.resultsSection}>
++        {data.showScanTypeTabs ? (
++          <Tabs
++            type="card"
++            activeKey={data.activeScanType ?? 'opensource'}
++            onChange={handleScanTypeChange}
++            items={SCAN_TYPE_ORDER.map((key) => ({
++              key,
++              label: t(`tabs.${key}`),
++            }))}
++            className={sharedStyles.scanTabs}
++          />
++        ) : null}
++
++        <div className={sharedStyles.resultArea}>
++          {data.errorMessage ? (
++            <Alert
++              type="error"
++              showIcon
++              title={data.errorMessage}
++              action={(
++                <Button size="small" type="default" onClick={() => { void actions.onRetry(); }}>
++                  {t('retry')}
++                </Button>
++              )}
++              className={sharedStyles.errorAlert}
++            />
++          ) : data.isLoading ? (
++            <div className={sharedStyles.loadingWrap}>
++              <Spin />
++            </div>
++          ) : data.rows.length === 0 ? (
++            <div className={emptyStateVariant === 'plain' ? sharedStyles.emptyWrapPlain : sharedStyles.emptyWrap}>
++              <Empty
++                image={(<RepositoryEmptyStateImage />)}
++                description={(
++                  <span className={sharedStyles.emptyDescription}>
++                    {emptyState.description}
++                  </span>
++                )}
++              />
++            </div>
++          ) : (
++            <div className={sharedStyles.tableWrap}>
++              <Table<OpenSourceVersionRow>
++                rowKey="id"
++                loading={false}
++                columns={columns}
++                dataSource={data.rows}
++                pagination={false}
++                size="middle"
++                onRow={(record) => ({
++                  onClick: () => {
++                    void handleSelectVersion(record);
++                  },
++                })}
++                scroll={{ x: 1080 }}
++              />
++            </div>
++          )}
++        </div>
++      </div>
++    </div>
++  );
++}
+Index: src/components/securities/opensource-version-screen/types.ts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/components/securities/opensource-version-screen/types.ts b/src/components/securities/opensource-version-screen/types.ts
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/components/securities/opensource-version-screen/types.ts	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,17 @@
++import type { SecuritiesEmptyStateVariant, SecurityScanType } from '../securities-screen/types';
++import type { OpenSourceVersionRow, OpenSourceVersionSummary } from '@/lib/normalizers/opensource-security';
++
++export type OpenSourceVersionScreenData = {
++  title?: string;
++  activeScanType?: SecurityScanType;
++  showScanTypeTabs?: boolean;
++  showRepositoryColumn?: boolean;
++  repositoryColumnTitle?: string;
++  summary: OpenSourceVersionSummary;
++  rows: OpenSourceVersionRow[];
++  emptyDescription?: string;
++  emptyPromptDescription?: string;
++  emptyStateVariant?: SecuritiesEmptyStateVariant;
++  errorMessage?: string;
++  isLoading?: boolean;
++};
+Index: src/lib/normalizers/opensource-security.test.ts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/lib/normalizers/opensource-security.test.ts b/src/lib/normalizers/opensource-security.test.ts
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/lib/normalizers/opensource-security.test.ts	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,159 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++
++import {
++  normalizeOpenSourceComponentRows,
++  normalizeOpenSourceVersionRows,
++  summarizeOpenSourceVersionRows,
++} from './opensource-security.ts';
++
++test('normalizeOpenSourceVersionRows maps project version rows from the OpenSource payload', () => {
++  const rows = normalizeOpenSourceVersionRows({
++    rows: [
++      {
++        projectId: 120,
++        versionId: 340,
++        projectVersionName: 'aic-bpt-backend-com-dev',
++        distribution: 'EXTERNAL',
++        phase: 'RELEASED',
++        lastScanCreateTime: '2026-04-15T10:40:00Z',
++        componentCount: 82,
++        vulnerabilityCount: 12,
++        remediationCount: 4,
++        completeCount: 78,
++      },
++    ],
++  });
++
++  assert.deepEqual(rows, [
++    {
++      id: '340',
++      projectId: '120',
++      versionId: '340',
++      projectVersionName: 'aic-bpt-backend-com-dev',
++      distribution: 'EXTERNAL',
++      phase: 'RELEASED',
++      lastScanCreateTime: '2026-04-15T10:40:00Z',
++      componentCount: 82,
++      vulnerabilityCount: 12,
++      remediationCount: 4,
++      completeCount: 78,
++      repositoryName: undefined,
++    },
++  ]);
++});
++
++test('summarizeOpenSourceVersionRows aggregates KPI cards from version rows', () => {
++  const summary = summarizeOpenSourceVersionRows([
++    {
++      id: '340',
++      projectId: '120',
++      versionId: '340',
++      projectVersionName: 'alpha',
++      distribution: 'EXTERNAL',
++      phase: 'RELEASED',
++      lastScanCreateTime: '2026-04-15T10:40:00Z',
++      componentCount: 82,
++      vulnerabilityCount: 12,
++      remediationCount: 4,
++      completeCount: 78,
++    },
++    {
++      id: '341',
++      projectId: '121',
++      versionId: '341',
++      projectVersionName: 'beta',
++      distribution: 'INTERNAL',
++      phase: 'DEVELOPMENT',
++      lastScanCreateTime: '2026-04-15T11:40:00Z',
++      componentCount: 18,
++      vulnerabilityCount: 3,
++      remediationCount: 1,
++      completeCount: 17,
++    },
++  ]);
++
++  assert.deepEqual(summary, {
++    componentCount: 100,
++    vulnerabilityCount: 15,
++    remediationCount: 5,
++    completeCount: 95,
++  });
++});
++
++test('normalizeOpenSourceComponentRows exposes component detail fields and severity counts', () => {
++  const rows = normalizeOpenSourceComponentRows({
++    rows: [
++      {
++        componentId: 11,
++        componentName: 'lodash',
++        componentVersionName: '4.17.21',
++        licenseDisplay: 'MIT',
++        licenseNames: 'MIT',
++        usages: 'DYNAMIC',
++        matchtypes: 'FILE_EXACT',
++        totalFileMatchCount: 3,
++        securityCritical: 1,
++        securityHigh: 2,
++        securityMedium: 0,
++        securityLow: 4,
++        securityUnknown: 5,
++        cveSecurityCritical: 0,
++        cveSecurityHigh: 1,
++        cveSecurityMedium: 2,
++        cveSecurityLow: 3,
++        cveSecurityUnknown: 0,
++        operational: 'IN_USE',
++        operationalCritical: 0,
++        operationalHigh: 0,
++        operationalMedium: 1,
++        operationalLow: 2,
++        operationalUnknown: 3,
++        remediationType: 'UPGRADE',
++        remediationComment: 'upgrade required',
++        remediationTime: '2026-04-15T12:00:00Z',
++        securityReview: 'REVIEWED',
++      },
++    ],
++  });
++
++  assert.equal(rows.length, 1);
++  assert.deepEqual(rows[0], {
++    id: '11',
++    componentId: '11',
++    componentName: 'lodash',
++    componentVersionName: '4.17.21',
++    licenseDisplay: 'MIT',
++    licenseNames: 'MIT',
++    usages: 'DYNAMIC',
++    matchtypes: 'FILE_EXACT',
++    totalFileMatchCount: 3,
++    remediationType: 'UPGRADE',
++    remediationComment: 'upgrade required',
++    remediationTime: '2026-04-15T12:00:00Z',
++    securityReview: 'REVIEWED',
++    operational: 'IN_USE',
++    tool: 'Opensource',
++    securityCounts: {
++      critical: 1,
++      high: 2,
++      medium: 0,
++      low: 4,
++      unknown: 5,
++    },
++    cveCounts: {
++      critical: 0,
++      high: 1,
++      medium: 2,
++      low: 3,
++      unknown: 0,
++    },
++    operationalCounts: {
++      critical: 0,
++      high: 0,
++      medium: 1,
++      low: 2,
++      unknown: 3,
++    },
++  });
++});
+Index: src/lib/normalizers/opensource-security.ts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/lib/normalizers/opensource-security.ts b/src/lib/normalizers/opensource-security.ts
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/lib/normalizers/opensource-security.ts	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,246 @@
++import { toNumber, toRecord, toRecordArray, toText, type RawRecord } from './primitive.ts';
++
++export type OpenSourceSeverityCounts = {
++  critical: number;
++  high: number;
++  medium: number;
++  low: number;
++  unknown: number;
++};
++
++export type OpenSourceVersionSummary = {
++  componentCount: number;
++  vulnerabilityCount: number;
++  remediationCount: number;
++  completeCount: number;
++};
++
++export type OpenSourceVersionRow = {
++  id: string;
++  projectId: string;
++  versionId: string;
++  projectVersionName: string;
++  distribution: string;
++  phase: string;
++  lastScanCreateTime: string;
++  componentCount: number;
++  vulnerabilityCount: number;
++  remediationCount: number;
++  completeCount: number;
++  repositoryName?: string;
++};
++
++export type OpenSourceComponentRow = {
++  id: string;
++  componentId: string;
++  projectId?: string;
++  versionId?: string;
++  projectName?: string;
++  projectVersionName?: string;
++  componentName: string;
++  componentVersionName: string;
++  licenseDisplay: string;
++  licenseNames: string;
++  usages: string;
++  matchtypes: string;
++  totalFileMatchCount: number;
++  remediationType: string;
++  remediationComment?: string;
++  remediationTime?: string;
++  securityReview: string;
++  operational: string;
++  tool: string;
++  securityCounts: OpenSourceSeverityCounts;
++  cveCounts: OpenSourceSeverityCounts;
++  operationalCounts: OpenSourceSeverityCounts;
++};
++
++const EMPTY_COUNTS: OpenSourceSeverityCounts = {
++  critical: 0,
++  high: 0,
++  medium: 0,
++  low: 0,
++  unknown: 0,
++};
++
++const toNonEmptyText = (value: unknown, fallback = '-'): string => toText(value) ?? fallback;
++const toLooseText = (value: unknown): string | undefined => {
++  if (typeof value === 'string') {
++    const trimmed = value.trim();
++    return trimmed || undefined;
++  }
++  if (typeof value === 'number' && Number.isFinite(value)) {
++    return String(value);
++  }
++  return undefined;
++};
++
++const toOpenSourceRows = (response: unknown): RawRecord[] => {
++  const root = toRecord(response);
++  if (!root) {
++    return [];
++  }
++
++  const rows = toRecordArray(root.rows);
++  if (rows.length > 0) {
++    return rows;
++  }
++
++  return toRecordArray(toRecord(root.result)?.rows);
++};
++
++const toCounts = (input: {
++  critical?: unknown;
++  high?: unknown;
++  medium?: unknown;
++  low?: unknown;
++  unknown?: unknown;
++}): OpenSourceSeverityCounts => ({
++  critical: toNumber(input.critical) ?? 0,
++  high: toNumber(input.high) ?? 0,
++  medium: toNumber(input.medium) ?? 0,
++  low: toNumber(input.low) ?? 0,
++  unknown: toNumber(input.unknown) ?? 0,
++});
++
++export const normalizeOpenSourceVersionRows = (response: unknown): OpenSourceVersionRow[] => (
++  toOpenSourceRows(response).map((row) => {
++    const versionId = toLooseText(row.versionId) ?? toLooseText(row.projectVersionId) ?? '';
++    const projectId = toLooseText(row.projectId) ?? '';
++
++    return {
++      id: versionId || projectId || crypto.randomUUID(),
++      projectId,
++      versionId,
++      projectVersionName: toNonEmptyText(row.projectVersionName),
++      distribution: toNonEmptyText(row.distribution),
++      phase: toNonEmptyText(row.phase),
++      lastScanCreateTime: toNonEmptyText(row.lastScanCreateTime),
++      componentCount: toNumber(row.componentCount) ?? 0,
++      vulnerabilityCount: toNumber(row.vulnerabilityCount) ?? 0,
++      remediationCount: toNumber(row.remediationCount) ?? 0,
++      completeCount: toNumber(row.completeCount) ?? 0,
++      repositoryName: toText(row.projectName) ?? toText(row.repositoryName) ?? undefined,
++    };
++  })
++);
++
++export const summarizeOpenSourceVersionRows = (
++  rows: OpenSourceVersionRow[],
++): OpenSourceVersionSummary => rows.reduce<OpenSourceVersionSummary>((acc, row) => ({
++  componentCount: acc.componentCount + row.componentCount,
++  vulnerabilityCount: acc.vulnerabilityCount + row.vulnerabilityCount,
++  remediationCount: acc.remediationCount + row.remediationCount,
++  completeCount: acc.completeCount + row.completeCount,
++}), {
++  componentCount: 0,
++  vulnerabilityCount: 0,
++  remediationCount: 0,
++  completeCount: 0,
++});
++
++export const normalizeOpenSourceComponentRows = (response: unknown): OpenSourceComponentRow[] => (
++  toOpenSourceRows(response).map((row) => {
++    const componentId = toLooseText(row.componentId) ?? '';
++    const projectId = toLooseText(row.projectId);
++    const versionId = toLooseText(row.projectVersionId) ?? toLooseText(row.versionId);
++    const projectName = toText(row.projectName);
++    const projectVersionName = toText(row.projectVersionName);
++
++    return {
++      id: componentId || crypto.randomUUID(),
++      componentId,
++      ...(projectId ? { projectId } : {}),
++      ...(versionId ? { versionId } : {}),
++      ...(projectName ? { projectName } : {}),
++      ...(projectVersionName ? { projectVersionName } : {}),
++      componentName: toNonEmptyText(row.componentName),
++      componentVersionName: toNonEmptyText(row.componentVersionName),
++      licenseDisplay: toNonEmptyText(row.licenseDisplay),
++      licenseNames: toText(row.licenseNames) ?? '',
++      usages: toNonEmptyText(row.usages),
++      matchtypes: toNonEmptyText(row.matchtypes),
++      totalFileMatchCount: toNumber(row.totalFileMatchCount) ?? 0,
++      remediationType: toNonEmptyText(row.remediationType),
++      remediationComment: toText(row.remediationComment) ?? undefined,
++      remediationTime: toText(row.remediationTime) ?? undefined,
++      securityReview: toNonEmptyText(row.securityReview),
++      operational: toNonEmptyText(row.operational),
++      tool: 'Opensource',
++      securityCounts: toCounts({
++        critical: row.securityCritical,
++        high: row.securityHigh,
++        medium: row.securityMedium,
++        low: row.securityLow,
++        unknown: row.securityUnknown ?? row.securityOk,
++      }),
++      cveCounts: toCounts({
++        critical: row.cveSecurityCritical,
++        high: row.cveSecurityHigh,
++        medium: row.cveSecurityMedium,
++        low: row.cveSecurityLow,
++        unknown: row.cveSecurityUnknown ?? row.cveSecurityOk,
++      }),
++      operationalCounts: toCounts({
++        critical: row.operationalCritical,
++        high: row.operationalHigh,
++        medium: row.operationalMedium,
++        low: row.operationalLow,
++        unknown: row.operationalUnknown,
++      }),
++    };
++  })
++);
++
++export const pickOpenSourceComponent = (
++  rows: OpenSourceComponentRow[],
++  componentId?: string | null,
++): OpenSourceComponentRow | null => {
++  const trimmedId = componentId?.trim();
++  if (!trimmedId) {
++    return null;
++  }
++
++  return rows.find((row) => row.componentId === trimmedId) ?? null;
++};
++
++export const summarizeOpenSourceComponentRows = (
++  rows: OpenSourceComponentRow[],
++): OpenSourceVersionSummary => rows.reduce<OpenSourceVersionSummary>((acc, row) => ({
++  componentCount: acc.componentCount + 1,
++  vulnerabilityCount: acc.vulnerabilityCount
++    + row.securityCounts.critical
++    + row.securityCounts.high
++    + row.securityCounts.medium
++    + row.securityCounts.low
++    + row.securityCounts.unknown,
++  remediationCount: acc.remediationCount + (row.remediationType && row.remediationType !== '-' ? 1 : 0),
++  completeCount: acc.completeCount + (row.securityReview && row.securityReview !== '0' && row.securityReview !== '-' ? 1 : 0),
++}), {
++  componentCount: 0,
++  vulnerabilityCount: 0,
++  remediationCount: 0,
++  completeCount: 0,
++});
++
++export const formatOpenSourceSeveritySummary = (counts: OpenSourceSeverityCounts): string => {
++  const segments = [
++    ['C', counts.critical],
++    ['H', counts.high],
++    ['M', counts.medium],
++    ['L', counts.low],
++    ['U', counts.unknown],
++  ] as const;
++
++  return segments.map(([label, count]) => `${label} ${count}`).join(' / ');
++};
++
++export const hasOpenSourceCounts = (counts: OpenSourceSeverityCounts): boolean => (
++  counts.critical > 0
++  || counts.high > 0
++  || counts.medium > 0
++  || counts.low > 0
++  || counts.unknown > 0
++);
++
++export const emptyOpenSourceSeverityCounts = (): OpenSourceSeverityCounts => ({ ...EMPTY_COUNTS });
+Index: src/lib/utils/security-route.test.ts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/lib/utils/security-route.test.ts b/src/lib/utils/security-route.test.ts
+--- a/src/lib/utils/security-route.test.ts	(revision c6aec36e38cc4233ece45b40eb1fe7404de99c03)
++++ b/src/lib/utils/security-route.test.ts	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -57,6 +57,26 @@
+   );
+ });
+ 
++test('buildSecurityExecutionPath preserves opensource project and component query state', () => {
++  assert.equal(
++    buildSecurityExecutionPath({
++      organizationCode: 'Gitlab',
++      routeInfo: {
++        mainCode: 'GMD',
++        subCode: 'CHB',
++        repoCode: 'aic-bpt-backend-com',
++      },
++      secId: '340',
++      scanType: 'opensource',
++      branchName: 'dev',
++      projectId: '120',
++      versionId: '340',
++      componentId: '11',
++    }),
++    '/og/Gitlab/groups/GMD/CHB/aic-bpt-backend-com/securities/340?scanType=opensource&branch=dev&projectId=120&versionId=340&componentId=11',
++  );
++});
++
+ test('buildSecurityPipelineDetailPath preserves branch and systemEnv query state', () => {
+   assert.equal(
+     buildSecurityPipelineDetailPath({
+Index: src/lib/utils/security-route.ts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/lib/utils/security-route.ts b/src/lib/utils/security-route.ts
+--- a/src/lib/utils/security-route.ts	(revision c6aec36e38cc4233ece45b40eb1fe7404de99c03)
++++ b/src/lib/utils/security-route.ts	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -44,6 +44,9 @@
+   secId: string;
+   scanType: string;
+   branchName?: string;
++  projectId?: string;
++  versionId?: string;
++  componentId?: string;
+ }) => {
+   const basePath = buildRepositoryBasePath({
+     organizationCode: input.organizationCode,
+@@ -60,6 +63,21 @@
+     query.set('branch', branchName);
+   }
+ 
++  const projectId = input.projectId?.trim();
++  if (projectId) {
++    query.set('projectId', projectId);
++  }
++
++  const versionId = input.versionId?.trim();
++  if (versionId) {
++    query.set('versionId', versionId);
++  }
++
++  const componentId = input.componentId?.trim();
++  if (componentId) {
++    query.set('componentId', componentId);
++  }
++
+   return `${basePath}/securities/${encodeURIComponent(input.secId)}?${query.toString()}`;
+ };
+ 
+Index: src/stories/scenarios/opensource-component.scenarios.ts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/stories/scenarios/opensource-component.scenarios.ts b/src/stories/scenarios/opensource-component.scenarios.ts
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/stories/scenarios/opensource-component.scenarios.ts	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,47 @@
++import type { OpenSourceComponentScreenActions } from '@/components/securities/opensource-component-screen/actions';
++import {
++  mockOpenSourceComponentScreenData,
++  mockOpenSourceComponentScreenDetailData,
++  mockOpenSourceComponentScreenEmptyData,
++  mockOpenSourceComponentScreenErrorData,
++} from '@/components/securities/opensource-component-screen';
++import { createScenarioActions, withNetworkSim } from './_scenarios.template';
++
++const baseActions: OpenSourceComponentScreenActions = {
++  onBack: async () => {},
++  onSelectComponent: async () => {},
++  onExportCsv: async () => {},
++  onRetry: async () => {},
++};
++
++export const openSourceComponentScenarios = {
++  happyPath: {
++    data: mockOpenSourceComponentScreenData,
++    actions: baseActions,
++  },
++  detail: {
++    data: mockOpenSourceComponentScreenDetailData,
++    actions: baseActions,
++  },
++  emptyResult: {
++    data: mockOpenSourceComponentScreenEmptyData,
++    actions: baseActions,
++  },
++  error: {
++    data: mockOpenSourceComponentScreenErrorData,
++    actions: createScenarioActions(baseActions, {
++      onRetry: withNetworkSim(async () => {}, {
++        shouldError: true,
++        errorMessage: 'OpenSource 컴포넌트 정보를 다시 불러오지 못했습니다.',
++      }),
++    }),
++  },
++  slowNetwork: {
++    data: mockOpenSourceComponentScreenData,
++    actions: createScenarioActions(baseActions, {
++      onBack: withNetworkSim(async () => {}, { delayMs: 800 }),
++      onSelectComponent: withNetworkSim(async () => {}, { delayMs: 800 }),
++      onExportCsv: withNetworkSim(async () => {}, { delayMs: 600 }),
++    }),
++  },
++};
+Index: src/stories/scenarios/opensource-version.scenarios.ts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/stories/scenarios/opensource-version.scenarios.ts b/src/stories/scenarios/opensource-version.scenarios.ts
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/stories/scenarios/opensource-version.scenarios.ts	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,54 @@
++import React from 'react';
++import OrganizationSastRepositorySearchControl from '@/app/og/[organizationCode]/securities/[scanType]/_components/OrganizationSastRepositorySearchControl';
++import type { OpenSourceVersionScreenActions } from '@/components/securities/opensource-version-screen/actions';
++import {
++  mockOpenSourceVersionScreenData,
++  mockOpenSourceVersionScreenEmptyData,
++  mockOpenSourceVersionScreenErrorData,
++} from '@/components/securities/opensource-version-screen';
++import { createScenarioActions, withNetworkSim } from './_scenarios.template';
++import { groupSearchDropdownScenarios } from './groupSearchDropdown.scenarios';
++
++const baseActions: OpenSourceVersionScreenActions = {
++  onScanTypeChange: async () => {},
++  onSelectVersion: async () => {},
++  onRetry: async () => {},
++};
++
++export const openSourceVersionScenarios = {
++  happyPath: {
++    data: mockOpenSourceVersionScreenData,
++    actions: baseActions,
++  },
++  organizationView: {
++    data: {
++      ...mockOpenSourceVersionScreenData,
++      showRepositoryColumn: true,
++      repositoryColumnTitle: 'Git 저장소명',
++    },
++    actions: baseActions,
++    customSearchControl: React.createElement(OrganizationSastRepositorySearchControl, {
++      actions: groupSearchDropdownScenarios.selectorMode.actions,
++    }),
++  },
++  emptyResult: {
++    data: mockOpenSourceVersionScreenEmptyData,
++    actions: baseActions,
++  },
++  error: {
++    data: mockOpenSourceVersionScreenErrorData,
++    actions: createScenarioActions(baseActions, {
++      onRetry: withNetworkSim(async () => {}, {
++        shouldError: true,
++        errorMessage: 'OpenSource 버전 정보를 다시 불러오지 못했습니다.',
++      }),
++    }),
++  },
++  slowNetwork: {
++    data: mockOpenSourceVersionScreenData,
++    actions: createScenarioActions(baseActions, {
++      onScanTypeChange: withNetworkSim(async () => {}, { delayMs: 1200 }),
++      onSelectVersion: withNetworkSim(async () => {}, { delayMs: 900 }),
++    }),
++  },
++};
+Index: src/stories/securities/OpenSourceComponentScreen.stories.tsx
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/stories/securities/OpenSourceComponentScreen.stories.tsx b/src/stories/securities/OpenSourceComponentScreen.stories.tsx
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/stories/securities/OpenSourceComponentScreen.stories.tsx	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,35 @@
++import type { Meta, StoryObj } from '@storybook/react';
++import OpenSourceComponentScreen from '@/components/securities/opensource-component-screen';
++import { openSourceComponentScenarios } from '../scenarios/opensource-component.scenarios';
++
++const meta = {
++  title: 'Routes/Securities/OpenSource Component Screen',
++  component: OpenSourceComponentScreen,
++  parameters: {
++    layout: 'fullscreen',
++  },
++} satisfies Meta<typeof OpenSourceComponentScreen>;
++
++export default meta;
++
++type Story = StoryObj<typeof OpenSourceComponentScreen>;
++
++export const HappyPath: Story = {
++  args: openSourceComponentScenarios.happyPath,
++};
++
++export const Detail: Story = {
++  args: openSourceComponentScenarios.detail,
++};
++
++export const EmptyResult: Story = {
++  args: openSourceComponentScenarios.emptyResult,
++};
++
++export const Error: Story = {
++  args: openSourceComponentScenarios.error,
++};
++
++export const SlowNetwork: Story = {
++  args: openSourceComponentScenarios.slowNetwork,
++};
+Index: src/stories/securities/OpenSourceVersionScreen.stories.tsx
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/stories/securities/OpenSourceVersionScreen.stories.tsx b/src/stories/securities/OpenSourceVersionScreen.stories.tsx
+new file mode 100644
+--- /dev/null	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
++++ b/src/stories/securities/OpenSourceVersionScreen.stories.tsx	(revision fd0143fcf245ddb40cf546eb2b23a36d125f83e0)
+@@ -0,0 +1,35 @@
++import type { Meta, StoryObj } from '@storybook/react';
++import OpenSourceVersionScreen from '@/components/securities/opensource-version-screen';
++import { openSourceVersionScenarios } from '../scenarios/opensource-version.scenarios';
++
++const meta = {
++  title: 'Routes/Securities/OpenSource Version Screen',
++  component: OpenSourceVersionScreen,
++  parameters: {
++    layout: 'fullscreen',
++  },
++} satisfies Meta<typeof OpenSourceVersionScreen>;
++
++export default meta;
++
++type Story = StoryObj<typeof OpenSourceVersionScreen>;
++
++export const HappyPath: Story = {
++  args: openSourceVersionScenarios.happyPath,
++};
++
++export const OrganizationView: Story = {
++  args: openSourceVersionScenarios.organizationView,
++};
++
++export const EmptyResult: Story = {
++  args: openSourceVersionScenarios.emptyResult,
++};
++
++export const Error: Story = {
++  args: openSourceVersionScenarios.error,
++};
++
++export const SlowNetwork: Story = {
++  args: openSourceVersionScenarios.slowNetwork,
++};

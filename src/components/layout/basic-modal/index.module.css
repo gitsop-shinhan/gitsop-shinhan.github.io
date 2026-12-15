@@ -1,0 +1,92 @@
+.root.root :global(.ant-modal-footer .ant-btn) {
+  margin-inline-start: 0 !important;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.headerTitle {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.title {
+  margin: 0;
+  color: var(--ant-color-text, rgba(0, 0, 0, 0.88));
+  font-size: 20px;
+  font-weight: var(--ant-font-weight-strong, 600);
+  line-height: 28px;
+}
+
+.closeButton {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ant-color-icon, #8c98aa);
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  color: var(--ant-color-icon-hover, #0d121a);
+  background: var(--ant-color-bg-text-hover, #f6f8fc);
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid var(--ant-color-primary-border, #91caff);
+  outline-offset: 2px;
+}
+
+.closeIcon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.body {
+  box-sizing: border-box;
+  color: var(--ant-color-text, rgba(0, 0, 0, 0.88));
+  font-size: var(--ant-font-size, 14px);
+  font-weight: 400;
+  line-height: var(--ant-line-height, 1.5714285714);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.body > :first-child {
+  margin-top: 0;
+}
+
+.body > :last-child {
+  margin-bottom: 0;
+}
+
+.actionButton {
+  min-width: 100px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--ant-border-radius-lg, 12px);
+  font-size: var(--ant-font-size, 14px);
+  font-weight: 400;
+  line-height: 22px;
+  box-shadow: none;
+}
+
+.cancelButton {
+  border-color: var(--ant-color-border, #d7dde6);
+  color: var(--ant-color-text, rgba(0, 0, 0, 0.88));
+}
+
+.confirmButton {
+  box-shadow: none;
+}

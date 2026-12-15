@@ -1,0 +1,30 @@
+.heading,
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  font-family: var(--font-pretendard, var(--font-family));
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.heading img {
+  max-width: 100%;
+  height: auto;
+}
+
+.heading h2 {
+  margin: 0;
+  color: #000;
+  font: 700 20px/24px var(--font-pretendard, var(--font-family));
+}
+
+.content p {
+  max-width: 690px;
+  margin: 0;
+  color: #000;
+  font-size: 18px;
+  line-height: 25px;
+}

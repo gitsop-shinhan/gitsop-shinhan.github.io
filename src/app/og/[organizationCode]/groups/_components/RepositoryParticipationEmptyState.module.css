@@ -1,0 +1,22 @@
+.panel {
+  box-sizing: border-box;
+  gap: 20px;
+  width: 100%;
+  min-height: 600px;
+  padding: 16px 0;
+  overflow: hidden;
+}
+
+.emptyState {
+  margin: 0;
+}
+
+.description {
+  gap: 4px;
+  text-align: center;
+}
+
+.descriptionLine {
+  display: block;
+  margin: 0 !important;
+}

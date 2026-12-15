@@ -1,0 +1,49 @@
+.tagButton {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: transparent;
+}
+
+.tagButton:focus-visible {
+  outline: none;
+}
+
+.tagButton:focus-visible .tag {
+  outline: 2px solid var(--ant-color-primary-border, #91b4ff);
+  outline-offset: 2px;
+}
+
+.tag {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--shi-tag-id-gap);
+  min-width: 0;
+  max-width: var(--shi-tag-id-max-width);
+  height: var(--shi-tag-id-height);
+  padding: var(--shi-tag-id-padding-block) var(--shi-tag-id-padding-inline);
+  border-radius: var(--shi-tag-id-radius);
+  border: var(--shi-tag-id-border-width) solid var(--shi-tag-id-border-color);
+  background: var(--shi-tag-id-bg);
+}
+
+.label,
+.value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--shi-tag-id-font-size);
+  line-height: var(--shi-tag-id-line-height);
+}
+
+.label {
+  color: var(--shi-tag-id-label-color);
+}
+
+.value {
+  color: var(--shi-tag-id-value-color);
+  font-family: var(--font-family-code-stack);
+  font-weight: var(--shi-tag-id-value-weight);
+}

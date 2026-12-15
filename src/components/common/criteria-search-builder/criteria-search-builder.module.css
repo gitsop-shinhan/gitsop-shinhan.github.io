@@ -1,0 +1,201 @@
+.root {
+  position: relative;
+  flex: 0 1 360px;
+  width: 360px;
+  min-width: 0;
+  max-width: 100%;
+  margin-left: 0;
+}
+
+.control {
+  width: 100%;
+  min-width: 100%;
+  height: var(--criteria-search-control-height);
+  min-height: var(--criteria-search-control-height);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--criteria-search-border);
+  border-radius: var(--criteria-search-radius);
+  background: var(--criteria-search-bg);
+  padding: 0 0 0 var(--criteria-search-padding-inline);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: text;
+  overflow: hidden;
+}
+
+.control:hover,
+.controlActive {
+  border-color: var(--criteria-search-border-hover);
+}
+
+.controlActive {
+  border-color: var(--criteria-search-border-active);
+  box-shadow: 0 0 0 2px var(--criteria-search-focus-shadow);
+}
+
+.content {
+  min-width: 0;
+  flex: 1 1 auto;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.placeholder {
+  color: var(--criteria-search-placeholder);
+  font-size: 14px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.criteriaTag {
+  margin-inline-end: 0;
+}
+
+.pendingFieldWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.inlineInput {
+  min-width: 120px;
+  width: 160px;
+  padding: 0;
+}
+
+.inlineInput :global(.ant-input) {
+  padding: 0;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.searchButton {
+  align-self: stretch;
+  flex: 0 0 auto;
+  min-width: 40px;
+  padding-inline: var(--criteria-search-padding-inline);
+  border-radius: 0 var(--criteria-search-radius) var(--criteria-search-radius) 0;
+  background: var(--criteria-search-button-bg);
+  color: var(--criteria-search-button-color);
+  position: relative;
+}
+
+.searchButton:global(.ant-btn) {
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border: 0 !important;
+  border-radius: 0 var(--criteria-search-radius) var(--criteria-search-radius) 0 !important;
+  position: relative;
+}
+
+.searchButton:global(.ant-btn)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--criteria-search-button-border);
+}
+
+.searchButton :global(.ant-btn-icon),
+.searchButton :global(.anticon) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.searchButton:global(.ant-btn:hover),
+.searchButton:global(.ant-btn:focus-visible) {
+  background: var(--criteria-search-button-hover-bg);
+  color: var(--criteria-search-button-hover-color);
+}
+
+.searchButton:global(.ant-btn:active) {
+  background: var(--criteria-search-button-active-bg);
+  color: var(--criteria-search-button-active-color);
+}
+
+.searchButton:global(.ant-btn:hover)::before,
+.searchButton:global(.ant-btn:focus-visible)::before {
+  background: var(--criteria-search-button-hover-border);
+}
+
+.searchButton:global(.ant-btn:active)::before {
+  background: var(--criteria-search-button-active-border);
+}
+
+.searchButton:hover {
+  color: inherit;
+}
+
+.panelOverlay :global(.ant-popover-arrow) {
+  display: none;
+}
+
+.panelOverlay :global(.ant-popover-inner) {
+  padding: 0;
+  border-radius: var(--ant-border-radius-lg);
+  box-shadow: var(--ant-boxShadowSecondary);
+  overflow: hidden;
+}
+
+.panel {
+  min-width: 280px;
+  background: var(--ant-color-bg-elevated);
+}
+
+.panelCompact {
+  width: 320px;
+}
+
+.fieldMenu {
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.menuItem {
+  justify-content: flex-start;
+  padding-inline: 12px;
+  border-radius: var(--ant-border-radius-sm);
+}
+
+.emptyState {
+  padding: 8px;
+}
+
+.emptyState :global(.ant-empty) {
+  margin-block: 0;
+}
+
+.calendar {
+  padding: 8px;
+  background: var(--ant-color-bg-elevated);
+}
+
+.calendar :global(.ant-picker-calendar),
+.calendar :global(.ant-picker-panel) {
+  background: transparent;
+}
+
+@media (max-width: 980px) {
+  .root {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+}

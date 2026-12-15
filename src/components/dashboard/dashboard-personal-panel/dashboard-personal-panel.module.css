@@ -1,0 +1,615 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.header {
+  min-height: 76px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--ant-color-border-secondary);
+  border-radius: var(--forest-header-radius) var(--forest-header-radius) 0 0;
+  background: var(--forest-shell-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.gamificationHeader {
+  padding: 20px 24px;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Keep the controls and 608px map together below the 64px site header. */
+@media (max-height: 750px) {
+  .root:has(.gamificationHeader) {
+    --forest-controls-height: 46px;
+    max-height: calc(608px + var(--forest-controls-height));
+  }
+
+  .gamificationHeader {
+    min-height: var(--forest-controls-height);
+    padding-block: 4px;
+  }
+}
+
+.gamificationHeaderMeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.gamificationHeaderTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.gamificationHelpButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--forest-button-color);
+  cursor: pointer;
+}
+
+.gamificationHelpButton:hover,
+.gamificationHelpButton:focus {
+  color: var(--forest-button-color);
+}
+
+.gamificationQuarterButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  min-width: 145px;
+  padding-inline: 12px;
+  border: 1px solid var(--forest-button-border);
+  border-radius: 9999px;
+  background: var(--forest-button-bg);
+  color: var(--forest-button-color);
+  box-shadow: none;
+  flex-shrink: 0;
+}
+
+.gamificationQuarterButtonIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-size: 14px;
+}
+
+.gamificationQuarterIconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--forest-button-color);
+  cursor: pointer;
+}
+
+.gamificationQuarterIconButton:hover,
+.gamificationQuarterIconButton:focus {
+  color: var(--forest-button-color);
+}
+
+.gamificationQuarterButtonLabel {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.gamificationHeaderPrimaryActions {
+  flex-shrink: 0;
+}
+
+.gamificationPointButton {
+  background: var(--color-bg-layout) !important;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--forest-title-font-size);
+  font-weight: var(--forest-title-font-weight);
+  line-height: var(--forest-title-line-height);
+  color: var(--forest-title-color);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.headerActionButton {
+  height: 36px !important;
+  padding-inline: 12px !important;
+  border-color: var(--forest-button-border) !important;
+  background: var(--forest-button-bg) !important;
+  color: var(--forest-button-color) !important;
+  box-shadow: none !important;
+}
+
+.headerActionButton:hover {
+  border-color: var(--forest-button-border-hover) !important;
+  color: var(--forest-button-color) !important;
+}
+
+.quarterNavButton {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 28px !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  padding-inline: 0 !important;
+  border-color: var(--forest-button-border) !important;
+  background: var(--forest-button-bg) !important;
+  color: var(--forest-button-color) !important;
+  box-shadow: none !important;
+}
+
+.quarterNavButton:not(:disabled):hover,
+.quarterNavButton:not(:disabled):focus,
+.quarterNavButton:not(:disabled):active {
+  border-color: var(--forest-button-border) !important;
+  background: var(--forest-button-bg) !important;
+  color: var(--forest-button-color) !important;
+}
+
+.quarterNavButton :global(.ant-btn-icon) {
+  font-size: 14px;
+  color: inherit;
+}
+
+.headerSwitchButton {
+  border-color: var(--forest-switch-button-border) !important;
+  background: var(--forest-switch-button-bg) !important;
+}
+
+.headerSwitchButton:hover,
+.headerSwitchButton:focus {
+  border-color: var(--forest-switch-button-border) !important;
+  background: var(--forest-switch-button-bg) !important;
+}
+
+.switchButtonIconWrap {
+  display: inline-block;
+  position: relative;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.switchButtonIcon {
+  object-fit: contain;
+}
+
+.panel {
+  position: relative;
+  border-top: none;
+  border-radius: 0 0 var(--forest-header-radius) var(--forest-header-radius);
+  background: var(--forest-shell-bg);
+  padding: 33px 33px 33px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panelGamification {
+  padding: 0;
+}
+
+.gamificationStage {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.tutorialOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  z-index: 1;
+}
+
+.tutorialMask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.tutorialCard {
+  position: relative;
+  width: 446px;
+  padding: 20px;
+  border-radius: 6px;
+  background: #fafcff;
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.08),
+    0 3px 6px rgba(0, 0, 0, 0.12),
+    0 9px 28px rgba(0, 0, 0, 0.05);
+  z-index: 1;
+}
+
+.tutorialCloseButton {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #8f98ab;
+  cursor: pointer;
+}
+
+.tutorialContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  padding-top: 30px;
+}
+
+.tutorialStage {
+  position: relative;
+  width: 100%;
+  height: 304px;
+  overflow: hidden;
+  background: #e5f6ff;
+}
+
+.tutorialTextBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.tutorialDescriptionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+
+.tutorialTitle {
+  margin: 0;
+  color: #0d121a;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.tutorialTitleHighlight {
+  color: #5f8dff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tutorialDescription {
+  margin: 0;
+  color: #0d121a;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.tutorialFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.tutorialFooterActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tutorialIndicatorList {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tutorialIndicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #d7dde6;
+}
+
+.tutorialIndicatorActive {
+  background: #5f8dff;
+}
+
+.tutorialNextButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 41px;
+  height: 28px;
+  padding-inline: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #5f8dff;
+  color: #fff;
+  font-size: 12px;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.tutorialPreviousButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 41px;
+  height: 28px;
+  padding-inline: 10px;
+  border: 1px solid #d7dde6;
+  border-radius: 8px;
+  background: #fff;
+  color: #0d121a;
+  font-size: 12px;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.tutorialStageImage {
+  object-fit: cover;
+}
+
+.statusWrap {
+  min-height: 532px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.messageText {
+  margin: 0;
+  color: var(--forest-message-color);
+  font-size: var(--forest-body-font-size);
+  line-height: var(--forest-body-line-height);
+  text-align: center;
+}
+
+.periodNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.periodLabel {
+  margin: 0;
+  font-size: var(--forest-title-font-size);
+  font-weight: var(--forest-title-font-weight);
+  line-height: var(--forest-title-line-height);
+  color: var(--forest-title-color);
+}
+
+.contentRow {
+  margin-top: 35px;
+  display: grid;
+  grid-template-columns: 155px minmax(180px, 1fr) 155px;
+  align-items: center;
+  column-gap: 26px;
+}
+
+.statsColumn {
+  display: grid;
+  gap: 37px;
+}
+
+.centerStage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 236px;
+}
+
+.characterImage {
+  width: 214px;
+  height: 221px;
+  object-fit: contain;
+}
+
+.statCard {
+  min-height: 92px;
+  padding: 16px 16px 20px;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: 20px;
+  background: var(--forest-stat-bg);
+  box-shadow: var(--forest-stat-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.statLabel {
+  margin: 0;
+  color: var(--forest-stat-label-color);
+  font-size: var(--forest-body-font-size);
+  font-weight: var(--forest-stat-label-weight);
+  line-height: var(--forest-body-line-height);
+  text-align: center;
+}
+
+.statValue {
+  margin: 0;
+  color: var(--forest-accent-color);
+  font-size: 32px;
+  font-weight: var(--forest-title-font-weight);
+  line-height: 1;
+  text-align: center;
+}
+
+.heatmapSection {
+  position: relative;
+  margin-top: 26px;
+  padding-top: 26px;
+}
+
+.monthMarker {
+  position: absolute;
+  top: 0;
+  margin: 0;
+  color: var(--forest-month-color);
+  font-size: var(--forest-month-font-size);
+  font-weight: var(--forest-month-font-weight);
+  line-height: var(--forest-month-line-height);
+  transform: translateX(-1px);
+}
+
+.heatmapGrid {
+  display: grid;
+  grid-template-columns: repeat(14, 35px);
+  gap: 4px;
+  width: fit-content;
+}
+
+.heatmapWeek {
+  display: grid;
+  gap: 4px;
+}
+
+.heatmapCell {
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 6px;
+  background: var(--forest-cell-bg);
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.heatmapCellOutside {
+  opacity: 1;
+}
+
+.heatmapCellFuture {
+  opacity: 1;
+}
+
+.heatmapCellLevel0 {
+  background: var(--forest-heatmap-level-0);
+}
+
+.heatmapCellLevel1 {
+  background: var(--forest-heatmap-level-1);
+}
+
+.heatmapCellLevel2 {
+  background: var(--forest-heatmap-level-2);
+}
+
+.heatmapCellLevel3 {
+  background: var(--forest-heatmap-level-3);
+}
+
+.heatmapCellLevel4 {
+  background: var(--forest-heatmap-level-4);
+}
+
+.heatmapCellLevel5 {
+  background: var(--forest-heatmap-level-5);
+}
+
+@media (max-width: 1440px) {
+  .contentRow {
+    grid-template-columns: 1fr 220px 1fr;
+    column-gap: 20px;
+  }
+
+  .heatmapGrid {
+    transform-origin: top left;
+    transform: scale(0.94);
+  }
+}
+
+@media (max-width: 1200px) {
+  .panel {
+    padding: 32px 20px 24px;
+    min-height: auto;
+  }
+
+  .contentRow {
+    margin-top: 24px;
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+
+  .statsColumn {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .centerStage {
+    order: -1;
+    min-height: 180px;
+  }
+
+  .heatmapSection {
+    overflow-x: auto;
+    margin-left: -4px;
+    padding-left: 4px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .headerActions {
+    flex-wrap: wrap;
+  }
+
+  .periodNav {
+    justify-content: flex-start;
+  }
+
+  .statsColumn {
+    grid-template-columns: 1fr;
+  }
+}

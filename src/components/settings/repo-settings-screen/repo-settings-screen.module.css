@@ -1,0 +1,210 @@
+.screen {
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  background: var(--repo-settings-page-bg);
+}
+
+.shell {
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  padding: 0 0 var(--repo-settings-padding-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-gap-lg);
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--repo-settings-gap-md);
+}
+
+.pageHeaderMain,
+.pageHeaderAction {
+  display: flex;
+  align-items: center;
+}
+
+.pageHeaderAction {
+  margin-left: auto;
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: var(--repo-settings-title-size);
+  line-height: var(--repo-settings-title-line);
+  font-weight: var(--repo-settings-strong);
+}
+
+.contentStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-gap-xl);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-gap-md);
+}
+
+.sectionHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--repo-settings-gap-md);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--repo-settings-section-size);
+  line-height: var(--repo-settings-section-line);
+  font-weight: var(--repo-settings-strong);
+}
+
+.panelStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-gap-md);
+}
+
+.sectionPanel,
+.infoCard {
+  border-radius: var(--repo-settings-radius-lg);
+  background: var(--repo-settings-panel-bg-subtle);
+}
+
+.infoCard {
+  display: flex;
+  align-items: center;
+  gap: var(--repo-settings-gap-md);
+  padding: var(--repo-settings-padding-lg);
+}
+
+.infoCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-gap-xs);
+  min-width: 0;
+}
+
+.infoName {
+  font-weight: var(--repo-settings-strong);
+}
+
+.infoDescription,
+.panelDescription {
+  margin: 0;
+  color: var(--repo-settings-text-tertiary);
+  font-size: var(--repo-settings-caption-size);
+  line-height: var(--repo-settings-caption-line);
+}
+
+.sectionPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-gap-lg);
+  padding: var(--repo-settings-padding-lg);
+}
+
+.panelTitle {
+  color: var(--repo-settings-text-secondary);
+  font-weight: var(--repo-settings-strong);
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--repo-settings-gap-md);
+}
+
+.fieldGridPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--repo-settings-gap-md);
+}
+
+.fieldGridSingle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--repo-settings-gap-md);
+}
+
+.fieldItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-gap-xs);
+  min-width: 0;
+}
+
+.fieldLabel {
+  color: var(--repo-settings-text-secondary);
+  font-size: var(--repo-settings-caption-size);
+  line-height: var(--repo-settings-caption-line);
+}
+
+.fieldValue {
+  font-size: var(--repo-settings-text-size);
+  line-height: var(--repo-settings-text-line);
+  word-break: break-word;
+}
+
+.pipelinePanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-gap-lg);
+}
+
+.integrationHeader,
+.integrationBody,
+.integrationItem,
+.integrationChannelStack,
+.integrationControlField {
+  display: flex;
+  flex-direction: column;
+}
+
+.integrationHeader {
+  gap: var(--repo-settings-gap-xs);
+}
+
+.integrationBody {
+  gap: var(--repo-settings-gap-md);
+}
+
+.integrationItem {
+  gap: var(--repo-settings-gap-sm);
+}
+
+.integrationApiRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--repo-settings-gap-xs);
+}
+
+.integrationInfoIcon {
+  color: var(--repo-settings-text-secondary);
+  font-size: var(--repo-settings-text-size);
+}
+
+.integrationChannelStack {
+  gap: var(--repo-settings-gap-md);
+  padding-inline-start: var(--repo-settings-padding-xl);
+}
+
+.integrationChannelRow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
+  gap: var(--repo-settings-gap-md);
+}
+
+.integrationControlField {
+  gap: var(--repo-settings-gap-xs);
+}
+
+.sectionPanel[aria-disabled='true'] {
+  opacity: var(--repo-settings-disabled-opacity);
+}

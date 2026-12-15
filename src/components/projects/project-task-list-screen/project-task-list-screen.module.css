@@ -1,0 +1,165 @@
+.screen {
+  min-height: 100%;
+  box-sizing: border-box;
+  padding-top: 32px;
+  padding-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.headerWrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  margin: 0;
+}
+
+.createButton {
+  white-space: nowrap;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.searchBuilderWrap {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.searchBuilderWrap > * {
+  width: 100%;
+  max-width: 100%;
+}
+
+.tableWrap {
+  border: 1px solid var(--ant-color-border, #d7dde6);
+  border-radius: var(--ant-border-radius-lg, 12px);
+  background: var(--ant-color-bg-container, #ffffff);
+  overflow: hidden;
+}
+
+.table :global(.ant-table-container) {
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+}
+
+.table :global(.ant-table-filter-column) {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.table :global(.ant-table-filter-trigger) {
+  margin-inline-start: 0 !important;
+  padding: 4px !important;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  border-radius: var(--ant-border-radius-sm, 4px);
+}
+
+.table :global(.ant-table-filter-dropdown) {
+  padding: 0 !important;
+  background: transparent !important;
+  border-radius: var(--ant-border-radius-lg, 12px) !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+
+.table :global(.ant-table-tbody > tr > td) {
+  vertical-align: middle;
+}
+
+.table :global(.ant-table-tbody > tr:last-child > td) {
+  border-bottom: 0;
+}
+
+.inlineTagTrigger {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.inlineTagTrigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.56;
+}
+
+.inlineTagDropdownOverlay :global(.ant-dropdown-menu) {
+  min-width: 133px;
+}
+
+.inlineTagDropdownSectionLabel {
+  color: var(--ant-color-text-description, #8c98aa);
+  font-size: var(--ant-font-size, 14px);
+  line-height: var(--ant-line-height, 22px);
+}
+
+.inlineTagDropdownSectionItem {
+  cursor: default !important;
+}
+
+.inlineTagDropdownOptionTag {
+  pointer-events: none;
+}
+
+.table :global(.ant-table-tbody > tr.clickableRow) {
+  cursor: pointer;
+}
+
+.table :global(.ant-table-tbody > tr.clickableRow:focus-visible) {
+  outline: 2px solid var(--ant-color-primary-border, #b7ccff);
+  outline-offset: -2px;
+}
+
+.taskNameBlock {
+  width: 100%;
+}
+
+.assigneeWrap {
+  min-width: 0;
+}
+
+.errorAlert {
+  margin: 12px;
+}
+
+@media (max-width: 1280px) {
+  .screen {
+    padding-block: 24px;
+  }
+}
+
+@media (max-width: 980px) {
+  .screen {
+    padding-top: 20px;
+    padding-bottom: 24px;
+  }
+
+  .headerWrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

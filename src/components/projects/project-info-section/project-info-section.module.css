@@ -1,0 +1,95 @@
+.projectInfoSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sectionTitle {
+  margin: 0 0 20px;
+}
+
+.fieldHeaderBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.fieldWithoutLabel {
+  margin-bottom: 0;
+}
+
+.fieldSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.fieldSectionLast {
+  margin-bottom: 0;
+}
+
+.fieldSectionItem {
+  margin-bottom: 0;
+}
+
+.fieldLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.requiredMark {
+  color: var(--ant-color-error);
+  font-weight: var(--ant-font-weight-normal, 400);
+}
+
+.dateFields {
+  display: flex;
+  gap: 8px;
+}
+
+.dateField {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.fullWidthControl {
+  width: 100%;
+}
+
+.projectIdRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.projectIdMain {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.projectIdActionColumn {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  width: 120px;
+  padding-top: 30px;
+}
+
+.mattermostRow {
+  display: flex;
+  align-items: flex-start;
+}
+
+.mattermostText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.inlineFormItem {
+  margin-bottom: 0;
+}

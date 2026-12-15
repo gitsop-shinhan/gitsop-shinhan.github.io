@@ -1,0 +1,216 @@
+.pageShell {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Page container */
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  padding-top: 32px;
+  gap: 32px;
+}
+
+/* Repo header */
+.repoHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.repoTitleSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.repoNameGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.repoName {
+  color: var(--color-text-primary);
+  margin: 0 !important;
+}
+
+/* Tree sidebar */
+.treeSidebar {
+  background: var(--ant-shi-color-neutral-2, var(--color-bg-container));
+  padding: 16px;
+  overflow: auto;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 12px;
+  width: 392px;
+  transition: width 0.2s ease, padding 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Tree header (MenuTree icon + Files title) */
+.treeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.treeHeaderBtn {
+  box-sizing: border-box;
+  width: var(--repo-tree-header-button-size);
+  height: var(--repo-tree-header-button-size);
+  color: var(--repo-tree-header-button-color);
+  border: 1px solid var(--repo-tree-header-button-border);
+  border-radius: var(--repo-tree-header-button-radius);
+  background: var(--repo-tree-header-button-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.treeHeaderBtn:hover {
+  background: var(--repo-tree-header-button-hover-bg);
+  border-color: var(--repo-tree-header-button-hover-border);
+}
+
+.treeHeaderIcon {
+  font-size: var(--repo-tree-header-icon-size);
+  color: currentColor;
+  line-height: 1;
+}
+
+.treeHeaderTitle {
+  color: var(--repo-tree-header-title-color) !important;
+  font-size: var(--repo-tree-header-title-font-size) !important;
+  font-weight: 600 !important;
+  line-height: var(--repo-tree-header-title-line-height) !important;
+  margin: 0 !important;
+}
+
+/* Tree items */
+.treeWrapper :global(.ant-tree) {
+  background: transparent;
+}
+
+.treeWrapper :global(.ant-tree-treenode) {
+  padding: 0 4px !important;
+  margin-bottom: 0 !important;
+  flex-wrap: nowrap !important;
+}
+
+/* Selected state - background only on content wrapper, not entire row */
+.treeWrapper :global(.ant-tree-treenode-selected) {
+  background: transparent !important;
+}
+
+.treeWrapper :global(.ant-tree-node-content-wrapper) {
+  display: inline-flex !important;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  line-height: 20px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+  min-width: 0 !important;
+  flex: 1 1 0 !important;
+}
+
+.treeWrapper :global(.ant-tree-title) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.treeWrapper :global(.ant-tree-node-content-wrapper:hover) {
+  background: transparent !important;
+}
+
+.treeWrapper :global(.ant-tree-node-content-wrapper.ant-tree-node-selected) {
+  background: var(--color-primary-hover) !important;
+  border-radius: 8px;
+}
+
+/* Switcher icon area - remove hover background pseudo-element */
+.treeWrapper :global(.ant-tree-switcher) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px !important;
+  height: 28px;
+  padding: 0;
+  background: transparent !important;
+}
+
+.treeWrapper :global(.ant-tree-switcher::before) {
+  display: none;
+}
+
+/* Switcher icon sizing */
+.treeWrapper :global(.ant-tree-switcher-icon) {
+  font-size: 12px !important;
+}
+
+/* Node icon (folder/file) */
+.treeWrapper :global(.ant-tree-iconEle) {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 20px !important;
+  height: 20px !important;
+  font-size: 16px;
+  margin-inline-end: 4px;
+  line-height: 20px;
+}
+
+/* Tree indent & connector lines */
+.treeWrapper :global(.ant-tree-indent-unit) {
+  width: 16px !important;
+}
+
+.treeWrapper :global(.ant-tree-indent-unit::before) {
+  inset-inline-end: 8px !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  border-inline-end-color: var(--color-border-divider);
+}
+
+/* 파일(leaf) 노드 앞 라인 제거 */
+.treeWrapper :global(.ant-tree-switcher-leaf-line) {
+  display: none !important;
+}
+
+/* Tab + Body wrapper (no gap between tabs and content) */
+.tabAndBody {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Body files area */
+.bodyFiles {
+  display: flex;
+  gap: 16px;
+}
+
+/* Content area */
+.contentArea {
+  flex: 1;
+  overflow: visible;
+  padding-top: 18px;
+}
+
+.commitDetailContentShell {
+  padding-top: 18px;
+}

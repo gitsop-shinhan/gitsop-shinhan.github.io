@@ -1,0 +1,15 @@
+.pageShell {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 100%;
+  padding-top: 32px;
+}
+
+.breadcrumbContainer {
+  width: 100%;
+  max-width: 1652px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}

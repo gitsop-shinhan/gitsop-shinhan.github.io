@@ -1,0 +1,23 @@
+.tag {
+  max-width: 100%;
+  min-width: 0;
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--shi-tag-basic-padding-block) var(--shi-tag-basic-padding-inline);
+  border-radius: var(--shi-tag-basic-radius);
+  box-sizing: border-box;
+  background: var(--shi-tag-basic-bg);
+  color: var(--shi-tag-basic-color);
+}
+
+.value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-family);
+  font-size: var(--shi-tag-basic-font-size);
+  font-weight: var(--shi-tag-basic-font-weight);
+  line-height: var(--shi-tag-basic-line-height);
+}

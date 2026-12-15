@@ -1,0 +1,70 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 80px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--color-border-divider);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.item:hover {
+  background: var(--color-bg-hover);
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.name {
+  display: block;
+  margin: 0 !important;
+}
+
+.nameHighlight {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 4px 0;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.repositoryIcon:global(.anticon) {
+  display: inline-flex;
+  color: var(--groups-row-meta-color);
+  font-size: 16px;
+  line-height: 0;
+}
+
+.statIcon:global(.anticon) {
+  color: var(--groups-row-meta-color);
+  font-size: 16px;
+}
+
+.statText {
+  margin: 0 !important;
+}
+
+.favoriteButton {
+  color: var(--groups-row-meta-color) !important;
+  flex-shrink: 0;
+}

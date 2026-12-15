@@ -1,0 +1,35 @@
+.pending {
+  background-color: var(--ant-gold-2) !important;
+  border-color: var(--ant-gold-5) !important;
+  color: var(--ant-gold-8) !important;
+}
+
+.changesRequested {
+  background-color: var(--ant-red-2) !important;
+  border-color: var(--ant-red-4) !important;
+  color: var(--ant-red-8) !important;
+}
+
+.blocked {
+  background-color: var(--ant-red-2) !important;
+  border-color: var(--ant-red-4) !important;
+  color: var(--ant-red-8) !important;
+}
+
+.approved {
+  background-color: var(--ant-green-2) !important;
+  border-color: var(--ant-green-5) !important;
+  color: var(--ant-green-8) !important;
+}
+
+.mergeable {
+  background-color: var(--ant-color-primary-bg) !important;
+  border-color: var(--ant-color-primary-border) !important;
+  color: var(--ant-color-primary-text) !important;
+}
+
+.unknown {
+  background-color: var(--ant-color-bg-layout) !important;
+  border-color: var(--ant-color-border) !important;
+  color: var(--ant-color-text-secondary) !important;
+}

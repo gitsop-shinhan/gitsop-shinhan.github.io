@@ -1,0 +1,272 @@
+@import '@xyflow/react/dist/style.css';
+
+/* ── Design Tokens ── */
+:root {
+  /* Text */
+  --color-text-primary: rgba(0, 0, 0, 0.88);
+  --color-text-secondary: rgba(0, 0, 0, 0.45);
+  --color-text-tertiary: rgba(0, 0, 0, 0.35);
+  --color-text-disabled: rgba(0, 0, 0, 0.25);
+  --color-text-inverse: #fff;
+
+  /* Brand */
+  --color-primary: #587FFF;
+  --color-primary-bg: #EEF2FF;
+  --color-primary-hover: #E6ECFF;
+
+  /* Semantic */
+  --color-success: #52c41a;
+  --color-warning: #faad14;
+  --color-error: #ff4d4f;
+  --color-info: #1677ff;
+  --color-severity-critical: #F5222D;
+  --color-severity-very-high: #FA541C;
+  --color-severity-high: #FA8C16;
+  --color-severity-medium: #FAAD14;
+  --color-severity-low: #FADB14;
+  --color-severity-very-low: #A0D911;
+
+  /* Backgrounds */
+  --color-bg-page: #fff;
+  --color-bg-container: #fff;
+  --color-bg-hover: #fafafa;
+  --color-bg-avatar: rgba(0, 0, 0, 0.25);
+  --color-table-header-bg: #eef1f6;
+
+  /* Borders */
+  --color-border: #F0F0F0;
+  --color-border-strong: #D6DBE1;
+  --color-border-divider: rgba(0, 0, 0, 0.06);
+
+  /* Shadows */
+  --shadow-dropdown: 0px 9px 28px 8px rgba(0, 0, 0, 0.05), 0px 3px 6px -4px rgba(0, 0, 0, 0.12), 0px 6px 16px 0px rgba(0, 0, 0, 0.08);
+
+  /* Layout */
+  --header-height: 64px;
+  --sidebar-width: 236px;
+  --sidebar-width-collapsed: 76px;
+
+  /* Typography */
+  --font-family: 'Pretendard', sans-serif;
+  --font-family-code-fallback: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  --font-family-code-stack: var(--font-family-code, var(--font-family-code-fallback));
+  --border-radius: 12px;
+  --border-radius-sm: 8px;
+  --border-radius-xs: 4px;
+}
+
+/* The header search moves below the toolbar when a single row is too narrow. */
+@media (max-width: 839px) {
+  :root {
+    --header-height: 112px;
+  }
+}
+
+html[data-theme='dark'] {
+  --color-text-primary: rgba(255, 255, 255, 0.9);
+  --color-text-secondary: rgba(255, 255, 255, 0.65);
+  --color-text-tertiary: rgba(255, 255, 255, 0.45);
+  --color-text-disabled: rgba(255, 255, 255, 0.35);
+  --color-text-inverse: rgba(0, 0, 0, 0.88);
+
+  --color-primary: #8ea8ff;
+  --color-primary-bg: #1f2f56;
+  --color-primary-hover: #273a66;
+  --color-severity-critical: #F5222D;
+  --color-severity-very-high: #FA541C;
+  --color-severity-high: #FA8C16;
+  --color-severity-medium: #FAAD14;
+  --color-severity-low: #FADB14;
+  --color-severity-very-low: #A0D911;
+
+  --color-bg-page: #0f141b;
+  --color-bg-container: #161d28;
+  --color-bg-hover: #202a39;
+  --color-bg-avatar: rgba(255, 255, 255, 0.3);
+  --color-table-header-bg: #1c222b;
+
+  --color-border: #2a3546;
+  --color-border-strong: #3a4a63;
+  --color-border-divider: rgba(255, 255, 255, 0.12);
+
+  --shadow-dropdown: 0px 9px 28px 8px rgba(0, 0, 0, 0.45), 0px 3px 6px -4px rgba(0, 0, 0, 0.4), 0px 6px 16px 0px rgba(0, 0, 0, 0.35);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+}
+
+.gitsop {
+  --color-bg-header: var(--ant-shi-color-neutral-2);
+}
+
+.gitsop :where(.ant-tabs-tab .ant-tabs-tab-btn) {
+  font-weight: 500;
+}
+
+.gitsop :where(.ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn) {
+  font-weight: 700;
+}
+
+.gitsop :where(.ant-breadcrumb ol li:last-child .ant-breadcrumb-link) {
+  font-weight: 500;
+}
+
+.gitsop .ant-empty-normal .ant-empty-image {
+  height: 117px !important;
+}
+
+.gitsop .ant-empty-normal .ant-empty-image svg {
+  width: 184px !important;
+  height: 117px !important;
+}
+
+.page-empty-state {
+  width: 100%;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.content-1064-fixed,
+.content-1604-fixed,
+.content-flexible {
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding-bottom: 52px;
+}
+
+.content-1064-fixed {
+  width: 1064px;
+  min-width: 1064px;
+}
+
+.content-1604-fixed {
+  width: 1636px;
+  min-width: 1636px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.content-flexible {
+  width: 100%;
+  min-width: 0;
+  padding-left: 120px;
+  padding-right: 120px;
+}
+
+.solgit-theme-mode-segmented {
+  border: 1px solid var(--color-border) !important;
+  background: var(--color-bg-container) !important;
+  border-radius: 999px !important;
+}
+
+.solgit-theme-mode-segmented .ant-segmented-item {
+  border-radius: 999px !important;
+}
+
+.solgit-theme-mode-segmented .ant-segmented-item-selected {
+  background: var(--color-primary-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--color-primary) !important;
+}
+
+/* Ant Design Select rounded style */
+.rounded-select .ant-select-selector {
+  border-radius: 9999px !important;
+}
+
+/* Ant Design Table pagination center */
+.ant-table-pagination {
+  justify-content: center !important;
+}
+
+/* antd 접힌 메뉴 tooltip 비활성 */
+.ant-menu-inline-collapsed-tooltip {
+  display: none !important;
+}
+
+/* 서브메뉴 Popover 스타일 */
+.solgit-submenu-popover,
+.solgit-submenu-popover .ant-popover-content,
+.solgit-submenu-popover .ant-popover-inner,
+.solgit-submenu-popover .ant-popover-inner-content {
+  padding: 0 !important;
+}
+
+.solgit-submenu-popover .ant-popover-inner {
+  border-radius: var(--border-radius) !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-dropdown) !important;
+}
+
+.solgit-submenu-popover [class*="ant-popover"] {
+  padding: 0 !important;
+}
+
+/* 프로필 드롭다운 스타일 */
+.solgit-profile-dropdown .ant-dropdown-menu {
+  padding: 4px !important;
+  border-radius: var(--border-radius) !important;
+  min-width: 133px !important;
+  box-shadow: var(--shadow-dropdown) !important;
+}
+
+.solgit-profile-dropdown .ant-dropdown-menu-item {
+  padding: 5px 12px !important;
+  border-radius: 4px !important;
+  font-family: 'Pretendard', sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 14px !important;
+  line-height: 1.57 !important;
+  color: var(--color-text-primary) !important;
+}
+
+/* 확인 모달 스타일 */
+.solgit-action-modal .ant-modal-content {
+  padding: 0 !important;
+  border-radius: var(--border-radius) !important;
+  box-shadow: var(--shadow-dropdown) !important;
+}
+
+.solgit-action-modal .ant-modal-body {
+  padding: 0 !important;
+}
+
+/* 저장소 검색 드롭다운 */
+.repository-search-dropdown .ant-select-item {
+  border-radius: 0 !important;
+}
+
+.repository-search-dropdown {
+  border-radius: 4px !important;
+}
+
+.repository-search-dropdown .ant-select-item-option-content {
+  width: 100%;
+}
+
+.repository-search-dropdown .ant-select-item-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.repository-search-dropdown .ant-select-item-option {
+  padding-left: 24px !important;
+}
+
+.group-search-input:hover .ant-input,
+.group-search-input:hover .ant-input-affix-wrapper,
+.group-search-input:hover .ant-input-group-addon .ant-btn,
+.group-search-input .ant-input-group-addon:hover .ant-btn,
+.group-search-input .ant-input-search-button:hover {
+  border-color: var(--color-primary) !important;
+}

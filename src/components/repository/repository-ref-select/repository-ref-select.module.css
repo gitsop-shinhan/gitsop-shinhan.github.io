@@ -1,0 +1,86 @@
+.select {
+  min-width: 154px;
+}
+
+.select :global(.ant-select-selector) {
+  border: 1px solid var(--color-border-strong) !important;
+  border-radius: var(--border-radius) !important;
+  background: var(--color-bg-container) !important;
+  box-shadow: none !important;
+  min-height: 36px !important;
+  padding: 0 16px !important;
+}
+
+.select :global(.ant-select-selection-item),
+.select :global(.ant-select-selection-placeholder) {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-text-primary) !important;
+}
+
+.select :global(.ant-select-suffix),
+.select :global(.ant-select-suffix .anticon),
+.select :global(.ant-select-suffix .anticon svg) {
+  width: 16px !important;
+  height: 16px !important;
+  font-size: 16px !important;
+  line-height: 16px !important;
+  color: var(--color-text-primary) !important;
+}
+
+.select:hover :global(.ant-select-selector),
+.select:global(.ant-select-open) :global(.ant-select-selector),
+.select:global(.ant-select-focused) :global(.ant-select-selector) {
+  border-color: var(--color-primary) !important;
+}
+
+.select:hover :global(.ant-select-selection-item),
+.select:hover :global(.ant-select-selection-placeholder),
+.select:global(.ant-select-open) :global(.ant-select-selection-item),
+.select:global(.ant-select-open) :global(.ant-select-selection-placeholder),
+.select:global(.ant-select-focused) :global(.ant-select-selection-item),
+.select:global(.ant-select-focused) :global(.ant-select-selection-placeholder),
+.select:hover :global(.ant-select-suffix),
+.select:hover :global(.ant-select-suffix .anticon),
+.select:hover :global(.ant-select-suffix .anticon svg),
+.select:global(.ant-select-open) :global(.ant-select-suffix),
+.select:global(.ant-select-open) :global(.ant-select-suffix .anticon),
+.select:global(.ant-select-open) :global(.ant-select-suffix .anticon svg),
+.select:global(.ant-select-focused) :global(.ant-select-suffix),
+.select:global(.ant-select-focused) :global(.ant-select-suffix .anticon),
+.select:global(.ant-select-focused) :global(.ant-select-suffix .anticon svg) {
+  color: var(--color-primary) !important;
+}
+
+.popup {
+  padding: 4px !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-dropdown) !important;
+}
+
+.popup :global(.ant-select-item-group) {
+  padding: 5px 12px !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--color-text-secondary) !important;
+}
+
+.popup :global(.ant-select-item-option) {
+  padding: 5px 12px !important;
+  border-radius: 8px !important;
+}
+
+.popup :global(.ant-select-item-option-content) {
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+.popup :global(.ant-select-item-option-active),
+.popup :global(.ant-select-item-option-selected) {
+  background: var(--color-primary-bg) !important;
+}
+
+.emptyState {
+  padding: 16px 12px;
+  text-align: center;
+}

@@ -1,0 +1,5 @@
+FROM node:20-alpine AS builder
+
+# Install compatibility libs for Next.js native deps and enable Yarn via corepack
+RUN apk add --no-cache libc6-compat
+

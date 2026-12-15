@@ -1,0 +1,245 @@
+.screen {
+  min-height: 100%;
+  overflow-x: auto;
+  padding: 20px 0 48px;
+}
+
+.contentFixed {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  min-width: 1220px;
+  width: 1220px;
+}
+
+.breadcrumbWrap {
+  padding-bottom: 16px;
+}
+
+.headerArea {
+  align-items: flex-start;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  padding-bottom: 24px;
+}
+
+.headerIdentity {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.backButtonWrap {
+  display: flex;
+  flex-shrink: 0;
+  margin-right: 6px;
+}
+
+.backButtonWrap :global(.ant-btn-icon) {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  line-height: 0;
+  margin: 0;
+}
+
+.backButtonIcon {
+  display: block;
+  line-height: 0;
+}
+
+.titleGroup {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.titleRow {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0 !important;
+}
+
+.pmsIdTag {
+  flex-shrink: 0;
+}
+
+.metaRow {
+  align-items: center;
+  display: flex;
+  min-height: 20px;
+}
+
+.headerAction {
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.sectionDivider {
+  margin: 0;
+}
+
+.infoSection {
+  padding: 24px 0;
+}
+
+.infoTable {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.infoLabelCell,
+.infoValueCell {
+  padding: 0 0 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.infoLabelCell {
+  padding-right: 16px;
+  width: 112px;
+}
+
+.infoRow:last-child .infoLabelCell,
+.infoRow:last-child .infoValueCell {
+  padding-bottom: 0;
+}
+
+.infoLabel {
+  display: block;
+}
+
+.infoValue {
+  display: block;
+  min-width: 0;
+}
+
+.descriptionValue {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.memberSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 24px;
+}
+
+.sectionHeader {
+  display: flex;
+}
+
+.sectionTitle {
+  margin: 0;
+}
+
+.memberToolbar {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.memberToolbarStart {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.memberToolbarEnd {
+  display: flex;
+  flex: 0 0 360px;
+  justify-content: flex-end;
+}
+
+.roleSelectWrap {
+  flex: 0 0 124px;
+  width: 124px;
+}
+
+.roleSelectWrap > * {
+  width: 100%;
+}
+
+.searchInputWrap {
+  max-width: 360px;
+  width: 100%;
+}
+
+.searchInput {
+  width: 100%;
+  max-width: 100%;
+}
+
+.searchInputWrap > * {
+  width: 100%;
+}
+
+.memberListWrap {
+  background: var(--ant-color-bg-container, #ffffff);
+  border: 1px solid var(--ant-color-border-secondary, #e4e8ef);
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  min-height: 120px;
+  overflow: hidden;
+}
+
+.memberTable {
+  width: 100%;
+}
+
+.memberRow {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+
+.memberCellLast {
+  border-bottom: 0 !important;
+}
+
+.memberAvatarWrap {
+  flex-shrink: 0;
+}
+
+.memberMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.memberName,
+.memberUserId {
+  display: block;
+}
+
+.memberState {
+  min-height: 120px;
+}
+
+.memberLoadMoreSentinel {
+  height: 1px;
+}
+
+@media (max-width: 960px) {
+  .screen {
+    padding: 24px 0 40px;
+  }
+}

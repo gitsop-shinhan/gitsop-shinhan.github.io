@@ -1,0 +1,3468 @@
+{
+  "common": {
+    "search": "Search",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "loading": "Loading...",
+    "noData": "No search results.",
+    "noDescription": "No description",
+    "add": "Add",
+    "favorites": "Favorites",
+    "confirm": "Confirm",
+    "close": "Close",
+    "comments": "Comments",
+    "retry": "Retry",
+    "goHome": "Go to Home",
+    "error": {
+      "title": "Something went wrong",
+      "description": "An unexpected error occurred. Please try again."
+    },
+    "errorPage": {
+      "title": "An error occurred while processing your request on the server.",
+      "description": "Please try again in a moment, or refresh using the button below."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "The page you requested does not exist or has been deleted."
+    },
+    "relativeTime": {
+      "justNow": "Just now",
+      "minutesAgo": "{minutes}m ago",
+      "hoursAgo": "{hours}h ago",
+      "daysAgo": "{days}d ago",
+      "weeksAgo": "{weeks}w ago",
+      "monthsAgo": "{months}mo ago"
+    },
+    "commitList": {
+      "groupTitle": "{year}-{month}-{day}",
+      "empty": "No commits",
+      "copy": "Copy",
+      "viewFiles": "View files",
+      "copyAriaLabel": "Copy commit ID",
+      "viewFilesAriaLabel": "View changed files",
+      "copySuccess": "Commit ID copied.",
+      "copyFailed": "Failed to copy commit ID.",
+      "viewFilesFailed": "Failed to open changed files.",
+      "pipeline": {
+        "passed": "Passed",
+        "failed": "Failed",
+        "running": "Running",
+        "canceled": "Canceled",
+        "pending": "Pending",
+        "manual": "Manual",
+        "noPipeline": "No Pipeline"
+      }
+    },
+    "editor": {
+      "actionFailed": "Editor action failed",
+      "output": "Editor output",
+      "contentPlaceholder": "Write content...",
+      "htmlOutput": "HTML output",
+      "markdownPlaceholder": "Write markdown...",
+      "markdownOutput": "Markdown output"
+    },
+    "gamification": {
+      "canvasAriaLabel": "Forest map. Use arrow keys or WASD to move.",
+      "loadError": "Could not load the forest map."
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "gitRepository": "Git Repository",
+    "mergeRequest": "Merge Request",
+    "projects": "Projects",
+    "deployRequest": "Deploy Request",
+    "board": "Board",
+    "dashboard": "Dashboard",
+    "deployTransfer": "Deploy Transfer",
+    "pms": "Project",
+    "securityMenu": "Security",
+    "audit": "Audit",
+    "settings": "Preferences",
+    "logout": "Logout",
+    "logoutConfirm": "Are you sure you want to logout?",
+    "profile": "Profile",
+    "profileSettings": "Profile Settings",
+    "searchPlaceholder": "Search",
+    "headerSearchActivePlaceholder": "Type to search...",
+    "headerSearchRecentRepositories": "Recently accessed Git repositories",
+    "headerSearchRecentProjects": "Recently accessed project boards",
+    "headerSearchProjects": "Projects",
+    "headerSearchProjectResultsTitle": "Projects containing “{query}”",
+    "headerSearchLoadFailed": "Failed to load search index.",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "projectList": "Project List",
+    "taskList": "Ticket List",
+    "tickets": "Tickets",
+    "kanbanBoard": "Board",
+    "milestones": "Milestones",
+    "externalLibs": "External Libraries",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeModeAriaLabel": "Theme mode switch",
+    "profileThemeModeTitle": "Color Mode",
+    "profileThemeLight": "Light",
+    "profileThemeDark": "Dark",
+    "profileThemeSystem": "System",
+    "profileLanguageTitle": "Language",
+    "profileLanguageSelectAriaLabel": "Select language",
+    "profileLanguageSelectPlaceholder": "Select a language",
+    "profileLanguageKorean": "Korean",
+    "profileLanguageEnglish": "English",
+    "profileLogout": "GitSOP Logout",
+    "securityTypes": {
+      "sast": "SAST",
+      "opensource": "Opensource",
+      "dast": "DAST",
+      "container": "Container"
+    }
+  },
+  "auth": {
+    "login": "Login",
+    "idPlaceholder": "Enter your ID",
+    "passwordPlaceholder": "Enter your password",
+    "loginFailed": "Incorrect ID or password.",
+    "loginError": "Unable to log in. Please try again.",
+    "footerText": "Shinhan DevSecOps Platform"
+  },
+  "dashboard": {
+    "juryWelcome": {
+      "title": "GitSOP Demo for Jury Review",
+      "intro": "GitSOP is Shinhan Bank’s internal platform for managing software development.",
+      "scope": "To protect the bank’s systems and data, this demo is limited to guided scenarios.",
+      "start": "Start Review"
+    },
+    "title": "Dashboard",
+    "welcome": "Welcome",
+    "overview": "Overview",
+    "totalProjects": "Total Projects",
+    "totalGroups": "Total Groups",
+    "totalBranches": "Total Branches",
+    "totalCommits": "Total Commits",
+    "recentActivity": "Recent Activity",
+    "quickAccess": "Quick Access",
+    "quickAccessProduction": "Production",
+    "quickAccessDevelopment": "Development",
+    "quickAccessServiceMenu": "{serviceName} quick access",
+    "searchPlaceholder": "Search repositories, MR, Issues",
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "weekdays": {
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday"
+    },
+    "dateFormat": "{day}, {month} {date}, {year}",
+    "mrStatus": {
+      "needFixTitle": "MR Needs Fix",
+      "pendingApprovalTitle": "Pending Approval",
+      "mergeableTitle": "Ready to Merge",
+      "myIssueTitle": "My Issues",
+      "myTaskTitle": "My Projects",
+      "approvalNeededTitle": "Awaiting My Approval",
+      "myCreatedTitle": "Created by Me",
+      "rebaseRequiredMr": "Rebase Required",
+      "conflictMr": "Conflicts",
+      "lessThan2Weeks": "Under 2 Weeks",
+      "moreThan2Weeks": "Over 2 Weeks",
+      "pendingApprovalMr": "Pending",
+      "rejectedMr": "Rejected",
+      "fixRequest": "Fix Requested",
+      "pipelineFail": "Pipeline Failed",
+      "lessThan7Days": "Less than 7 days",
+      "moreThan7Days": "More than 7 days",
+      "inProgress": "In-Progress Tickets",
+      "onHoldDelayed": "On Hold/Delayed",
+      "mergeAll": "Merge All",
+      "receivedTitle": "Received MR Status",
+      "processedTitle": "Processed MR Status",
+      "requestedTitle": "Requested MR Status",
+      "firstRequestWait": "Dev Deploy Approval Pending",
+      "firstRequestApprove": "Dev Deploy Request Pending",
+      "firstApprove": "Dev Approved",
+      "firstRefuse": "Dev Rejected",
+      "cancelRequestMr": "MR Cancelled",
+      "total": "Total",
+      "unit": ""
+    },
+    "favoriteRepos": {
+      "title": "Favorites",
+      "viewAll": "View all",
+      "collapseAll": "Collapse",
+      "empty": "No favorite repositories.",
+      "emptyDescription": "Add frequently used projects to favorites and they will appear here.",
+      "addFavorite": "Add favorite",
+      "goToProjects": "Browse Projects"
+    },
+    "activity": {
+      "title": "Recent Activity",
+      "viewAll": "View all",
+      "sortByTime": "By time",
+      "sortByType": "By type",
+      "activityPage": {
+        "title": "Activity",
+        "primaryTabs": {
+          "all": "All",
+          "git": "Repository activity",
+          "project": "Project activity",
+          "settings": "Settings"
+        },
+        "secondaryFilters": {
+          "all": "All",
+          "created": "Created",
+          "pushed": "Pushed",
+          "approved": "Approved",
+          "mr": "MR",
+          "pipeline": "Pipeline",
+          "branch": "Branch",
+          "security": "Security",
+          "comment": "Comment",
+          "task": "Ticket",
+          "milestone": "Milestone"
+        }
+      },
+      "myCommitTitle": "My Commit Activity",
+      "myCommitClickHint": "Click anywhere to move to the next scene.",
+      "myCommitEmptyMessage": "There is no commit activity to display yet.",
+      "myCommitErrorMessage": "Failed to load commit activity.",
+      "myCommitImageAlt": "My commit activity character",
+      "thisMonthCommitCount": "Commits this week",
+      "commentCount": "Comments",
+      "mrCount": "MRs"
+    },
+    "forest": {
+      "title": "My Stats",
+      "switch": "Forest View",
+      "notice": "Notice",
+      "emptyMessage": "There is no forest data to display.",
+      "errorMessage": "Failed to load forest data.",
+      "noticeModal": {
+        "title": "Notice",
+        "listEmptyMessage": "There are no notices to display.",
+        "listErrorMessage": "Failed to load the notice list.",
+        "detailErrorMessage": "Failed to load the notice content.",
+        "backButtonAriaLabel": "Go back"
+      },
+      "loadingMessage": "Loading my forest data.",
+      "previousQuarterAriaLabel": "Previous quarter",
+      "nextQuarterAriaLabel": "Next quarter",
+      "characterAlt": "My forest character",
+      "stats": {
+        "attendance": "Attendance",
+        "commitPoints": "Commit Points",
+        "mrPoints": "MR Points",
+        "comments": "Comments"
+      },
+      "gamification": {
+        "pointStatusLabel": "Stat View",
+        "helpAriaLabel": "Game help",
+        "quarterNavAriaLabel": "Game quarter navigation",
+        "tutorial": {
+          "closeAriaLabel": "Close tutorial",
+          "previous": "Back",
+          "next": "Next",
+          "done": "Done",
+          "movement": {
+            "prefix": "Explore ",
+            "title": "the forest",
+            "firstLine": "Use the arrow keys or WASD to move.",
+            "secondLine": "Look for shortcuts around the map."
+          },
+          "score": {
+            "prefix": "Earn ",
+            "title": "activity points",
+            "firstLine": "Commits, reviews and comments earn points.",
+            "secondLine": "You can earn up to 14 points per day."
+          },
+          "growth": {
+            "prefix": "Watch ",
+            "title": "your forest grow",
+            "firstLine": "The more points you earn, the more plants grow.",
+            "secondLine": "Different flowers bloom each quarter."
+          },
+          "activity": {
+            "prefix": "",
+            "title": "Check your activity",
+            "firstLine": "Move onto a patch of grass to see",
+            "secondLine": "your activity for that day."
+          },
+          "quickLink": {
+            "prefix": "",
+            "title": "Use shortcuts",
+            "firstLine": "Walk up to a building and press Enter or Space",
+            "secondLine": "to open notices, merge requests or repositories."
+          }
+        }
+      }
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "List of projects you are participating in",
+    "searchPlaceholder": "Search projects...",
+    "noProjects": "No projects",
+    "newProject": "New Project",
+    "visibility": {
+      "public": "Public",
+      "private": "Private",
+      "internal": "Internal"
+    },
+    "stars": "Stars",
+    "forks": "Forks",
+    "lastActivity": "Last Activity",
+    "defaultBranch": "Default Branch",
+    "branches": "Branches",
+    "files": "Files",
+    "commits": "Commits",
+    "notFound": "Project not found",
+    "notFoundDescription": "The requested project does not exist.",
+    "goToList": "Go to project list"
+  },
+  "repository": {
+    "title": "Repository",
+    "files": "Files",
+    "branches": "Branches",
+    "tags": "Tags",
+    "clone": "Clone",
+    "download": "Download",
+    "lastCommit": "Last Commit",
+    "author": "Author",
+    "size": "Size",
+    "goToRepository": "Back to repository",
+    "fileName": "File",
+    "noFiles": "No files.",
+    "fileNotFound": "File not found",
+    "fileNotFoundDesc": "The requested file does not exist.",
+    "fileContent": "File content",
+    "noContent": "No content to display.",
+    "gitlabCiValidation": {
+      "loading": "Checking this Gitlab CI/CD configuration.",
+      "valid": "This Gitlab CI/CD configuration is valid.",
+      "apiError": "Failed to validate this Gitlab CI/CD configuration.",
+      "errors": "Errors",
+      "warnings": "Warnings"
+    },
+    "binaryFileNotDisplayed": "This binary file cannot be displayed.",
+    "downloadNotSupported": "Downloads are not supported yet.",
+    "newFile": "New file",
+    "newFolder": "New folder",
+    "uploadFile": "Upload file",
+    "newBranch": "New Branch",
+    "newTag": "New Tag",
+    "searchFilePlaceholder": "Search files...",
+    "relativeTime": {
+      "justNow": "Just now",
+      "minutesAgo": "{minutes, plural, one {# minute ago} other {# minutes ago}}",
+      "hoursAgo": "{hours, plural, one {# hour ago} other {# hours ago}}",
+      "daysAgo": "{days, plural, one {# day ago} other {# days ago}}",
+      "weeksAgo": "{weeks, plural, one {# week ago} other {# weeks ago}}",
+      "monthsAgo": "{months, plural, one {# month ago} other {# months ago}}"
+    },
+    "lastUpdate": "Last Update",
+    "lastCommitMessage": "Last Commit",
+    "history": "History",
+    "commitAuthor": "Author: {name}",
+    "favorites": "Favorite",
+    "moreActions": "More",
+    "collapseTree": "Collapse tree",
+    "noDiff": "No diff to display",
+    "noComments": "No comments to display",
+    "addGroupTitle": "In this repository",
+    "copyPermalink": "Copy permalink",
+    "permalinkCopied": "Link copied.",
+    "permalinkCopyFailed": "Failed to copy link.",
+    "cloneDesc": "Copy the git clone URL.\nUse the copied URL to start developing the project on your computer.",
+    "cloneCopied": "Copied.",
+    "cloneCopyFailed": "Failed to copy.",
+    "repoNameCopied": "Repository name copied.",
+    "projectIdCopied": "Git Project ID copied.",
+    "pathCopied": "File path copied.",
+    "pathCopyFailed": "Failed to copy path.",
+    "urlCopied": "URL copied.",
+    "urlCopyFailed": "Failed to copy URL.",
+    "vscodeNotInstalled": "VS Code is not installed.",
+    "createComment": "Add comment",
+    "reply": "Reply",
+    "commitPage": {
+      "list": {
+        "authorAll": "Author",
+        "searchPlaceholder": "Search commit messages.",
+        "emptyMessage": "No commit results.",
+        "scopePath": "Path",
+        "scopeSha": "SHA",
+        "clearScope": "Clear filters",
+        "paginationTotal": "{from}-{to} / {total}"
+      },
+      "detail": {
+        "copySuccess": "Commit ID copied.",
+        "copyFailed": "Failed to copy commit ID.",
+        "commitLabel": "Commit",
+        "metaSummary": "Commit {shortId} · {committedAt} · {authorName}",
+        "writtenAt": "Written {relative}",
+        "backToList": "List",
+        "copy": "Copy",
+        "parent": "Parent",
+        "noParent": "None",
+        "relatedBranches": "Related branches",
+        "noRelatedBranches": "No related branches found.",
+        "relatedTags": "Related tags",
+        "noRelatedTags": "No related tags found.",
+        "relatedMergeRequests": "Related merge requests",
+        "noRelatedMergeRequests": "No related merge requests found.",
+        "pipeline": "Pipeline",
+        "pipelineStatus": {
+          "passed": "Passed",
+          "failed": "Failed",
+          "running": "Running",
+          "canceled": "Canceled",
+          "pending": "Pending",
+          "manual": "Manual",
+          "skipped": "Skipped",
+          "noPipeline": "No pipeline"
+        },
+        "changes": "Changes",
+        "noChanges": "No changes to display.",
+        "fallbackTitle": "Commit {shortId}",
+        "invalidCommitId": "Invalid commit ID"
+      }
+    },
+    "tagPage": {
+      "list": {
+        "sort": {
+          "updatedDesc": "Last updated",
+          "nameAsc": "Name",
+          "versionDesc": "Version"
+        },
+        "deleteSuccess": "Tag {name} has been deleted.",
+        "deleteFailed": "Failed to delete tag.",
+        "menuDelete": "Delete tag",
+        "searchPlaceholder": "Search by tag name.",
+        "create": "Create Tag",
+        "empty": "No tags found.",
+        "noDescription": "No tag description.",
+        "deleteModal": {
+          "title": "Delete this tag?",
+          "ok": "Delete",
+          "cancel": "Cancel",
+          "body": "Deleting tag {name} cannot be undone."
+        }
+      },
+      "createModal": {
+        "title": "Create Tag",
+        "cancelText": "Cancel",
+        "createText": "Create Tag",
+        "fieldName": "Tag name",
+        "fieldDescription": "Tag description",
+        "fieldTarget": "Target",
+        "fieldTargetType": "Target type",
+        "optionBranch": "Branch",
+        "optionCommitSha": "Commit SHA",
+        "fieldBranch": "Branch",
+        "fieldCommitSha": "Commit SHA",
+        "placeholderName": "Enter a tag name.",
+        "placeholderDescription": "Enter a tag description.",
+        "placeholderTarget": "Search branches or commits.",
+        "placeholderCommitSha": "e.g. ab12cd3",
+        "validationNameRequired": "Please enter a tag name.",
+        "validationNameNoWhitespace": "Tag name cannot include whitespace characters.",
+        "validationNameMax": "Tag name must be 60 characters or fewer.",
+        "validationDescriptionRequired": "Please enter a tag description.",
+        "validationDescriptionWhitespace": "Please enter a tag description.",
+        "validationDescriptionMax": "Tag description must be 200 characters or fewer.",
+        "validationTargetRequired": "Please select a branch or commit.",
+        "validationBranchRequired": "Please select a branch.",
+        "validationCommitRequired": "Please enter a commit SHA.",
+        "validationCommitMin": "Commit SHA must be at least 7 characters.",
+        "createSuccess": "Tag {name} has been created.",
+        "createFailed": "Failed to create tag."
+      },
+      "errors": {
+        "missingProjectIdCreate": "Cannot create a tag because projectId is missing.",
+        "missingProjectIdDelete": "Cannot delete a tag because projectId is missing."
+      }
+    },
+    "projectPage": {
+      "list": {
+        "title": "Project List",
+        "createRequest": "Request Project Creation",
+        "searchPlaceholder": "Search by project name, ID, start date, or end date.",
+        "searchEmpty": "No matching options found.",
+        "empty": "No projects to display.",
+        "actionFailed": "Failed to process the request.",
+        "searchFields": {
+          "projectName": "Project name",
+          "projectId": "Project ID",
+          "startDate": "Start date",
+          "endDate": "End date"
+        },
+        "tabs": {
+          "all": "All",
+          "requested": "Requested Projects"
+        },
+        "columns": {
+          "projectId": "Project ID",
+          "projectName": "Project Name",
+          "status": "Project Status",
+          "startDate": "Project Start Date",
+          "endDate": "Project End Date",
+          "requestedStatus": "Project Request Status"
+        },
+        "status": {
+          "scheduled": "Scheduled",
+          "inProgress": "In Progress",
+          "completed": "Completed"
+        },
+        "requestedStatus": {
+          "approved": "Approved",
+          "pending": "Pending",
+          "rejected": "Rejected",
+          "cancelled": "Cancelled"
+        },
+        "actions": {
+          "cancelRequest": "Cancel request",
+          "viewReason": "View reason"
+        },
+        "rejectReasonTitle": "Rejection reason",
+        "cancelReasonTitle": "Cancellation reason",
+        "reasonEmpty": "No reason provided.",
+        "reasonLoadFailed": "Failed to load the reason.",
+        "requestedTimeSuffix": "requested",
+        "cancelRequestSuccess": "The project creation request has been cancelled.",
+        "cancelRequestFailed": "Failed to cancel the project creation request.",
+        "cancelRequestInvalidId": "Unable to find the project request to cancel."
+      },
+      "taskList": {
+        "title": "Ticket List",
+        "createButtonLabel": "Create Ticket",
+        "searchPlaceholder": "Search by project name, progress status, assignee, or ticket name.",
+        "empty": "No tickets to display.",
+        "actionFailed": "Failed to process the request.",
+        "searchEmpty": "No matching options found.",
+        "searchFields": {
+          "projectName": "Project name",
+          "taskName": "Ticket name",
+          "assignee": "Assignee",
+          "progressStatus": "Progress status"
+        },
+        "columns": {
+          "projectName": "Project Name",
+          "taskName": "Ticket Name",
+          "taskType": "Ticket Type",
+          "priority": "Priority",
+          "progressStatus": "Progress Status",
+          "assignee": "Assignee"
+        },
+        "taskTypes": {
+          "task": "Ticket",
+          "epic": "Epic",
+          "bug": "Bug"
+        },
+        "priority": {
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High"
+        },
+        "progressStatus": {
+          "inProgress": "In Progress",
+          "completed": "Completed",
+          "notStarted": "Not Started"
+        },
+        "detailActivity": {
+          "created": "The ticket was created."
+        }
+      },
+      "kanban": {
+        "title": "Board",
+        "projectSelectPlaceholder": "Project",
+        "projectEmptyMessage": "No projects",
+        "recentProjectOption": "Most recently visited project",
+        "filterSelectPlaceholder": "Newest tickets",
+        "assigneeLabel": "Assignee",
+        "emptyGuideMessage": "Please search or select a project.",
+        "boardEmptyTitle": "No boards yet.",
+        "boardEmptyDescription": "Add a new board to start organizing your workflow.",
+        "boardLimitMessage": "You can create up to 7 boards. Delete an existing board to add another one.",
+        "columnTitlePlaceholder": "Enter board title",
+        "columnTitleGuideMessage": "Use the plus button on the top right to add tickets.",
+        "detailTitle": "Ticket detail",
+        "detailActivityTitle": "Activity",
+        "detailActivityAll": "All activity",
+        "detailActivityEmpty": "No activity to display.",
+        "detailDescriptionEmpty": "No description has been added.",
+        "detailLoadFailed": "Failed to load ticket details.",
+        "detailLinkedMrEmpty": "No merge request is linked.",
+        "detailLinkedMilestoneEmpty": "No milestone is linked.",
+        "addBoardLabel": "Add board",
+        "loadMoreLabel": "Load more",
+        "createCardAriaLabel": "Add ticket",
+        "detailActions": {
+          "edit": "Edit",
+          "delete": "Delete"
+        },
+        "columnActions": {
+          "rename": "Rename",
+          "moveLeft": "Move left",
+          "moveRight": "Move right",
+          "delete": "Delete"
+        },
+        "confirmDeleteTitle": "Delete this board?",
+        "confirmDeleteDescription": "Delete this board? This action cannot be undone.",
+        "detailFields": {
+          "project": "Project",
+          "column": "Status",
+          "taskCode": "Ticket code",
+          "taskType": "Ticket type",
+          "priority": "Priority",
+          "assignee": "Assignee",
+          "description": "Description",
+          "linkedMr": "Linked MR",
+          "linkedMilestone": "Linked milestone",
+          "milestone": "Milestone",
+          "progress": "Progress",
+          "startDate": "Start date",
+          "endDate": "End date"
+        },
+        "detailMeta": {
+          "created": "Created {time}",
+          "updated": "Last updated {time}"
+        },
+        "detailActivity": {
+          "created": "The ticket was created.",
+          "updated": "The ticket information was updated.",
+          "moved": "Moved to the {column} board."
+        },
+        "detailMilestoneStatus": {
+          "completed": "Completed",
+          "inProgress": "In progress",
+          "notStarted": "Not started"
+        },
+        "detailMilestoneOverdue": "{days} days overdue",
+        "filters": {
+          "createdDesc": "Newest tickets",
+          "createdAsc": "Oldest tickets",
+          "priorityDesc": "Highest priority",
+          "priorityAsc": "Lowest priority"
+        },
+        "validation": {
+          "columnTitleRequired": "Please enter a board title.",
+          "columnTitleMaxLength": "Board titles must be 20 characters or fewer."
+        },
+        "messages": {
+          "createBoardSuccess": "Created the {title} board.",
+          "renameBoardSuccess": "Renamed the board to {title}.",
+          "moveBoardSuccess": "Moved the {title} board.",
+          "moveTaskSuccess": "Moved {taskName} to the {column} board.",
+          "moveTaskFailed": "Failed to move the ticket.",
+          "deleteBoardBlockedTitle": "This board cannot be deleted.",
+          "deleteBoardBlockedDescription": "This board cannot be deleted because it still contains tickets. Move or delete the tickets first, then try again.",
+          "deleteBoardSuccess": "Deleted the {title} board.",
+          "deleteTaskConfirmTitle": "Delete ticket",
+          "deleteTaskConfirmDescription": "Do you want to delete {taskName}?",
+          "deleteTaskSuccess": "Ticket deletion completed successfully.",
+          "deleteTaskFailed": "Failed to delete the ticket."
+        },
+        "actionFailed": "Failed to process the request."
+      },
+      "taskCreate": {
+        "title": "Create Ticket",
+        "description": "You can register tasks, bugs, and requirements as tickets to manage and track them with your team members.",
+        "projectLabel": "Project",
+        "projectPlaceholder": "Select project",
+        "taskTypeLabel": "Ticket Type",
+        "taskTypePlaceholder": "Select ticket type",
+        "progressStatusLabel": "Progress Status",
+        "progressStatusPlaceholder": "Select progress status",
+        "priorityLabel": "Priority",
+        "priorityPlaceholder": "Select priority",
+        "taskNameLabel": "Ticket Name",
+        "taskNamePlaceholder": "Please enter a ticket name.",
+        "descriptionLabel": "Description",
+        "descriptionPlaceholder": "Please enter ticket description.",
+        "assigneeLabel": "Assignee",
+        "assigneePlaceholder": "Select assignee",
+        "assigneeCaption": "If you do not select one, all Git project users can approve.",
+        "linkedMrLabel": "Linked MR",
+        "linkedMrPlaceholder": "Select MR to link",
+        "linkedMrCaption": "When an MR is linked, ticket completion can be automated by MR status.",
+        "linkedMilestoneLabel": "Ticket Milestone",
+        "linkedMilestonePlaceholder": "Select milestone to link",
+        "linkedMilestoneCaption": "Link a milestone to manage schedule and progress together.",
+        "validation": {
+          "projectRequired": "Please select a project.",
+          "taskTypeRequired": "Please select a ticket type.",
+          "progressStatusRequired": "Please select a progress status.",
+          "taskNameRequired": "Please enter a ticket name.",
+          "taskNameMaxLength": "Please enter 255 characters or fewer.",
+          "assigneeRequired": "Please select an assignee."
+        },
+        "messages": {
+          "createConfirmTitle": "Create ticket",
+          "createConfirmDescription": "Do you want to create this ticket with the entered information?",
+          "createConfirmOkText": "Create",
+          "submitSuccess": "Ticket creation completed successfully.",
+          "submitFailed": "Failed to create ticket.",
+          "cancelFailed": "An issue occurred while leaving this page.",
+          "cancelConfirmTitle": "Changes have not been saved",
+          "cancelConfirmDescription": "If you leave without saving, all entered information will be lost. Do you still want to leave?",
+          "cancelConfirmOkText": "Leave"
+        }
+      },
+      "taskEdit": {
+        "title": "Edit ticket",
+        "messages": {
+          "confirmTitle": "Edit ticket",
+          "confirmDescription": "Do you want to save these changes?",
+          "confirmOkText": "Save",
+          "submitSuccess": "Ticket update completed successfully.",
+          "submitFailed": "Failed to update the ticket."
+        }
+      },
+      "milestoneBrowser": {
+        "title": "Milestones",
+        "createButtonLabel": "Create milestone",
+        "listSearchPlaceholder": "Search by milestone name or milestone ID.",
+        "searchEmpty": "No matching options found.",
+        "searchFields": {
+          "milestoneName": "Milestone Name",
+          "milestoneId": "Milestone ID"
+        },
+        "exportButtonLabel": "CSV Export",
+        "empty": "No milestones to display.",
+        "emptyProjectTitle": "Select a project.",
+        "actionFailed": "Failed to process the request.",
+        "loadFailed": "Failed to load the milestone screen.",
+        "collapseRow": "Collapse milestone",
+        "expandRow": "Expand milestone",
+        "collapseSidebar": "Collapse left panel",
+        "expandSidebar": "Expand left panel",
+        "viewMode": {
+          "timeline": "Timeline",
+          "list": "List"
+        },
+        "status": {
+          "inProgress": "In Progress",
+          "notStarted": "Not Started",
+          "completed": "Completed"
+        },
+        "columns": {
+          "name": "Milestone Name",
+          "startDate": "Start Date",
+          "endDate": "End Date",
+          "status": "Status",
+          "ticketCount": "Ticket Count",
+          "progress": "Progress"
+        },
+        "timeline": {
+          "searchPlaceholder": "Search by milestone name or ID.",
+          "todayButtonLabel": "Today",
+          "previousButtonLabel": "Previous period",
+          "nextButtonLabel": "Next period",
+          "jumpToLeftItemAriaLabel": "Jump to {label} (left)",
+          "jumpToRightItemAriaLabel": "Jump to {label} (right)",
+          "completedTickets": "View {count} completed tickets",
+          "statusOptions": {
+            "all": "All"
+          },
+          "scale": {
+            "month": "Month",
+            "quarter": "Quarter",
+            "year": "Year"
+          }
+        },
+        "ticketDetail": {
+          "titleFallback": "Ticket Detail",
+          "backButton": "Go back",
+          "loadFailed": "Failed to load ticket detail.",
+          "notFound": "Ticket information could not be found.",
+          "fields": {
+            "project": "Project",
+            "ticketType": "Ticket Type",
+            "assignee": "Assignee",
+            "priority": "Priority",
+            "linkedMr": "Linked MR",
+            "linkedMilestone": "Linked Milestone",
+            "milestone": "Milestone",
+            "progress": "Progress",
+            "startDate": "Start Date",
+            "endDate": "End Date"
+          },
+          "activity": {
+            "title": "Activity",
+            "filterAll": "All activity",
+            "empty": "No activity to display.",
+            "commentPlaceholder": "Write a comment.",
+            "commentButton": "Add comment"
+          },
+          "messages": {
+            "deleteConfirmTitle": "Delete ticket",
+            "deleteConfirmDescription": "Do you want to delete {taskName}?",
+            "deleteSuccess": "The ticket was deleted.",
+            "deleteFailed": "Failed to delete the ticket."
+          },
+          "empty": {
+            "linkedMr": "There is no linked merge request.",
+            "linkedMilestone": "There is no linked milestone."
+          },
+          "overdueDays": "{days} days overdue"
+        }
+      },
+      "milestoneDetail": {
+        "titleFallback": "Milestone Detail",
+        "backButton": "Back to milestone list",
+        "editButton": "Edit",
+        "loadFailed": "Failed to load milestone detail.",
+        "notFound": "Milestone information could not be found.",
+        "metaStateOpen": "Open",
+        "metaCreated": "Created {time}",
+        "metaUpdated": "Last updated {time}",
+        "progressLabel": "Progress",
+        "emptyDescription": "There is no milestone description.",
+        "ticketEmpty": "There are no linked tickets.",
+        "status": {
+          "inProgress": "In Progress",
+          "notStarted": "Not Started",
+          "completed": "Completed"
+        },
+        "ticketType": {
+          "task": "Ticket",
+          "bug": "Bug",
+          "epic": "Requirement"
+        },
+        "priority": {
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High"
+        },
+        "columns": {
+          "ticket": "Ticket",
+          "type": "Type",
+          "priority": "Priority",
+          "progressStatus": "Progress Status",
+          "assignee": "Assignee"
+        },
+        "info": {
+          "startDate": "Start Date",
+          "endDate": "End Date",
+          "project": "Project"
+        }
+      },
+      "milestoneForm": {
+        "loadFailed": "Failed to load the milestone form.",
+        "fields": {
+          "project": "Project",
+          "name": "Milestone title",
+          "description": "Milestone description",
+          "tickets": "Tickets",
+          "startDate": "Start date",
+          "endDate": "End date"
+        },
+        "placeholders": {
+          "project": "Select project",
+          "name": "Please enter a milestone title.",
+          "description": "Write a milestone description.",
+          "tickets": "Select tickets",
+          "startDate": "Select start date",
+          "endDate": "Select end date"
+        },
+        "validation": {
+          "projectRequired": "Please select a project.",
+          "nameRequired": "Please enter a milestone title.",
+          "nameMaxLength": "Please enter 255 characters or fewer.",
+          "ticketsRequired": "Please select at least one ticket.",
+          "startDateRequired": "Please select a start date.",
+          "endDateRequired": "Please select an end date.",
+          "endDateAfterStart": "End date must be on or after the start date."
+        },
+        "messages": {
+          "submitFailed": "Failed to save the milestone.",
+          "cancelFailed": "An issue occurred while leaving this page.",
+          "cancelConfirmTitle": "Changes have not been saved",
+          "cancelConfirmDescription": "If you leave without saving, all entered information will be lost. Do you still want to leave?",
+          "cancelConfirmOkText": "Leave"
+        }
+      },
+      "milestoneCreate": {
+        "title": "Create Milestone",
+        "description": "Set the milestone title and schedule so tickets can be managed as a single delivery unit.",
+        "submitButtonLabel": "Create",
+        "messages": {
+          "submitSuccess": "Milestone creation completed successfully."
+        }
+      },
+      "milestoneEdit": {
+        "title": "Edit Milestone",
+        "description": "Review the milestone scope and adjust the schedule to match the latest plan.",
+        "submitButtonLabel": "Save",
+        "notFound": "Unable to find the milestone to edit.",
+        "messages": {
+          "submitSuccess": "Milestone update completed successfully."
+        }
+      },
+      "milestoneTicketForm": {
+        "loadFailed": "Failed to load the ticket form.",
+        "fields": {
+          "project": "Project",
+          "title": "Ticket title",
+          "description": "Ticket description",
+          "ticketType": "Ticket type",
+          "progressStatus": "Progress status",
+          "priority": "Priority",
+          "assignee": "Assignee"
+        },
+        "placeholders": {
+          "project": "Select project",
+          "title": "Please enter a ticket title.",
+          "description": "Write a ticket description.",
+          "ticketType": "Select ticket type",
+          "progressStatus": "Select progress status",
+          "priority": "Select priority",
+          "assignee": "Select assignee"
+        },
+        "validation": {
+          "projectRequired": "Please select a project.",
+          "titleRequired": "Please enter a ticket title.",
+          "titleMaxLength": "Please enter 255 characters or fewer.",
+          "ticketTypeRequired": "Please select a ticket type.",
+          "progressStatusRequired": "Please select a progress status."
+        },
+        "messages": {
+          "submitFailed": "Failed to save the ticket.",
+          "cancelFailed": "An issue occurred while leaving this page.",
+          "cancelConfirmTitle": "Changes have not been saved",
+          "cancelConfirmDescription": "If you leave without saving, all entered information will be lost. Do you still want to leave?",
+          "cancelConfirmOkText": "Leave"
+        }
+      },
+      "milestoneTicketEdit": {
+        "title": "Edit Ticket",
+        "description": "Adjust the title, type, and owner to match the latest plan.",
+        "submitButtonLabel": "Save",
+        "notFound": "Unable to find the ticket to edit.",
+        "messages": {
+          "submitSuccess": "Ticket update completed successfully."
+        }
+      },
+      "create": {
+        "title": "Project Creation Request",
+        "description": "Enter the required information to submit a project creation request. Project creation requires an approval process, and the project will be created after approval.\nYou can check the result in MatterMost notifications and requested projects.",
+        "projectInfoTitle": "Project Information",
+        "requestTitleLabel": "Request Title",
+        "requestTitlePlaceholder": "Please enter a request title.",
+        "requestContentLabel": "Request Content",
+        "requestContentPlaceholder": "Please enter request details.",
+        "itbpiProjectLabel": "ITBPI Project Lookup",
+        "itbpiProjectPlaceholder": "Select an ITBPI project",
+        "itbpiProjectCaption": "You can look up an ITBPI project and load the project name and schedule.",
+        "projectNameLabel": "Project Name",
+        "projectNamePlaceholder": "Please enter a project name.",
+        "projectStartDateLabel": "Project Start Date",
+        "projectStartDatePlaceholder": "Select start date",
+        "projectEndDateLabel": "Project End Date",
+        "projectEndDatePlaceholder": "Select end date",
+        "projectMembersLabel": "Project Members",
+        "projectMembersPlaceholder": "Select project members",
+        "projectMembersSearchLabel": "Add Members",
+        "projectMembersSearchPlaceholder": "Search member name.",
+        "projectIdLabel": "Project ID",
+        "projectAutoIdLabel": "Auto Generate Project ID",
+        "projectIdPlaceholder": "Please enter a project ID. (e.g. SOP)",
+        "projectIdCaption": "Enter based on three uppercase letters, then run duplicate check. (e.g. SOP)\nIf the same ID already exists, a number is automatically appended. (e.g. SOP-001)",
+        "generateProjectIdButton": "Auto Generate",
+        "checkProjectIdButton": "Check Duplicate",
+        "projectDescriptionLabel": "Project Description",
+        "projectDescriptionPlaceholder": "Please enter a brief project description.",
+        "kanbanTemplateLabel": "Board Template",
+        "kanbanTemplatePlaceholder": "Select a board template",
+        "kanbanTemplateCaption": "You can use the default board even without selecting a template.",
+        "mattermostLabel": "MatterMost",
+        "mattermostCaption": "Send notifications to the Matter Most channel.",
+        "validation": {
+          "requestTitleRequired": "Please enter a request title.",
+          "projectNameRequired": "Please enter a project name.",
+          "projectNameMaxLength": "Please enter 255 characters or fewer.",
+          "projectStartDateRequired": "Please select a project start date.",
+          "projectEndDateRequired": "Please select a project end date.",
+          "projectIdRequired": "Please auto-generate a project ID.",
+          "projectIdInvalid": "The auto-generated project ID format is invalid.",
+          "endDateAfterStart": "End date must be on or after the start date."
+        },
+        "messages": {
+          "generateProjectIdNeeded": "Please select auto generate.",
+          "generateProjectIdFailed": "Failed to auto-generate the project ID.",
+          "checkProjectIdNeedInput": "Please enter a project ID.",
+          "checkProjectIdNeeded": "Please select the duplicate check button.",
+          "checkProjectIdChecking": "Checking the project ID.",
+          "checkProjectIdDuplicate": "A duplicate ID already exists. Generate again and run duplicate check.",
+          "checkProjectIdSuccess": "Project ID is available.",
+          "checkProjectIdAutoAdjusted": "Duplicate found, adjusted automatically to ‘{projectId}’.",
+          "checkProjectIdFailed": "Failed to check project ID duplication.",
+          "submitFailed": "Failed to submit project creation request.",
+          "cancelFailed": "An issue occurred while leaving this page.",
+          "cancelConfirmTitle": "Changes have not been saved",
+          "cancelConfirmDescription": "If you leave without saving, all entered information will be lost. Do you still want to leave?",
+          "cancelConfirmOkText": "Leave"
+        }
+      },
+      "detail": {
+        "backButton": "Go back",
+        "editButton": "Edit",
+        "syncButtonLabel": "Update ITBPI Project",
+        "copyPmsIdButton": "Copy Project ID {id}",
+        "editUnavailable": "This project cannot be edited.",
+        "loadFailed": "Failed to load project details.",
+        "notFound": "Project information could not be found.",
+        "linkedItbpiProjectLabel": "Linked ITBPI",
+        "linkedItbpiConnected": "Connected",
+        "projectIdLabel": "Project ID",
+        "projectStartDateLabel": "Start Date",
+        "projectEndDateLabel": "End Date",
+        "projectDescriptionLabel": "Project Description",
+        "emptyDescription": "There is no project description.",
+        "memberSectionTitle": "Project Members ({count})",
+        "memberLoadFailed": "Failed to load project members.",
+        "memberRoleAll": "All Roles",
+        "memberSearchPlaceholder": "Search by member name or employee ID.",
+        "memberEmpty": "There are no project members.",
+        "metaCreated": "Created {date}",
+        "metaUpdated": "Last updated {date}",
+        "messages": {
+          "copyPmsIdSuccess": "Copied the Project ID.",
+          "copyPmsIdFailed": "Failed to copy the Project ID.",
+          "syncSuccess": "ITBPI project information has been synchronized.",
+          "syncFailed": "Failed to synchronize ITBPI project information.",
+          "syncMappingNotFound": "No ITBPI project matches the current project code."
+        }
+      },
+      "edit": {
+        "title": "Edit Project",
+        "loadFailed": "Failed to load the project edit screen.",
+        "notFound": "Project information could not be found.",
+        "linkedItbpiProjectLabel": "Linked ITBPI",
+        "linkedItbpiConnected": "Connected",
+        "projectIdLabel": "Project ID",
+        "projectStartDateLabel": "Project Start Date",
+        "projectStartDatePlaceholder": "Select start date",
+        "projectEndDateLabel": "Project End Date",
+        "projectEndDatePlaceholder": "Select end date",
+        "projectDescriptionLabel": "Project Description",
+        "projectDescriptionPlaceholder": "Please enter a project description.",
+        "projectDescriptionCaption": "The project description is used as reference information in the detail page and project list.",
+        "kanbanTemplateLabel": "Board Template",
+        "kanbanTemplatePlaceholder": "Select a board template",
+        "kanbanTemplateCaption": "Changing the board template may reset the progress state of existing tickets.",
+        "mattermostLabel": "MatterMost",
+        "mattermostCaption": "Set whether MatterMost channel notifications are enabled.",
+        "projectMembersLabel": "Project Members",
+        "projectMembersTitle": "Project Members ({count})",
+        "projectMembersSearchLabel": "Add Members",
+        "projectMembersSearchPlaceholder": "Search by member name or employee ID.",
+        "projectMembersEmpty": "There are no project members.",
+        "removeMember": "Remove member",
+        "cancelButton": "Cancel",
+        "submitButton": "Save",
+        "metaCreated": "Created {date}",
+        "metaUpdated": "Last updated {date}",
+        "validation": {
+          "projectStartDateRequired": "Please select a project start date.",
+          "projectEndDateRequired": "Please select a project end date.",
+          "endDateAfterStart": "End date must be on or after the start date."
+        },
+        "messages": {
+          "submitSuccess": "The project has been updated.",
+          "submitFailed": "Failed to update the project.",
+          "cancelFailed": "An issue occurred while leaving this page.",
+          "cancelConfirmTitle": "Changes have not been saved",
+          "cancelConfirmDescription": "If you leave without saving, all entered information will be lost. Do you still want to leave?",
+          "cancelConfirmOkText": "Leave"
+        }
+      }
+    },
+    "securityPage": {
+      "title": "Security Scan",
+      "branchPlaceholder": "Select branch",
+      "repositorySelectPlaceholder": "Select Git repository",
+      "searchPlaceholder": "Search by Git repository name or security execution ID",
+      "selectRepositoryDescription": "Please select a repository from the top-right search box.",
+      "selectRepositoryPromptDescription": "Please select or search for a Git repository.",
+      "projectIdMissing": "Cannot load security data because projectId is missing.",
+      "tabs": {
+        "sast": "SAST",
+        "dast": "DAST",
+        "opensource": "Opensource",
+        "container": "Container"
+      },
+      "severity": {
+        "critical": "Critical",
+        "veryHigh": "Very high",
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low",
+        "veryLow": "Very low"
+      },
+      "table": {
+        "repositoryName": "Git Repository",
+        "deployCode": "Deploy Code ID",
+        "detectedAt": "Detected at",
+        "severity": "Risk",
+        "securityPipeline": "Security Pipeline",
+        "branchName": "Branch",
+        "title": "Title",
+        "checkerType": "Checker type",
+        "fileName": "File name",
+        "functionName": "Function",
+        "language": "Language",
+        "line": "Line",
+        "tool": "Tool"
+      },
+      "emptyDescription": "No vulnerabilities found.",
+      "error": "Failed to load security findings.",
+      "retry": "Retry",
+      "actionFailed": "Failed to process the request.",
+      "runDialog": {
+        "trigger": "Run Security Pipeline",
+        "title": "Run Security Pipeline",
+        "cancel": "Cancel",
+        "submit": "Run",
+        "success": "Security pipeline run has been requested.",
+        "error": "Failed to request the security pipeline run.",
+        "fields": {
+          "branch": "Select Branch",
+          "imageTag": "Image Tag",
+          "deployCode": "Deploy Code"
+        },
+        "placeholders": {
+          "imageTag": "YYYYMMDD",
+          "deployCode": "Enter the deploy code."
+        },
+        "validation": {
+          "branchRequired": "Please select a branch.",
+          "imageTagRequired": "Please enter the image tag.",
+          "imageTagInvalid": "Enter the image tag in YYYYMMDD format.",
+          "deployCodeRequired": "Please enter the deploy code."
+        }
+      },
+      "detailPage": {
+        "backButton": "Go back",
+        "table": {
+          "detectedAt": "Detected at",
+          "severity": "Severity",
+          "title": "Title",
+          "checkerType": "Checker type",
+          "fileName": "File name",
+          "functionName": "Function",
+          "language": "Language",
+          "line": "Line",
+          "securityPipeline": "Security Pipeline",
+          "tool": "Tool"
+        },
+        "detail": {
+          "detectedAt": "Detected at",
+          "severity": "Severity",
+          "id": "ID",
+          "type": "Type",
+          "language": "Language",
+          "reference": "Reference",
+          "checkerType": "Checker type",
+          "checkerKey": "Checker key",
+          "checkerDescription": "Checker description",
+          "line": "Line",
+          "fileName": "File name",
+          "functionName": "Function",
+          "path": "Path",
+          "sourceCode": "Source code",
+          "asFlag": "A.S",
+          "issueComment": "Issue comment",
+          "issueStatus": "Issue status",
+          "assignee": "Assignee"
+        },
+        "commentAction": "Write Comment",
+        "export": "Export",
+        "commentModal": {
+          "title": "Write Comment",
+          "readonlyTitle": "View Comment",
+          "description": "Please write a comment about this security check.",
+          "authorLabel": "Author",
+          "readonlyFieldLabel": "Security review comment",
+          "fieldLabel": "Security review comment",
+          "placeholder": "Enter a comment.",
+          "validationRequired": "Comment is required.",
+          "cancel": "Cancel",
+          "confirm": "OK",
+          "create": "Create",
+          "update": "Update",
+          "createSuccess": "The comment has been created.",
+          "updateSuccess": "The comment has been updated.",
+          "submitError": "Failed to save the comment."
+        },
+        "deployCodeId": "Deploy code ID: {id}",
+        "executionId": "Security execution ID: {id}",
+        "emptyDescription": "No vulnerabilities found.",
+        "error": "Failed to load security detail.",
+        "vulnerabilityNotFound": "The selected vulnerability was not found.",
+        "retry": "Retry",
+        "actionFailed": "Failed to process the request."
+      }
+    },
+    "settingsPage": {
+      "title": "Repository Settings",
+      "emptyValue": "-",
+      "emptyRepositoryName": "Repository name is unavailable.",
+      "emptyRepositoryPath": "Repository path is unavailable.",
+      "emptyCurrentBranch": "Branch information is unavailable.",
+      "error": "Failed to load repository settings.",
+      "actionFailed": "Failed to process the request.",
+      "actions": {
+        "edit": "Edit",
+        "retry": "Retry"
+      },
+      "sections": {
+        "repositoryInfo": "Repository Information",
+        "basicSettings": "Basic Settings",
+        "pipelineMapping": "Pipeline Mapping Settings",
+        "internalIntegration": "Internal Integrations"
+      },
+      "subsections": {
+        "languageSettings": "Language Settings",
+        "platformSettings": "Platform Settings"
+      },
+      "fields": {
+        "language": "Language",
+        "languageVersion": "Language Version",
+        "framework": "Framework",
+        "etc": "Etc",
+        "pipelineApply": "Pipeline Enabled",
+        "platform": "Platform",
+        "targetDir": "Target Directory",
+        "deployCluster": "Deploy Cluster",
+        "cicdTool": "CI/CD Tool",
+        "jenkinsHost": "Jenkins Host",
+        "jenkinsJob01": "Jenkins Job #01",
+        "gitApisTitle": "APIs Available in This Repository",
+        "gitApisDescription": "When an API is selected, repository members can use that internal integration from this repository.",
+        "channelType": "Channel Type",
+        "mattermostChannelId": "Mattermost Channel ID"
+      },
+      "integrations": {
+        "techAi": "Tech AI",
+        "jikirino": "Jikirino",
+        "mattermost": "Mattermost",
+        "bxm": "BXM"
+      },
+      "tooltips": {
+        "integrationApi": "Available internal integration item."
+      },
+      "options": {
+        "private": "Private",
+        "team": "Team"
+      }
+    },
+    "settingsEditPage": {
+      "title": "Repository Settings",
+      "emptyRepositoryName": "Repository name is unavailable.",
+      "actions": {
+        "cancel": "Cancel",
+        "save": "Save",
+        "lookup": "Lookup",
+        "change": "Change",
+        "addChannel": "+ Add Channel"
+      },
+      "sections": {
+        "repositoryInfo": "Repository Information",
+        "internalIntegration": "Internal Integrations"
+      },
+      "descriptions": {
+        "internalIntegration": "You can configure APIs such as Mattermost, BXM, and Tech AI."
+      },
+      "fields": {
+        "gitApisTitle": "APIs Available in This Repository",
+        "gitApisDescription": "When an API is selected, repository members can use that internal integration from this repository.",
+        "channelType": "Channel Type",
+        "mattermostChannelId": "Mattermost Channel ID"
+      },
+      "placeholders": {
+        "channelType": "Select a channel type",
+        "mattermostChannelId": "Enter a Mattermost channel ID."
+      },
+      "options": {
+        "private": "Private",
+        "team": "Team"
+      },
+      "integrations": {
+        "techAi": "Tech AI",
+        "jikirino": "Jikirino",
+        "mattermost": "Mattermost",
+        "bxm": "BXM"
+      },
+      "tooltips": {
+        "integrationApi": "Available internal integration item."
+      },
+      "helperTexts": {
+        "lookupHint": "Enter the channel ID and click Lookup.",
+        "lookupFailed": "This channel is unavailable. Please check the channel information again.",
+        "lookupSuccess": "This channel is available. Click Change to update it.",
+        "channelTypeRequired": "Please select a channel type.",
+        "channelIdRequired": "Please enter a Mattermost channel ID."
+      },
+      "messages": {
+        "loadFailed": "Failed to load the repository settings edit page.",
+        "submitSuccess": "Repository settings have been updated.",
+        "submitFailed": "Failed to save repository settings.",
+        "cancelFailed": "Failed to leave the repository settings page."
+      },
+      "modals": {
+        "leave": {
+          "title": "Your changes have not been saved",
+          "descriptionLine1": "If you leave without saving, all entered information will be lost.",
+          "descriptionLine2": "Do you still want to leave?",
+          "cancel": "Cancel",
+          "confirm": "Leave"
+        },
+        "save": {
+          "title": "Edit Repository",
+          "description": "Would you like to save the updated information?",
+          "cancel": "Cancel",
+          "confirm": "Save"
+        }
+      }
+    },
+    "branchPage": {
+      "list": {
+        "status": {
+          "open": "Open",
+          "closed": "Closed",
+          "merged": "Merged"
+        },
+        "deleteSuccess": "Branch ‘{name}’ has been deleted.",
+        "deleteFailed": "Failed to delete branch.",
+        "menuDelete": "Delete branch",
+        "menuDeleteDisabled": "Cannot delete",
+        "columns": {
+          "branchName": "Branch",
+          "commitId": "Commit ID",
+          "commitTitle": "Commit message",
+          "lastUpdated": "Last updated",
+          "commitAuthor": "Commit author"
+        },
+        "default": "Default",
+        "protected": "Protected",
+        "createMr": "Create MR",
+        "actionsAriaLabel": "{name} actions",
+        "filterReset": "Reset",
+        "filterDone": "Done",
+        "searchPlaceholder": "Search by branch name.",
+        "create": "Create Branch",
+        "empty": "No branches to display.",
+        "deleteModal": {
+          "title": "Delete Branch",
+          "ok": "Delete Branch",
+          "cancel": "Cancel",
+          "description": "Type the branch name exactly to confirm deletion.",
+          "targetLabel": "*Branch to delete"
+        }
+      },
+      "createModal": {
+        "title": "Create Branch",
+        "okText": "Create Branch",
+        "cancelText": "Cancel",
+        "description": "Create a new branch.",
+        "fieldBranchName": "Branch name",
+        "placeholderBranchName": "Enter a branch name.",
+        "fieldSource": "Source",
+        "validationNameRequired": "Please enter a branch name.",
+        "validationNamePattern": "Branch name can only include letters, numbers, '.', '_', '/', and '-'.",
+        "validationSourceRequired": "Please select a source branch.",
+        "createSuccess": "Branch creation completed.",
+        "createFailed": "Failed to create branch."
+      },
+      "errors": {
+        "missingProjectIdCreate": "Cannot create a branch because projectId is missing.",
+        "missingProjectIdDelete": "Cannot delete a branch because projectId is missing."
+      }
+    },
+    "noRefsFound": "No refs found",
+    "topTabsNavigationAriaLabel": "Repository navigation",
+    "ui": {
+      "cloneLabel": "Clone",
+      "filesLabel": "Files",
+      "tabLabels": {
+        "files": "Files",
+        "mergeRequests": "Merge Requests",
+        "pipelines": "Pipelines",
+        "commits": "Commits",
+        "branches": "Branches",
+        "gitGraph": "Git Graph",
+        "tags": "Tags",
+        "security": "Security",
+        "settings": "Settings"
+      }
+    },
+    "deploymentsPlaceholder": {
+      "imageAlt": "Service preparation notice",
+      "message": "Service in preparation.",
+      "goProductionScm": "Go to production SCM",
+      "goDevelopmentScm": "Go to development SCM"
+    }
+  },
+  "mergeRequests": {
+    "title": "Merge Requests",
+    "subtitle": "View all merge requests across projects at a glance",
+    "new": "New Merge Request",
+    "open": "Open",
+    "merged": "Merged",
+    "closed": "Closed",
+    "all": "All",
+    "openMR": "Open MR",
+    "mergedMR": "Merged",
+    "closedMR": "Closed",
+    "totalMR": "Total MR",
+    "createMR": "Create MR",
+    "searchPlaceholder": "Search MR titles.",
+    "searchPlaceholderAll": "Search by title, author, branch, project...",
+    "searchFilterTitle": "Title",
+    "searchFilterAuthor": "Author",
+    "noResults": "No merge requests match the criteria.",
+    "viewDetail": "View Detail",
+    "approvals": "Approvals",
+    "comments": "Comments",
+    "reviewers": "Reviewers",
+    "reviewersNotAssigned": "Not assigned",
+    "sourceBranch": "Source Branch",
+    "targetBranch": "Target Branch",
+    "createdAt": "Created At",
+    "updatedAt": "Updated At",
+    "author": "Author",
+    "commits": "Commits",
+    "changes": "Changes",
+    "diffView": {
+      "split": "Split View",
+      "unified": "Unified View"
+    },
+    "mrCreateScreen": {
+      "page": {
+        "title": "Create MR",
+        "loadFailed": "Failed to load MR creation screen data."
+      },
+      "aria": {
+        "favorite": "favorite",
+        "copySha": "copy sha"
+      },
+      "taskMilestone": {
+        "milestone": "Milestone",
+        "progress": "Progress",
+        "startDate": "Start Date",
+        "endDate": "End Date"
+      },
+      "commitCard": {
+        "syncingBranchInfo": "Syncing branch information.",
+        "selectBranchForLatestCommit": "Select a branch to view the latest commit information.",
+        "copyHashSuccess": "Copied commit hash.",
+        "copyHashFailed": "Failed to copy commit hash.",
+        "author": "Author: {name}"
+      },
+      "repository": {
+        "createdLabel": "{time} created",
+        "createdAtMissing": "Creation time unavailable"
+      },
+      "validation": {
+        "sourceBranchRequired": "Please select a source branch.",
+        "targetBranchRequired": "Please select a target branch.",
+        "titleRequired": "Please enter an MR title.",
+        "titleMinLength": "Please enter at least {min} characters for the MR title.",
+        "titleMaxLength": "The MR title must be {max} characters or fewer.",
+        "sourceTargetDifferent": "Source and target branches must be different.",
+        "noChangesBetweenBranches": "No changes exist between the selected branches, so an MR cannot be created. Select a different branch or push commits and try again."
+      },
+      "ticket": {
+        "popupTitle": {
+          "ticket": "Select Ticket",
+          "project": "Select Project"
+        },
+        "search": {
+          "loadingTicket": "Searching tickets.",
+          "loadingProject": "Searching projects.",
+          "emptySearchedTicket": "No tickets found.",
+          "emptySearchedProject": "No projects found.",
+          "emptyAvailableTicket": "No selectable tickets.",
+          "emptyAvailableProject": "No selectable projects."
+        }
+      },
+      "error": {
+        "pageNavigationFailed": "Failed to navigate to the page.",
+        "branchNotFound": "Selected branch was not found. Refresh the branch list or select another branch.",
+        "createFailed": "Failed to create MR.",
+        "cancelFailed": "Failed to process cancellation."
+      },
+      "form": {
+        "selectedRepository": "Selected Repository",
+        "selectedRepositoryEmpty": "No selected repository information.",
+        "sourceBranch": "Source Branch",
+        "targetBranch": "Target Branch",
+        "branchSelectPlaceholder": "Select branch",
+        "title": "MR Title",
+        "titlePlaceholder": "Enter an MR title.",
+        "description": "MR Description",
+        "descriptionPlaceholder": "Enter an MR description.",
+        "options": "MR Options",
+        "deleteSourceBranchAfterMerge": "Delete source branch after merge"
+      },
+      "sidebar": {
+        "basicInfo": "Basic Information",
+        "approver": "Approver",
+        "approverPlaceholder": "Select approver",
+        "ticket": "Ticket",
+        "ticketPlaceholder": "Search and select ticket",
+        "pluginOptions": "Plugin Options",
+        "noPlugins": "No plugins available."
+      },
+      "action": {
+        "create": "Create MR"
+      },
+      "leaveConfirm": {
+        "title": "Your changes have not been saved",
+        "continueEditing": "Continue editing",
+        "leave": "Leave",
+        "description": "Your current input will not be saved. Do you want to leave this page?"
+      }
+    }
+  },
+  "groups": {
+    "title": "Git Repository",
+    "subtitle": "List of groups you belong to",
+    "members": "Members",
+    "projectsCount": "Projects",
+    "all": "All",
+    "favorites": "Favorites",
+    "requestedRepos": "Requested",
+    "sortRecent": "Recently updated",
+    "sortName": "Name",
+    "sortCreated": "Created date",
+    "selectGroup": "Select group",
+    "createRepoRequest": "Request Repository",
+    "searchPlaceholder": "Search repositories...",
+    "noProjects": "No projects registered.",
+    "participationEmptyDescriptionLine1": "You are not participating in any Git repositories.",
+    "participationEmptyDescriptionLine2": "Ask a Shinhan Bank employee to invite you to a repository.",
+    "moveHome": "Go to Home",
+    "noResults": "No search results.",
+    "noRequestedRepos": "No requested repositories.",
+    "requestStatus": "Request Status",
+    "approveStatus": "Approval Status",
+    "requester": "Requester",
+    "statusPending": "Approval Pending",
+    "statusClosed": "Approval Cancelled",
+    "statusCompleted": "Approval Completed",
+    "statusRejected": "Approval Rejected",
+    "requestCancel": "Cancel request",
+    "requestCancelSuccess": "The request has been cancelled.",
+    "requestCancelFailed": "Failed to cancel the request.",
+    "viewReason": "View reason",
+    "cancelReasonTitle": "Approval cancellation reason",
+    "rejectReasonTitle": "Approval rejection reason",
+    "reasonEmpty": "No reason provided.",
+    "timeSuffixRequested": "Requested {time}",
+    "timeSuffixCreated": "Created {time}",
+    "gitProjects": "Git Projects",
+    "viewAll": "View all",
+    "searchGroups": "Groups",
+    "searchSubGroups": "Sub Groups",
+    "searchRepositories": "Repositories",
+    "searchMinimumLengthHint": "Please enter at least {count} characters.",
+    "searchRepositoryResultsTitle": "Git repository results containing “{query}”",
+    "searchGroupResultsTitle": "Group results containing “{query}”",
+    "memberManage": "Manage Members"
+  },
+  "groupMembers": {
+    "breadcrumb": "Group Member Management",
+    "pageTitle": "{groupName} Group Member Management",
+    "sectionTitle": "{groupName} Group Members ({count})",
+    "addMember": "Add Member",
+    "addButton": "Add",
+    "addButtonLoading": "Adding",
+    "addSearchPlaceholder": "Search for a member name.",
+    "pendingSectionTitle": "Members to add ({count})",
+    "noPendingMembers": "No members selected for addition.",
+    "addBlockedNoPendingMembers": "Select at least one member to add first.",
+    "addBlockedProjectLoading": "Group information is still loading. Please try again in a moment.",
+    "addBlockedUpdating": "Members are being added right now. Please wait a moment.",
+    "allRoles": "All Roles",
+    "searchPlaceholder": "Search by member name or employee number.",
+    "noMembers": "No members found.",
+    "removeMember": "Remove Member",
+    "groupNameLabel": "{groupName} group",
+    "removeMemberTitle": "Remove Member",
+    "removeMemberContent": "Are you sure you want to remove ‘{name}’ from {groupLabel}?",
+    "removeMemberOk": "Remove",
+    "removeMemberCancel": "Cancel",
+    "removeMemberSuccess": "‘{name}’ has been removed from {groupLabel}.",
+    "removeMemberFallbackName": "the selected member",
+    "removeMemberFallbackGroupLabel": "the current group"
+  },
+  "repoCreate": {
+    "pageTitle": "Create Repository Request",
+    "pageDescription": "Enter the required information to request a new Git repository. Repository creation requires an approval process. Once approved, the repository will be created.\nYou can check the results in notifications and requested repositories.",
+    "section": {
+      "requestInfo": "New Repository Request",
+      "repoInfo": "Repository Information",
+      "projectSettings": "Basic Settings",
+      "languageSettings": "Language Settings",
+      "pipelineSettings": "Pipeline Settings",
+      "pipelineMappingSettings": "Pipeline Mapping Settings",
+      "pipelineMappingDescription": "Select and configure CI/CD tools to use in this Git repository.",
+      "deploySettings": "Platform Settings",
+      "etcSettings": "Internal System Integration",
+      "etcSettingsDescription": "You can configure APIs such as Mattermost, BXM, and Tech AI."
+    },
+    "field": {
+      "requestTitle": "Request Title",
+      "requestTitlePlaceholder": "Enter the request title.",
+      "requestContent": "Request Content",
+      "requestContentPlaceholder": "Enter the request content.",
+      "projectName": "Repository Name",
+      "projectNamePlaceholder": "Enter the repository name.",
+      "repoNameCurrent": "Current Git repository name:",
+      "repoNamePlaceholder": "Repository name",
+      "language": "Language",
+      "languagePlaceholder": "Select language",
+      "languageVersion": "Language Version",
+      "languageVersionPlaceholder": "Select language version",
+      "framework": "Framework",
+      "frameworkPlaceholder": "Select framework",
+      "etc": "Other",
+      "etcPlaceholder": "Select other",
+      "etcApis": "Enabled APIs",
+      "etcApiJira": "Jira",
+      "etcApiJikirino": "Jikirino",
+      "etcApiMattermost": "Mattermost",
+      "etcApiBxm": "BXM",
+      "etcApiTechAi": "Tech AI",
+      "pipelineApply": "Apply Pipeline",
+      "deployEnv": "Platform",
+      "deployEnvPlaceholder": "Select platform",
+      "repository": "Repository",
+      "repositoryPlaceholder": "Select repository",
+      "deployCluster": "Deploy Cluster",
+      "deployClusterPlaceholder": "Select deploy target server",
+      "targetDir": "Target Directory",
+      "targetDirPlaceholder": "Select target directory",
+      "itbpiMapping": "ITBPI Project Integration",
+      "itbpiPlaceholder": "Select ITBPI project",
+      "cicdTool": "CI/CD Tool",
+      "cicdToolPlaceholder": "Select CI/CD tool",
+      "jenkinsHost": "Jenkins Host",
+      "jenkinsHostPlaceholder": "Select Jenkins host",
+      "gitlabHost": "GitLab Host",
+      "gitlabHostPlaceholder": "Select GitLab host",
+      "jenkinsJobLabel": "Jenkins Job #{index}",
+      "jenkinsJobPlaceholder": "Enter the job name (including full path).",
+      "jiraToken": "Jira Integration",
+      "jiraTokenPlaceholder": "Enter the Jira API token.",
+      "gitApisTitle": "APIs To Use In Git Repository",
+      "gitApisDescription": "Selecting an API enables members of this Git repository to use that API.",
+      "channelType": "Channel Type",
+      "channelTypePlaceholder": "Select channel type",
+      "channelTypePrivate": "User",
+      "channelTypeChannel": "Channel",
+      "mattermostChannelId": "Mattermost Channel ID",
+      "mattermostChannelIdPlaceholder": "Enter the Mattermost channel ID.",
+      "mattermostChannelIdDescription": "After entering the channel ID, select the lookup button."
+    },
+    "validation": {
+      "repositoryNameMaxLength": "Please enter 255 characters or fewer.",
+      "repositoryNameInvalidPattern": "Repository names can contain only letters, numbers, emojis, '_', '.', '+', '-', and spaces. The first character must be a letter, number, emoji, or '_'.",
+      "repositoryNameDuplicate": "A repository with this name already exists.",
+      "repositoryNameCheckFailed": "Failed to check repository name duplication. Please try again shortly.",
+      "mattermostChannelRequired": "Please enter the channel ID.",
+      "mattermostChannelTypeRequired": "Please select the channel type.",
+      "mattermostLookupRequired": "Please complete the Mattermost channel lookup."
+    },
+    "button": {
+      "submit": "Submit Request",
+      "cancel": "Cancel",
+      "change": "Change",
+      "lookup": "Lookup",
+      "addJenkinsJob": "Add Jenkins Job",
+      "addChannel": "Add Channel"
+    },
+    "tooltip": {
+      "jikirino": "This is an internal security inspection solution. You can run security checks with an ON/OFF option when creating an MR.",
+      "mattermost": "Sends user activity and major MR notifications to a message channel. When selected, a Mattermost channel is also created with the project.",
+      "bxm": "This is an internal integration system for legacy system support.",
+      "techAi": "An AI code review feature that lets you receive AI code reviews when creating an MR."
+    },
+    "modal": {
+      "cancelTitle": "Cancel the creation request?",
+      "cancelContent": "All entered content will be deleted.",
+      "cancelOk": "Cancel Request",
+      "cancelClose": "Close"
+    },
+    "message": {
+      "loadFailed": "Failed to load the repository creation screen data.",
+      "loadingPluginApis": "Loading available API list.",
+      "emptyPluginApis": "No available API items found.",
+      "mattermostLookupFailed": "This channel is unavailable. Please enter it again and look it up.",
+      "mattermostLookupSuccess": "This channel is available. Major notifications will be sent to this channel.",
+      "submitSuccess": "Repository creation request completed.\nYou can check approval status in Git Repository > Requested Repositories.",
+      "submitFailed": "Failed to submit repository creation request."
+    }
+  },
+  "activity": {
+    "title": "Activity",
+    "subtitle": "Recent activity history",
+    "expandComments": "View more comments",
+    "collapseComments": "Hide comments",
+    "push": "Push",
+    "merge": "Merge",
+    "branchCreated": "Branch Created",
+    "issueClosed": "Issue Closed",
+    "noActivity": "No activity",
+    "viewSecurityResult": "View Jikirino result",
+    "sentenceTemplates": {
+      "basic": "{actorLabel} {action} {objectLabel}{objectID}.",
+      "fieldChanged": "{actorLabel} {action} the {fieldLabel} of {objectLabel}{objectID}.",
+      "stateChanged": "{actorLabel} {action} the {fieldLabel} of {objectLabel}{objectID} to {stateLabel}."
+    },
+    "eventTemplates": {
+      "MR_CREATED": {
+        "summary": "{userLabel} created MR {mrId}."
+      },
+      "MR_UPDATED": {
+        "summary": "{userLabel} updated MR {mrId}."
+      },
+      "MR_CLOSED": {
+        "summary": "{userLabel} closed MR {mrId}."
+      },
+      "MR_REOPENED": {
+        "summary": "{userLabel} reopened MR {mrId}."
+      },
+      "MR_MERGED": {
+        "summary": "{userLabel} merged MR {mrId}."
+      },
+      "MR_APPROVAL": {
+        "summary": "{userLabel} approved MR {mrId}."
+      },
+      "MR_APPROVAL_REVOKED": {
+        "summary": "{userLabel} revoked approval for MR {mrId}."
+      },
+      "MR_APPROVAL_REJECT": {
+        "summary": "{userLabel} rejected approval for MR {mrId}."
+      },
+      "AI_CODE_REVIEW": {
+        "summary": "{userLabel} left an AI code review."
+      },
+      "COMMITS_PUSHED": {
+        "summary": "{userLabel} pushed to branch {branchLabel}.",
+        "detail": "[{commitSha} · {commitMessage}]"
+      },
+      "BRANCH_CREATED": {
+        "summary": "{userLabel} created branch {branchLabel}."
+      },
+      "BRANCH_DELETED": {
+        "summary": "{userLabel} deleted branch {branchLabel}."
+      },
+      "REBASE_REQUIRED": {
+        "summary": "Rebase is required for MR {mrId}."
+      },
+      "REBASED": {
+        "summary": "Rebase completed for MR {mrId}."
+      },
+      "CONFLICT_DETECTED": {
+        "summary": "Conflict detected in MR {mrId}."
+      },
+      "COMMENT_ADDED": {
+        "summary": "{userLabel} added comment {mrId}."
+      },
+      "COMMENT_EDITED": {
+        "summary": "{userLabel} edited comment {mrId}."
+      },
+      "COMMENT_DELETED": {
+        "summary": "{userLabel} deleted comment {mrId}."
+      },
+      "DIFF_COMMENT_ADDED": {
+        "summary": "{userLabel} added commit comment {commitSha}."
+      },
+      "DIFF_COMMENT_EDITED": {
+        "summary": "{userLabel} edited commit comment {commitSha}."
+      },
+      "DIFF_COMMENT_DELETED": {
+        "summary": "{userLabel} deleted commit comment {commitSha}."
+      },
+      "DIFF_COMMENT_RESOLVED": {
+        "summary": "{userLabel} resolved commit comment {commitSha}."
+      },
+      "PIPELINE_STARTED": {
+        "summary": "{userLabel} started pipeline {pipelineLabel}."
+      },
+      "PIPELINE_RESTARTED": {
+        "summary": "{userLabel} restarted pipeline {pipelineLabel}."
+      },
+      "PIPELINE_SUCCEEDED": {
+        "summary": "Pipeline {pipelineLabel} succeeded."
+      },
+      "PIPELINE_FAILED": {
+        "summary": "Pipeline {pipelineLabel} failed."
+      },
+      "PIPELINE_CANCELED": {
+        "summary": "{userLabel} canceled pipeline {pipelineLabel}."
+      },
+      "PIPELINE_CHANGED": {
+        "summary": "{userLabel} changed pipeline {pipelineLabel}."
+      },
+      "SECURITY_STARTED": {
+        "summary": "Jikirino security scan started."
+      },
+      "SECURITY_COMPLETED": {
+        "summary": "Jikirino security scan completed."
+      },
+      "SECURITY_FOUND": {
+        "summary": "Jikirino detected vulnerabilities {securityLink}.",
+        "detail": "[{branchLabel} · {securitySummary}]"
+      },
+      "GROUP_MEMBER_ADDED": {
+        "summary": "{userLabel} added a group member."
+      },
+      "GROUP_MEMBER_REMOVED": {
+        "summary": "{userLabel} removed a group member."
+      },
+      "REPOSITORY_CREATE_REQUESTED": {
+        "summary": "{userLabel} requested repository creation."
+      },
+      "REPOSITORY_APPROVAL": {
+        "summary": "{userLabel} approved repository creation."
+      },
+      "REPOSITORY_APPROVAL_REJECT": {
+        "summary": "{userLabel} rejected repository creation."
+      },
+      "REPOSITORY_CANCELED": {
+        "summary": "{userLabel} canceled the repository creation request."
+      },
+      "REPOSITORY_UPDATED": {
+        "summary": "{userLabel} updated the repository title, description, and settings."
+      },
+      "PROJECT_CREATED": {
+        "summary": "{userLabel} created project {projectLabel}."
+      },
+      "PROJECT_APPROVED": {
+        "summary": "{userLabel} approved project {projectLabel}."
+      },
+      "PROJECT_REJECT": {
+        "summary": "{userLabel} rejected project {projectLabel}."
+      },
+      "PROJECT_CHANGED": {
+        "summary": "{userLabel} changed project {projectLabel}."
+      },
+      "PROJECT_CANCELED": {
+        "summary": "{userLabel} canceled the request for project {projectLabel}."
+      },
+      "TICKET_CREATED": {
+        "summary": "{userLabel} created ticket {ticketLabel} in project {projectLabel}."
+      },
+      "TICKET_DELETED": {
+        "summary": "{userLabel} deleted ticket {ticketLabel} in project {projectLabel}."
+      },
+      "TICKET_CHANGED": {
+        "summary": "{userLabel} changed ticket {ticketLabel} in project {projectLabel}."
+      },
+      "TICKET_CLOSED": {
+        "summary": "{userLabel} closed ticket {ticketLabel} in project {projectLabel}."
+      },
+      "TICKET_COMMENT_CREATED": {
+        "summary": "{userLabel} added a comment on ticket {ticketLabel} in project {projectLabel}."
+      },
+      "TICKET_COMMENT_CHANGED": {
+        "summary": "{userLabel} updated comment {ticketLabel} in project {projectLabel}."
+      },
+      "TICKET_COMMENT_DELETED": {
+        "summary": "{userLabel} deleted comment {ticketLabel} in project {projectLabel}."
+      },
+      "TESTMR_CREATED": {
+        "summary": "{userLabel} created test application request {mrId}."
+      },
+      "TESTMR_APPROVED": {
+        "summary": "{userLabel} approved test application request {mrId}."
+      },
+      "TESTMR_REJECT": {
+        "summary": "{userLabel} rejected test application request {mrId}."
+      },
+      "TESTMR_MERGED": {
+        "summary": "{userLabel} merged test application request {mrId}."
+      },
+      "TESTMR_CANCELED": {
+        "summary": "{userLabel} revoked approval for test application request {mrId}."
+      },
+      "TESTMR_CLOSED": {
+        "summary": "{userLabel} closed test application request {mrId}."
+      },
+      "TESTMR_REQUESTED": {
+        "summary": "Rebase is required for test application request {mrId}."
+      },
+      "TESTMR_CHANGED": {
+        "summary": "{userLabel} changed test application request {mrId}."
+      },
+      "TESTMR_SUCCEEDED": {
+        "summary": "Test application request {mrId} succeeded."
+      },
+      "TESTMR_CHECKED": {
+        "summary": "{userLabel} checked test application request {mrId}."
+      },
+      "ITBPI_SUCCEEDED": {
+        "summary": "ITBPI succeeded for test application request {mrId}."
+      },
+      "BOARD_CREATED": {
+        "summary": "{userLabel} created a board."
+      },
+      "BOARD_CHANGED": {
+        "summary": "{userLabel} changed a board."
+      },
+      "BOARD_DELETED": {
+        "summary": "{userLabel} deleted a board."
+      },
+      "MILESTONE_CREATED": {
+        "summary": "{userLabel} created milestone {milestoneLabel} in project {pmsLabel}."
+      },
+      "MILESTONE_CHANGED": {
+        "summary": "{userLabel} changed milestone {milestoneLabel} in project {pmsLabel}."
+      },
+      "MILESTONE_DELETED": {
+        "summary": "{userLabel} deleted milestone {milestoneLabel} in project {pmsLabel}."
+      },
+      "MILESTONE_EXPORT": {
+        "summary": "{userLabel} exported milestone {milestoneLabel} in project {pmsLabel}."
+      },
+      "SETTINGS_CHANGED": {
+        "summary": "{userLabel} changed repository settings."
+      },
+      "REPOSITORY_CHANGED": {
+        "summary": "{userLabel} changed repository {repositoryLabel} in admin management."
+      },
+      "TAG_CREATED": {
+        "summary": "{userLabel} created tag."
+      },
+      "TAG_DELETED": {
+        "summary": "{userLabel} deleted tag."
+      }
+    },
+    "dashboardEventTemplates": {
+      "MR_CREATED": {
+        "summary": "{userLabel} created MR {mrId} in {repositoryLabel}."
+      },
+      "MR_UPDATED": {
+        "summary": "{userLabel} updated MR {mrId} in {repositoryLabel}."
+      },
+      "MR_CLOSED": {
+        "summary": "{userLabel} closed MR {mrId} in {repositoryLabel}."
+      },
+      "MR_REOPENED": {
+        "summary": "{userLabel} reopened MR {mrId} in {repositoryLabel}."
+      },
+      "MR_MERGED": {
+        "summary": "{userLabel} merged MR {mrId} in {repositoryLabel}."
+      },
+      "MR_APPROVAL": {
+        "summary": "{userLabel} approved MR {mrId} in {repositoryLabel}."
+      },
+      "MR_APPROVAL_REVOKED": {
+        "summary": "{userLabel} revoked approval for MR {mrId} in {repositoryLabel}."
+      },
+      "MR_APPROVAL_REJECT": {
+        "summary": "{userLabel} rejected approval for MR {mrId} in {repositoryLabel}."
+      },
+      "AI_CODE_REVIEW": {
+        "summary": "{userLabel} left an AI code review in {repositoryLabel}."
+      },
+      "COMMITS_PUSHED": {
+        "summary": "{userLabel} pushed to branch {branchLabel} in {repositoryLabel}.",
+        "detail": "[{commitSha} · {commitMessage}]"
+      },
+      "BRANCH_CREATED": {
+        "summary": "{userLabel} created branch {branchLabel} in {repositoryLabel}."
+      },
+      "BRANCH_DELETED": {
+        "summary": "{userLabel} deleted branch {branchLabel} in {repositoryLabel}."
+      },
+      "REBASE_REQUIRED": {
+        "summary": "Rebase is required for MR {mrId} in {repositoryLabel}."
+      },
+      "REBASED": {
+        "summary": "Rebase completed for MR {mrId} in {repositoryLabel}."
+      },
+      "CONFLICT_DETECTED": {
+        "summary": "Conflict detected in MR {mrId} in {repositoryLabel}."
+      },
+      "PIPELINE_STARTED": {
+        "summary": "{userLabel} started pipeline {pipelineLabel} in {repositoryLabel}."
+      },
+      "PIPELINE_RESTARTED": {
+        "summary": "{userLabel} restarted pipeline {pipelineLabel} in {repositoryLabel}."
+      },
+      "PIPELINE_CANCELED": {
+        "summary": "{userLabel} canceled pipeline {pipelineLabel} in {repositoryLabel}."
+      },
+      "PIPELINE_SUCCEEDED": {
+        "summary": "Pipeline {pipelineLabel} succeeded in {repositoryLabel}."
+      },
+      "PIPELINE_FAILED": {
+        "summary": "Pipeline {pipelineLabel} failed in {repositoryLabel}."
+      },
+      "PIPELINE_CHANGED": {
+        "summary": "{userLabel} changed pipeline {pipelineLabel} in {repositoryLabel}."
+      },
+      "SECURITY_STARTED": {
+        "summary": "Jikirino started a security scan in {repositoryLabel}."
+      },
+      "SECURITY_COMPLETED": {
+        "summary": "Jikirino completed the security scan in {repositoryLabel}."
+      },
+      "SECURITY_FOUND": {
+        "summary": "Jikirino detected vulnerabilities {securityLink} in {repositoryLabel}.",
+        "detail": "[{branchLabel} · {securitySummary}]"
+      },
+      "GROUP_MEMBER_ADDED": {
+        "summary": "{userLabel} added a group member in {repositoryLabel}."
+      },
+      "GROUP_MEMBER_REMOVED": {
+        "summary": "{userLabel} removed a group member in {repositoryLabel}."
+      },
+      "REPOSITORY_CREATE_REQUESTED": {
+        "summary": "{userLabel} requested creation of {repositoryLabel}."
+      },
+      "REPOSITORY_APPROVAL": {
+        "summary": "{userLabel} approved creation of {repositoryLabel}."
+      },
+      "REPOSITORY_APPROVAL_REJECT": {
+        "summary": "{userLabel} rejected creation of {repositoryLabel}."
+      },
+      "REPOSITORY_CANCELED": {
+        "summary": "{userLabel} canceled the creation request for {repositoryLabel}."
+      },
+      "REPOSITORY_UPDATED": {
+        "summary": "{userLabel} updated the title, description, and settings of {repositoryLabel}."
+      },
+      "PROJECT_CREATED": {
+        "summary": "{userLabel} created project {projectLabel}."
+      },
+      "PROJECT_APPROVED": {
+        "summary": "{userLabel} approved project {projectLabel}."
+      },
+      "PROJECT_REJECT": {
+        "summary": "{userLabel} rejected project {projectLabel}."
+      },
+      "PROJECT_CHANGED": {
+        "summary": "{userLabel} changed project {projectLabel}."
+      },
+      "PROJECT_CANCELED": {
+        "summary": "{userLabel} canceled the request for project {projectLabel}."
+      },
+      "TICKET_CREATED": {
+        "summary": "{userLabel} created ticket {ticketLabel} in project {projectLabel}."
+      },
+      "TICKET_DELETED": {
+        "summary": "{userLabel} deleted ticket {ticketLabel} in project {projectLabel}."
+      },
+      "TICKET_CHANGED": {
+        "summary": "{userLabel} changed ticket {ticketLabel} in project {projectLabel}."
+      },
+      "TICKET_CLOSED": {
+        "summary": "{userLabel} closed ticket {ticketLabel} in project {projectLabel}."
+      },
+      "TICKET_COMMENT_CREATED": {
+        "summary": "{userLabel} added a comment on ticket {ticketLabel} in project {projectLabel}."
+      },
+      "TICKET_COMMENT_CHANGED": {
+        "summary": "{userLabel} updated comment {ticketLabel} in project {projectLabel}."
+      },
+      "TICKET_COMMENT_DELETED": {
+        "summary": "{userLabel} deleted comment {ticketLabel} in project {projectLabel}."
+      },
+      "TESTMR_CREATED": {
+        "summary": "{userLabel} created test application request {mrId} in {repositoryLabel}."
+      },
+      "TESTMR_APPROVED": {
+        "summary": "{userLabel} approved test application request {mrId} in {repositoryLabel}."
+      },
+      "TESTMR_REJECT": {
+        "summary": "{userLabel} rejected test application request {mrId} in {repositoryLabel}."
+      },
+      "TESTMR_MERGED": {
+        "summary": "{userLabel} merged test application request {mrId} in {repositoryLabel}."
+      },
+      "TESTMR_CANCELED": {
+        "summary": "{userLabel} revoked approval for test application request {mrId} in {repositoryLabel}."
+      },
+      "TESTMR_CLOSED": {
+        "summary": "{userLabel} closed test application request {mrId} in {repositoryLabel}."
+      },
+      "TESTMR_REQUESTED": {
+        "summary": "Rebase is required for test application request {mrId} in {repositoryLabel}."
+      },
+      "TESTMR_CHANGED": {
+        "summary": "{userLabel} changed test application request {mrId} in {repositoryLabel}."
+      },
+      "TESTMR_SUCCEEDED": {
+        "summary": "Test application request {mrId} succeeded in {repositoryLabel}."
+      },
+      "TESTMR_CHECKED": {
+        "summary": "{userLabel} checked test application request {mrId} in {repositoryLabel}."
+      },
+      "ITBPI_SUCCEEDED": {
+        "summary": "ITBPI succeeded for test application request {mrId} in {repositoryLabel}."
+      },
+      "BOARD_CREATED": {
+        "summary": "{userLabel} created a board in {repositoryLabel}."
+      },
+      "BOARD_CHANGED": {
+        "summary": "{userLabel} changed a board in {repositoryLabel}."
+      },
+      "BOARD_DELETED": {
+        "summary": "{userLabel} deleted a board in {repositoryLabel}."
+      },
+      "MILESTONE_CREATED": {
+        "summary": "{userLabel} created milestone {milestoneLabel} in project {pmsLabel}."
+      },
+      "MILESTONE_CHANGED": {
+        "summary": "{userLabel} changed milestone {milestoneLabel} in project {pmsLabel}."
+      },
+      "MILESTONE_DELETED": {
+        "summary": "{userLabel} deleted milestone {milestoneLabel} in project {pmsLabel}."
+      },
+      "MILESTONE_EXPORT": {
+        "summary": "{userLabel} exported milestone {milestoneLabel} in project {pmsLabel}."
+      },
+      "SETTINGS_CHANGED": {
+        "summary": "{userLabel} changed repository settings in {repositoryLabel}."
+      },
+      "REPOSITORY_CHANGED": {
+        "summary": "{userLabel} changed repository {repositoryLabel} in admin management."
+      },
+      "TAG_CREATED": {
+        "summary": "{userLabel} created tag in {repositoryLabel}."
+      },
+      "TAG_DELETED": {
+        "summary": "{userLabel} deleted tag in {repositoryLabel}."
+      },
+      "COMMENT_ADDED": {
+        "summary": "{userLabel} added comment {mrId} in {repositoryLabel}."
+      },
+      "COMMENT_EDITED": {
+        "summary": "{userLabel} edited comment {mrId} in {repositoryLabel}."
+      },
+      "COMMENT_DELETED": {
+        "summary": "{userLabel} deleted comment {mrId} in {repositoryLabel}."
+      },
+      "DIFF_COMMENT_ADDED": {
+        "summary": "{userLabel} added commit comment {commitSha} in {repositoryLabel}."
+      },
+      "DIFF_COMMENT_EDITED": {
+        "summary": "{userLabel} edited commit comment {commitSha} in {repositoryLabel}."
+      },
+      "DIFF_COMMENT_DELETED": {
+        "summary": "{userLabel} deleted commit comment {commitSha} in {repositoryLabel}."
+      },
+      "DIFF_COMMENT_RESOLVED": {
+        "summary": "{userLabel} resolved commit comment {commitSha} in {repositoryLabel}."
+      }
+    },
+    "labels": {
+      "primaryType": {
+        "System_Event": "System event",
+        "User_Comment": "User comment",
+        "Diff_Comment": "Diff comment"
+      },
+      "systemSubtype": {
+        "Simple": "Simple",
+        "Link": "Link"
+      },
+      "eventGroup": {
+        "Simple": "Simple",
+        "Review": "Review",
+        "System": "System"
+      },
+      "event": {
+        "comment_added": "Comment added",
+        "comment_edited": "Comment edited",
+        "comment_deleted": "Comment deleted",
+        "commit_comment_added": "Comment added on commit",
+        "commit_comment_deleted": "Commit comment deleted",
+        "ai_review_generated": "AI review generated",
+        "code_analysis_performed": "Code analysis performed",
+        "code_analysis_issue_found": "Code analysis issue found",
+        "code_analysis_issue_resolved": "Code analysis issue resolved",
+        "issue_comment_added": "Comment added to issue",
+        "issue_comment_edited": "Issue comment edited",
+        "issue_comment_deleted": "Issue comment deleted",
+        "issue_mentioned": "Issue mentioned",
+        "approval_given": "Merge request approved",
+        "approval_removed": "Approval withdrawn",
+        "review_requested": "Review requested",
+        "review_request_removed": "Review request removed",
+        "review_submitted": "Review submitted",
+        "review_changes_requested": "Changes requested",
+        "review_commented": "Review with comments",
+        "review_dismissed": "Review dismissed",
+        "review_thread_started": "Review thread started",
+        "review_thread_replied": "Review thread replied",
+        "review_thread_reopened": "Review thread reopened",
+        "assigned": "Assignee added",
+        "unassigned": "Assignee removed",
+        "milestoned": "Milestone added",
+        "demilestoned": "Milestone removed",
+        "milestone_closed": "Milestone closed",
+        "milestone_reopened": "Milestone reopened",
+        "mr_opened": "Merge request was opened",
+        "mr_closed": "Merge request was closed",
+        "mr_reopened": "Merge request was reopened",
+        "mr_merged": "Merge request was merged",
+        "mr_merge_blocked": "Merge blocked",
+        "mr_merge_unblocked": "Merge unblocked",
+        "merge_queue_added": "Merge request added to merge queue",
+        "merge_queue_removed": "Merge request removed from merge queue",
+        "merge_queue_merged": "Merge request merged via queue",
+        "branch_created": "Branch created",
+        "branch_deleted": "Branch deleted",
+        "branch_synchronized": "Branch synchronized with new commits",
+        "commit_pushed": "Commit pushed",
+        "commit_reverted": "Commit reverted",
+        "tag_created": "Tag created",
+        "tag_deleted": "Tag deleted",
+        "pipeline_passed": "CI pipeline passed",
+        "pipeline_failed": "CI pipeline failed",
+        "pipeline_canceled": "CI pipeline canceled",
+        "job_started": "CI job started",
+        "job_succeeded": "CI job succeeded",
+        "job_failed": "CI job failed",
+        "deployment_created": "Deployment created",
+        "deployment_succeeded": "Deployment succeeded",
+        "deployment_failed": "Deployment failed",
+        "deployment_rolled_back": "Deployment rolled back",
+        "environment_protected": "Deployment environment protected",
+        "environment_unprotected": "Deployment environment unprotected",
+        "repository_created": "Repository created",
+        "repository_deleted": "Repository deleted",
+        "repository_renamed": "Repository renamed",
+        "group_added": "Group added",
+        "group_removed": "Group removed",
+        "security_alert_created": "Security alert created",
+        "security_alert_resolved": "Security alert resolved",
+        "project_created": "Project created",
+        "project_deleted": "Project deleted",
+        "project_card_moved": "Project card moved",
+        "issue_opened": "Issue opened",
+        "issue_closed": "Issue closed",
+        "issue_reopened": "Issue reopened",
+        "issue_assigned": "Issue assigned",
+        "issue_unassigned": "Issue unassigned",
+        "issue_milestoned": "Milestone added to issue",
+        "issue_demilestoned": "Milestone removed from issue",
+        "issue_linked_to_mr": "Issue linked to merge request",
+        "issue_unlinked_from_mr": "Issue unlinked from merge request"
+      },
+      "eventDraft": {
+        "MR_CREATED": "Mr Created",
+        "MR_UPDATED": "Mr Updated",
+        "MR_CLOSED": "Mr Closed",
+        "MR_REOPENED": "Mr Reopened",
+        "MR_MERGED": "Merge completed",
+        "MR_APPROVAL": "Mr Approval",
+        "MR_APPROVAL_REVOKED": "Mr Approval Revoked",
+        "MR_APPROVAL_REJECT": "Mr Approval Reject",
+        "COMMITS_PUSHED": "Commits Pushed",
+        "BRANCH_CREATED": "Branch Created",
+        "BRANCH_DELETED": "Branch Deleted",
+        "REBASE_REQUIRED": "Rebase Required",
+        "REBASED": "Rebased",
+        "CONFLICT_DETECTED": "Conflict Detected",
+        "COMMENT_ADDED": "Comment Added",
+        "COMMENT_EDITED": "Comment Edited",
+        "COMMENT_DELETED": "Comment Deleted",
+        "DIFF_COMMENT_ADDED": "Diff Comment Added",
+        "DIFF_COMMENT_RESOLVED": "Diff Comment Resolved",
+        "PIPELINE_STARTED": "Pipeline Started",
+        "PIPELINE_RESTARTED": "Pipeline Restarted",
+        "PIPELINE_SUCCEEDED": "Pipeline Succeeded",
+        "PIPELINE_FAILED": "Pipeline Failed",
+        "PIPELINE_CANCELED": "Pipeline Canceled",
+        "SECURITY_STARTED": "Security Started",
+        "SECURITY_COMPLETED": "Security Completed",
+        "SECURITY_FOUND": "Security Found",
+        "GROUP_MEMBER_ADDED": "Group Member Added",
+        "GROUP_MEMBER_REMOVED": "Group Member Removed",
+        "REPOSITORY_CREATE_REQUESTED": "Repository Create Requested",
+        "REPOSITORY_APPROVAL": "Repository Approval",
+        "REPOSITORY_APPROVAL_REJECT": "Repository Approval Reject",
+        "REPOSITORY_CANCELED": "Repository Create Request Canceled",
+        "REPOSITORY_UPDATED": "Repository Updated",
+        "TESTMR_CHANGED": "Test Application Request Changed",
+        "TESTMR_SUCCEEDED": "Test Application Request Succeeded",
+        "TESTMR_CHECKED": "Test Application Request Checked",
+        "ITBPI_SUCCEEDED": "ITBPI Succeeded",
+        "BOARD_CREATED": "Board Created",
+        "BOARD_CHANGED": "Board Changed",
+        "BOARD_DELETED": "Board Deleted",
+        "MILESTONE_CREATED": "Milestone Created",
+        "MILESTONE_CHANGED": "Milestone Changed",
+        "MILESTONE_DELETED": "Milestone Deleted",
+        "MILESTONE_EXPORT": "Milestone Exported",
+        "SETTINGS_CHANGED": "Settings Changed",
+        "TAG_CREATED": "Tag Created",
+        "TAG_DELETED": "Tag Deleted"
+      },
+      "actorType": {
+        "USER": "User",
+        "BOT": "AI code review",
+        "RINOBOT": "Security scan bot",
+        "SYSTEM": "System event",
+        "SERVICE": "External integration"
+      },
+      "actor": {
+        "USER": "{actorName}",
+        "BOT": "AI Review Bot",
+        "RINOBOT": "Jikirino",
+        "SYSTEM": "",
+        "SERVICE": "{serviceName}"
+      },
+      "object": {
+        "MR": "MR",
+        "REPOSITORY": "Repository",
+        "GROUP": "Group",
+        "BRANCH": "Branch",
+        "COMMIT": "Commit",
+        "PIPELINE": "Pipeline",
+        "JOB": "Job",
+        "COMMENT": "Comment",
+        "DIFF_COMMENT": "Diff Comment",
+        "TAG": "Tag",
+        "MILESTONE": "Milestone",
+        "SECURITY": "Security Scan",
+        "POLICY": "Policy",
+        "ISSUE": "Issue",
+        "REBASE": "Rebase",
+        "PROJECT": "Project"
+      },
+      "objectNameTemplate": {
+        "MR": "{mrId}",
+        "REPOSITORY": "{repositoryName}",
+        "GROUP": "{groupName}",
+        "BRANCH": "{branchName}",
+        "COMMIT": "{commitMessage}",
+        "PIPELINE": "{pipelineNumber}",
+        "JOB": "{jobName}",
+        "COMMENT": "{mrId}",
+        "DIFF_COMMENT": "{filePath}",
+        "TAG": "{tagName}",
+        "MILESTONE": "{milestoneNumber}",
+        "SECURITY": "{mrId}",
+        "POLICY": "",
+        "ISSUE": "{issueNumber}",
+        "REBASE": "",
+        "PROJECT": ""
+      },
+      "action": {
+        "CREATED": "Created",
+        "ADDED": "Added",
+        "CHANGED": "Changed",
+        "DELETED": "Deleted",
+        "REMOVED": "Removed",
+        "APPROVED": "Approved",
+        "REJECTED": "Rejected",
+        "STARTED": "Started",
+        "RESTARTED": "Restarted",
+        "SUCCEEDED": "Succeeded",
+        "FAILED": "Failed",
+        "CANCELED": "Canceled",
+        "CLOSED": "Closed",
+        "REOPENED": "Reopened",
+        "MERGED": "Merged",
+        "RESOLVED": "Resolved",
+        "PUSHED": "Pushed",
+        "REQUESTED": "Requested",
+        "DETECTED": "Detected"
+      },
+      "actionSentence": {
+        "CREATED": "Created",
+        "ADDED": "Added",
+        "CHANGED": "Changed",
+        "DELETED": "Deleted",
+        "REMOVED": "Removed",
+        "APPROVED": "Approved",
+        "REJECTED": "Rejected",
+        "STARTED": "Started",
+        "RESTARTED": "Restarted",
+        "SUCCEEDED": "Succeeded",
+        "FAILED": "Failed",
+        "CANCELED": "Canceled",
+        "CLOSED": "Closed",
+        "REOPENED": "Reopened",
+        "MERGED": "Merged",
+        "RESOLVED": "Resolved",
+        "PUSHED": "Pushed",
+        "REQUESTED": "Requested",
+        "DETECTED": "Detected"
+      },
+      "field": {
+        "state": "state",
+        "approval": "approval",
+        "targetBranch": "target branch",
+        "sourceBranch": "source branch",
+        "pipelineStatus": "pipeline status",
+        "jobStatus": "job status",
+        "securityResult": "security result",
+        "severity": "severity",
+        "user": "user",
+        "conflict": "conflict",
+        "commit": "commit",
+        "rebase": "rebase"
+      },
+      "state": {
+        "open": "Open",
+        "closed": "Closed",
+        "merged": "Merged",
+        "pendingApproval": "Pending approval",
+        "rejected": "Rejected",
+        "approved": "Approved",
+        "running": "Running",
+        "passed": "Passed",
+        "failed": "Failed",
+        "pending": "Pending",
+        "canceled": "Canceled",
+        "manual": "Manual",
+        "pass": "Pass",
+        "warning": "Warning",
+        "fail": "Fail",
+        "critical": "Critical",
+        "veryHigh": "Very High",
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low",
+        "veryLow": "Very Low",
+        "rebaseRequired": "Rebase Required",
+        "conflictsDetected": "Conflicts Detected"
+      }
+    },
+    "templates": {
+      "events": {
+        "AI_CODE_REVIEW": {
+          "summary": {
+            "base": "{userLabel} left an AI code review.",
+            "withRepository": "{userLabel} left an AI code review in {repositoryLabel}."
+          }
+        },
+        "BOARD_CHANGED": {
+          "summary": {
+            "base": "{userLabel} changed a board.",
+            "withRepository": "{userLabel} changed a board in {repositoryLabel}."
+          }
+        },
+        "BOARD_CREATED": {
+          "summary": {
+            "base": "{userLabel} created a board.",
+            "withRepository": "{userLabel} created a board in {repositoryLabel}."
+          }
+        },
+        "BOARD_DELETED": {
+          "summary": {
+            "base": "{userLabel} deleted a board.",
+            "withRepository": "{userLabel} deleted a board in {repositoryLabel}."
+          }
+        },
+        "BRANCH_CREATED": {
+          "summary": {
+            "base": "{userLabel} created branch {branchLabel}.",
+            "withRepository": "{userLabel} created branch {branchLabel} in {repositoryLabel}."
+          }
+        },
+        "BRANCH_DELETED": {
+          "summary": {
+            "base": "{userLabel} deleted branch {branchLabel}.",
+            "withRepository": "{userLabel} deleted branch {branchLabel} in {repositoryLabel}."
+          }
+        },
+        "COMMENT_ADDED": {
+          "summary": {
+            "base": "{userLabel} added comment {mrId}.",
+            "withRepository": "{userLabel} added comment {mrId} in {repositoryLabel}."
+          }
+        },
+        "COMMENT_DELETED": {
+          "summary": {
+            "base": "{userLabel} deleted comment {mrId}.",
+            "withRepository": "{userLabel} deleted comment {mrId} in {repositoryLabel}."
+          }
+        },
+        "COMMENT_EDITED": {
+          "summary": {
+            "base": "{userLabel} edited comment {mrId}.",
+            "withRepository": "{userLabel} edited comment {mrId} in {repositoryLabel}."
+          }
+        },
+        "COMMITS_PUSHED": {
+          "summary": {
+            "base": "{userLabel} pushed to branch {branchLabel}.",
+            "withRepository": "{userLabel} pushed to branch {branchLabel} in {repositoryLabel}."
+          },
+          "detail": {
+            "base": "[{commitSha} · {commitMessage}]"
+          }
+        },
+        "CONFLICT_DETECTED": {
+          "summary": {
+            "base": "Conflict detected in MR {mrId}.",
+            "withRepository": "Conflict detected in MR {mrId} in {repositoryLabel}."
+          }
+        },
+        "DIFF_COMMENT_ADDED": {
+          "summary": {
+            "base": "{userLabel} added commit comment {commitSha}.",
+            "withRepository": "{userLabel} added commit comment {commitSha} in {repositoryLabel}."
+          }
+        },
+        "DIFF_COMMENT_DELETED": {
+          "summary": {
+            "base": "{userLabel} deleted commit comment {commitSha}.",
+            "withRepository": "{userLabel} deleted commit comment {commitSha} in {repositoryLabel}."
+          }
+        },
+        "DIFF_COMMENT_EDITED": {
+          "summary": {
+            "base": "{userLabel} edited commit comment {commitSha}.",
+            "withRepository": "{userLabel} edited commit comment {commitSha} in {repositoryLabel}."
+          }
+        },
+        "DIFF_COMMENT_RESOLVED": {
+          "summary": {
+            "base": "{userLabel} resolved commit comment {commitSha}.",
+            "withRepository": "{userLabel} resolved commit comment {commitSha} in {repositoryLabel}."
+          }
+        },
+        "GROUP_MEMBER_ADDED": {
+          "summary": {
+            "base": "{userLabel} added a group member.",
+            "withRepository": "{userLabel} added a group member in {repositoryLabel}."
+          }
+        },
+        "GROUP_MEMBER_REMOVED": {
+          "summary": {
+            "base": "{userLabel} removed a group member.",
+            "withRepository": "{userLabel} removed a group member in {repositoryLabel}."
+          }
+        },
+        "ITBPI_SUCCEEDED": {
+          "summary": {
+            "base": "ITBPI succeeded for test application request {mrId}.",
+            "withRepository": "ITBPI succeeded for test application request {mrId} in {repositoryLabel}."
+          }
+        },
+        "MILESTONE_CHANGED": {
+          "summary": {
+            "base": "{userLabel} changed milestone {milestoneLabel} in project {pmsLabel}.",
+            "withRepository": "{userLabel} changed milestone {milestoneLabel} in project {pmsLabel}."
+          }
+        },
+        "MILESTONE_CREATED": {
+          "summary": {
+            "base": "{userLabel} created milestone {milestoneLabel} in project {pmsLabel}.",
+            "withRepository": "{userLabel} created milestone {milestoneLabel} in project {pmsLabel}."
+          }
+        },
+        "MILESTONE_DELETED": {
+          "summary": {
+            "base": "{userLabel} deleted milestone {milestoneLabel} in project {pmsLabel}.",
+            "withRepository": "{userLabel} deleted milestone {milestoneLabel} in project {pmsLabel}."
+          }
+        },
+        "MILESTONE_EXPORT": {
+          "summary": {
+            "base": "{userLabel} exported milestone {milestoneLabel} in project {pmsLabel}.",
+            "withRepository": "{userLabel} exported milestone {milestoneLabel} in project {pmsLabel}."
+          }
+        },
+        "MR_APPROVAL": {
+          "summary": {
+            "base": "{userLabel} approved MR {mrId}.",
+            "withRepository": "{userLabel} approved MR {mrId} in {repositoryLabel}."
+          }
+        },
+        "MR_APPROVAL_REJECT": {
+          "summary": {
+            "base": "{userLabel} rejected approval for MR {mrId}.",
+            "withRepository": "{userLabel} rejected approval for MR {mrId} in {repositoryLabel}."
+          }
+        },
+        "MR_APPROVAL_REVOKED": {
+          "summary": {
+            "base": "{userLabel} revoked approval for MR {mrId}.",
+            "withRepository": "{userLabel} revoked approval for MR {mrId} in {repositoryLabel}."
+          }
+        },
+        "MR_CLOSED": {
+          "summary": {
+            "base": "{userLabel} closed MR {mrId}.",
+            "withRepository": "{userLabel} closed MR {mrId} in {repositoryLabel}."
+          }
+        },
+        "MR_CREATED": {
+          "summary": {
+            "base": "{userLabel} created MR {mrId}.",
+            "withRepository": "{userLabel} created MR {mrId} in {repositoryLabel}."
+          }
+        },
+        "MR_MERGED": {
+          "summary": {
+            "base": "{userLabel} merged MR {mrId}.",
+            "withRepository": "{userLabel} merged MR {mrId} in {repositoryLabel}."
+          }
+        },
+        "MR_REOPENED": {
+          "summary": {
+            "base": "{userLabel} reopened MR {mrId}.",
+            "withRepository": "{userLabel} reopened MR {mrId} in {repositoryLabel}."
+          }
+        },
+        "MR_UPDATED": {
+          "summary": {
+            "base": "{userLabel} updated MR {mrId}.",
+            "withRepository": "{userLabel} updated MR {mrId} in {repositoryLabel}."
+          }
+        },
+        "PIPELINE_CANCELED": {
+          "summary": {
+            "base": "{userLabel} canceled pipeline {pipelineLabel}.",
+            "withRepository": "{userLabel} canceled pipeline {pipelineLabel} in {repositoryLabel}."
+          }
+        },
+        "PIPELINE_CHANGED": {
+          "summary": {
+            "base": "{userLabel} changed pipeline {pipelineLabel}.",
+            "withRepository": "{userLabel} changed pipeline {pipelineLabel} in {repositoryLabel}."
+          }
+        },
+        "PIPELINE_FAILED": {
+          "summary": {
+            "base": "Pipeline {pipelineLabel} failed.",
+            "withRepository": "Pipeline {pipelineLabel} failed in {repositoryLabel}."
+          }
+        },
+        "PIPELINE_RESTARTED": {
+          "summary": {
+            "base": "{userLabel} restarted pipeline {pipelineLabel}.",
+            "withRepository": "{userLabel} restarted pipeline {pipelineLabel} in {repositoryLabel}."
+          }
+        },
+        "PIPELINE_STARTED": {
+          "summary": {
+            "base": "{userLabel} started pipeline {pipelineLabel}.",
+            "withRepository": "{userLabel} started pipeline {pipelineLabel} in {repositoryLabel}."
+          }
+        },
+        "PIPELINE_SUCCEEDED": {
+          "summary": {
+            "base": "Pipeline {pipelineLabel} succeeded.",
+            "withRepository": "Pipeline {pipelineLabel} succeeded in {repositoryLabel}."
+          }
+        },
+        "PROJECT_APPROVED": {
+          "summary": {
+            "base": "{userLabel} approved project {projectLabel}.",
+            "withRepository": "{userLabel} approved project {projectLabel}."
+          }
+        },
+        "PROJECT_CANCELED": {
+          "summary": {
+            "base": "{userLabel} canceled the request for project {projectLabel}.",
+            "withRepository": "{userLabel} canceled the request for project {projectLabel}."
+          }
+        },
+        "PROJECT_CHANGED": {
+          "summary": {
+            "base": "{userLabel} changed project {projectLabel}.",
+            "withRepository": "{userLabel} changed project {projectLabel}."
+          }
+        },
+        "PROJECT_CREATED": {
+          "summary": {
+            "base": "{userLabel} created project {projectLabel}.",
+            "withRepository": "{userLabel} created project {projectLabel}."
+          }
+        },
+        "PROJECT_REJECT": {
+          "summary": {
+            "base": "{userLabel} rejected project {projectLabel}.",
+            "withRepository": "{userLabel} rejected project {projectLabel}."
+          }
+        },
+        "REBASED": {
+          "summary": {
+            "base": "Rebase completed for MR {mrId}.",
+            "withRepository": "Rebase completed for MR {mrId} in {repositoryLabel}."
+          }
+        },
+        "REBASE_REQUIRED": {
+          "summary": {
+            "base": "Rebase is required for MR {mrId}.",
+            "withRepository": "Rebase is required for MR {mrId} in {repositoryLabel}."
+          }
+        },
+        "REPOSITORY_APPROVAL": {
+          "summary": {
+            "base": "{userLabel} approved repository creation.",
+            "withRepository": "{userLabel} approved creation of {repositoryLabel}."
+          }
+        },
+        "REPOSITORY_APPROVAL_REJECT": {
+          "summary": {
+            "base": "{userLabel} rejected repository creation.",
+            "withRepository": "{userLabel} rejected creation of {repositoryLabel}."
+          }
+        },
+        "REPOSITORY_CANCELED": {
+          "summary": {
+            "base": "{userLabel} canceled the repository creation request.",
+            "withRepository": "{userLabel} canceled the creation request for {repositoryLabel}."
+          }
+        },
+        "REPOSITORY_CHANGED": {
+          "summary": {
+            "base": "{userLabel} changed repository {repositoryLabel} in admin management.",
+            "withRepository": "{userLabel} changed repository {repositoryLabel} in admin management."
+          }
+        },
+        "REPOSITORY_CREATE_REQUESTED": {
+          "summary": {
+            "base": "{userLabel} requested repository creation.",
+            "withRepository": "{userLabel} requested creation of {repositoryLabel}."
+          }
+        },
+        "REPOSITORY_UPDATED": {
+          "summary": {
+            "base": "{userLabel} updated the repository title, description, and settings.",
+            "withRepository": "{userLabel} updated the title, description, and settings of {repositoryLabel}."
+          }
+        },
+        "SECURITY_COMPLETED": {
+          "summary": {
+            "base": "Jikirino security scan completed.",
+            "withRepository": "Jikirino completed the security scan in {repositoryLabel}."
+          }
+        },
+        "SECURITY_FOUND": {
+          "summary": {
+            "base": "Jikirino detected vulnerabilities {securityLink}.",
+            "withRepository": "Jikirino detected vulnerabilities {securityLink} in {repositoryLabel}."
+          },
+          "detail": {
+            "base": "[{branchLabel} · {securitySummary}]"
+          }
+        },
+        "SECURITY_STARTED": {
+          "summary": {
+            "base": "Jikirino security scan started.",
+            "withRepository": "Jikirino started a security scan in {repositoryLabel}."
+          }
+        },
+        "SETTINGS_CHANGED": {
+          "summary": {
+            "base": "{userLabel} changed repository settings.",
+            "withRepository": "{userLabel} changed repository settings in {repositoryLabel}."
+          }
+        },
+        "TAG_CREATED": {
+          "summary": {
+            "base": "{userLabel} created tag.",
+            "withRepository": "{userLabel} created tag in {repositoryLabel}."
+          }
+        },
+        "TAG_DELETED": {
+          "summary": {
+            "base": "{userLabel} deleted tag.",
+            "withRepository": "{userLabel} deleted tag in {repositoryLabel}."
+          }
+        },
+        "TESTMR_APPROVED": {
+          "summary": {
+            "base": "{userLabel} approved test application request {mrId}.",
+            "withRepository": "{userLabel} approved test application request {mrId} in {repositoryLabel}."
+          }
+        },
+        "TESTMR_CANCELED": {
+          "summary": {
+            "base": "{userLabel} revoked approval for test application request {mrId}.",
+            "withRepository": "{userLabel} revoked approval for test application request {mrId} in {repositoryLabel}."
+          }
+        },
+        "TESTMR_CHANGED": {
+          "summary": {
+            "base": "{userLabel} changed test application request {mrId}.",
+            "withRepository": "{userLabel} changed test application request {mrId} in {repositoryLabel}."
+          }
+        },
+        "TESTMR_CHECKED": {
+          "summary": {
+            "base": "{userLabel} checked test application request {mrId}.",
+            "withRepository": "{userLabel} checked test application request {mrId} in {repositoryLabel}."
+          }
+        },
+        "TESTMR_CLOSED": {
+          "summary": {
+            "base": "{userLabel} closed test application request {mrId}.",
+            "withRepository": "{userLabel} closed test application request {mrId} in {repositoryLabel}."
+          }
+        },
+        "TESTMR_CREATED": {
+          "summary": {
+            "base": "{userLabel} created test application request {mrId}.",
+            "withRepository": "{userLabel} created test application request {mrId} in {repositoryLabel}."
+          }
+        },
+        "TESTMR_MERGED": {
+          "summary": {
+            "base": "{userLabel} merged test application request {mrId}.",
+            "withRepository": "{userLabel} merged test application request {mrId} in {repositoryLabel}."
+          }
+        },
+        "TESTMR_REJECT": {
+          "summary": {
+            "base": "{userLabel} rejected test application request {mrId}.",
+            "withRepository": "{userLabel} rejected test application request {mrId} in {repositoryLabel}."
+          }
+        },
+        "TESTMR_REQUESTED": {
+          "summary": {
+            "base": "Rebase is required for test application request {mrId}.",
+            "withRepository": "Rebase is required for test application request {mrId} in {repositoryLabel}."
+          }
+        },
+        "TESTMR_SUCCEEDED": {
+          "summary": {
+            "base": "Test application request {mrId} succeeded.",
+            "withRepository": "Test application request {mrId} succeeded in {repositoryLabel}."
+          }
+        },
+        "TICKET_CHANGED": {
+          "summary": {
+            "base": "{userLabel} changed ticket {ticketLabel} in project {projectLabel}.",
+            "withRepository": "{userLabel} changed ticket {ticketLabel} in project {projectLabel}."
+          }
+        },
+        "TICKET_CLOSED": {
+          "summary": {
+            "base": "{userLabel} closed ticket {ticketLabel} in project {projectLabel}.",
+            "withRepository": "{userLabel} closed ticket {ticketLabel} in project {projectLabel}."
+          }
+        },
+        "TICKET_COMMENT_CHANGED": {
+          "summary": {
+            "base": "{userLabel} updated comment {ticketLabel} in project {projectLabel}.",
+            "withRepository": "{userLabel} updated comment {ticketLabel} in project {projectLabel}."
+          }
+        },
+        "TICKET_COMMENT_CREATED": {
+          "summary": {
+            "base": "{userLabel} added a comment on ticket {ticketLabel} in project {projectLabel}.",
+            "withRepository": "{userLabel} added a comment on ticket {ticketLabel} in project {projectLabel}."
+          }
+        },
+        "TICKET_COMMENT_DELETED": {
+          "summary": {
+            "base": "{userLabel} deleted comment {ticketLabel} in project {projectLabel}.",
+            "withRepository": "{userLabel} deleted comment {ticketLabel} in project {projectLabel}."
+          }
+        },
+        "TICKET_CREATED": {
+          "summary": {
+            "base": "{userLabel} created ticket {ticketLabel} in project {projectLabel}.",
+            "withRepository": "{userLabel} created ticket {ticketLabel} in project {projectLabel}."
+          }
+        },
+        "TICKET_DELETED": {
+          "summary": {
+            "base": "{userLabel} deleted ticket {ticketLabel} in project {projectLabel}.",
+            "withRepository": "{userLabel} deleted ticket {ticketLabel} in project {projectLabel}."
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "account": "Account Settings",
+    "accountDescription": "Modify your account information",
+    "notifications": "Notification Settings",
+    "notificationsDescription": "Configure notification preferences",
+    "security": "Security",
+    "securityDescription": "Password and security settings",
+    "email": "Email",
+    "emailNotifications": "Email Notifications",
+    "pushNotifications": "Push Notifications",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm Password",
+    "changePassword": "Change Password"
+  },
+  "profile": {
+    "title": "Profile",
+    "memberSince": "Member Since",
+    "stats": {
+      "projects": "Projects",
+      "commits": "Commits",
+      "mergeRequests": "Merge Requests"
+    }
+  },
+  "mr": {
+    "pageTitle": "Merge Requests",
+    "breadcrumb": {
+      "home": "Home",
+      "mergeRequests": "Merge Requests"
+    },
+    "header": {
+      "searchPlaceholder": "Search repositories, MR, Issues"
+    },
+    "tabs": {
+      "rejected": "Rejected",
+      "pendingApproval": "Pending approval",
+      "mergeable": "Ready to merge",
+      "approvalNeeded": "Approval needed"
+    },
+    "filter": {
+      "allProjects": "All Projects"
+    },
+    "myMR": {
+      "months": "{count, plural, one {# month} other {# months}}",
+      "title": "My MRs",
+      "viewAll": "View all",
+      "collapseAll": "Collapse",
+      "description": "MR list from the last 1 year",
+      "empty": "No matching MRs found.",
+      "emptyMergeable": "There are no mergeable MRs.",
+      "emptyPendingApproval": "There are no my MRs requiring approval.",
+      "emptyApprovalNeeded": "There are no MRs requiring my approval.",
+      "emptyRejected": "There are no rejected MRs.",
+      "buttonRejected": "Rejection reason",
+      "buttonPendingApproval": "Send notification",
+      "buttonMergeable": "Merge",
+      "buttonApprovalNeeded": "View MR",
+      "cardStatus": {
+        "mergeable": "All approvals complete",
+        "pendingApproval": "Approval",
+        "approvalNeeded": "My approval needed",
+        "rejected": "Rejected",
+        "unknown": "Unknown"
+      }
+    },
+    "time": {
+      "justNow": "Just now",
+      "minutesAgo": "{min}m ago",
+      "hoursAgo": "{hour}h ago",
+      "daysAgo": "{day}d ago",
+      "dateFormat": "{month}/{day}"
+    },
+    "table": {
+      "cardTitle": "Merge Request",
+      "searchPlaceholder": "Search by MR title.",
+      "createMR": "Create MR",
+      "mrState": "Status",
+      "project": "Git Repository",
+      "title": "Title",
+      "author": "Author",
+      "reviewer": "Reviewer",
+      "approvalStatus": "Approval Status",
+      "approvalProgress": "Approval Progress",
+      "jikirino": "Jikirino",
+      "pipeline": "Pipeline",
+      "comment": "Comments",
+      "updatedAt": "Last Updated",
+      "total": "{total} total",
+      "footer": "You have {count} MRs pending review.",
+      "filterReset": "Reset",
+      "filterDone": "Done",
+      "emptyTitle": "No results found.",
+      "emptyDescription": "Try a different search term."
+    },
+    "status": {
+      "approved": "Approved",
+      "pending": "Pending",
+      "changesRequested": "Changes Requested",
+      "blocked": "Blocked",
+      "mergeable": "Mergeable",
+      "unknown": "Unknown"
+    },
+    "state": {
+      "open": "Open",
+      "draft": "Draft",
+      "merged": "Merged",
+      "closed": "Closed",
+      "unknown": "Unknown"
+    },
+    "pipeline": {
+      "passed": "Passed",
+      "failed": "Failed",
+      "running": "Running",
+      "canceled": "Canceled",
+      "noPipeline": "No Pipeline"
+    },
+    "detail": {
+      "allApproved": "All approvals completed. ({approved}/{required})",
+      "approvalBefore": "Before approval ({approved}/{required})",
+      "approvalMembersNeeded": "{remaining} more member approval(s) needed. ({approved}/{required})",
+      "approvalApproversNeeded": "{remaining} more approver approval(s) needed. ({approved}/{required})",
+      "approvalMembersRequired": "{required} member approval(s) are required. ({approved}/{required})",
+      "approvalApproversRequired": "{required} approver approval(s) are required. ({approved}/{required})",
+      "approvalPmPlRequired": "{required} PM or PL approval(s) are required. ({approved}/{required})",
+      "approvalsNeeded": "{remaining} more member approval(s) needed. ({approved}/{required})",
+      "approvalDescription": "Only members assigned as reviewers can approve.",
+      "approvalAllMembersDescription": "Any member in the Git project can approve this MR.",
+      "approvalAssignedApproversDescription": "Only members assigned as reviewers can approve.",
+      "approvalRejectedByOne": "{user} rejected the approval.",
+      "approvalRejectedByTwo": "{firstUser} and {secondUser} rejected the approval.",
+      "approvalRejectedByMany": "{firstUser} and {count} more rejected the approval.",
+      "approvalRejectReason": "Rejection reason",
+      "approvalCurrentUserSuffix": "(you)",
+      "approvalEntryApproved": "Approved",
+      "approvalEntryRejected": "Rejected",
+      "approvalEntryPending": "Pending",
+      "approvalNotify": "Send notification",
+      "notifySuccess": "The notification has been sent.",
+      "notifyFailed": "The notification was not sent.",
+      "loading": "Loading merge request detail.",
+      "loadFailed": "Failed to load merge request detail.",
+      "emptyPipelines": "No pipelines.",
+      "commentCreated": "Comment created.",
+      "commentFailed": "Failed to create comment.",
+      "commentUpdated": "Comment updated.",
+      "commentUpdateFailed": "Failed to update comment.",
+      "commentUpdateSubmit": "Update comment",
+      "updateSuccess": "MR updated successfully.",
+      "updateFailed": "Failed to update MR.",
+      "threadResolved": "Thread resolved.",
+      "threadReopened": "Thread reopened.",
+      "threadUpdateFailed": "Failed to update thread status.",
+      "approve": "Approve",
+      "approvalCommentRequired": "Enter content, then select a button.",
+      "approveSuccess": "Approved successfully.",
+      "approveFailed": "Failed to approve.",
+      "cancelApprove": "Cancel approval",
+      "cancelApproveSuccess": "Approval has been canceled.",
+      "cancelApproveFailed": "Failed to cancel approval.",
+      "rejectSuccess": "MR was rejected and changed to Closed status.",
+      "rejectFailed": "Failed to reject MR.",
+      "noTitle": "No title",
+      "unknown": "Unknown",
+      "createdAt": "Created {date}",
+      "updatedAt": "Updated {date}",
+      "editDescription": "Edit",
+      "settingsNotification": "Notifications",
+      "changeToClosed": "Change to Closed status",
+      "statusChanged": "MR status changed to {state}.",
+      "statusChangeFailed": "Failed to change MR status.",
+      "descriptionPlaceholder": "Enter MR description",
+      "noDescription": "No description provided",
+      "filterAll": "All",
+      "filterOpen": "Open",
+      "filterResolved": "Resolved",
+      "activityAll": "All activities",
+      "activityPartial": "Some activities",
+      "activitySelectAll": "Select all",
+      "activitySelectNone": "Clear all",
+      "activityAuthorApprover": "Author/Approver activity",
+      "activityProjectMemberComment": "Project member comments",
+      "activityJikirinoComment": "Jikirino comments",
+      "activitySpecificCodeComment": "Specific code comments",
+      "activityModified": "Modified activity",
+      "noReviewComments": "No review comments yet",
+      "cannotMerge": "* Cannot merge",
+      "merge": "Merge",
+      "mergeAvailabilityTitle": "Merge availability",
+      "mergeBlockedTitle": "Merge blocked",
+      "mergeReadyTitle": "Merge ready",
+      "mergeDoneTitle": "Merge complete",
+      "mergeConflictTitle": "Conflict detected",
+      "mergeConflictHint": "A conflict has been detected.\nResolve the conflict, commit your changes, and push again.",
+      "mergeConflictNoChangesHint": "There are no changes between the source and target branches. Create a new MR from a different branch, or push a commit and try again.",
+      "conflictGuideOpen": "Resolution guide",
+      "conflictGuideTitle": "Conflict resolution guide",
+      "conflictGuideConfirm": "OK",
+      "conflictGuideNoticeLine1": "This guide may not resolve every MR conflict.",
+      "conflictGuideNoticeLine2": "Use it as a reference while working through the issue.",
+      "conflictGuideDescription": "Follow the steps below to resolve the conflict and push again.",
+      "conflictGuideStep1": "Fetch or pull the latest target branch on your local branch.",
+      "conflictGuideStep2": "Resolve the conflict on the MR source branch with rebase or merge.",
+      "conflictGuideStep3": "Review the resolved files and create a commit.",
+      "conflictGuideStep4": "Push again to the remote repository and check the MR detail status.",
+      "mergeReady": "All approval requirements are met. You can merge now.",
+      "mergeWaitingApprovals": "Waiting for approver approval.",
+      "mergeBlockedByRejection": "A user has blocked this MR.",
+      "mergeBlockedByConflict": "Conflict detected.",
+      "mergeBlockedHint": "Waiting for approver approval.",
+      "testApply": "Apply to test",
+      "testApplyReadyTitle": "Ready for test apply",
+      "testApplyBlockedTitle": "Test apply blocked",
+      "testApplyManagementLink": "Open config management",
+      "testApplyBlockedByEcams": "eCAMS verification and inspection are required.",
+      "testApplyBlockedByApprover": "Approver approval is required.",
+      "testApplyBlockedByRinoSec": "Jikirino approval is required.",
+      "testApplyBlockedByItbpi": "ITBPI pre-check has not been completed.",
+      "testApplyBlockedGuide": "You can proceed after all merge conditions are met.",
+      "testApplyRequirementEcamsLabel": "Configuration management system review and inspection",
+      "testApplyRequirementItbpiLabel": "Artifact pre-check (ITBPI)",
+      "testApplyRequirementApproverLabel": "Approver approval",
+      "testApplyRequirementRinoSecLabel": "Vulnerability scan (Jikirino) approval",
+      "testApplyRequirementMet": "Met",
+      "testApplyRequirementUnmet": "Unmet",
+      "mergeDetailTitle": "Merge details",
+      "mergeDetailSquashed": "Changes were merged with squash.",
+      "mergeDetailPreservedCommits": "Changes were merged with the existing commit history.",
+      "mergeDetailDeletedSourceBranch": "The source branch {branch} was deleted.",
+      "mergeDetailKeptSourceBranch": "The source branch {branch} was kept.",
+      "rebase": "Rebase",
+      "rebaseRequiredTitle": "Rebase required",
+      "rebaseRequiredHint": "Rebase moves the branch to the latest point of the target branch, enabling fast-forward merge.",
+      "rebaseRequiredLocalHint": "Resolve the rebase locally, push the commit, and try again.",
+      "rebaseInProgressTitle": "Rebase in progress",
+      "rebaseInProgressHint": "Rebase is running on the backend. Wait until it finishes.",
+      "rebaseUnavailableTitle": "Rebase unavailable",
+      "rebaseUnavailableHint": "Rebase cannot run while this MR has conflicts. Resolve conflicts and try again.",
+      "rebaseRequestedSuccess": "Rebase has been requested.",
+      "rebaseRequestedFailed": "Failed to request rebase.",
+      "mergeOptionsLabel": "MR Options",
+      "deleteSourceBranchAfterMerge": "Delete source branch after merge",
+      "squashCommits": "Squash Commits",
+      "reviewerLabel": "* Approvers",
+      "reviewerAllMembers": "All project members",
+      "reviewerPlaceholder": "Select reviewers",
+      "ticketLabel": "Ticket",
+      "ticketPlaceholder": "Select a ticket",
+      "issueLabel": "Issue",
+      "linkedIssueEmpty": "No linked ticket",
+      "issuePlaceholder": "Select an issue",
+      "milestoneLabel": "Milestone",
+      "linkedMilestoneEmpty": "No linked milestone",
+      "milestonePlaceholder": "Select a milestone",
+      "milestoneProgressLabel": "Progress",
+      "milestoneStartDateLabel": "Start date",
+      "milestoneEndDateLabel": "End date",
+      "milestoneStatusNotStarted": "Not started",
+      "milestoneStatusInProgress": "In progress",
+      "milestoneStatusCompleted": "Completed",
+      "milestoneStatusExpired": "Expired",
+      "milestoneOverdueDays": "{days} day(s) overdue",
+      "pluginOptionsLabel": "Plugin Options",
+      "pluginOptionsEmpty": "No plugin options.",
+      "pluginDescAiReview": "View AI-suggested code improvement points.",
+      "pluginDescJikirino": "Run the Jikirino security pipeline.",
+      "pluginDescMattermost": "Notify this MR to a Matter Most channel.",
+      "pluginDescApi": "For legacy deployments, you can connect GITSOP results to the internal BXM system.",
+      "pluginDescDefault": "Plugin description text.",
+      "pluginWarningAiReview": "Do not include personal or sensitive information.",
+      "assigneeLabel": "* Assignees",
+      "assigneePlaceholder": "Select assignees",
+      "changesRequested": "Changes requested",
+      "viewComments": "View comments",
+      "viewFilesInfo": "View files: {commitId}",
+      "copyFileNameAria": "Copy file name",
+      "fileNameCopySuccess": "File name copied.",
+      "fileNameCopyFailed": "Failed to copy file name.",
+      "fileCommentAria": "Add file comment",
+      "fileCommentPlaceholder": "Write a comment for this file",
+      "fileCommentSubmit": "Add comment",
+      "fileCommentUnavailable": "Cannot add a file comment.",
+      "lineCommentAria": "Add line comment",
+      "lineCommentPlaceholder": "Write a comment for this line",
+      "lineCommentSubmit": "Add line comment",
+      "collapseFile": "Collapse file",
+      "expandFile": "Expand file",
+      "commentCount": "{count} comments",
+      "lastComment": "Last: {author} · {time}",
+      "collapseComments": "Collapse",
+      "expandComments": "Expand",
+      "commentInputPlaceholder": "Write a comment...",
+      "issueOptions": {
+        "issue-421": "#421 Improve login API error handling",
+        "issue-438": "#438 Improve MR review comment UX",
+        "issue-452": "#452 Fix deployment pipeline status display"
+      },
+      "pipelineTitle": "Pipeline",
+      "pipelineNumber": "#{iid}",
+      "pipelineStatusRunning": "Running",
+      "pipelineStatusSuccess": "Passed",
+      "pipelineStatusFailed": "Failed",
+      "pipelineStatusPending": "Pending",
+      "pipelineStatusCanceled": "Canceled",
+      "securityDetected": "At least {count} new vulnerabilities detected in source code security scan.",
+      "securitySeverityLabel": "{label} {count}",
+      "securityPassed": "No new vulnerabilities found in security scan.",
+      "securityRunning": "Security scan in progress",
+      "securityPending": "Security scan pending",
+      "securityCompleted": "Security scan result",
+      "securityViewResult": "View security results",
+      "noChanges": "No changes to display.",
+      "activityTitle": "Activity",
+      "tabs": {
+        "overview": "Overview",
+        "commits": "Commits",
+        "pipelines": "Pipelines",
+        "changes": "Changes"
+      },
+      "leaveConfirm": {
+        "title": "Your changes are not saved",
+        "continueEditing": "Continue editing",
+        "leave": "Leave",
+        "description": "Your current changes will not be saved. Do you want to leave this page?"
+      },
+      "changesTab": {
+        "openFilesPanelAria": "Open files panel",
+        "closeFilesPanelAria": "Close files panel",
+        "files": "Files",
+        "compare": "Compare",
+        "vs": "vs",
+        "fileCount": "{count, plural, one {# file} other {# files}}",
+        "diff": "Diff",
+        "inline": "Inline"
+      },
+      "pipelinesTab": {
+        "retrySuccess": "Requested retry for Pipeline #{pipelineIid}.",
+        "retryFailed": "Failed to retry pipeline.",
+        "cancelSuccess": "Requested cancellation for Pipeline #{pipelineIid}.",
+        "cancelFailed": "Failed to cancel pipeline run.",
+        "loadFailed": "Failed to load pipeline list.",
+        "retry": "Retry",
+        "retryModalTitleWithIid": "Retry Pipeline [#{pipelineIid}]",
+        "retryModalTitle": "Retry Pipeline",
+        "cancel": "Cancel",
+        "run": "Run",
+        "commit": "Commit",
+        "addVariables": "Add environment variables",
+        "key": "Key",
+        "value": "Value",
+        "keyPlaceholder": "Enter key.",
+        "valuePlaceholder": "Enter value.",
+        "delete": "Delete",
+        "addVariable": "Add variable",
+        "cancelModalTitleWithIid": "Cancel Pipeline [#{pipelineIid}]",
+        "cancelModalTitle": "Cancel Pipeline",
+        "close": "Close",
+        "cancelRun": "Cancel run",
+        "cancelConfirmDescription": "Do you want to cancel the selected pipeline run?"
+      }
+    },
+    "list": {
+      "cardTitle": "Merge Request List"
+    }
+  },
+  "pipeline": {
+    "common": {
+      "status": {
+        "passed": "Passed",
+        "failed": "Failed",
+        "running": "Running",
+        "canceled": "Canceled",
+        "pending": "Pending",
+        "manual": "Manual",
+        "skipped": "Skipped",
+        "noPipeline": "No pipeline"
+      },
+      "messages": {
+        "copyCommitSuccess": "Commit SHA copied",
+        "copyCommitFailed": "Failed to copy commit SHA"
+      }
+    },
+    "detail": {
+      "tabs": {
+        "pipeline": "Pipeline",
+        "jobs": "Jobs"
+      },
+      "actions": {
+        "run": "Run",
+        "rerun": "Rerun",
+        "cancelRun": "Cancel Run"
+      },
+      "labels": {
+        "commit": "Commit:",
+        "targetBranch": "Target Branch:"
+      },
+      "meta": {
+        "startedAt": "Started at {date}",
+        "jobsCount": "{count} Jobs",
+        "totalDuration": "Total duration {duration}",
+        "jobDuration": "Job runtime {duration}"
+      },
+      "messages": {
+        "retryPipelineSuccess": "Pipeline [#{pipelineIid}] retry has been requested.",
+        "retryPipelineFailed": "Failed to retry pipeline.",
+        "cancelPipelineSuccess": "Pipeline [#{pipelineIid}] run has been canceled.",
+        "cancelPipelineFailed": "Failed to cancel pipeline run.",
+        "manualPlaySuccess": "Manual play has been requested for Pipeline [#{pipelineIid}].",
+        "manualPlayFailed": "Failed to request manual play.",
+        "loadFailed": "Failed to load pipeline details."
+      },
+      "cancelConfirm": {
+        "title": "Cancel run for Pipeline [#{pipelineIid}]?",
+        "description": "The currently running pipeline will be stopped.",
+        "close": "Close",
+        "confirm": "Cancel Run"
+      },
+      "jobsTable": {
+        "status": "Status",
+        "info": "Info",
+        "stage": "Stage"
+      },
+      "empty": {
+        "noStageData": "No stage execution data",
+        "noJobs": "No jobs yet"
+      },
+      "jobsCountInline": "{count} jobs",
+      "modals": {
+        "cancel": "Cancel",
+        "commit": "Commit",
+        "manualPlay": {
+          "titleWithIid": "Manual Play Pipeline [#{pipelineIid}]",
+          "title": "Manual Play Pipeline",
+          "confirm": "Run"
+        },
+        "retry": {
+          "titleWithIid": "Retry Pipeline [#{pipelineIid}]",
+          "confirm": "Run"
+        },
+        "variables": {
+          "title": "Add environment variables",
+          "key": "Key",
+          "value": "Value",
+          "keyPlaceholder": "Enter key.",
+          "valuePlaceholder": "Enter value."
+        }
+      }
+    },
+    "jobLog": {
+      "search": {
+        "placeholder": "Search in logs",
+        "previous": "Previous word",
+        "next": "Next word",
+        "rawView": "Raw view",
+        "toTop": "Go to top",
+        "toBottom": "Go to bottom",
+        "matchCounter": "{current}/{total}"
+      },
+      "meta": {
+        "startedAt": "Started at {date}",
+        "totalDuration": "Total duration:",
+        "finishedAt": "Finished at:",
+        "source": "Source:",
+        "commit": "Commit:",
+        "pipeline": "Pipeline",
+        "stage": "Stage",
+        "relatedJobs": "Related jobs",
+        "for": "for"
+      },
+      "source": {
+        "mr": "MR",
+        "manual": "Manual"
+      },
+      "time": {
+        "hours": "{count, plural, one {# hour} other {# hours}}",
+        "minutes": "{count, plural, one {# minute} other {# minutes}}",
+        "seconds": "{count, plural, one {# second} other {# seconds}}",
+        "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
+        "hoursAgo": "{count, plural, one {# hour ago} other {# hours ago}}",
+        "minutesAgo": "{count, plural, one {# minute ago} other {# minutes ago}}",
+        "secondsAgo": "{count, plural, one {# second ago} other {# seconds ago}}"
+      },
+      "empty": {
+        "noLogsYet": "No logs yet"
+      },
+      "messages": {
+        "openJobLogFailed": "Failed to open selected job log",
+        "searchKeywordRequired": "Please enter a search keyword.",
+        "searchNoResult": "No matching text found."
+      }
+    },
+    "list": {
+      "columns": {
+        "lastUpdated": "Last Updated",
+        "title": "Title",
+        "branch": "Branch",
+        "commit": "Commit ID",
+        "author": "Author",
+        "stages": "Stages"
+      },
+      "actions": {
+        "cancelRun": "Cancel run",
+        "run": "Run",
+        "openRunModal": "Run New Pipeline"
+      },
+      "tabs": {
+        "all": "All",
+        "finished": "Finished"
+      },
+      "search": {
+        "fields": {
+          "branch": "Branch",
+          "status": "Status"
+        },
+        "removeFilterAriaLabel": "Remove {field} filter",
+        "removePendingFilterAriaLabel": "Remove pending filter",
+        "pendingValuePlaceholder": "Enter value",
+        "inputPlaceholder": "Search pipeline filters",
+        "emptyValues": "No available values",
+        "emptyFields": "No available filters"
+      },
+      "loadFailed": "Failed to load pipeline list.",
+      "retry": "Retry",
+      "empty": "No pipelines yet",
+      "messages": {
+        "branchRequired": "Please select a branch.",
+        "runSuccess": "Pipeline run has been requested.",
+        "runFailed": "Failed to run pipeline.",
+        "cancelSuccess": "Pipeline [#{pipelineIid}] has been stopped.",
+        "cancelFailed": "Failed to cancel pipeline.",
+        "retrySuccess": "Retry has been requested for Pipeline [#{pipelineIid}].",
+        "retryFailed": "Failed to request retry.",
+        "manualPlaySuccess": "Manual play has been requested for Pipeline [#{pipelineIid}].",
+        "manualPlayFailed": "Failed to request manual play."
+      },
+      "modals": {
+        "cancel": "Cancel",
+        "close": "Close",
+        "commit": "Commit",
+        "pipeline": "Pipeline",
+        "variables": {
+          "title": "Add environment variables",
+          "key": "Key",
+          "value": "Value",
+          "keyPlaceholder": "Enter key.",
+          "valuePlaceholder": "Enter value."
+        },
+        "run": {
+          "title": "Run New Pipeline",
+          "confirm": "Run",
+          "branch": "Select branch"
+        },
+        "manualPlay": {
+          "titleWithIid": "Manual Play Pipeline [#{pipelineIid}]",
+          "title": "Manual Play Pipeline",
+          "confirm": "Run"
+        },
+        "retry": {
+          "titleWithIid": "Retry Pipeline [#{pipelineIid}]",
+          "title": "Retry Pipeline",
+          "confirm": "Run"
+        },
+        "cancelPipeline": {
+          "titleWithIid": "Stop Pipeline [#{pipelineIid}]?",
+          "title": "Stop Pipeline",
+          "confirm": "Stop"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,414 @@
+.boardArea {
+  width: 100%;
+  min-height: 680px;
+  overflow-x: auto;
+  padding-bottom: 20px;
+}
+
+.boardAreaCompact {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.boardLaneRow {
+  width: max-content;
+  min-width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.boardLaneRowFluid {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 100%;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.column {
+  width: 390px;
+  min-height: 763px;
+  border-radius: 16px;
+  background: var(--kanban-layout-bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.columnFluid {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  min-height: 320px;
+  height: 100%;
+}
+
+.columnCompact {
+  min-height: 480px;
+}
+
+.columnFluid.columnCompact {
+  min-height: 296px;
+}
+
+.columnCompleted {
+  background: var(--kanban-fill);
+}
+
+.columnDraft {
+  border: 1px solid var(--kanban-primary);
+}
+
+.columnDropTarget {
+  box-shadow:
+    inset 0 0 0 2px var(--kanban-primary),
+    0 12px 24px var(--kanban-fill-secondary),
+    inset 0 0 0 2px color-mix(in srgb, var(--kanban-primary) 52%, transparent),
+    0 12px 24px color-mix(in srgb, var(--kanban-primary) 14%, transparent);
+}
+
+.columnHeader {
+  padding: 20px 24px 0;
+}
+
+.columnHeaderTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.columnTitleWrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.columnTitleButton {
+  all: unset;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.columnTitleButton:hover {
+  background: var(--kanban-fill-secondary);
+}
+
+.columnTitleButton:focus-visible {
+  outline: 2px solid var(--kanban-primary);
+  outline: 2px solid color-mix(in srgb, var(--kanban-primary) 52%, transparent);
+  outline-offset: 2px;
+}
+
+.columnTitle {
+  overflow: hidden;
+  color: var(--kanban-text-secondary);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.completedColumnIcon {
+  color: var(--kanban-primary);
+  font-size: 16px;
+}
+
+.columnCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 16px;
+  background: var(--kanban-text-tertiary);
+  color: var(--color-text-inverse);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5714;
+}
+
+.columnActionGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.columnTitleInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 28px;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.columnTitleInput :global(.ant-input) {
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--kanban-text-secondary);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.columnTitleInput::placeholder {
+  color: var(--kanban-text-placeholder);
+}
+
+.columnBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.columnBodyDropTarget {
+  background: var(--kanban-primary-bg);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--kanban-primary-bg) 58%, transparent) 0%,
+    color-mix(in srgb, var(--kanban-primary-bg) 26%, transparent) 100%
+  );
+}
+
+.columnCards {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 122px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--kanban-border);
+  border-radius: 12px;
+  background: var(--kanban-card-bg);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+  touch-action: manipulation;
+}
+
+.cardReadOnly {
+  cursor: default;
+}
+
+.card:hover {
+  border-color: var(--kanban-border-strong);
+  box-shadow: var(--kanban-shadow);
+  transform: translateY(-1px);
+}
+
+.cardReadOnly:hover {
+  transform: none;
+}
+
+.cardActive {
+  border-color: var(--kanban-text-tertiary);
+  box-shadow: var(--kanban-shadow);
+}
+
+.cardDragging {
+  opacity: 0.4;
+  box-shadow: none;
+}
+
+.cardPending {
+  opacity: 0.72;
+}
+
+.cardOverlay {
+  width: 358px;
+  box-shadow: var(--kanban-shadow-strong);
+  transform: rotate(1deg);
+  cursor: grabbing;
+}
+
+.cardTextWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cardTitle {
+  margin: 0;
+  min-height: 24px;
+  color: var(--kanban-text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--kanban-text-secondary);
+  font-size: 14px;
+  line-height: 1.5714;
+}
+
+.cardPriorityTag {
+  flex-shrink: 0;
+}
+
+.cardFooter {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.assigneeGroup {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.assigneeLabel,
+.assigneeSummary,
+.commentWrap {
+  color: var(--kanban-text-secondary);
+  font-size: 14px;
+  line-height: 1.5714;
+}
+
+.assigneeAvatars {
+  display: inline-flex;
+  align-items: center;
+}
+
+.assigneeAvatars > * {
+  flex-shrink: 0;
+}
+
+.assigneeAvatars > :global(.ant-avatar) + :global(.ant-avatar),
+.assigneeAvatars > :global(.ant-avatar) + .assigneeExtra {
+  margin-left: -8px;
+}
+
+.assigneePhoto,
+.assigneeInitial,
+.assigneeExtra {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--kanban-card-bg);
+}
+
+.assigneeAvatars > :first-child {
+  margin-left: 0;
+}
+
+.assigneePhoto {
+  object-fit: cover;
+}
+
+.assigneePhoto :global(img) {
+  object-fit: cover;
+}
+
+.assigneeInitial,
+.assigneeExtra {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.assigneeExtra {
+  background: var(--kanban-warning-bg);
+  color: var(--kanban-warning-text);
+}
+
+.assigneeSummary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.commentWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.commentWrap :global(.anticon) {
+  font-size: 14px;
+}
+
+.emptyCard {
+  min-height: 142px;
+  border: 1px dashed var(--kanban-border);
+  border-radius: 12px;
+  background: var(--kanban-card-bg);
+  background: color-mix(in srgb, var(--kanban-card-bg) 72%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.emptyCard p {
+  margin: 0;
+  color: var(--kanban-text-placeholder);
+  font-size: 14px;
+  line-height: 1.5714;
+  text-align: center;
+  white-space: pre-line;
+}
+
+.addBoardWrap {
+  min-height: 44px;
+  padding-top: 2px;
+}
+
+.addBoardTooltipWrap {
+  display: inline-flex;
+}

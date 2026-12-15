@@ -1,0 +1,237 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--integration-panel-gap-md);
+  width: 100%;
+  padding: var(--integration-panel-padding-lg);
+  border-radius: var(--integration-panel-radius-lg);
+  background: var(--integration-panel-bg);
+}
+
+.panel[aria-disabled='true'] {
+  opacity: var(--integration-panel-disabled-opacity);
+}
+
+.panelHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--integration-panel-gap-xs);
+}
+
+.panelTitle {
+  font-weight: var(--integration-panel-strong);
+}
+
+.panelDescription {
+  margin: 0;
+}
+
+.apiCheckboxGroup {
+  display: block;
+  width: 100%;
+}
+
+.apiCheckboxStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--integration-panel-gap-lg);
+  width: 100%;
+}
+
+.apiOption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--integration-panel-gap-md);
+  width: 100%;
+}
+
+.apiLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--integration-panel-gap-xs);
+  min-width: 0;
+}
+
+.tooltipIcon {
+  color: var(--integration-panel-text-secondary);
+  font-size: var(--integration-panel-icon-size);
+}
+
+.mattermostStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--integration-panel-gap-lg);
+  padding: var(--integration-panel-gap-sm) 0 0 var(--integration-panel-indent);
+  width: 100%;
+}
+
+.mattermostRow {
+  display: grid;
+  grid-template-columns:
+    var(--integration-panel-type-width)
+    calc(
+      var(--integration-panel-channel-id-width)
+      + var(--integration-panel-button-width)
+      + var(--integration-panel-id-to-button-gap)
+    );
+  column-gap: var(--integration-panel-type-to-id-gap);
+  width: 100%;
+  align-items: start;
+  justify-content: start;
+}
+
+.mattermostTypeField {
+  width: var(--integration-panel-type-width);
+  min-width: var(--integration-panel-type-width);
+}
+
+.mattermostLookupGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--integration-panel-gap-xs);
+  width: calc(
+    var(--integration-panel-channel-id-width)
+    + var(--integration-panel-button-width)
+    + var(--integration-panel-id-to-button-gap)
+  );
+  min-width: calc(
+    var(--integration-panel-channel-id-width)
+    + var(--integration-panel-button-width)
+    + var(--integration-panel-id-to-button-gap)
+  );
+}
+
+.mattermostLookupControlRow {
+  display: grid;
+  grid-template-columns: var(--integration-panel-channel-id-width) var(--integration-panel-button-width);
+  gap: var(--integration-panel-id-to-button-gap);
+  align-items: start;
+  width: calc(
+    var(--integration-panel-channel-id-width)
+    + var(--integration-panel-button-width)
+    + var(--integration-panel-id-to-button-gap)
+  );
+  min-width: calc(
+    var(--integration-panel-channel-id-width)
+    + var(--integration-panel-button-width)
+    + var(--integration-panel-id-to-button-gap)
+  );
+}
+
+.mattermostField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--integration-panel-gap-xs);
+  min-width: 0;
+  width: 100%;
+}
+
+.readonlyValue {
+  display: flex;
+  align-items: center;
+  min-height: var(--integration-panel-control-height);
+  color: var(--integration-panel-text-primary);
+  font-size: var(--integration-panel-text-size);
+  line-height: var(--integration-panel-text-line);
+  word-break: break-word;
+}
+
+.mattermostField :global(.ant-input-affix-wrapper),
+.mattermostField :global(.ant-input),
+.mattermostTypeField :global(.ant-select),
+.mattermostTypeField :global(.ant-select-selector) {
+  width: 100%;
+}
+
+.lookupButtonWrap {
+  display: flex;
+  align-items: flex-end;
+  width: var(--integration-panel-button-width);
+  min-width: var(--integration-panel-button-width);
+}
+
+.lookupButton {
+  width: var(--integration-panel-button-width);
+  min-width: var(--integration-panel-button-width);
+  height: var(--integration-panel-control-height);
+}
+
+.fieldLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--integration-panel-text-primary);
+  font-size: var(--integration-panel-text-size);
+  font-weight: var(--integration-panel-strong);
+  line-height: var(--integration-panel-text-line);
+}
+
+.requiredMark {
+  color: var(--integration-panel-color-error);
+  font-weight: 400;
+}
+
+.helperText {
+  font-size: var(--integration-panel-text-size);
+  line-height: var(--integration-panel-text-line);
+}
+
+.inputStatusIconSlot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--integration-panel-status-icon-size);
+  min-width: var(--integration-panel-status-icon-size);
+  height: var(--integration-panel-status-icon-size);
+}
+
+.inputStatusIconPlaceholder {
+  display: block;
+  width: var(--integration-panel-status-icon-size);
+  height: var(--integration-panel-status-icon-size);
+}
+
+.successIcon {
+  color: var(--integration-panel-color-success);
+}
+
+.errorIcon {
+  color: var(--integration-panel-color-error);
+}
+
+.addChannelButton {
+  width: fit-content;
+  border: 0;
+  background: var(--integration-panel-button-bg);
+  box-shadow: none;
+}
+
+.addChannelButton:hover,
+.addChannelButton:focus {
+  background: var(--integration-panel-button-bg-hover);
+  border-color: transparent;
+}
+
+@media (max-width: 900px) {
+  .mattermostRow {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--integration-panel-gap-lg);
+  }
+
+  .mattermostLookupControlRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mattermostTypeField,
+  .mattermostLookupGroup,
+  .mattermostLookupControlRow {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .lookupButtonWrap,
+  .lookupButton {
+    width: auto;
+    min-width: 0;
+  }
+}

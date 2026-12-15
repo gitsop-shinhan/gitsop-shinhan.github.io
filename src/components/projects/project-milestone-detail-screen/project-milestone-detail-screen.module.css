@@ -1,0 +1,222 @@
+.screen {
+}
+
+.contentArea {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 24px 40px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.headerMain {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.backButton {
+  margin-top: 4px;
+}
+
+.titleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  margin: 0 !important;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.metaDivider {
+  color: currentColor;
+  color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.summaryCard,
+.tableCard {
+  border: 1px solid var(--milestone-detail-border);
+  border-radius: 24px;
+  background: var(--milestone-detail-panel);
+}
+
+.summaryCard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px 32px;
+}
+
+.progressSection {
+  display: grid;
+  grid-template-columns: minmax(150px, max-content) minmax(0, 420px) 48px;
+  align-items: center;
+  gap: 16px;
+}
+
+.progressHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progressLabel {
+  flex: 0 0 auto;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.progressBar {
+  width: 100%;
+  margin: 0;
+}
+
+.progressValue {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.infoLabel {
+  font-size: 13px;
+  line-height: 20px;
+  color: currentColor;
+  color: color-mix(in srgb, currentColor 72%, transparent);
+}
+
+.infoValue {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.tableCard {
+  overflow: hidden;
+}
+
+.emptyState {
+  min-height: 320px;
+  padding: 32px 16px 12px;
+}
+
+.emptyState :global(.ant-empty-image) {
+  margin-bottom: 20px;
+}
+
+.emptyStateDescription {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  text-align: center;
+  color: color-mix(in srgb, currentColor 72%, transparent);
+}
+
+.tableCard :global(.ant-table) {
+  background: transparent;
+}
+
+.tableCard :global(.ant-table-thead > tr > th) {
+  background: var(--milestone-detail-panel-subtle);
+}
+
+.ticketNameCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ticketNameButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.ticketNameButton:focus-visible {
+  outline: 2px solid var(--milestone-detail-progress);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.ticketName {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.ticketCode {
+  font-size: 12px;
+  line-height: 20px;
+  color: currentColor;
+  color: color-mix(in srgb, currentColor 72%, transparent);
+}
+
+.ticketTagTrigger {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.ticketTagTrigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.56;
+}
+
+.assigneeCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.assigneeAvatar {
+  background: var(--milestone-detail-progress-bg);
+  color: inherit;
+}
+
+.assigneeName {
+  font-size: 13px;
+  line-height: 20px;
+}

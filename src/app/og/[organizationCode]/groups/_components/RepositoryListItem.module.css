@@ -1,0 +1,98 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 80px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--color-border-divider);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.item:hover {
+  background: var(--color-bg-hover);
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.name {
+  margin: 0 !important;
+  max-width: 100%;
+}
+
+.nameHighlight {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.statusTag {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.pathLabel,
+.createdAt,
+.statText {
+  margin: 0 !important;
+}
+
+.pathLabel {
+  flex-shrink: 0;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+  padding: 4px 0;
+}
+
+.createdAt {
+  display: inline-block;
+  min-width: 100px;
+  text-align: right;
+  white-space: nowrap;
+  word-break: keep-all;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.statIcon:global(.anticon) {
+  color: var(--groups-row-meta-color);
+  font-size: 16px;
+}
+
+.favoriteButton {
+  color: var(--groups-row-meta-color) !important;
+  flex-shrink: 0;
+}

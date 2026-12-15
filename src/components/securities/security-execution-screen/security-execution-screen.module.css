@@ -1,0 +1,256 @@
+.screen {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.titleMain {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.titleActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.title {
+  margin: 0 !important;
+}
+
+.downloadActionButton,
+.commentActionButton {
+  flex-shrink: 0;
+  border-radius: var(--ant-border-radius-lg, 12px);
+}
+
+.metaBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+  margin-bottom: 24px;
+}
+
+.executionRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.executionDivider {
+  color: var(--color-text-secondary);
+}
+
+.pipelineStatusButton {
+  display: inline-flex;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.summaryBadges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.summaryBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tableWrap {
+  width: 100%;
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius-lg, var(--border-radius));
+  overflow: hidden;
+}
+
+.tableWrap :global(.ant-table-tbody > tr > td) {
+  padding: 12px 20px;
+}
+
+.tableSeverity {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.titleButton {
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  color: inherit;
+}
+
+.titleSub {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.loadMore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0 8px;
+}
+
+.sentinel {
+  width: 100%;
+  height: 1px;
+}
+
+.detailWrap {
+  margin-top: 16px;
+}
+
+.detailDescriptions :global(.ant-descriptions-item-content) {
+  word-break: break-word;
+}
+
+.sourceCode {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 22px;
+}
+
+.loadingWrap {
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emptyWrap {
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.errorAlert {
+  margin-top: 16px;
+}
+
+.commentModalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.commentModalDescription {
+  margin: 0;
+  color: var(--ant-color-text-description, var(--ant-color-text-secondary, rgba(0, 0, 0, 0.65)));
+}
+
+.commentModalField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.commentModalLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ant-color-text, rgba(0, 0, 0, 0.88));
+  font-size: var(--ant-font-size, 14px);
+  font-weight: var(--ant-font-weight-strong, 600);
+  line-height: 22px;
+}
+
+.commentModalRequired {
+  color: var(--ant-color-error);
+}
+
+.commentReadonlyBody {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.commentReadonlySection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.commentReadonlyLabel {
+  margin: 0;
+  color: var(--ant-color-text, rgba(0, 0, 0, 0.88));
+  font-size: var(--ant-font-size, 14px);
+  font-weight: var(--ant-font-weight-strong, 600);
+  line-height: 22px;
+}
+
+.commentReadonlyAuthor {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.commentReadonlyAuthorName {
+  color: var(--ant-color-text, rgba(0, 0, 0, 0.88));
+  font-size: var(--ant-font-size, 14px);
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.commentReadonlyComment {
+  margin: 0;
+  color: var(--ant-color-text, rgba(0, 0, 0, 0.88));
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: var(--ant-font-size, 14px);
+  line-height: 22px;
+}
+
+.commentModalFooterButton {
+  min-width: 100px;
+  height: 44px !important;
+  padding-inline: 16px !important;
+  font-size: var(--ant-font-size-lg, 16px);
+  line-height: 24px;
+}
+
+@media (max-width: 900px) {
+  .titleRow {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .titleActions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .downloadActionButton,
+  .commentActionButton {
+    width: 100%;
+  }
+
+  .commentModalFooterButton {
+    min-width: 88px;
+  }
+}

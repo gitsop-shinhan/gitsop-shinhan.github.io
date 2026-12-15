@@ -1,0 +1,4 @@
+export const PROJECT_SIDE_PANEL_DRAWER_MAX_WIDTH_PX = 1172;
+export const PROJECT_SIDE_PANEL_DRAWER_GUTTER_PX = 32;
+
+export const projectSidePanelDrawerSize = `min(${PROJECT_SIDE_PANEL_DRAWER_MAX_WIDTH_PX}px, calc(100vw - ${PROJECT_SIDE_PANEL_DRAWER_GUTTER_PX}px))`;

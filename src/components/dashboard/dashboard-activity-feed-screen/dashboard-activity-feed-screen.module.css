@@ -1,0 +1,83 @@
+.screen {
+  --activity-gutter: 16px;
+  width: calc(100% - 2 * var(--activity-gutter));
+  max-width: 1064px;
+  margin: 0 auto;
+  padding-top: 32px;
+  padding-bottom: 48px;
+  box-sizing: border-box;
+}
+
+.breadcrumbWrap {
+  margin-bottom: 20px;
+}
+
+.title {
+  margin: 0 0 18px;
+}
+
+.secondaryFilters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.secondaryFilter,
+.secondaryFilterActive {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ant-color-border);
+  background: var(--ant-color-bg-card);
+  color: var(--ant-color-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.secondaryFilterActive {
+  border-color: var(--ant-color-primary-border);
+  background: var(--ant-color-primary-bg);
+  color: var(--ant-color-primary-text);
+}
+
+.panelWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 320px;
+}
+
+.statusWrap {
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.messageText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ant-color-text-description);
+}
+
+.loadMoreWrap {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0 0;
+}
+
+.loadMoreSentinel {
+  width: 100%;
+  height: 1px;
+}
+
+@media (max-width: 768px) {
+  .screen {
+    padding-top: 24px;
+    padding-bottom: 40px;
+  }
+}

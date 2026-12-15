@@ -1,0 +1,257 @@
+/* ===== 전체 컨테이너 ===== */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-block: 32px;
+  min-height: 100%;
+}
+
+/* ===== 인사말 영역 ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.dateText {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #748195;
+}
+
+/* ===== 메인 바디 (좌/우 2컬럼) ===== */
+.mainBody {
+  display: flex;
+  gap: 32px;
+  flex: 1;
+  align-items: flex-start;
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ===== MR 카드 섹션 ===== */
+.mrSection {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mrCardWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.mrCardLoading {
+  pointer-events: none;
+}
+
+.mrCardLoading > * {
+  opacity: 0;
+}
+
+.mrCardLoadingOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.mrCardLoadingOverlayMain {
+  border-radius: var(--ant-border-radius-xxlg);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.mrCardWrapMain .mrCardLoadingOverlayMain :global(.ant-spin-dot-item) {
+  background-color: var(--ant-color-text-light-always) !important;
+}
+
+.sectionTitle {
+  margin: 0 !important;
+}
+
+.favoritesSectionTitle:global(.ant-typography) {
+  margin-bottom: 20px !important;
+}
+
+.favoritesSectionShell {
+  border-radius: var(--ant-border-radius-xxlg);
+  background: var(--ant-color-bg-card);
+  margin-top: 24px;
+  padding: 20px 24px 24px;
+}
+
+.favoritesSectionHeader {}
+
+.favoritesSectionBody {
+  min-width: 0;
+}
+
+.favoritesActionButton {
+  align-self: flex-start;
+  height: 36px !important;
+  margin-bottom: 20px !important;
+  padding-inline: 12px !important;
+  border-color: var(--color-border-strong) !important;
+  background: var(--color-bg-container) !important;
+  color: var(--color-text-primary) !important;
+  box-shadow: none !important;
+  gap: 6px !important;
+}
+
+.favoritesActionButton :global(.ant-btn-icon) {
+  font-size: 16px;
+}
+
+.favoritesActionButton:hover,
+.favoritesActionButton:focus,
+.favoritesActionButton:active {
+  border-color: var(--ant-color-primary-border-hover) !important;
+  background: var(--color-bg-container) !important;
+  color: var(--color-text-primary) !important;
+}
+
+.favoritesGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ===== 하단 영역 (Activity 기존 유지) ===== */
+.bottomSection {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.recentActivitySection {
+  width: 972px;
+  flex: 0 0 972px;
+  height: 684px !important;
+  min-height: 0;
+}
+
+.myForestSection {
+  width: 608px;
+  flex: 0 0 608px;
+  height: 684px !important;
+  min-height: 0;
+}
+
+.moduleReveal {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: module-reveal 420ms ease-out forwards;
+}
+
+.revealCards {
+  animation-delay: 40ms;
+}
+
+.revealFavorites {
+  animation-delay: 140ms;
+}
+
+.revealActivities {
+  animation-delay: 240ms;
+}
+
+.revealCards > *,
+.revealFavorites .favoritesGrid > *,
+.revealActivities > * {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: item-reveal 420ms ease-out forwards;
+}
+
+.revealCards > :nth-child(1) {
+  animation-delay: 120ms;
+}
+
+.revealCards > :nth-child(2) {
+  animation-delay: 190ms;
+}
+
+.revealCards > :nth-child(3) {
+  animation-delay: 260ms;
+}
+
+.revealCards > :nth-child(4) {
+  animation-delay: 330ms;
+}
+
+.revealFavorites .favoritesGrid > :nth-child(1) {
+  animation-delay: 220ms;
+}
+
+.revealFavorites .favoritesGrid > :nth-child(2) {
+  animation-delay: 280ms;
+}
+
+.revealFavorites .favoritesGrid > :nth-child(3) {
+  animation-delay: 340ms;
+}
+
+.revealFavorites .favoritesGrid > :nth-child(4) {
+  animation-delay: 400ms;
+}
+
+.revealFavorites .favoritesGrid > :nth-child(5) {
+  animation-delay: 460ms;
+}
+
+.revealActivities > :nth-child(1) {
+  animation-delay: 320ms;
+}
+
+.revealActivities > :nth-child(2) {
+  animation-delay: 420ms;
+}
+
+@keyframes module-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes item-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moduleReveal,
+  .revealCards > *,
+  .revealFavorites .favoritesGrid > *,
+  .revealActivities > * {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

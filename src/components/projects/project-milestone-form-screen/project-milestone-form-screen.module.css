@@ -1,0 +1,100 @@
+.screen {
+}
+
+.contentArea {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px 24px 48px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  margin: 0 !important;
+}
+
+.description {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.form :global(.ant-form-item) {
+  margin-bottom: 0;
+}
+
+.form :global(.ant-form-item-label > label) {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.form :global(.ant-form-item-label > label.ant-form-item-required::before) {
+  color: var(--milestone-form-error);
+}
+
+.formSection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.optionLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.optionTitle {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.optionSecondaryLabel {
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--milestone-form-option-meta);
+}
+
+.markdownEditor {
+  width: 100%;
+}
+
+.sectionDivider {
+  height: 1px;
+  background: var(--milestone-form-border);
+}
+
+.dateGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.datePicker {
+  width: 100%;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.footerButton {
+  min-width: 120px;
+}

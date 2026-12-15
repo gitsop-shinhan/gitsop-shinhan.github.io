@@ -1,0 +1,167 @@
+/* Tree wrapper */
+.treeWrapper {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.treeWrapperScrollable {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.treeWrapper :global(.ant-tree) {
+  background: transparent !important;
+  width: 100%;
+  min-width: 0;
+}
+
+.treeWrapper :global(.ant-tree-list),
+.treeWrapper :global(.ant-tree-list-holder),
+.treeWrapper :global(.ant-tree-list-holder-inner) {
+  min-width: 0;
+  width: 100%;
+}
+
+.treeWrapper :global(.ant-tree-treenode) {
+  padding: 0 var(--ant-margin-xs, 8px) !important;
+  margin-bottom: 0 !important;
+  flex-wrap: nowrap !important;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Selected state - background only on content wrapper, not entire row */
+.treeWrapper :global(.ant-tree-treenode-selected) {
+  background: transparent !important;
+}
+
+.treeWrapper :global(.ant-tree-node-content-wrapper) {
+  display: flex !important;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  line-height: 20px;
+  padding: var(--ant-padding-xs, 8px) 8px !important;
+  border-radius: 8px;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0 !important;
+  flex: 1 1 0 !important;
+}
+
+.treeWrapper :global(.ant-tree-title) {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.treeWrapperScrollable :global(.ant-tree) {
+  width: max-content;
+  min-width: 100%;
+}
+
+.treeWrapperScrollable :global(.ant-tree-list),
+.treeWrapperScrollable :global(.ant-tree-list-holder),
+.treeWrapperScrollable :global(.ant-tree-list-holder-inner) {
+  width: max-content;
+  min-width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.treeWrapperScrollable :global(.ant-tree-treenode) {
+  width: max-content;
+  min-width: 100%;
+}
+
+.treeWrapperScrollable :global(.ant-tree-title) {
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.treeWrapper :global(.ant-tree-node-content-wrapper:hover) {
+  background: transparent !important;
+}
+
+.treeWrapper :global(.ant-tree-node-content-wrapper.ant-tree-node-selected) {
+  background: var(--color-primary-hover) !important;
+  border-radius: 8px;
+}
+
+/* Switcher icon area */
+.treeWrapper :global(.ant-tree-switcher) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px !important;
+  height: 28px;
+  padding: 0;
+  margin-inline-end: 0 !important;
+  background: transparent !important;
+}
+
+.treeWrapper :global(.ant-tree-switcher::before) {
+  display: none;
+}
+
+.treeWrapper :global(.ant-tree-switcher-icon) {
+  font-size: 12px !important;
+}
+
+/* Node icon (folder/file) */
+.treeWrapper :global(.ant-tree-iconEle) {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 20px !important;
+  height: 20px !important;
+  font-size: 16px;
+  margin-inline-end: 4px;
+  line-height: 20px;
+}
+
+/* Tree indent & connector lines */
+.treeWrapper :global(.ant-tree-indent-unit) {
+  width: 12px !important;
+}
+
+.treeWrapper :global(.ant-tree-indent-unit::before) {
+  inset-inline-end: 5px !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  border-inline-end-color: var(--color-border-divider);
+}
+
+/* Keep depth guides visible even for the last child path. */
+.treeWrapper :global(.ant-tree-indent-unit-end::before) {
+  display: block !important;
+}
+
+.treeWrapper :global(.ant-tree-switcher-leaf-line::before) {
+  inset-inline-end: 5px !important;
+}
+
+.treeWrapper :global(.ant-tree-switcher-leaf-line::after) {
+  width: 6px !important;
+}
+
+/* Loading / empty state */
+.loadingBox,
+.emptyBox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+}

@@ -1,0 +1,1170 @@
+.container {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.containerFlat {
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.containerBoxed {
+  padding: 12px 16px;
+  background: var(--activity-color-bg-subtle, var(--color-fill-alter));
+  border: 1px solid var(--activity-color-border-secondary, var(--color-border));
+  border-radius: 4px;
+}
+
+.containerActivity {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.containerMrDetailFigma {}
+
+.emptyStateCentered {
+  min-height: 320px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.activityRow {
+  --activity-column-size: 32px;
+  --activity-node-size: 32px;
+  --activity-node-offset-top: 14px;
+  --activity-row-gap: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+}
+
+.activityRail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--activity-column-size);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.activityRailStart {
+  position: absolute;
+  top: var(--activity-node-offset-top);
+  left: 0;
+  width: var(--activity-column-size);
+  height: var(--activity-node-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.activityNode {
+  width: var(--activity-column-size);
+  min-width: var(--activity-column-size);
+  height: var(--activity-node-size);
+  margin-top: var(--activity-node-offset-top);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.activityNodeRail {
+  margin-top: 0;
+}
+
+.activityNodeDot {
+  border: none !important;
+  background: transparent !important;
+  color: var(--activity-color-head-dot) !important;
+}
+
+.activityNodeDot::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: currentColor;
+  border: 2px solid var(--activity-color-rail);
+}
+
+.activityNodeSystemIcon {
+  border: none !important;
+  border-radius: 999px;
+  background: transparent !important;
+  overflow: visible;
+}
+
+.activityNodeDefault {
+  border: 1px solid var(--activity-color-primary);
+  background: var(--activity-color-bg-container);
+  color: var(--activity-color-primary);
+}
+
+.activityNodeSecurity {
+  border: 1px solid var(--activity-color-primary);
+  background: var(--activity-color-bg-container);
+  color: var(--activity-color-primary);
+}
+
+.activityNodePositive {
+  border: 1px solid var(--activity-color-success);
+  background: var(--activity-color-bg-container);
+  color: var(--activity-color-success);
+}
+
+.activityNodeNegative {
+  border: 1px solid var(--activity-color-error);
+  background: var(--activity-color-bg-container);
+  color: var(--activity-color-error);
+}
+
+.activityNodeComment {
+  border: none;
+  background: transparent;
+  overflow: visible;
+}
+
+.activityNodeBot {
+  border: 1px solid var(--activity-color-border);
+  background: var(--activity-color-bg-container);
+  color: inherit;
+  overflow: hidden;
+}
+
+.activityNodeSecurityActor {
+  border: 1px solid var(--activity-color-border-subtle);
+  background: var(--activity-color-primary-soft-strong);
+  color: inherit;
+  overflow: hidden;
+}
+
+.activityNodeSystemIcon.activityNodeDefault {
+  background: var(--activity-color-primary-soft);
+  color: var(--activity-color-primary);
+}
+
+.activityNodeSystemIcon.activityNodePositive {
+  background: var(--activity-color-success-soft);
+  color: var(--activity-color-success);
+}
+
+.activityNodeSystemIcon.activityNodeNegative {
+  background: var(--activity-color-error-soft);
+  color: var(--activity-color-error);
+}
+
+.activityNodeSystemIcon.activityNodeSecurity {
+  background: var(--activity-color-primary-soft);
+  color: var(--activity-color-primary);
+}
+
+.activityAvatarNode {
+  width: var(--activity-node-size) !important;
+  min-width: var(--activity-node-size) !important;
+  height: var(--activity-node-size) !important;
+  border: 1px solid var(--activity-color-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  line-height: 1;
+}
+
+.activityIconGlyph {
+  font-size: 14px;
+}
+
+.activityNodeFullAsset {
+  font-size: 24px;
+  line-height: 0;
+}
+
+.activityIconGlyphPipeline {
+  font-size: 20px;
+}
+
+.activityIconGlyphLarge {
+  font-size: 18px;
+}
+
+.activityNodeAssetTechGuy {
+  font-size: 22px;
+  line-height: 0;
+}
+
+.activityNodeAssetRino {
+  font-size: 28px;
+  line-height: 0;
+}
+
+.activityLine {
+  width: 2px;
+  position: absolute;
+  left: calc(var(--activity-column-size) / 2);
+  transform: translateX(-50%);
+  background: var(--activity-color-rail);
+  z-index: 0;
+}
+
+.activityLineBefore {
+  top: calc(-1 * var(--activity-row-gap));
+  height: calc(var(--activity-row-gap) + var(--activity-node-offset-top) + (var(--activity-node-size) / 2));
+}
+
+.activityRow:first-child .activityLineBefore {
+  display: none;
+}
+
+.activityLineAfter {
+  top: calc(var(--activity-node-offset-top) + (var(--activity-node-size) / 2));
+  bottom: calc(-1 * var(--activity-row-gap));
+}
+
+.activityBody {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: calc(var(--activity-column-size) + var(--activity-row-gap));
+  padding-bottom: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.activityBodyPanel {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.activityEvent {
+  padding: 0;
+}
+
+.activityHeadline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px 0 14px;
+}
+
+.activityHeadlineMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+}
+
+.activityActorName {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--activity-color-text) !important;
+  line-height: 22px !important;
+}
+
+.activityTimeLabel {
+  font-size: 12px !important;
+  line-height: 20px !important;
+  font-weight: 400 !important;
+  color: var(--activity-color-text-description) !important;
+  white-space: nowrap;
+}
+
+.activitySummaryInline {
+  margin: 0 !important;
+  font-size: 14px !important;
+  line-height: 22px !important;
+  color: var(--activity-color-text) !important;
+  white-space: pre-line;
+}
+
+.activityObjectLink {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--activity-color-link);
+  text-decoration: underline;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.activityObjectLink:hover {
+  color: var(--activity-color-link-hover);
+}
+
+.activityHeadlineActions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.activityDetailLines {
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 16px 16px;
+  background: var(--activity-color-bg-subtle);
+}
+
+.activityDetailText {
+  margin: 0 !important;
+  font-size: 14px;
+  line-height: 1.57;
+  color: var(--activity-color-text-secondary);
+  white-space: pre-line;
+}
+
+.activityStructuredCard {
+  margin: 0;
+  padding: 16px;
+  background: var(--activity-color-bg-subtle);
+}
+
+.activityStructuredTagRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.activityStructuredTextGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.activityStructuredText {
+  margin: 0 !important;
+  font-size: 14px;
+  line-height: 1.57;
+  color: var(--activity-color-text);
+  white-space: pre-line;
+}
+
+.activityPipelinePill {
+  padding: 0 10px;
+  height: 28px;
+  border: 1px solid var(--activity-color-border);
+  border-radius: var(--activity-border-radius-sm);
+  background: var(--activity-color-bg-container);
+  color: var(--activity-color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.activityPipelinePill:hover {
+  border-color: var(--activity-color-primary);
+  color: var(--activity-color-primary);
+}
+
+.activityPipelinePillIcon {
+  font-size: 16px;
+  color: currentColor;
+}
+
+.activitySeverityBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--activity-color-text);
+}
+
+.activitySeverityIcon {
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.activitySeverityIconCritical {
+  color: var(--activity-color-error);
+}
+
+.activitySeverityIconHigh {
+  color: var(--activity-color-error);
+}
+
+.activitySeverityIconMedium {
+  color: var(--activity-color-warning);
+}
+
+.activitySeverityIconLow {
+  color: var(--activity-color-success);
+}
+
+.activitySeverityIconNeutral {
+  color: var(--activity-color-info);
+}
+
+.activitySeverityLabel {
+  font-weight: 400;
+}
+
+.activitySeverityCount {
+  font-weight: 600;
+}
+
+.activityDiffWrap {
+  margin: 0;
+  width: 100%;
+  border-top: 1px solid var(--activity-color-border-secondary);
+  border-bottom: 1px solid var(--activity-color-border-secondary);
+  background: var(--activity-color-bg-subtle);
+  overflow: hidden;
+}
+
+.activityDiffHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--activity-color-border-secondary);
+  background: var(--activity-color-bg-subtle);
+}
+
+.activityDiffMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.activityDiffToggle {
+  border: none;
+  background: transparent;
+  color: var(--activity-color-primary);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.activityDiffToggle:hover {
+  color: var(--activity-color-link-hover);
+}
+
+.activityDiffFileIcon {
+  font-size: 16px;
+  color: var(--activity-color-text-secondary);
+}
+
+.activityDiffFileLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--activity-color-text);
+}
+
+.activityDiffCountLabel {
+  font-size: 12px;
+  color: var(--activity-color-text-description);
+}
+
+.activityInlineCommentBody {
+  margin-top: 0;
+}
+
+.activityCommentBubble {
+  margin: 0;
+  padding: 16px;
+  background: var(--activity-color-bg-container);
+}
+
+.activityCommentPanel {
+  margin: 0;
+  border: 1px solid var(--activity-color-border);
+  border-radius: var(--activity-border-radius-lg);
+  background: var(--activity-color-bg-subtle);
+  overflow: hidden;
+}
+
+.activityCommentPanelLayout {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.activityCommentPanelLead {
+  padding-top: 0;
+  flex-shrink: 0;
+}
+
+.activityCommentPanelLayout .activityCommentPanel {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-top: 0;
+  margin-left: 0;
+}
+
+.activityRootCommentHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--activity-color-border-secondary);
+  background: var(--activity-color-bg-container);
+}
+
+.activityRootCommentHeaderMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.activityRootCommentAuthor {
+  flex: 0 0 auto;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--activity-color-text) !important;
+  line-height: 22px !important;
+}
+
+.activityRootCommentSummary {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--activity-color-text) !important;
+  line-height: 22px !important;
+}
+
+.activityRootCommentHeaderActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.activityPanelToggle {
+  border: none;
+  background: transparent;
+  color: var(--activity-color-primary);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.activityPanelToggle:hover {
+  color: var(--activity-color-link-hover);
+}
+
+.activityRootCommentContent {
+  display: flex;
+  flex-direction: column;
+  background: var(--activity-color-bg-container);
+}
+
+.activityRootCommentBody {
+  padding: 16px;
+  background: var(--activity-color-bg-container);
+}
+
+.activityRootCommentBodyCollapsed {
+  padding-bottom: 0;
+}
+
+.activityCommentReplies {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--activity-color-border-secondary);
+}
+
+.activityCommentComposer {
+  padding: 16px;
+  border-top: 1px solid var(--activity-color-border-secondary);
+  background: var(--activity-color-bg-subtle);
+}
+
+.activityDiffWrapInset {
+  margin-top: 0;
+  margin-left: 0;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  border-radius: 0;
+}
+
+.activityCommentItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: var(--activity-color-bg-container);
+}
+
+.activityCommentItem + .activityCommentItem {
+  border-top: 1px solid var(--activity-color-border-secondary);
+}
+
+.activityCommentBody {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.activityCommentMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.activityCommentAuthor {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--activity-color-text);
+}
+
+.activityCommentTime {
+  font-size: 12px;
+  color: var(--activity-color-text-description);
+}
+
+.activityCommentActions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.activityIconButton {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 !important;
+  border-color: var(--activity-color-border) !important;
+  border-radius: var(--activity-border-radius-sm) !important;
+  color: var(--activity-color-text-secondary) !important;
+  background: var(--activity-color-bg-container) !important;
+  box-shadow: none !important;
+}
+
+.activityIconButtonEdit {
+  border-radius: 8px !important;
+}
+
+.activityIconButton:hover {
+  border-color: var(--activity-color-primary) !important;
+  color: var(--activity-color-primary) !important;
+}
+
+.activityPanelFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 4px;
+  background: var(--activity-color-bg-container);
+}
+
+.activityPanelFooterDivider {
+  border-top: 1px solid var(--activity-color-border-secondary);
+}
+
+.activityPanelFooterCommentSummaryExpanded {
+  background: var(--activity-color-bg-subtle);
+  border-top: none;
+  border-bottom: 1px solid var(--activity-color-border-secondary);
+}
+
+.activityPanelFooterCommentSummaryCollapsed {
+  background: var(--activity-color-bg-subtle);
+  justify-content: flex-start;
+}
+
+.activityPanelFooterButton {
+  border: none;
+  background: transparent;
+  color: var(--activity-color-primary);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: var(--activity-border-radius-lg);
+}
+
+.activityPanelFooterButtonCommentSummaryCollapsed {
+  min-height: 36px;
+  padding: 7px 12px;
+}
+
+.activityPanelFooterButton:hover {
+  color: var(--activity-color-link-hover);
+  background: var(--activity-color-bg-container);
+}
+
+.activityPanelFooterParticipants {
+  display: inline-flex;
+  align-items: center;
+}
+
+.activityPanelFooterParticipantsCommentSummaryCollapsed {
+  padding-right: 12px;
+  margin-left: 0;
+}
+
+.activityPanelFooterAvatar {
+  margin-left: -8px;
+  border: 1px solid var(--activity-color-bg-container);
+}
+
+.activityPanelFooterAvatar:first-child {
+  margin-left: 0;
+}
+
+.activityPanelFooterAvatarCommentSummaryCollapsed {
+  margin-left: -12px;
+  width: 24px !important;
+  min-width: 24px !important;
+  height: 24px !important;
+  border: 1px solid var(--activity-color-border);
+  background: var(--activity-color-bg-container);
+  position: relative;
+  z-index: 1;
+}
+
+.activityPanelFooterAvatarCommentSummaryCollapsed:first-child {
+  margin-left: 0;
+}
+
+.activityPanelFooterOverflow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  margin-left: -8px;
+  padding: 0 6px;
+  border: 1px solid var(--activity-color-border);
+  border-radius: 999px;
+  background: var(--activity-color-bg-container);
+  color: var(--activity-color-text-description);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.activityPanelFooterOverflowText {
+  display: inline-block;
+  transform: translateY(1px);
+}
+
+.activityPanelFooterOverflowCommentSummaryCollapsed {
+  margin-left: -12px;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0;
+  line-height: 1;
+  box-sizing: border-box;
+  border-color: var(--activity-color-border);
+  background: var(--activity-color-avatar-placeholder);
+  color: var(--color-text-inverse);
+  position: relative;
+  z-index: 2;
+}
+
+.activityCommentToggleRow {
+  margin-top: 8px;
+}
+
+.activityCommentToggle {
+  border: none;
+  background: transparent;
+  color: var(--activity-color-primary);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.activityCommentToggle:hover {
+  color: var(--activity-color-link-hover);
+}
+
+.activityCommentToggleCount {
+  color: var(--activity-color-text-description);
+}
+
+.activityCommentText {
+  margin: 4px 0 0 !important;
+  font-size: 13px;
+  color: var(--activity-color-text-secondary);
+  line-height: 20px;
+  white-space: pre-line;
+}
+
+.activityInlineCommentText,
+.activityBubbleCommentText {
+  margin: 0 !important;
+  font-size: 13px;
+  color: var(--activity-color-text-secondary);
+  line-height: 20px;
+  white-space: pre-line;
+}
+
+.activityCommentMarkdown,
+.activityInlineCommentMarkdown,
+.activityBubbleCommentMarkdown {
+  font-size: 13px;
+  color: var(--activity-color-text);
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.activityCommentMarkdown {
+  margin-top: 0;
+}
+
+.activityMeasuredBody {
+  display: flow-root;
+  width: 100%;
+}
+
+.activityMeasuredBodyCollapsed {
+  overflow: hidden;
+}
+
+.activityInlineCommentMarkdown,
+.activityBubbleCommentMarkdown {
+  margin-top: 0;
+}
+
+.activityCommentMarkdown :global(p),
+.activityInlineCommentMarkdown :global(p),
+.activityBubbleCommentMarkdown :global(p) {
+  margin: 0 0 8px;
+}
+
+.activityCommentMarkdown :global(p:last-child),
+.activityInlineCommentMarkdown :global(p:last-child),
+.activityBubbleCommentMarkdown :global(p:last-child) {
+  margin-bottom: 0;
+}
+
+.activityCommentMarkdown :global(ul),
+.activityInlineCommentMarkdown :global(ul),
+.activityBubbleCommentMarkdown :global(ul),
+.activityBubbleCommentMarkdown :global(ol) {
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+
+.activityCommentMarkdown :global(ol),
+.activityInlineCommentMarkdown :global(ol),
+.activityBubbleCommentMarkdown :global(ol) {
+  margin: 0 0 8px;
+  padding-left: 28px;
+}
+
+.activityCommentMarkdown :global(li + li),
+.activityInlineCommentMarkdown :global(li + li),
+.activityBubbleCommentMarkdown :global(li + li) {
+  margin-top: 4px;
+}
+
+.activityCommentMarkdown :global(blockquote),
+.activityInlineCommentMarkdown :global(blockquote),
+.activityBubbleCommentMarkdown :global(blockquote) {
+  margin: 0 0 8px;
+  padding-left: 12px;
+  border-left: 3px solid var(--activity-color-border);
+  color: var(--activity-color-text-secondary);
+}
+
+.activityCommentMarkdown :global(code),
+.activityInlineCommentMarkdown :global(code),
+.activityBubbleCommentMarkdown :global(code) {
+  padding: 1px 4px;
+  border-radius: var(--activity-border-radius-sm);
+  background: var(--activity-color-bg-layout);
+  font-size: 12px;
+  color: var(--activity-color-text);
+}
+
+.activityCommentMarkdown :global(pre),
+.activityInlineCommentMarkdown :global(pre),
+.activityBubbleCommentMarkdown :global(pre) {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-radius: var(--activity-border-radius-lg);
+  background: var(--activity-color-bg-layout);
+  overflow-x: auto;
+}
+
+.activityCommentMarkdown :global(pre code),
+.activityInlineCommentMarkdown :global(pre code),
+.activityBubbleCommentMarkdown :global(pre code) {
+  padding: 0;
+  background: transparent;
+}
+
+.activityCommentMarkdown :global(table),
+.activityInlineCommentMarkdown :global(table),
+.activityBubbleCommentMarkdown :global(table) {
+  width: 100%;
+  margin: 0 0 8px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.activityCommentMarkdown :global(th),
+.activityCommentMarkdown :global(td),
+.activityInlineCommentMarkdown :global(th),
+.activityInlineCommentMarkdown :global(td),
+.activityBubbleCommentMarkdown :global(th),
+.activityBubbleCommentMarkdown :global(td) {
+  padding: 6px 8px;
+  border: 1px solid var(--activity-color-border-secondary);
+  text-align: left;
+  vertical-align: top;
+}
+
+.activityCommentMarkdown :global(a),
+.activityInlineCommentMarkdown :global(a),
+.activityBubbleCommentMarkdown :global(a) {
+  color: var(--activity-color-link);
+  text-decoration: underline;
+}
+
+.activityCommentMarkdown :global(a:hover),
+.activityInlineCommentMarkdown :global(a:hover),
+.activityBubbleCommentMarkdown :global(a:hover) {
+  color: var(--activity-color-link-hover);
+}
+
+.editorLoading {
+  min-height: 180px;
+  border: 1px solid var(--activity-color-border-secondary, var(--color-border));
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--activity-color-text-secondary, var(--color-text-secondary));
+  background: var(--activity-color-bg-container, var(--color-bg-container));
+}
+
+.mrDetailComposer {
+  width: 100%;
+  gap: 12px;
+}
+
+.composerEditorShell {
+  width: 100%;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.composerEditorShellError {
+  border: 1px solid var(--activity-color-error, var(--color-error));
+  overflow: hidden;
+}
+
+.activityBottomComposer {
+  margin-top: 72px;
+}
+
+.mrDetailComposerFooter {
+  width: 100%;
+  gap: 12px;
+}
+
+.mrDetailComposerActions {
+  flex: 1 1 auto;
+  gap: 8px;
+}
+
+.mrDetailComposerButton {
+  min-width: 120px;
+  height: 44px;
+  border-radius: 12px;
+  box-shadow: none !important;
+}
+
+.draftCounter {
+  margin-top: -2px;
+  text-align: right;
+  color: var(--activity-color-text-description, var(--color-text-description));
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.mrDetailComposerCounter {
+  margin-top: 0;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.draftCounterError {
+  color: var(--activity-color-error, var(--color-error));
+}
+
+.composerValidationMessage {
+  margin-top: -6px;
+  color: var(--activity-color-error, var(--color-error));
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.composerValidationMessageActive + .mrDetailComposerFooter {
+  margin-top: 0;
+}
+
+.containerMrDetailFigma .mrDetailComposer :global(.ck.ck-editor) {
+  --ck-color-base-foreground: var(--activity-editor-foreground);
+  --ck-color-base-background: var(--activity-editor-surface);
+  --ck-color-base-border: var(--activity-editor-border);
+  --ck-color-base-text: var(--activity-editor-text);
+  --ck-color-text: var(--activity-editor-text);
+  --ck-color-toolbar-background: var(--activity-editor-surface);
+  --ck-color-button-default-background: transparent;
+  --ck-color-button-default-hover-background: var(--activity-editor-button-hover-bg);
+  --ck-color-button-default-active-background: var(--activity-editor-button-hover-bg);
+  --ck-color-button-on-background: var(--activity-editor-button-on-bg);
+  --ck-color-button-on-hover-background: var(--activity-editor-button-on-hover-bg);
+  --ck-color-button-on-active-background: var(--activity-editor-button-on-hover-bg);
+  --ck-color-button-on-color: var(--activity-editor-button-on-text);
+  --ck-color-engine-placeholder-text: var(--activity-editor-placeholder);
+  --ck-content-font-color: var(--activity-editor-text);
+  width: 100%;
+  background: transparent;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.containerMrDetailFigma .mrDetailComposer :global(.ck.ck-editor__top),
+.containerMrDetailFigma .mrDetailComposer :global(.ck.ck-toolbar) {
+  border-radius: 12px 12px 0 0;
+}
+
+.containerMrDetailFigma .mrDetailComposer :global(.ck.ck-sticky-panel__content) {
+  border: 1px solid var(--activity-editor-border) !important;
+  border-bottom: 1px solid var(--activity-editor-border-secondary) !important;
+  border-radius: 12px 12px 0 0 !important;
+  background: var(--activity-editor-surface);
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.containerMrDetailFigma .mrDetailComposer :global(.ck.ck-toolbar) {
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 8px 12px;
+  background: transparent;
+  box-shadow: none !important;
+  color: var(--activity-editor-text-secondary);
+}
+
+.containerMrDetailFigma .mrDetailComposer :global(.ck.ck-editor__top),
+.containerMrDetailFigma .mrDetailComposer :global(.ck.ck-sticky-panel),
+.containerMrDetailFigma .mrDetailComposer :global(.ck.ck-sticky-panel__content) {
+  border-radius: 12px 12px 0 0;
+}
+
+.containerMrDetailFigma .mrDetailComposer :global(.ck.ck-toolbar .ck-toolbar__items) {
+  gap: 12px;
+}
+
+.containerMrDetailFigma .mrDetailComposer :global(.ck.ck-button) {
+  border-radius: 8px;
+  color: var(--activity-editor-text-secondary);
+}
+
+.containerMrDetailFigma .mrDetailComposer :global(.ck.ck-button .ck-button__label),
+.containerMrDetailFigma .mrDetailComposer :global(.ck.ck-button .ck-icon) {
+  color: inherit;
+}
+
+.containerMrDetailFigma .mrDetailComposer :global(.ck.ck-editor__main > .ck-editor__editable) {
+  border-left: 1px solid var(--activity-editor-border) !important;
+  border-right: 1px solid var(--activity-editor-border) !important;
+  border-bottom: 1px solid var(--activity-editor-border) !important;
+  border-top: none !important;
+  border-radius: 0 0 12px 12px !important;
+  background: var(--activity-editor-surface);
+  color: var(--activity-editor-text);
+  box-shadow: none !important;
+  padding: 14px 16px;
+}
+
+.containerMrDetailFigma .mrDetailComposer :global(.ck.ck-editor__editable_inline) {
+  min-height: 88px;
+}
+
+.containerMrDetailFigma .mrDetailComposer :global(.ck.ck-editor__editable_inline.ck-focused) {
+  border-color: var(--activity-editor-border);
+  box-shadow: none;
+}
+
+.containerMrDetailFigma .mrDetailComposer :global(.ck.ck-editor__editable_inline > :first-child) {
+  margin-top: 0;
+}
+
+.containerMrDetailFigma .mrDetailComposer :global(.ck.ck-editor__editable_inline > :last-child) {
+  margin-bottom: 0;
+}
+
+.containerMrDetailFigma .mrDetailComposer :global(.ck-placeholder::before) {
+  color: var(--activity-editor-placeholder);
+}
+
+@media (max-width: 768px) {
+  .activityInlineCommentBody,
+  .activityDetailLines,
+  .activityStructuredCard,
+  .activityDiffWrap,
+  .activityCommentBubble,
+  .activityCommentPanel {
+    margin-left: 20px;
+  }
+
+  .activityRootCommentHeader {
+    flex-wrap: wrap;
+  }
+
+  .activityRootCommentHeaderActions {
+    margin-left: 0;
+  }
+
+  .activityCommentPanelLayout .activityCommentPanel {
+    margin-left: 0;
+  }
+
+  .activityActorName {
+    font-size: 14px;
+  }
+
+  .activitySummaryInline {
+    font-size: 13px;
+  }
+}

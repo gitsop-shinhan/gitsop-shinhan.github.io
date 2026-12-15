@@ -1,0 +1,29 @@
+.diffMarkerOnly :global(.diff-gutter-col) {
+  width: 1.5ch !important;
+}
+
+.diffMarkerOnly :global(.diff-gutter) {
+  width: 1.5ch;
+  min-width: 1.5ch;
+  padding: 0 !important;
+  text-align: center;
+}
+
+.gutterMarkerOnly {
+  font-weight: 600;
+}
+
+.diffMarkerOnly :global(.diff-gutter.diff-gutter-insert) {
+  background-color: var(--diff-gutter-insert-background-color) !important;
+  color: var(--diff-gutter-insert-text-color) !important;
+}
+
+.diffMarkerOnly :global(.diff-gutter.diff-gutter-delete) {
+  background-color: var(--diff-gutter-delete-background-color) !important;
+  color: var(--diff-gutter-delete-text-color) !important;
+}
+
+.diffMarkerOnly :global(.diff-gutter-omit:before) {
+  margin-left: calc(0.75ch - 1px);
+  background-color: var(--diff-color-border-subtle) !important;
+}

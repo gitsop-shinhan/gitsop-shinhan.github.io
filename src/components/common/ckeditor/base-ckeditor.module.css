@@ -1,0 +1,188 @@
+.root {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.root,
+.themeScope {
+  --ck-border-radius: var(--app-ckeditor-radius-sm);
+  --ck-font-face: var(--app-ckeditor-font-family);
+  --ck-font-size-base: var(--app-ckeditor-font-size-sm);
+  --ck-color-base-foreground: var(--app-ckeditor-surface-subtle);
+  --ck-color-base-background: var(--app-ckeditor-surface);
+  --ck-color-base-border: var(--app-ckeditor-border);
+  --ck-color-base-text: var(--app-ckeditor-text);
+  --ck-color-text: var(--app-ckeditor-text);
+  --ck-color-focus-border: var(--app-ckeditor-focus-border);
+  --ck-color-focus-outer-shadow: color-mix(in srgb, var(--app-ckeditor-focus-border) 18%, transparent);
+  --ck-color-shadow-drop: color-mix(in srgb, var(--app-ckeditor-text) 18%, transparent);
+  --ck-color-shadow-drop-active: color-mix(in srgb, var(--app-ckeditor-text) 26%, transparent);
+  --ck-color-toolbar-background: var(--app-ckeditor-surface);
+  --ck-color-toolbar-border: var(--app-ckeditor-border);
+  --ck-color-button-default-background: transparent;
+  --ck-color-button-default-hover-background: var(--app-ckeditor-button-hover-bg);
+  --ck-color-button-default-active-background: var(--app-ckeditor-button-hover-bg);
+  --ck-color-button-default-color: var(--app-ckeditor-text);
+  --ck-color-button-default-disabled-color: var(--app-ckeditor-text-secondary);
+  --ck-color-split-button-hover-background: var(--app-ckeditor-button-on-bg);
+  --ck-color-split-button-hover-border: var(--app-ckeditor-border-secondary);
+  --ck-color-button-on-background: var(--app-ckeditor-button-on-bg);
+  --ck-color-button-on-hover-background: var(--app-ckeditor-button-on-hover-bg);
+  --ck-color-button-on-active-background: var(--app-ckeditor-button-on-hover-bg);
+  --ck-color-button-on-color: var(--app-ckeditor-button-on-text);
+  --ck-color-dialog-background: var(--app-ckeditor-surface-elevated);
+  --ck-color-dialog-form-header-border: var(--app-ckeditor-border);
+  --ck-color-input-background: var(--app-ckeditor-surface);
+  --ck-color-input-border: var(--app-ckeditor-border);
+  --ck-color-input-error-border: var(--app-ckeditor-danger);
+  --ck-color-input-text: var(--app-ckeditor-text);
+  --ck-color-input-disabled-background: var(--app-ckeditor-surface-disabled);
+  --ck-color-input-disabled-border: var(--app-ckeditor-border);
+  --ck-color-input-disabled-text: var(--app-ckeditor-text-secondary);
+  --ck-color-dropdown-panel-background: var(--app-ckeditor-surface-elevated);
+  --ck-color-dropdown-panel-border: var(--app-ckeditor-border);
+  --ck-color-panel-background: var(--app-ckeditor-surface-elevated);
+  --ck-color-panel-border: var(--app-ckeditor-border);
+  --ck-color-list-background: var(--app-ckeditor-surface);
+  --ck-color-list-button-hover-background: var(--app-ckeditor-button-hover-bg);
+  --ck-color-list-button-on-background: var(--app-ckeditor-button-on-bg);
+  --ck-color-list-button-on-background-focus: var(--app-ckeditor-button-on-hover-bg);
+  --ck-color-list-button-on-text: var(--app-ckeditor-button-on-text);
+  --ck-color-tooltip-background: var(--app-ckeditor-tooltip-surface);
+  --ck-color-tooltip-text: var(--app-ckeditor-tooltip-text);
+  --ck-color-engine-placeholder-text: var(--app-ckeditor-placeholder);
+  --ck-color-link-default: var(--app-ckeditor-link);
+  --ck-color-link-selected-background: var(--app-ckeditor-button-on-bg);
+  --ck-color-link-fake-selection: color-mix(in srgb, var(--app-ckeditor-focus-border) 28%, transparent);
+  --ck-content-font-color: var(--app-ckeditor-text);
+  --ck-content-font-size: var(--app-ckeditor-font-size);
+  --ck-content-line-height: var(--app-ckeditor-line-height);
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.editor :global(.ck-editor__editable_inline) {
+  min-height: var(--app-ckeditor-min-height, 220px);
+}
+
+.themeScope :global(.ck.ck-balloon-panel),
+.themeScope :global(.ck.ck-dropdown__panel),
+.themeScope :global(.ck.ck-tooltip) {
+  border-radius: var(--app-ckeditor-radius-sm);
+}
+
+.themeScope :global(.ck.ck-balloon-panel) {
+  background: var(--app-ckeditor-surface-elevated);
+  color: var(--app-ckeditor-text);
+  border-color: var(--app-ckeditor-border);
+  box-shadow: var(--ck-drop-shadow);
+}
+
+.themeScope :global(.ck.ck-input) {
+  background: var(--app-ckeditor-surface);
+  border-color: var(--app-ckeditor-border);
+  color: var(--app-ckeditor-text);
+}
+
+.themeScope :global(.ck.ck-input:focus),
+.themeScope :global(.ck.ck-input.ck-input_focused) {
+  border-color: var(--app-ckeditor-focus-border);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--app-ckeditor-focus-border) 18%, transparent);
+}
+
+.editor :global(.ck.ck-editor) {
+  position: relative;
+  border: 0;
+  border-radius: var(--app-ckeditor-radius-lg);
+  overflow: hidden;
+  background: var(--app-ckeditor-surface);
+  color: var(--app-ckeditor-text);
+}
+
+.editor :global(.ck.ck-editor)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--app-ckeditor-border);
+  border-radius: var(--app-ckeditor-radius-lg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.editor :global(.ck.ck-toolbar) {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  border-bottom: 1px solid var(--app-ckeditor-border-secondary);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  background: var(--app-ckeditor-surface);
+}
+
+.editor :global(.ck.ck-editor__main > .ck-editor__editable:not(.ck-focused)) {
+  border-color: var(--app-ckeditor-border);
+}
+
+.editor :global(.ck.ck-editor__main > .ck-editor__editable) {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  border-bottom-left-radius: var(--app-ckeditor-radius-lg);
+  border-bottom-right-radius: var(--app-ckeditor-radius-lg);
+  box-shadow: none;
+  background: var(--app-ckeditor-surface);
+  color: var(--app-ckeditor-text);
+}
+
+.editor :global(.ck.ck-editor__main > .ck-editor__editable.ck-focused) {
+  border: 0;
+  box-shadow: none;
+}
+
+.editor :global(.ck.ck-editor__editable a) {
+  color: var(--app-ckeditor-link);
+}
+
+.editor :global(.ck-content pre) {
+  background: var(--app-ckeditor-surface-subtle);
+  border: 1px solid var(--app-ckeditor-border-secondary);
+  border-radius: var(--app-ckeditor-radius-sm);
+  color: var(--app-ckeditor-text);
+}
+
+.helperText {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.outputBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--app-ckeditor-border-secondary);
+  border-radius: var(--app-ckeditor-radius-sm);
+  background: var(--app-ckeditor-surface-subtle);
+}
+
+.outputLabel {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.outputValue {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-family-code-stack);
+  font-size: 12px;
+  line-height: 18px;
+}

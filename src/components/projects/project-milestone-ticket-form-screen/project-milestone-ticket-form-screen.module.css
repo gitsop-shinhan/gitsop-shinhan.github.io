@@ -1,0 +1,97 @@
+.screen {
+}
+
+.contentArea {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px 24px 48px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  margin: 0 !important;
+}
+
+.description {
+  max-width: 720px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+}
+
+.form :global(.ant-form-item) {
+  margin-bottom: 0;
+}
+
+.form :global(.ant-form-item-label > label) {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.form :global(.ant-form-item-label > label.ant-form-item-required::before) {
+  color: var(--milestone-ticket-form-error);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 389px;
+  gap: 24px;
+  align-items: start;
+}
+
+.formMain,
+.formSide {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.optionLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.optionTitle {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.optionSecondaryLabel {
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--milestone-ticket-form-option-meta);
+}
+
+.optionCheckIcon {
+  color: inherit;
+}
+
+.markdownEditor {
+  width: 100%;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.footerButton {
+  min-width: 100px;
+}

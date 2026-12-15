@@ -1,0 +1,116 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--ant-padding-lg, 24px) + var(--ant-margin-xs, 8px));
+  min-height: 100%;
+  padding:
+    calc(var(--ant-padding-lg, 24px) + var(--ant-margin-xs, 8px))
+    0
+    var(--ant-margin-xxl, 48px);
+}
+
+.pageHeader,
+.sectionHeader {
+  gap: 16px;
+}
+
+.pageTitle:global(.ant-typography),
+.sectionTitle:global(.ant-typography) {
+  margin: 0;
+}
+
+.addPanel,
+.pendingList,
+.memberList {
+  border: 1px solid var(--ant-color-border, #d7dde6);
+  border-radius: var(--ant-border-radius-lg, 12px);
+  overflow: hidden;
+}
+
+.addPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ant-padding, 16px);
+  padding: var(--ant-padding-lg, 24px);
+  background: var(--ant-color-bg-container-disabled, #f6f8fc);
+}
+
+.candidateSelect {
+  width: 100%;
+}
+
+.selectPrefixIcon,
+.selectArrow {
+  color: var(--ant-color-icon, #8c98aa);
+}
+
+.selectPrefixIcon {
+  font-size: 14px;
+}
+
+.selectArrow {
+  font-size: 16px;
+}
+
+.pendingList,
+.memberList {
+  --members-row-padding-block: var(--ant-padding-sm, 12px);
+  --members-row-padding-inline: var(--ant-padding-lg, 24px);
+  --members-row-gap: var(--ant-margin-xs, 8px);
+  --members-row-divider-color: var(--ant-color-split, #eef1f6);
+  background: var(--ant-color-bg-card, #fff);
+}
+
+.pendingEmpty,
+.centerState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pendingEmpty {
+  min-height: 66px;
+  padding:
+    var(--members-row-padding-block, var(--ant-padding-sm, 12px))
+    var(--members-row-padding-inline, var(--ant-padding-lg, 24px));
+}
+
+.membersSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ant-padding, 16px);
+}
+
+.filterRow {
+  gap: var(--ant-padding-md, 20px);
+}
+
+.roleFilter {
+  width: 121px;
+}
+
+.memberSearch {
+  width: 360px;
+}
+
+.centerState {
+  padding:
+    calc((var(--ant-padding-lg, 24px) * 2) + var(--ant-padding-sm, 12px))
+    0;
+}
+
+@media (max-width: 1120px) {
+  .page {
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 960px) {
+  .filterRow {
+    flex-wrap: wrap;
+  }
+
+  .memberSearch {
+    width: 100%;
+  }
+}

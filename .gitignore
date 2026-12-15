@@ -1,0 +1,85 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# IDE / Editor
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+*~
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/.next-build/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+debug-storybook.log
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# MCP config (contains API keys)
+.mcp.json
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+
+# sub modules
+/lib/**/node_modules/
+/lib/**/dist/
+/lib/**/yarn.lock
+/lib/**/package-lock.json
+/lib/**/pnpm-lock.yaml
+
+/npm_packages
+
+deploy-images/*.gz
+deploy-images/*.tar
+deploy-images/*.tgz
+
+/storybook-static
+/export
+/tmp
+/.playwright-cli
+/output
+
+/.superpowers/
+/test-results/
+/.worktrees

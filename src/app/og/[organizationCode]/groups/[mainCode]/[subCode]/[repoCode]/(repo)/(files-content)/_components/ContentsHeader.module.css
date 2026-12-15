@@ -1,0 +1,291 @@
+/* Contents header - two rows */
+.contentsHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Row 1: Branch selector + Breadcrumb */
+.contentsRow1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.contentsRow1Main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+.contentsRow1Right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.menuTreeBtn {
+  box-sizing: border-box;
+  width: auto;
+  height: 36px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 12px;
+  background: var(--ant-color-fill-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+
+.menuTreeBtn:hover {
+  border-color: var(--color-primary);
+}
+
+.menuTreeLabel {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--color-text-primary);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.collapsedRefSelect {
+  max-width: 140px;
+}
+
+/* Row 2: Title + Action buttons */
+.contentsRow2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.contentTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contentTitleGitlabIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.contentTitle {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.contentsHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Branch selector */
+.branchSelector {
+  box-sizing: border-box;
+  height: 44px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--border-radius);
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-bg-container);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.branchSelector:hover {
+  border-color: var(--color-primary);
+}
+
+/* Breadcrumb + Copy button wrapper */
+.breadcrumbGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+
+/* Copy button next to breadcrumb */
+.breadcrumbCopyBtn {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-container);
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.breadcrumbCopyBtn:hover {
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+
+/* Dropdown buttons (추가, Clone) - text left, chevron right */
+.dropdownBtn {
+  width: 121px;
+  border: 1px solid var(--color-border-strong) !important;
+  border-radius: var(--border-radius) !important;
+  font-size: 16px !important;
+  font-weight: 400;
+  color: var(--color-text-primary) !important;
+  background: var(--color-bg-container) !important;
+  padding: 0 16px !important;
+  justify-content: space-between !important;
+}
+
+.dropdownBtn:hover {
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+
+.moreBtn {
+  border: 1px solid var(--color-border-strong) !important;
+  border-radius: var(--border-radius) !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-container) !important;
+}
+
+.moreBtn:hover {
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+
+.moreBtnIcon {
+  transform: rotate(90deg);
+  font-size: 18px;
+}
+
+/* Dropdown menu overlay (shared) */
+.dropdownOverlay :global(.ant-dropdown-menu) {
+  width: 212px;
+  padding: 4px;
+  border-radius: 12px;
+  max-height: calc(32px * 10 + 8px);
+  overflow-y: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  box-shadow: var(--shadow-dropdown);
+}
+
+.dropdownOverlay :global(.ant-dropdown-menu::-webkit-scrollbar) {
+  display: none;
+}
+
+.dropdownOverlay :global(.ant-dropdown-menu-item) {
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+.dropdownOverlay :global(.ant-dropdown-menu-item:hover),
+.dropdownOverlay :global(.ant-dropdown-menu-item-active) {
+  background: var(--color-primary-bg) !important;
+}
+
+.dropdownOverlay :global(.ant-dropdown-menu-item-group-title) {
+  padding: 5px 12px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+/* Clone dropdown (custom) */
+.cloneDropdown {
+  background: var(--color-bg-container);
+  border-radius: 12px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-dropdown);
+}
+
+.cloneDesc {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  line-height: 1.57em;
+  padding: 4px;
+  white-space: pre-line;
+}
+
+.cloneUrlRow {
+  display: flex;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.cloneUrlText {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 1px 16px;
+  min-width: 0;
+}
+
+.cloneUrlTag {
+  font-family: var(--font-family-code-stack);
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--color-primary-bg);
+  border-radius: 8px;
+  padding: 4px 6px;
+  color: var(--color-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 280px;
+}
+
+.cloneUrlCopyBtn {
+  width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-left: 1px solid var(--color-border-strong);
+  border-radius: 0 12px 12px 0;
+  cursor: pointer;
+  background: var(--color-bg-container);
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.cloneUrlCopyBtn:hover {
+  color: var(--color-primary);
+}

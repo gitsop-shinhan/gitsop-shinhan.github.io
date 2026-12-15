@@ -1,0 +1,186 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  min-height: 209px;
+  padding: 20px 24px 16px;
+  box-sizing: border-box;
+  border-radius: var(--shi-my-mr-radius, 24px);
+  background: var(--shi-my-mr-bg, var(--ant-color-bg-container, #fff));
+  box-shadow: var(--shi-my-mr-shadow, none);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+  cursor: default;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:hover {
+  box-shadow: var(--shi-my-mr-shadow-hover, var(--shi-my-mr-shadow, none));
+  transform: translateY(-1px);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+}
+
+.projectName {
+  color: var(--shi-my-mr-text-tertiary, var(--ant-color-text-tertiary, #8c98aa)) !important;
+  font-size: var(--shi-my-mr-project-size, 16px) !important;
+  font-weight: var(--shi-my-mr-project-weight, 500) !important;
+  line-height: var(--shi-my-mr-project-line, 24px) !important;
+}
+
+.title {
+  color: var(--shi-my-mr-text, var(--ant-color-text, #0d121a)) !important;
+  font-size: var(--shi-my-mr-title-size, 16px) !important;
+  font-weight: var(--shi-my-mr-title-weight, 600) !important;
+  line-height: var(--shi-my-mr-title-line, 24px) !important;
+}
+
+.branchRow {
+  width: 100%;
+  min-width: 0;
+}
+
+.branchPair {
+  --shi-tag-pair-arrow-size: 14px;
+}
+
+.divider {
+  margin: 0 !important;
+  border-block-start-color: var(--shi-my-mr-divider, var(--ant-color-split, #eef1f6)) !important;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.footerMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.metaSlot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.pipelineDot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 12px;
+}
+
+.statusGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.statusText,
+.approvalProgress {
+  font-size: var(--shi-my-mr-meta-size, 14px) !important;
+  font-weight: var(--shi-my-mr-meta-weight, 600) !important;
+  line-height: var(--shi-my-mr-meta-line, 22px) !important;
+  white-space: nowrap;
+}
+
+.statusText {
+  color: var(--shi-my-mr-text, var(--ant-color-text, #0d121a)) !important;
+}
+
+.statusMergeable {
+  color: var(--shi-my-mr-success, var(--ant-color-success-text-active, #389e0d)) !important;
+}
+
+.statusPendingApproval {
+  color: var(--shi-my-mr-error, var(--ant-color-error-text, #ff4d4f)) !important;
+}
+
+.statusApprovalNeeded {
+  color: var(--shi-my-mr-warning, var(--ant-color-warning-text, #d48806)) !important;
+}
+
+.statusRejected {
+  color: var(--shi-my-mr-error, var(--ant-color-error-text-active, #ff4d4f)) !important;
+}
+
+.statusUnknown {
+  color: var(--shi-my-mr-text-secondary, var(--ant-color-text-secondary, #4b586b)) !important;
+}
+
+.progressDefault {
+  color: var(--shi-my-mr-primary, var(--ant-color-primary-text, #5f8dff)) !important;
+}
+
+.progressPendingApproval {
+  color: var(--shi-my-mr-error, var(--ant-color-error-text, #ff4d4f)) !important;
+}
+
+.progressApprovalNeeded {
+  color: var(--shi-my-mr-warning, var(--ant-color-warning-text, #d48806)) !important;
+}
+
+.progressRejected {
+  color: var(--shi-my-mr-error, var(--ant-color-error-text-active, #ff4d4f)) !important;
+}
+
+.updatedAt {
+  color: var(--shi-my-mr-text-secondary, var(--ant-color-text-secondary, #4b586b)) !important;
+  font-size: var(--shi-my-mr-time-size, 12px) !important;
+  font-weight: 400 !important;
+  line-height: var(--shi-my-mr-time-line, 20px) !important;
+  white-space: nowrap;
+}
+
+.footerAction {
+  flex-shrink: 0;
+}
+
+.actionButton {
+  min-width: 0;
+  height: 36px;
+  padding-inline: 12px;
+  border-radius: var(--shi-my-mr-button-radius, 12px) !important;
+  font-size: var(--shi-my-mr-meta-size, 14px) !important;
+  font-weight: 400 !important;
+  line-height: var(--shi-my-mr-meta-line, 22px) !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding-inline: 20px;
+  }
+
+  .footer {
+    align-items: flex-start;
+  }
+
+  .footerMeta {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,212 @@
+.screen {
+  min-height: 100%;
+  background: var(--repo-settings-edit-page-bg);
+}
+
+.shell {
+  width: 100%;
+  margin: 0;
+  padding: var(--repo-settings-edit-padding-xl) 0;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--repo-settings-edit-gap-md);
+  margin-bottom: var(--repo-settings-edit-gap-xl);
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: var(--repo-settings-edit-title-size);
+  line-height: var(--repo-settings-edit-title-line);
+  font-weight: var(--repo-settings-edit-strong);
+}
+
+.contentStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-edit-gap-xl);
+  width: 100%;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-edit-gap-md);
+}
+
+.sectionHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--repo-settings-edit-gap-md);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--repo-settings-edit-section-size);
+  line-height: var(--repo-settings-edit-section-line);
+  font-weight: var(--repo-settings-edit-strong);
+}
+
+.sectionDescription {
+  margin: 0;
+}
+
+.infoStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-edit-gap-md);
+}
+
+.infoCard {
+  display: flex;
+  align-items: center;
+  gap: var(--repo-settings-edit-gap-sm);
+  padding: var(--repo-settings-edit-padding-md);
+  background: var(--repo-settings-edit-panel-bg-subtle);
+  border: 1px solid transparent;
+  border-radius: var(--repo-settings-edit-radius-lg);
+}
+
+.infoCopy {
+  min-width: 0;
+}
+
+.infoName {
+  display: block;
+  font-weight: var(--repo-settings-edit-strong);
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-edit-gap-xs);
+}
+
+.fieldLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.requiredMark {
+  color: inherit;
+}
+
+.sectionPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-edit-gap-md);
+  padding: var(--repo-settings-edit-padding-lg);
+  background: var(--repo-settings-edit-panel-bg-subtle);
+  border-radius: var(--repo-settings-edit-radius-lg);
+}
+
+.sectionPanel[aria-disabled='true'] {
+  opacity: var(--repo-settings-edit-disabled-opacity);
+}
+
+.panelHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-edit-gap-xs);
+}
+
+.panelTitle {
+  font-weight: var(--repo-settings-edit-strong);
+}
+
+.panelDescription {
+  margin: 0;
+}
+
+.integrationList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-edit-gap-sm);
+}
+
+.integrationItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-edit-gap-sm);
+}
+
+.integrationApiRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--repo-settings-edit-gap-xs);
+  width: fit-content;
+}
+
+.integrationInfoIcon {
+  font-size: var(--repo-settings-edit-icon-size);
+  color: var(--repo-settings-edit-text-secondary);
+}
+
+.integrationChannelStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-edit-gap-md);
+  padding-left: var(--repo-settings-edit-indent);
+}
+
+.integrationChannelRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-edit-gap-sm);
+}
+
+.integrationChannelFields {
+  display: grid;
+  grid-template-columns: minmax(0, 112px) minmax(0, 1fr) auto auto;
+  gap: var(--repo-settings-edit-gap-sm);
+  align-items: end;
+}
+
+.integrationControlField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--repo-settings-edit-gap-xs);
+  min-width: 0;
+}
+
+.integrationStatus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--repo-settings-edit-control-height);
+}
+
+.integrationAction {
+  display: flex;
+  align-items: flex-end;
+}
+
+.integrationHelper {
+  padding-left: calc(112px + var(--repo-settings-edit-gap-sm));
+}
+
+.addChannelButtonRow {
+  padding-left: var(--repo-settings-edit-indent);
+}
+
+.footerActions {
+  display: flex;
+  justify-content: center;
+  gap: var(--repo-settings-edit-gap-sm);
+  width: 100%;
+  margin-top: var(--repo-settings-edit-gap-xl);
+}
+
+.footerButton {
+  min-width: var(--repo-settings-edit-action-width);
+}
+
+.savedAlert {
+  width: 100%;
+  margin-top: var(--repo-settings-edit-gap-lg);
+}
