@@ -19,7 +19,7 @@ const isSvgRuleCandidate = (rule: unknown): rule is SvgRuleCandidate => {
 };
 
 const pagesBuild = process.env.PAGES_BUILD === '1';
-const basePath = pagesBuild ? (process.env.PAGES_BASE_PATH ?? '/gitsop') : '';
+const basePath = pagesBuild ? (process.env.PAGES_BASE_PATH ?? '') : '';
 
 const nextConfig: NextConfig = {
   basePath,

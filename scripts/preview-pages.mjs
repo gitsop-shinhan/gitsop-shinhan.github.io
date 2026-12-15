@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 
-const base = process.env.PAGES_BASE_PATH ?? '/gitsop';
+const base = process.env.PAGES_BASE_PATH ?? '';
 const port = Number(process.env.PORT ?? 3051);
 const types = {
   '.html': 'text/html; charset=utf-8', '.txt': 'text/plain; charset=utf-8',

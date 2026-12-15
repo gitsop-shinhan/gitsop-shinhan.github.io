@@ -36,7 +36,7 @@ npm run build:pages
 npm run preview:pages
 ```
 
-[정적 미리보기](http://127.0.0.1:3051/gitsop/)는 `out/`만 제공합니다. 기본 경로는 `/gitsop/`입니다. 다른 하위 경로를 사용할 때는 두 명령 모두에 `PAGES_BASE_PATH=/저장소명`을 지정합니다. 루트 도메인에 배포할 때는 빈 문자열을 지정합니다. 일반 Next.js 서버를 다시 실행할 때는 `npm run build` 후 `npm start`를 실행합니다.
+[정적 미리보기](http://127.0.0.1:3051/)는 [GitHub Pages 배포 사이트](https://gitsop-shinhan.github.io/)와 동일하게 루트 경로에서 `out/`을 제공합니다. 기존 `/gitsop/`과 `/gitsop/login/` 방문자는 루트로 이동합니다. 하위 경로에 배포할 때는 두 명령 모두에 `PAGES_BASE_PATH=/저장소명`을 지정합니다. 일반 Next.js 서버를 다시 실행할 때는 `npm run build` 후 `npm start`를 실행합니다.
 
 - `src/demo/static-params.ts`에서 데모 데이터에 맞춰 저장소, 커밋, 파일, 티켓 등 상세 주소를 생성합니다. 새 데이터나 경로를 추가하면 다시 빌드합니다.
 - 빌드 마지막 단계에서 `scripts/verify-pages.mjs`가 주요 경로와 정적 자산을 검증합니다. 파일명으로 끝나는 주소의 화면 전환에 필요한 데이터와 `.nojekyll`도 생성합니다.
