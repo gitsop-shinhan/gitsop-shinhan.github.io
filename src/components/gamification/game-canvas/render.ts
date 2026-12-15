@@ -8,12 +8,6 @@ const POPUP_ENTER_SPRITE_BOUNDS = {
   width: 106,
   height: 42,
 } as const;
-const PAUSE_SPRITE_BOUNDS = {
-  x: 0,
-  y: 0,
-  width: 608,
-  height: 608,
-} as const;
 const POPUP_STAT_SPRITE_BOUNDS = {
   x: 0,
   y: 0,
@@ -288,7 +282,6 @@ export function drawGameCanvasFrame(payload: GameCanvasFramePayload) {
     characterSpriteDirection,
     height,
     isCharacterMoving,
-    isFocused,
     mapRenderOffsetPx,
     spriteCatalog,
     width,
@@ -350,22 +343,5 @@ export function drawGameCanvasFrame(payload: GameCanvasFramePayload) {
       source: popupDraw.source,
       destination: popupDraw.destination,
     });
-  });
-
-  if (isFocused) {
-    return;
-  }
-
-  drawGameCanvasSpriteRegion({
-    catalog: spriteCatalog,
-    context,
-    spriteId: 'pause',
-    source: PAUSE_SPRITE_BOUNDS,
-    destination: {
-      x: 0,
-      y: 0,
-      width,
-      height,
-    },
   });
 }

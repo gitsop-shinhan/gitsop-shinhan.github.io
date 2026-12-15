@@ -49,11 +49,11 @@ test('forest header button styles include the figma accent state', () => {
   assert.match(iconBlock, /object-fit:\s*contain;/);
 });
 
-test('forest switch label matches figma copy', () => {
+test('dashboard view buttons use the requested English labels', () => {
   assert.equal(koMessages.dashboard.forest.switch, '숲 가꾸기');
   const { forest } = enMessages.dashboard;
   assert.equal(forest.title, 'My Stats');
-  assert.equal(forest.switch, 'Forest View');
+  assert.equal(forest.switch, 'Stat View');
   assert.equal(forest.notice, 'Notice');
   assert.equal(forest.noticeModal.title, 'Notice');
   assert.equal(forest.gamification.pointStatusLabel, 'Stat View');
@@ -80,18 +80,16 @@ test('dashboard personal panel toggles between forest and gamification views', (
   assert.match(gamificationStageBlock, /height:\s*100%;/);
 });
 
-test('gamification header uses the tobe control layout', () => {
-  assert.match(source, /QuestionCircleOutlined/);
+test('Forest View keeps quarter controls without the old help button', () => {
+  assert.doesNotMatch(source, /QuestionCircleOutlined|gamificationHelpButton|[Tt]utorial/);
   assert.match(source, /styles\.gamificationHeader/);
-  assert.match(source, /styles\.gamificationHeaderTitleGroup/);
-  assert.match(source, /styles\.gamificationHelpButton/);
   assert.match(source, /styles\.gamificationQuarterButton/);
   assert.match(source, /styles\.gamificationHeaderPrimaryActions/);
   assert.match(source, /styles\.gamificationPointButton/);
   assert.match(source, /onShiftQuarter:\s*\(delta: number\) => void/);
   assert.match(source, /onShiftQuarter\(-1\)/);
   assert.match(source, /onShiftQuarter\(1\)/);
-  assert.match(source, /<GameCanvas actions=\{actions\} dailyStats=\{dailyStats\} targetQuarter=\{targetQuarter\} targetYear=\{targetYear\} \/>/);
+  assert.match(source, /<GameCanvas\s+actions=\{actions\}\s+paused=\{!started\}/);
   assert.match(source, /targetQuarter=\{period\.quarter\}/);
   assert.match(source, /targetYear=\{period\.year\}/);
   assert.match(source, /tDashboard\('forest\.gamification\.pointStatusLabel'\)/);
@@ -101,56 +99,26 @@ test('gamification header uses the tobe control layout', () => {
   assert.match(source, /className=\{joinClassNames\(styles\.headerActionButton, styles\.gamificationPointButton\)\}[\s\S]+onClick=\{onToggleView\}/);
 
   const gamificationHeaderBlock = css.match(/\.gamificationHeader\s*\{[^}]+\}/)?.[0] ?? '';
-  const titleGroupBlock = css.match(/\.gamificationHeaderTitleGroup\s*\{[^}]+\}/)?.[0] ?? '';
   const quarterButtonBlock = css.match(/\.gamificationQuarterButton\s*\{[^}]+\}/)?.[0] ?? '';
   const pointButtonBlock = css.match(/\.gamificationPointButton\s*\{[^}]+\}/)?.[0] ?? '';
 
   assert.match(gamificationHeaderBlock, /justify-content:\s*space-between;/);
   assert.match(gamificationHeaderBlock, /padding:\s*20px 24px;/);
-  assert.match(titleGroupBlock, /gap:\s*12px;/);
   assert.match(quarterButtonBlock, /height:\s*36px/);
   assert.match(quarterButtonBlock, /padding-inline:\s*12px/);
   assert.match(pointButtonBlock, /background:\s*var\(--color-bg-layout\)/);
 });
 
-test('gamification tutorial overlay shell is available from the help button', () => {
-  assert.match(source, /useState\(initialTutorialOpen \?\? false\)/);
-  assert.match(source, /onClick=\{\(\) => \{\s*onOpenTutorial\(\);/);
-  assert.match(source, /onOpenTutorial=\{\(\) => \{\s*setTutorialStep\(0\);\s*setTutorialOpen\(true\);/);
-  const tutorial = enMessages.dashboard.forest.gamification.tutorial;
-  const korean = koMessages.dashboard.forest.gamification.tutorial;
-  for (const key of ['movement', 'score', 'growth', 'activity', 'quickLink'] as const) {
-    assert.deepEqual(Object.keys(tutorial[key]), Object.keys(korean[key]));
-    assert.ok(tutorial[key].title && tutorial[key].firstLine && tutorial[key].secondLine);
-    assert.doesNotMatch(JSON.stringify(tutorial[key]), /[가-힣]/);
-  }
-  assert.match(source, /tutorialPreviousButton/);
-  assert.match(source, /tutorialFooterActions/);
-  assert.equal(tutorial.done, 'Done');
-  assert.match(source, /styles\.tutorialOverlay/);
-  assert.match(source, /styles\.tutorialCard/);
-  assert.match(source, /styles\.tutorialStage/);
-  assert.match(source, /styles\.tutorialCloseButton/);
-  assert.match(source, /styles\.tutorialIndicatorActive/);
-  assert.match(source, /styles\.tutorialNextButton/);
-  assert.match(source, /styles\.tutorialDescriptionList/);
-  assert.match(source, /useTranslations\('dashboard\.forest\.gamification\.tutorial'\)/);
+test('Stat View uses the button text color for the existing icon in both themes', () => {
+  assert.match(source, /styles\.statViewIcon[\s\S]+GAMIFICATION_POINT_BUTTON_ICON_SRC/);
+  assert.match(css, /\.statViewIcon\s*\{[^}]*background-color:\s*currentColor;[^}]*mask:\s*var\(--stat-view-icon\)/);
+});
 
-  const overlayBlock = css.match(/\.tutorialOverlay\s*\{[^}]+\}/)?.[0] ?? '';
-  const cardBlock = css.match(/\.tutorialCard\s*\{[^}]+\}/)?.[0] ?? '';
-  const stageBlock = css.match(/\.tutorialStage\s*\{[^}]+\}/)?.[0] ?? '';
-  const textBlock = css.match(/\.tutorialTextBlock\s*\{[^}]+\}/)?.[0] ?? '';
-  const descriptionListBlock = css.match(/\.tutorialDescriptionList\s*\{[^}]+\}/)?.[0] ?? '';
-  const footerActionsBlock = css.match(/\.tutorialFooterActions\s*\{[^}]+\}/)?.[0] ?? '';
-
-  assert.match(overlayBlock, /position:\s*absolute;/);
-  assert.match(overlayBlock, /inset:\s*0;/);
-  assert.match(cardBlock, /width:\s*446px;/);
-  assert.match(cardBlock, /padding:\s*20px;/);
-  assert.match(stageBlock, /height:\s*304px;/);
-  assert.match(textBlock, /gap:\s*8px;/);
-  assert.match(descriptionListBlock, /display:\s*flex;/);
-  assert.match(descriptionListBlock, /flex-direction:\s*column;/);
-  assert.match(descriptionListBlock, /gap:\s*0;/);
-  assert.match(footerActionsBlock, /gap:\s*8px;/);
+test('each Forest View entry shows the exported guide until Start without opening the help dialog', () => {
+  assert.doesNotMatch(source, /FOREST_TUTORIAL_KEY|sessionStorage|onStart:/);
+  assert.match(source, /const \[started, setStarted\] = useState\(false\)/);
+  assert.match(source, /!started && \([\s\S]+onClick=\{\(\) => setStarted\(true\)\}/);
+  assert.match(source, /src=\{FOREST_START_SRC\} width=\{608\} height=\{608\}/);
+  const svg = readFileSync(join(process.cwd(), 'public/assets/images/my-forest/forest-start.svg'), 'utf8');
+  assert.match(svg, /viewBox="0 0 608 608"/);
 });

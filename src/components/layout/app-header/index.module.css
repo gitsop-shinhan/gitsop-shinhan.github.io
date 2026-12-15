@@ -1,6 +1,6 @@
 /* Reserve the logo and action widths before sizing the centered search column. */
 .header {
-  --header-search-width: 520px;
+  --header-search-width: 360px;
   display: grid;
   grid-template-columns: minmax(max-content, 1fr) minmax(0, var(--header-search-width)) minmax(max-content, 1fr);
   column-gap: 12px;

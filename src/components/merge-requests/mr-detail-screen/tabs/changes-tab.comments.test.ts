@@ -63,7 +63,11 @@ test('aligns changes comments to the figma inline comment structure', () => {
   assert.match(componentSource, /width:\s*'100%'/);
   assert.doesNotMatch(componentSource, /min\(100%, 760px\)/);
   assert.match(componentSource, /nextSearchParams\.set\(MR_DETAIL_TAB_QUERY_KEY, 'overview'\)/);
-  assert.match(componentSource, /!\{mrIdLabel\}/);
+  assert.match(componentSource, /t\.rich\('inlineCommentSummary',[\s\S]*?id: mrIdLabel/);
+  for (const locale of ['en', 'ko']) {
+    const messages = JSON.parse(readFileSync(join(process.cwd(), 'messages', locale + '.json'), 'utf8'));
+    assert.match(messages.mr.inlineCommentSummary, /<request>!\{id\}<\/request>/);
+  }
   assert.match(cssSource, /padding:\s*12px 16px 16px;/);
   assert.match(cssSource, /\.composerShell::before/);
   assert.match(

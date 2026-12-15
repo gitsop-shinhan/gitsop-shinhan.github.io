@@ -374,7 +374,7 @@
 
 .gutterWrap {
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: flex-end;
   width: 100%;
@@ -384,8 +384,22 @@
   opacity: 0;
 }
 
+.layout :global(.diff) {
+  --mr-gutter-width: 5.5ch;
+}
+
 .layout :global(.diff-gutter-col) {
-  width: 5.5ch;
+  width: var(--mr-gutter-width);
+}
+
+.layout :global(.diff-line > td) {
+  padding-block: 5px;
+  vertical-align: top;
+}
+
+/* The cell border already marks the gutter on lines without a counterpart. */
+.layout :global(.diff-gutter-omit::before) {
+  content: none;
 }
 
 .layout :global(.diff.diff-split) {
@@ -393,17 +407,22 @@
   table-layout: fixed;
 }
 
-.layout :global(.diff.diff-split col.diff-code-col) {
-  width: auto;
-}
-
-.layout :global(.diff.diff-split .diff-code) {
-  width: 50%;
-}
-
 .layout :global(.diff-widget-content) {
   width: 100%;
   box-sizing: border-box;
+}
+
+/* A split comment spans the gutter and code columns on each side. */
+.layout :global(.diff-split .diff-widget-content:empty) {
+  position: relative;
+}
+
+.layout :global(.diff-split .diff-widget-content:empty::before) {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: var(--mr-gutter-width);
+  border-left: 1px solid var(--mr-changes-border);
 }
 
 .layout :global(.diff-gutter),
@@ -412,6 +431,7 @@
 .layout :global(.diff-gutter-selected) {
   color: var(--mr-changes-text-secondary);
   border-right: 1px solid var(--mr-changes-border);
+  padding-inline: 2px 5px;
 }
 
 .layout :global(.solgit-gutter-indicator) {
@@ -438,7 +458,7 @@
   color: var(--mr-changes-error);
 }
 
-.layout :global(.solgit-line-comment-button) {
+.layout .gutterWrap > :global(button.ant-btn.solgit-line-comment-button) {
   position: absolute;
   left: 0;
   top: 50%;
@@ -447,6 +467,9 @@
   min-width: 16px;
   height: 16px;
   padding: 0;
+}
+
+.layout :global(.solgit-line-comment-button) {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.12s ease;
@@ -489,10 +512,10 @@
 .inlineWidgetStack {
   display: flex;
   flex-direction: column;
-  gap: 12px;
   margin: 0;
   padding: 16px;
   width: 100%;
+  gap: 12px;
   border-top: 1px solid var(--mr-changes-border-secondary);
   border-bottom: 1px solid var(--mr-changes-border-secondary);
   background: var(--mr-changes-surface-bg);

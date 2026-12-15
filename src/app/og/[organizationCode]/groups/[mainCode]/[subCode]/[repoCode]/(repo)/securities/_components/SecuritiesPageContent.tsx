@@ -134,7 +134,7 @@ export default function SecuritiesPageContent() {
     hasNextPage: hasNextSecurityListPage,
     fetchNextPage: fetchNextSecurityListPage,
   } = useInfiniteQuery({
-    queryKey: ['security-list', 'infinite', projectId, scanType, deployCodeFromQuery],
+    queryKey: ['security-list', 'infinite', projectId, scanType, deployCodeFromQuery, selectedBranchFromQuery],
     enabled: projectId > 0,
     initialPageParam: 1,
     queryFn: ({ pageParam }) => {
@@ -144,7 +144,7 @@ export default function SecuritiesPageContent() {
         query: {
           prjId: String(projectId),
           vulnType: scanTypeToVulnType[scanType],
-          systemEnv: 'dev',
+          systemEnv: selectedBranchFromQuery || undefined,
           deployCode: deployCodeFromQuery || undefined,
           page: String(page),
           perPage: String(SECURITY_LIST_PAGE_SIZE),
@@ -326,6 +326,8 @@ export default function SecuritiesPageContent() {
         nextQuery.delete('projectId');
         nextQuery.delete('prjId');
         nextQuery.delete('vulnDataId');
+        const branch = normalizedRows.find(row => row.id === executionId)?.branchName;
+        if (branch) nextQuery.set('branch', branch);
         nextQuery.delete('gitType');
         const query = nextQuery.toString();
         router.push(`${basePath}/securities/${encodeURIComponent(executionId)}${query ? `?${query}` : ''}`);

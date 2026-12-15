@@ -10,7 +10,7 @@ function get(path: string, query = {}) {
 
 test('Files shows the design system root, with a distinct commit for each entry', () => {
   const root: typeof frontendFiles = get('tree').files;
-  assert.deepEqual(root.map(file => file.name), ['src', 'public', 'styles', 'examples', 'docs', 'figma', 'README.md']);
+  assert.deepEqual(root.map(file => file.name), ['src', 'public', 'styles', 'examples', 'docs', 'figma', 'tests', 'README.md']);
   assert.equal(new Set(root.map(file => file.blame.commitVo.id)).size, root.length);
   for (const entry of root) {
     const { id, title } = entry.blame.commitVo;

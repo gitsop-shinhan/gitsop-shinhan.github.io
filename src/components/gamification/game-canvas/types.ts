@@ -64,7 +64,6 @@ export type GameCanvasFramePayload = {
   frameEndedAtMs: number | null;
   frameStartedAtMs: number;
   height: number;
-  isFocused: boolean;
   mapTiles: GameCanvasMapTiles;
   mapRenderOffsetPx: GameCanvasMapOffsetPx;
   targetMapRenderOffsetPx: GameCanvasMapOffsetPx;

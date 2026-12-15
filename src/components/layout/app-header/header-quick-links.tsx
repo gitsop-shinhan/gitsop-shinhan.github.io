@@ -10,6 +10,9 @@ import {
   RightOutlined,
 } from '@/components/common/icons';
 import HeaderQuickLinkPowerImage from '@/assets/images/header/quick-links/link-power.png';
+import EcamsIcon from '@/assets/icons/hddn/ShiHeaderQuickLinkEcams.svg';
+import ShieldIcon from '@/assets/icons/hddn/ShiHeaderQuickLinkShield.svg';
+import AiReviewIcon from '@/assets/icons/hddn/ShiHeaderQuickLinkAiReview.svg';
 import type { HeaderQuickLinkItem } from '@/lib/layout/header-quick-links';
 import { resolveAvatarUrlFromProfileValue } from '@/lib/utils/user-profile-avatar';
 import {
@@ -22,6 +25,7 @@ import styles from './header-quick-links.module.css';
 
 type HeaderQuickLinksProps = {
   items?: HeaderQuickLinkItem[];
+  showDashboardTip?: boolean;
   defaultExpanded?: boolean;
   defaultOpenServiceKey?: string;
   ariaLabel?: string;
@@ -66,6 +70,12 @@ const getCollapsedWidth = (itemCount: number) => 8 + ((itemCount + 1) * 36) - (i
 const EXPANDED_STEP = 42;
 const COLLAPSED_STEP = 22;
 const EDGE_PADDING = 4;
+const serviceIcons = {
+  ecams: <EcamsIcon width={28} height={6} aria-hidden />,
+  shield: <ShieldIcon width={22} height={25} aria-hidden />,
+  aiReview: <AiReviewIcon width={28} height={28} aria-hidden />,
+};
+
 const LEGACY_MATTERMOST_QUICK_LINK: LegacyMattermostQuickLinkItem = {
   key: 'mattermost',
   serviceName: 'Mattermost',
@@ -101,6 +111,7 @@ const readStoredExpanded = (storageKey: string | undefined, defaultExpanded: boo
 
 export default function HeaderQuickLinks({
   items = [],
+  showDashboardTip = false,
   defaultExpanded = true,
   defaultOpenServiceKey,
   ariaLabel = 'Quick access',
@@ -193,14 +204,13 @@ export default function HeaderQuickLinks({
     : getCollapsedWidth(displayItems.length);
   const itemStep = expanded ? EXPANDED_STEP : COLLAPSED_STEP;
   const quickLinksBackground = shiColorNeutral4 ?? token.colorFillTertiary;
-  const quickLinksBorder = token.colorPrimaryBorder;
   const neutralItemBackground = shiColorNeutral0 ?? token.colorBgContainer;
   const neutralItemBorder = shiColorNeutral4 ?? token.colorBorderSecondary;
   const ToggleIcon = expanded ? RightOutlined : PlusOutlined;
   const rootStyle: HeaderQuickLinksStyle = {
     width,
     background: quickLinksBackground,
-    border: `1px solid ${quickLinksBorder}`,
+    color: token.colorText,
     '--header-quick-link-focus-color': token.colorPrimary,
     '--header-quick-link-panel-bg': token.colorBgElevated ?? token.colorBgContainer,
     '--header-quick-link-panel-border': token.colorBorderSecondary,
@@ -213,6 +223,7 @@ export default function HeaderQuickLinks({
   return (
     <div
       ref={rootRef}
+      data-cursor-tip={showDashboardTip && !openServiceKey ? 'quickLinks' : undefined}
       className={styles.root}
       style={rootStyle}
     >
@@ -242,7 +253,7 @@ export default function HeaderQuickLinks({
                   aria-label={item.serviceName}
                   target={item.openInNewTab ? '_blank' : undefined}
                   rel={item.openInNewTab ? 'noreferrer noopener' : undefined}
-                  title={item.serviceName}
+                  title={showDashboardTip ? undefined : item.serviceName}
                   onClick={() => {
                     setOpenServiceKey(null);
                   }}
@@ -250,9 +261,8 @@ export default function HeaderQuickLinks({
                   <Image
                     src={item.imageSrc}
                     alt={item.serviceName}
-                    width={23}
-                    height={23}
-                    sizes='23px'
+                    width={27}
+                    height={27}
                   />
                 </a>
               </div>
@@ -291,9 +301,9 @@ export default function HeaderQuickLinks({
                     currentOpenKey === item.key ? null : item.key
                   ));
                 }}
-                title={item.serviceName}
+                title={showDashboardTip ? undefined : item.serviceName}
               >
-                {imageUrl
+                {item.icon ? serviceIcons[item.icon] : imageUrl
                   ? (
                     <Avatar
                       size={36}

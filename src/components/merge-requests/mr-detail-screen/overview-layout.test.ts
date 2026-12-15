@@ -53,7 +53,7 @@ test('activity filter trigger uses the figma-sized trigger shell and local dropd
   assert.doesNotMatch(tsx, /DownOutlined as AntDownOutlined/);
   assert.match(tsx, /<Button[\s\S]*className=\{styles\.activityFilterTrigger\}/);
   assert.doesNotMatch(tsx, /<Button[\s\S]*className=\{styles\.activityFilterTrigger\}[\s\S]*size="small"/);
-  assert.match(tsx, /iconPosition="end"/);
+  assert.match(tsx, /iconPlacement="end"/);
   assert.match(tsx, /icon=\{<DownOutlinedSvg className=\{styles\.activityFilterTriggerIcon\} \/>\}/);
   assert.match(tsx, /<span className=\{styles\.activityFilterTriggerLabel\}>\{activitySummaryLabel\}<\/span>/);
   assert.match(css, /\.activityFilterTrigger\s*\{[\s\S]*height:\s*36px;[\s\S]*\}/);
@@ -66,7 +66,7 @@ test('activity filter trigger uses the figma-sized trigger shell and local dropd
 });
 
 test('overview tab plugin label and description mappings use the approved copy', () => {
-  assert.match(tsx, /rinoSec:\s*'지키리노'/);
+  assert.match(tsx, /rinoSec:\s*'RinoBot'/);
   assert.match(tsx, /bxmCheck:\s*'BXM'/);
   assert.match(tsx, /bxmCheck:\s*'detail\.pluginDescApi'/);
 });
@@ -152,7 +152,7 @@ test('security panel header uses the shared local Rino icon for both pending and
 
   assert.match(tsx, /import ShiIconRinoAvatar24Svg from '@\/assets\/icons\/hddn\/ShiIconRinoAvatar24\.svg';/);
   assert.match(tsx, /const SecurityPanelIcon = \(\) => \(/);
-  assert.match(tsx, /<SecurityPanelIcon \/>\s*\n\s*<Flex vertical gap=\{4\}>/);
+  assert.match(tsx, /<SecurityPanelIcon \/>\s*\n\s*<Flex gap=\{12\} align="center">/);
   assert.match(iconSource, /width:\s*24,/);
   assert.match(iconSource, /height:\s*24,/);
   assert.match(iconSource, /boxShadow:\s*'none',/);

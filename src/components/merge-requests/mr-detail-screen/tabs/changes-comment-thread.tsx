@@ -5,6 +5,7 @@ import { Avatar, Button, Typography } from 'antd';
 import { MessageOutlined } from '@/components/common/icons';
 import type { CSSProperties, ReactNode } from 'react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { usePathname, useSearchParams } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
 import rehypeSanitize from 'rehype-sanitize';
@@ -58,7 +59,7 @@ const getAuthorDisplayName = (comment: MRDiffComment) =>
 const renderAvatar = (comment: MRDiffComment) => {
   const author = getAuthorDisplayName(comment);
   return (
-    <Avatar size={24} src={comment.authorAvatarUrl} className={styles.avatar}>
+    <Avatar size={24} src={comment.authorAvatarUrl || undefined} className={styles.avatar}>
       {author.slice(0, 1).toUpperCase()}
     </Avatar>
   );
@@ -131,6 +132,7 @@ export default function ChangesCommentThread({
   connectorAbove = false,
   connectorBelow = false,
 }: ChangesCommentThreadProps) {
+  const t = useTranslations('mr');
   const { rootComment, replies } = thread;
   const author = getAuthorDisplayName(rootComment);
   const hasReplyChain = replies.length > 0;
@@ -255,12 +257,11 @@ export default function ChangesCommentThread({
           <div className={styles.commentHeader}>
             <div className={styles.commentMeta}>
               <Text className={styles.commentSummary}>
-                <span className={styles.summaryAuthor}>{author}</span>
-                님이 코멘트{' '}
-                <Link href={overviewHref} className={styles.lineLink}>
-                  !{mrIdLabel}
-                </Link>
-                를 작성했습니다.
+                {t.rich('inlineCommentSummary', {
+                  name: author, id: mrIdLabel,
+                  author: text => <span className={styles.summaryAuthor}>{text}</span>,
+                  request: text => <Link href={overviewHref} className={styles.lineLink}>{text}</Link>,
+                })}
               </Text>
               <Text className={styles.commentTime}>
                 {formatTime(rootComment.createdAt)}

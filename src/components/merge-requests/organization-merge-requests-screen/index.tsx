@@ -204,14 +204,14 @@ export default function OrganizationMergeRequestsScreen({
                       }}
                       options={rangeOptions}
                       className={styles.rangeSelect}
-                      suffixIcon={isRangeSelectOpen ? <UpOutlined /> : <DownOutlined />}
+                      suffix={isRangeSelectOpen ? <UpOutlined /> : <DownOutlined />}
                       onOpenChange={setIsRangeSelectOpen}
                     />
                     {data.myMRList.length > 4 && (
                       <Button
                         type="default"
                         icon={isExpanded ? <UpOutlined /> : <DownOutlined />}
-                        iconPosition="end"
+                        iconPlacement="end"
                         className={styles.expandToggleButton}
                         onClick={() => setIsExpanded((prev) => !prev)}
                       >

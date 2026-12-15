@@ -8,27 +8,16 @@ import OrganizationMergeRequestsScreen from '@/components/merge-requests/organiz
 import { createOrganizationMergeRequestsScreenActions } from '@/components/merge-requests/organization-merge-requests-screen/actions';
 import type {
   OrganizationMergeRequestsScreenData,
-  OrganizationMergeRequestsVariant,
 } from '@/components/merge-requests/organization-merge-requests-screen/types';
-import { buildRepositoryBasePath } from '@/lib/utils/repository-path';
+import { repositories } from '@/demo/repositories';
 import type { MRTableRow } from '@/types/merge-request';
 import { useMergeRequests } from '../_hooks/useMergeRequests';
 
-const DEPLOYMENT_TARGET_BRANCHES = ['dev', 'master', 'main'] as const;
-
-type OrganizationMergeRequestsPageContentProps = {
-  variant?: OrganizationMergeRequestsVariant;
-};
-
-export default function OrganizationMergeRequestsPageContent({
-  variant = 'merge-requests',
-}: OrganizationMergeRequestsPageContentProps) {
+export default function OrganizationMergeRequestsPageContent() {
   const router = useRouter();
   const params = useParams();
   const organizationCode = params.organizationCode as string;
   const tMR = useTranslations('mr');
-  const tNav = useTranslations('nav');
-  const targetBranches = variant === 'deployments' ? DEPLOYMENT_TARGET_BRANCHES : undefined;
 
   const {
     myMRTab,
@@ -58,88 +47,21 @@ export default function OrganizationMergeRequestsPageContent({
     changeTableFilters,
     mergeMyMR,
     notifyMyMR,
-  } = useMergeRequests({ targetBranches });
+  } = useMergeRequests();
 
-  const buildMRDetailPath = useCallback((
+  const repositoryPath = useCallback((name: string) => {
+    const repo = repositories.find(item => item.name === name.trim());
+    return repo ? `/og/${organizationCode}/groups/${repo.path_with_namespace}` : undefined;
+  }, [organizationCode]);
+
+  const openMRDetail = useCallback((
     id: number,
     projectName: string,
     options?: { section?: 'activity' },
   ) => {
-    const normalizedProjectName = projectName.trim();
-    const parts = normalizedProjectName.split('-');
-    const mainCode = parts[0] ?? '';
-    const subCode = parts.length >= 3 ? parts[1] : '-';
-    const nextQuery = new URLSearchParams();
-
-    if (options?.section) {
-      nextQuery.set('section', options.section);
-    }
-
-    const queryString = nextQuery.toString();
-    const basePath = `${buildRepositoryBasePath({
-      organizationCode,
-      mainCode,
-      subCode,
-      repoCode: normalizedProjectName,
-    })}/merge-requests/${id}`;
-    return queryString ? `${basePath}?${queryString}` : basePath;
-  }, [organizationCode]);
-
-  const buildRepoSecuritiesPath = useCallback((
-    projectName: string,
-    sourceBranch?: string,
-  ) => {
-    const normalizedProjectName = projectName.trim();
-    const parts = normalizedProjectName.split('-');
-    const mainCode = parts[0] ?? '';
-    const subCode = parts.length >= 3 ? parts[1] : '-';
-    const nextQuery = new URLSearchParams();
-    nextQuery.set('scanType', 'sast');
-
-    if (sourceBranch) {
-      nextQuery.set('branch', sourceBranch);
-    }
-
-    const queryString = nextQuery.toString();
-    const basePath = `${buildRepositoryBasePath({
-      organizationCode,
-      mainCode,
-      subCode,
-      repoCode: normalizedProjectName,
-    })}/securities`;
-    return queryString ? `${basePath}?${queryString}` : basePath;
-  }, [organizationCode]);
-
-  const buildRepoPipelinePath = useCallback((
-    projectName: string,
-    pipelineIid?: string,
-    sourceBranch?: string,
-  ) => {
-    const normalizedProjectName = projectName.trim();
-    const normalizedPipelineIid = pipelineIid?.trim();
-
-    if (!normalizedProjectName || !normalizedPipelineIid) {
-      return '';
-    }
-
-    const parts = normalizedProjectName.split('-');
-    const mainCode = parts[0] ?? '';
-    const subCode = parts.length >= 3 ? parts[1] : '-';
-    const nextQuery = new URLSearchParams();
-
-    if (sourceBranch) {
-      nextQuery.set('branch', sourceBranch);
-    }
-
-    const queryString = nextQuery.toString();
-    const basePath = buildRepositoryBasePath({
-      organizationCode,
-      mainCode,
-      subCode,
-      repoCode: normalizedProjectName,
-    });
-    return queryString ? `${basePath}/pipelines/${encodeURIComponent(normalizedPipelineIid)}?${queryString}` : `${basePath}/pipelines/${encodeURIComponent(normalizedPipelineIid)}`;
-  }, [organizationCode]);
+    const base = repositoryPath(projectName);
+    if (base) router.push(`${base}/merge-requests/${id}${options?.section ? '?section=activity' : ''}`);
+  }, [repositoryPath, router]);
 
   const handleSelectMR = useCallback((id: number) => {
     const tableRow = paginatedTableData.find((row) => row.id === id);
@@ -150,24 +72,26 @@ export default function OrganizationMergeRequestsPageContent({
       return;
     }
 
-    router.push(buildMRDetailPath(id, projectName));
-  }, [buildMRDetailPath, myMRList, paginatedTableData, router]);
+    openMRDetail(id, projectName);
+  }, [openMRDetail, myMRList, paginatedTableData]);
 
   const handleSelectJikirino = useCallback((row: MRTableRow) => {
     if (!row.projectName) {
       return;
     }
 
-    router.push(buildRepoSecuritiesPath(row.projectName, row.sourceBranch));
-  }, [buildRepoSecuritiesPath, router]);
+    const base = repositoryPath(row.projectName);
+    const query = new URLSearchParams({ scanType: 'sast' });
+    if (row.sourceBranch) query.set('branch', row.sourceBranch);
+    if (base) router.push(`${base}/securities?${query}`);
+  }, [repositoryPath, router]);
 
   const handleSelectPipeline = useCallback((row: MRTableRow) => {
-    if (!row.projectName || !row.pipelineIid) {
-      return;
-    }
-
-    router.push(buildRepoPipelinePath(row.projectName, row.pipelineIid, row.sourceBranch));
-  }, [buildRepoPipelinePath, router]);
+    if (!row.projectName || !row.pipelineIid) return;
+    const base = repositoryPath(row.projectName);
+    const query = row.sourceBranch ? '?branch=' + encodeURIComponent(row.sourceBranch) : '';
+    if (base) router.push(`${base}/pipelines/${encodeURIComponent(row.pipelineIid)}${query}`);
+  }, [repositoryPath, router]);
 
   const handleClickMyMRButton = useCallback(async (id: number) => {
     const item = myMRList.find((candidate) => candidate.id === id);
@@ -177,12 +101,12 @@ export default function OrganizationMergeRequestsPageContent({
     }
 
     if (myMRTab === 'rejected') {
-      router.push(buildMRDetailPath(id, item.projectName, { section: 'activity' }));
+      openMRDetail(id, item.projectName, { section: 'activity' });
       return;
     }
 
     if (myMRTab === 'approvalNeeded') {
-      router.push(buildMRDetailPath(id, item.projectName));
+      openMRDetail(id, item.projectName);
       return;
     }
 
@@ -201,16 +125,11 @@ export default function OrganizationMergeRequestsPageContent({
     }
 
     await mergeMyMR(id);
-  }, [buildMRDetailPath, mergeMyMR, myMRList, myMRTab, notifyMyMR, router, tMR]);
+  }, [openMRDetail, mergeMyMR, myMRList, myMRTab, notifyMyMR, tMR]);
 
   const data = useMemo<OrganizationMergeRequestsScreenData>(() => ({
-    variant,
-    breadcrumbLabel: variant === 'deployments'
-      ? tNav('deployTransfer')
-      : tMR('breadcrumb.mergeRequests'),
-    pageTitle: variant === 'deployments'
-      ? tNav('deployTransfer')
-      : tMR('table.cardTitle'),
+    breadcrumbLabel: tMR('breadcrumb.mergeRequests'),
+    pageTitle: tMR('table.cardTitle'),
     myMRTab,
     mrListTab,
     range,
@@ -247,10 +166,8 @@ export default function OrganizationMergeRequestsPageContent({
     range,
     searchKeyword,
     tMR,
-    tNav,
     updatedAtSortActive,
     updatedAtSortOrder,
-    variant,
   ]);
 
   const actions = useMemo(

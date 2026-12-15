@@ -32,7 +32,6 @@ test('drawGameCanvasFrame uses the standing sprite when the character is idle', 
     frameNumber: 3,
     frameStartedAtMs: 2000,
     height: 608,
-    isFocused: true,
     isCharacterMoving: false,
     mapRenderOffsetPx: { x: -64, y: -96 },
     mapTiles: [[{
@@ -89,7 +88,6 @@ test('drawGameCanvasFrame switches the sprite row to match the active movement d
     frameNumber: 1,
     frameStartedAtMs: 1000,
     height: 608,
-    isFocused: true,
     isCharacterMoving: true,
     mapRenderOffsetPx: { x: 0, y: 0 },
     mapTiles: [[{
@@ -145,7 +143,6 @@ test('drawGameCanvasFrame places building sprites for notice, mergeRequest, and 
     frameNumber: 1,
     frameStartedAtMs: 1000,
     height: 608,
-    isFocused: true,
     isCharacterMoving: false,
     mapRenderOffsetPx: { x: 0, y: 0 },
     mapTiles: [
@@ -535,7 +532,6 @@ test('drawGameCanvasFrame renders crop sprites onto farm tiles for matching peri
     frameNumber: 1,
     frameStartedAtMs: 1000,
     height: 608,
-    isFocused: true,
     isCharacterMoving: false,
     mapRenderOffsetPx: { x: 0, y: 0 },
     mapTiles: [[{
@@ -652,7 +648,6 @@ test('drawGameCanvasFrame uses the active crop sprite only for the farm tile dir
     frameNumber: 1,
     frameStartedAtMs: 1000,
     height: 608,
-    isFocused: true,
     isCharacterMoving: false,
     mapRenderOffsetPx: { x: 0, y: 0 },
     mapTiles: [[{
@@ -766,7 +761,6 @@ test('drawGameCanvasFrame still shows the active crop date popup when totalPoint
     frameNumber: 1,
     frameStartedAtMs: 1000,
     height: 608,
-    isFocused: true,
     isCharacterMoving: false,
     mapRenderOffsetPx: { x: 0, y: 0 },
     mapTiles: [[{
@@ -874,7 +868,6 @@ test('drawGameCanvasFrame renders crop type from stat quarter onto the slot quar
     frameNumber: 1,
     frameStartedAtMs: 1000,
     height: 608,
-    isFocused: true,
     isCharacterMoving: false,
     mapRenderOffsetPx: { x: 0, y: 0 },
     mapTiles: [[{
@@ -935,7 +928,6 @@ test('drawGameCanvasFrame uses the active building sprite when the character is 
     frameNumber: 1,
     frameStartedAtMs: 1000,
     height: 608,
-    isFocused: true,
     isCharacterMoving: false,
     mapRenderOffsetPx: { x: 0, y: 0 },
     mapTiles: [
@@ -1039,7 +1031,6 @@ test('drawGameCanvasFrame keeps the default building sprite when the character i
     frameNumber: 1,
     frameStartedAtMs: 1000,
     height: 608,
-    isFocused: true,
     isCharacterMoving: false,
     mapRenderOffsetPx: { x: 0, y: 0 },
     mapTiles: [
@@ -1149,64 +1140,5 @@ test('drawGameCanvasFrame keeps the default building sprite when the character i
     [mapImage, 0, 0],
     [buildingsImage, 0, 0, 64, 64, 0, 0, 64, 64],
     [characterImage, 0, 0, 32, 32, 288, 288, 32, 32],
-  ]);
-});
-
-test('drawGameCanvasFrame renders the pause overlay above the game scene when focus is lost', () => {
-  const drawCalls: unknown[][] = [];
-  const context = {
-    clearRect: () => {},
-    drawImage: (...args: unknown[]) => {
-      drawCalls.push(args);
-    },
-  } as unknown as CanvasRenderingContext2D;
-  const mapImage = { tag: 'map-image' } as unknown as CanvasImageSource;
-  const characterImage = { tag: 'character-image' } as unknown as CanvasImageSource;
-  const pauseImage = { tag: 'pause-image' } as unknown as CanvasImageSource;
-
-  drawGameCanvasFrame({
-    canvas: {} as HTMLCanvasElement,
-    context,
-    cellSize: 32,
-    characterAnimationFrame: 0,
-    characterPosition: { x: 3, y: 4 },
-    characterSpriteDirection: 'down',
-    dailyStats: [],
-    dailyStatsByDate: {},
-    farmTiles: [],
-    dtMs: 40,
-    frameEndedAtMs: null,
-    frameNumber: 1,
-    frameStartedAtMs: 1000,
-    height: 608,
-    isFocused: false,
-    isCharacterMoving: false,
-    mapRenderOffsetPx: { x: 0, y: 0 },
-    mapTiles: [[{
-      type: 'ground',
-      startPoint: false,
-      startType: null,
-      x: 0,
-      y: 0,
-      walkable: true,
-      farm: true,
-      quarter: null,
-      week: null,
-      day: null,
-    }]],
-    spriteCatalog: createGameCanvasSpriteCatalog([
-      { id: 'map', src: '/map.png', image: mapImage },
-      { id: 'character', src: '/character.png', image: characterImage },
-      { id: 'pause', src: '/pause.png', image: pauseImage },
-    ]),
-    targetMapRenderOffsetPx: { x: 0, y: 0 },
-    blockedMoveShakeOffsetPx: { x: 0, y: 0 },
-    width: 608,
-  });
-
-  assert.deepEqual(drawCalls, [
-    [mapImage, 0, 0],
-    [characterImage, 0, 0, 32, 32, 288, 288, 32, 32],
-    [pauseImage, 0, 0, 608, 608, 0, 0, 608, 608],
   ]);
 });

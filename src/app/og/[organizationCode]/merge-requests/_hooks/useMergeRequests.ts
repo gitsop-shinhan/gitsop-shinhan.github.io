@@ -141,21 +141,6 @@ function getMrListItemIdentity(item: MrInfoItem) {
   ].join(':');
 }
 
-function normalizeTargetBranchName(branchName?: string | null) {
-  return branchName?.trim().toLowerCase() ?? '';
-}
-
-function filterMrInfoItemsByTargetBranches<T extends { targetBranchNm?: string }>(
-  items: T[],
-  targetBranches: ReadonlySet<string>,
-) {
-  if (targetBranches.size === 0) {
-    return items;
-  }
-
-  return items.filter((item) => targetBranches.has(normalizeTargetBranchName(item.targetBranchNm)));
-}
-
 function toMrInfoSeqTarget(item: MrInfoItem): MrInfoSeqTarget | null {
   return typeof item.mrInfoSeq === 'number' && item.mrInfoSeq > 0
     ? { mrInfoSeq: item.mrInfoSeq }
@@ -316,11 +301,7 @@ function toPipelineStatus(pipeline: PipelineItem): PipelineStatus {
 // Hook
 // ---------------------------------------------------------------------------
 
-type UseMergeRequestsOptions = {
-  targetBranches?: readonly string[];
-};
-
-export function useMergeRequests(options: UseMergeRequestsOptions = {}) {
+export function useMergeRequests() {
   const tCommon = useTranslations('common');
   const { organizationCode = '' } = useParams<{ organizationCode?: string }>();
   const queryClient = useQueryClient();
@@ -330,10 +311,6 @@ export function useMergeRequests(options: UseMergeRequestsOptions = {}) {
     [user],
   );
   const currentUserCandidateIds = currentUserIdentity?.candidateIds ?? EMPTY_CANDIDATE_IDS;
-  const targetBranchFilterSet = useMemo(
-    () => new Set((options.targetBranches ?? []).map((branch) => normalizeTargetBranchName(branch)).filter(Boolean)),
-    [options.targetBranches],
-  );
   const searchParams = useSearchParams();
   const [{ myTab: myMRTab, listTab: mrListTab, range, listPage: rawMrListPage }, setTabQuery] = useQueryStates({
     myTab: parseAsStringLiteral(MY_MR_TAB_KEYS).withDefault('mergeable').withOptions({
@@ -403,12 +380,10 @@ export function useMergeRequests(options: UseMergeRequestsOptions = {}) {
     staleTime: 0,
   });
 
-  const requesterMrInfoList = useMemo(() => (
-    filterMrInfoItemsByTargetBranches(
-      (requesterResponse?.result?.mrInfoList ?? []) as MrInfoItem[],
-      targetBranchFilterSet,
-    )
-  ), [requesterResponse, targetBranchFilterSet]);
+  const requesterMrInfoList = useMemo(
+    () => (requesterResponse?.result?.mrInfoList ?? []) as MrInfoItem[],
+    [requesterResponse],
+  );
 
   const rejectedList = useMemo(
     () => requesterMrInfoList
@@ -599,12 +574,10 @@ export function useMergeRequests(options: UseMergeRequestsOptions = {}) {
     ],
   );
 
-  const approvalNeededMrInfoList = useMemo(() => (
-    filterMrInfoItemsByTargetBranches(
-      (reviewerResponse?.result?.mrInfoList ?? []) as MrInfoItem[],
-      targetBranchFilterSet,
-    )
-  ), [reviewerResponse, targetBranchFilterSet]);
+  const approvalNeededMrInfoList = useMemo(
+    () => (reviewerResponse?.result?.mrInfoList ?? []) as MrInfoItem[],
+    [reviewerResponse],
+  );
 
   const approvalNeededTargets = useMemo(
     () => approvalNeededMrInfoList.flatMap((item) => {
@@ -694,15 +667,11 @@ export function useMergeRequests(options: UseMergeRequestsOptions = {}) {
   // MR 목록 테이블: 전체 MR 조회 (searcher 없이)
   // -------------------------------------------------------------------------
 
-  const { data: allMrListInfoItems = [], isLoading: mrListLoading } = useQuery({
+  const { data: mrListInfoItems = [], isLoading: mrListLoading } = useQuery({
     queryKey: buildOrganizationQueryKey(organizationCode, 'mrList', 'all', range),
     queryFn: () => fetchAllMrListInfoItems(range),
     staleTime: 0,
   });
-
-  const mrListInfoItems = useMemo(() => (
-    filterMrInfoItemsByTargetBranches(allMrListInfoItems, targetBranchFilterSet)
-  ), [allMrListInfoItems, targetBranchFilterSet]);
 
   // base rows 변환
   const mrListBaseRows: SortableMRTableRow[] = useMemo(

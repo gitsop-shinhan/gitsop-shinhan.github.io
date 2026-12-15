@@ -45,31 +45,6 @@
   min-width: 0;
 }
 
-.gamificationHeaderTitleGroup {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
-}
-
-.gamificationHelpButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--forest-button-color);
-  cursor: pointer;
-}
-
-.gamificationHelpButton:hover,
-.gamificationHelpButton:focus {
-  color: var(--forest-button-color);
-}
-
 .gamificationQuarterButton {
   display: inline-flex;
   align-items: center;
@@ -208,6 +183,12 @@
   object-fit: contain;
 }
 
+.statViewIcon {
+  background-color: currentColor;
+  -webkit-mask: var(--stat-view-icon) center / contain no-repeat;
+  mask: var(--stat-view-icon) center / contain no-repeat;
+}
+
 .panel {
   position: relative;
   border-top: none;
@@ -232,168 +213,30 @@
   height: 100%;
 }
 
-.tutorialOverlay {
+.startGuide {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 32px;
-  z-index: 1;
-}
-
-.tutorialMask {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.45);
-}
-
-.tutorialCard {
-  position: relative;
-  width: 446px;
-  padding: 20px;
-  border-radius: 6px;
-  background: #fafcff;
-  box-shadow:
-    0 6px 16px rgba(0, 0, 0, 0.08),
-    0 3px 6px rgba(0, 0, 0, 0.12),
-    0 9px 28px rgba(0, 0, 0, 0.05);
-  z-index: 1;
-}
-
-.tutorialCloseButton {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 100%;
+  aspect-ratio: 1;
   padding: 0;
   border: 0;
-  border-radius: 4px;
   background: transparent;
-  color: #8f98ab;
   cursor: pointer;
 }
 
-.tutorialContent {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.startGuide img {
+  display: block;
   width: 100%;
-  padding-top: 30px;
+  height: auto;
 }
 
-.tutorialStage {
-  position: relative;
-  width: 100%;
-  height: 304px;
-  overflow: hidden;
-  background: #e5f6ff;
+.startGuide:focus-visible {
+  outline: 2px solid var(--ant-color-primary);
+  outline-offset: -2px;
 }
 
-.tutorialTextBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-}
-
-.tutorialDescriptionList {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  width: 100%;
-}
-
-.tutorialTitle {
-  margin: 0;
-  color: #0d121a;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 22px;
-}
-
-.tutorialTitleHighlight {
-  color: #5f8dff;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.tutorialDescription {
-  margin: 0;
-  color: #0d121a;
-  font-size: 14px;
-  line-height: 22px;
-}
-
-.tutorialFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  margin-top: 8px;
-}
-
-.tutorialFooterActions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.tutorialIndicatorList {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.tutorialIndicator {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background: #d7dde6;
-}
-
-.tutorialIndicatorActive {
-  background: #5f8dff;
-}
-
-.tutorialNextButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 41px;
-  height: 28px;
-  padding-inline: 10px;
-  border: 0;
-  border-radius: 8px;
-  background: #5f8dff;
-  color: #fff;
-  font-size: 12px;
-  line-height: 22px;
-  cursor: pointer;
-}
-
-.tutorialPreviousButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 41px;
-  height: 28px;
-  padding-inline: 10px;
-  border: 1px solid #d7dde6;
-  border-radius: 8px;
-  background: #fff;
-  color: #0d121a;
-  font-size: 12px;
-  line-height: 22px;
-  cursor: pointer;
-}
-
-.tutorialStageImage {
-  object-fit: cover;
+.root:has(.startGuide) .gamificationQuarterButton {
+  display: none;
 }
 
 .statusWrap {

@@ -18,7 +18,6 @@ export type DashboardPersonalPanelNoticeModalLabels = {
 
 export type DashboardPersonalPanelProps = {
   activeViewKey?: DashboardPersonalPanelViewKey;
-  initialTutorialOpen?: boolean;
   onToggleView?: () => void;
   className?: string;
   userId?: string;

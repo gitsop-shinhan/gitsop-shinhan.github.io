@@ -231,6 +231,7 @@ export default function AppHeader({
         >
           <HeaderQuickLinks
             items={quickLinks}
+            showDashboardTip={/\/dashboard\/?$/.test(pathname)}
             ariaLabel={tDashboard('quickAccess')}
             disabled={quickLinksError}
             storageKey={HEADER_QUICK_LINKS_STORAGE_KEY}

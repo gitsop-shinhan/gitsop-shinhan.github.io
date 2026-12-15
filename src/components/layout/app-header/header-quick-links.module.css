@@ -22,6 +22,8 @@
 }
 
 .itemButton {
+  --header-quick-link-accent-color: #24b573;
+  color: inherit;
   display: inline-flex;
   align-items: center;
   justify-content: center;

@@ -68,6 +68,7 @@
       "markdownOutput": "Markdown output"
     },
     "gamification": {
+      "startGuide": "클릭하여 시작하세요. 키보드로 이동하며 수피와 함께 숨겨진 바로가기를 찾아보세요!",
       "canvasAriaLabel": "숲 지도. 방향키 또는 WASD로 이동하세요.",
       "loadError": "숲 지도를 불러오지 못했습니다."
     }
@@ -77,10 +78,8 @@
     "gitRepository": "Git 저장소",
     "mergeRequest": "Merge Request",
     "projects": "프로젝트",
-    "deployRequest": "운영이관 신청",
     "board": "게시판",
     "dashboard": "대시보드",
-    "deployTransfer": "운영이관",
     "pms": "프로젝트",
     "securityMenu": "보안",
     "audit": "감사",
@@ -134,6 +133,15 @@
     "footerText": "Shinhan DevSecOps Platform"
   },
   "dashboard": {
+    "tooltips": {
+      "search": "<strong>/</strong> 키를 눌러 검색창을 여세요.",
+      "quickLinksTitle": "빠른 접근",
+      "quickLinks": "GitSOP에서 신한은행의 내부 도구를 열 수 있습니다.",
+      "mergeRequestsTitle": "병합 요청 한눈에 보기",
+      "mergeRequests": "카드를 클릭해 병합 요청 상태와 확인이 필요한 항목을 살펴보세요.",
+      "activityTitle": "활동 피드",
+      "activity": "<strong>전체보기</strong>를 클릭해 커밋, 병합 요청, 댓글의 전체 기록을 확인하세요."
+    },
     "juryWelcome": {
       "title": "심사위원을 위한 GitSOP 데모",
       "intro": "GitSOP은 신한은행의 소프트웨어 개발을 관리하는 내부 플랫폼입니다.",
@@ -270,44 +278,7 @@
       },
       "gamification": {
         "pointStatusLabel": "포인트 현황",
-        "helpAriaLabel": "게임 도움말",
-        "quarterNavAriaLabel": "게임 분기 이동",
-        "tutorial": {
-          "closeAriaLabel": "튜토리얼 닫기",
-          "previous": "이전",
-          "next": "다음",
-          "done": "확인",
-          "movement": {
-            "prefix": "캐릭터를 ",
-            "title": "움직여 맵을 탐험해보세요.",
-            "firstLine": "키보드로 조작하여 캐릭터를 움직일 수 있어요.",
-            "secondLine": "숩이와 함께 곳곳에 숨은 Quick Link를 찾아보세요."
-          },
-          "score": {
-            "prefix": "활동으로 ",
-            "title": "점수를 획득하세요.",
-            "firstLine": "활동에 따라 점수가 부여되며, 일일 점수에 따라 잔디 단계가 결정됩니다.",
-            "secondLine": "하루 최대 14점까지 반영됩니다."
-          },
-          "growth": {
-            "prefix": "점수에 따라 ",
-            "title": "잔디가 자랍니다.",
-            "firstLine": "하루 동안 획득한 점수에 따라 잔디 단계가 달라집니다.",
-            "secondLine": "분기마다 피는 꽃이 달라집니다."
-          },
-          "activity": {
-            "prefix": "",
-            "title": "활동 기록을 확인하세요.",
-            "firstLine": "캐릭터가 잔디 위에 올라가면",
-            "secondLine": "해당 일자의 활동 내역을 확인할 수 있습니다."
-          },
-          "quickLink": {
-            "prefix": "",
-            "title": "Quick Link로 이동하세요.",
-            "firstLine": "캐릭터가 특정 요소에 가까워지면 해당 페이지로 이동할 수 있습니다.",
-            "secondLine": "공지사항, Merge Request, Git 저장소로 이동할 수 있습니다."
-          }
-        }
+        "quarterNavAriaLabel": "게임 분기 이동"
       }
     }
   },
@@ -1410,12 +1381,6 @@
         "security": "Security",
         "settings": "Settings"
       }
-    },
-    "deploymentsPlaceholder": {
-      "imageAlt": "서비스 준비중 안내",
-      "message": "서비스 준비중입니다.",
-      "goProductionScm": "운영 형상관리 이동",
-      "goDevelopmentScm": "개발 형상관리 이동"
     }
   },
   "mergeRequests": {
@@ -2921,6 +2886,7 @@
     }
   },
   "mr": {
+    "inlineCommentSummary": "<author>{name}</author>님이 <request>!{id}</request>에 댓글을 남겼습니다.",
     "pageTitle": "Merge Requests",
     "breadcrumb": {
       "home": "홈",
@@ -3105,6 +3071,8 @@
       "mergeBlockedByRejection": "사용자가 이 MR을 차단했습니다.",
       "mergeBlockedByConflict": "Conflict 충돌이 발생하였습니다.",
       "mergeBlockedHint": "승인자의 승인을 기다리고 있습니다.",
+      "testApplyReadyDescription": "모든 병합 조건을 충족하여 테스트 신청이 가능합니다.",
+      "pluginDescEcams": "테스트 배포를 위해 형상 관리 시스템(eCAMs)을 연결합니다.",
       "testApply": "테스트 적용",
       "testApplyReadyTitle": "테스트 적용 가능",
       "testApplyBlockedTitle": "테스트 적용 불가",

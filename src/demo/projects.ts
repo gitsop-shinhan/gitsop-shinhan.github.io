@@ -1,3 +1,4 @@
+import { featured, libraryReviews } from './review-stories.ts';
 import { date, pagedContent, type Query } from './common.ts';
 import { currentUser, members } from './team.ts';
 
@@ -40,7 +41,7 @@ export const tasks = taskNames.map((title, i) => ({
   type: ['TASK', 'BUG', 'EPIC'][i % 3], priority: 'P' + (1 + i % 4), severity: 'S' + (1 + i % 3),
   statusColumnId: 1 + i % 4, orderNo: i + 1, milestoneId: [2, 2, 3, 1][i % 4],
   creatorUserId: members[1].userId, assigneeId: members[i % 2 ? 0 : 1 + i % 5].userId,
-  createdAt: date(15 + i), updatedAt: date(i), lastMovedAt: date(i), mrInfoSeq: i < 6 ? 101 + i : null,
+  createdAt: date(15 + i), updatedAt: date(i), lastMovedAt: date(i), mrInfoSeq: null,
 }));
 
 const templates = ['Agile Sprint', 'Service Operations', 'New Project'].map((name, i) => ({
@@ -50,6 +51,25 @@ const templates = ['Agile Sprint', 'Service Operations', 'New Project'].map((nam
 // Each project owns a distinct range of ticket and milestone IDs.
 export const projectIdOffset = (pmsId: number) => (pmsId - 1) * 100;
 
+const linkedReviews = new Map([...featured, ...libraryReviews].map(story => [story.ticket, story]));
+export function projectTasks(pmsId: number) {
+  const offset = projectIdOffset(pmsId);
+  const project = projects.find(item => item.pmsId === pmsId);
+  return tasks.map(task => {
+    const taskId = offset + task.taskId;
+    const review = linkedReviews.get(taskId);
+    const statusColumnId = review ? (review.state === 'O' ? 3 : 4) : task.statusColumnId;
+    return {
+      ...task, taskId, pmsId, statusColumnId, statusColumnName: columns[statusColumnId - 1].name,
+      milestoneId: offset + (review ? review.state === 'O' ? 2 : 3 : task.milestoneId),
+      title: review?.title ?? (offset ? project?.pmsName + ' · ' + task.title : task.title),
+      description: review?.description.split('\n\n')[1] ?? task.description,
+      assigneeId: review ? members[review.author].userId : task.assigneeId,
+      mrInfoSeq: review?.id ?? null,
+    };
+  });
+}
+
 export function projectData(path: string, query: Query) {
   const [, resource, key, section, id] = path.split('/');
   if (resource === 'templates') {
@@ -57,9 +77,11 @@ export function projectData(path: string, query: Query) {
     const result = pagedContent(templates, query);
     return { ...result, content: result.items };
   }
-  const myTasks = tasks.filter(task => task.assigneeId === currentUser.userId);
   if (path === '/project/my') {
-    return { projectCount: 3, taskCount: myTasks.length, tasks: myTasks.map(task => ({ ...task, pmsId: 1 })) };
+    const active = projects.filter(item => item.status === 'APPROVED');
+    const myTasks = active.flatMap(item => projectTasks(item.pmsId))
+      .filter(task => task.assigneeId === currentUser.userId && task.statusColumnId === 2);
+    return { projectCount: active.length, taskCount: myTasks.length, tasks: myTasks };
   }
   if (!key) return projects.filter(p => !query.status || p.status === query.status);
   if (key === 'check-pms-code') return { exists: false, available: true };
@@ -75,11 +97,7 @@ export function projectData(path: string, query: Query) {
   }
   if (section === 'tasks' || key === 'tasks') {
     const taskId = key === 'tasks' ? section : id;
-    const list = (taskId === 'my' ? myTasks : tasks).map(item => ({
-      ...withProject(item), taskId: offset + item.taskId, milestoneId: offset + item.milestoneId,
-      title: offset ? project?.pmsName + ' · ' + item.title : item.title,
-      mrInfoSeq: offset ? null : item.mrInfoSeq,
-    }));
+    const list = projectTasks(pmsId).filter(task => taskId !== 'my' || task.assigneeId === currentUser.userId);
     if (taskId && taskId !== 'my') return list.find(item => item.taskId === Number(taskId));
     return list.filter(item => !query.milestoneId || item.milestoneId === Number(query.milestoneId));
   }

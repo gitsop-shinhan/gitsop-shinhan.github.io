@@ -1,7 +1,8 @@
-import { repositories, files, commits } from './repositories.ts';
-import { frontendId, frontendFiles, frontendCommits } from './frontend-repository.ts';
-import { repositoryHistory, approvalReview } from './reviews.ts';
-import { buildData, stages } from './builds.ts';
+import { repositories, repositorySnapshot, commits } from './repositories.ts';
+import { frontendId, frontendCommits } from './frontend-repository.ts';
+import { repositoryHistory } from './reviews.ts';
+import { storiesFor, storyCommits } from './review-stories.ts';
+import { buildData, jobIdFor, stages } from './builds.ts';
 import { projects, milestones, tasks, projectIdOffset } from './projects.ts';
 
 type RepoParams = { params: { repoCode: string } };
@@ -23,15 +24,17 @@ export const groupParams = () => [...new Set(repositories.map(repo => repo.group
 
 export function fileParams(input: RepoParams) {
   const repo = repository(input);
-  const entries = repo.id === frontendId ? frontendFiles : files;
-  const paths = entries.filter(file => file.type === 'blob').map(file => file.path);
-  if (repo.projectId === approvalReview.request.prjId) paths.push(approvalReview.file);
-  return paths.map(path => ({ filePath: path.split('/') }));
+  return [...repositorySnapshot(repo).entries.values()]
+    .filter(file => file.type === 'blob')
+    .map(file => ({ filePath: file.path.split('/') }));
 }
 
 export function commitParams(input: RepoParams) {
-  const history = repository(input).id === frontendId ? [...frontendCommits, ...commits] : commits;
-  return history.flatMap(commit => [{ ref: commit.id }, { ref: commit.short_id }]);
+  const repo = repository(input);
+  const base = repo.id === frontendId ? frontendCommits : commits;
+  const history = [...base, ...storiesFor(repo).flatMap(storyCommits)];
+  return history.flatMap(commit => [...new Set([commit.id, commit.short_id, commit.id.slice(0, 8)])]
+    .map(ref => ({ ref })));
 }
 
 export function mergeRequestParams(input: RepoParams) {
@@ -44,7 +47,8 @@ export const pipelineParams = (input: RepoParams) => {
   const { pipeline } = buildData('/build/pipeline/' + repository(input).projectId, {});
   return (pipeline ?? []).map(item => ({ pipelineId: String(item.id) }));
 };
-export const jobParams = () => stages.map(stage => ({ jobId: stage.id }));
+export const jobParams = ({ params }: { params: { pipelineId: string } }) =>
+  stages.map(stage => ({ jobId: jobIdFor(params.pipelineId, stage.id) }));
 export const buildParams = (input: RepoParams) => pipelineParams(input).map(({ pipelineId }) => ({ buildId: pipelineId }));
 export const stageParams = () => stages.map(stage => ({ stageId: stage.id }));
 export const projectParams = () => projects.map(item => ({ pmsId: String(item.pmsId) }));

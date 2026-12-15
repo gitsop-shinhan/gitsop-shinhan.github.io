@@ -49,10 +49,14 @@ test('header repository search keeps the input compact and removes the shortcut 
   assert.match(cssSource, /\.shortcutBadge\s*\{[\s\S]*background:\s*var\(--header-search-shortcut-bg\);/);
 });
 
-test('expanded search follows the compact input bounds and opens downwards', () => {
-  assert.match(cssSource, /\.root\s*\{[^}]*width: min\(var\(--header-search-width, 520px\), calc\(100vw - 24px\)\);/);
+test('search expands from its center on focus without resizing the header column', () => {
+  const header = readFileSync(join(process.cwd(), 'src/components/layout/app-header/index.module.css'), 'utf8');
+  assert.match(header, /--header-search-width:\s*360px;/);
+  assert.match(cssSource, /\.root\s*\{[^}]*justify-content: center;[^}]*width: min\(var\(--header-search-width, 360px\), calc\(100vw - 24px\)\);/);
   assert.match(cssSource, /\.root\s*\{[^}]*max-width: 100%;[^}]*height: 36px;/);
-  assert.match(cssSource, /\.panel\s*\{[^}]*inset: 0 0 auto;/);
+  assert.match(cssSource, /\.field\s*\{[^}]*flex: none;[^}]*width: 100%;[^}]*transition: width/);
+  assert.match(cssSource, /\.field:focus-within\s*\{[^}]*width: min\(520px, calc\(100vw - 24px\)\);/);
+  assert.match(cssSource, /prefers-reduced-motion: reduce[^}]*transition: none;/);
   assert.doesNotMatch(cssSource, /\.panel\s*\{[^}]*(width|transform):/);
   assert.match(cssSource, /\.popup\s*\{[^}]*margin-top: 4px;/);
   assert.match(cssSource, /\.optionButton\s*\{[^}]*height: 36px;/);

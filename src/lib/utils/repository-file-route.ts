@@ -64,19 +64,14 @@ export function resolveRepositoryBlobRoute({
     ? splitPathSegments(normalizedSearchBranch)
     : [];
 
+  // Exported blob routes contain just the path. Only strip an explicit legacy ref.
   const isLegacyBranchPath = legacyBranchSegments.length > 0
-    ? legacyBranchSegments.every(
-        (segment, index) => normalizedRawSegments[index] === segment,
-      )
-    : normalizedRawSegments.length > 1;
+    && normalizedRawSegments.length > legacyBranchSegments.length
+    && legacyBranchSegments.every((segment, index) => normalizedRawSegments[index] === segment);
 
-  const branchName = normalizedSearchBranch
-    || normalizedRawSegments[0]
-    || defaultBranch;
+  const branchName = normalizedSearchBranch || defaultBranch;
   const filePathSegments = isLegacyBranchPath
-    ? normalizedRawSegments.slice(
-        legacyBranchSegments.length > 0 ? legacyBranchSegments.length : 1,
-      )
+    ? normalizedRawSegments.slice(legacyBranchSegments.length)
     : normalizedRawSegments;
 
   return {

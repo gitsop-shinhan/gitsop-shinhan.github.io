@@ -1,15 +1,33 @@
-/* Keep the compact input as the header's centering anchor when the list opens. */
+/* Reserve only the compact width in the header. The field can overlap both neighbors. */
 .root {
   position: relative;
-  width: min(var(--header-search-width, 520px), calc(100vw - 24px));
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: min(var(--header-search-width, 360px), calc(100vw - 24px));
   max-width: 100%;
   margin-inline: auto;
   height: 36px;
 }
 
+.field {
+  flex: none;
+  min-width: 0;
+  width: 100%;
+  transition: width 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.field:focus-within {
+  width: min(520px, calc(100vw - 24px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field {
+    transition: none;
+  }
+}
+
 .panel {
-  position: absolute;
-  inset: 0 0 auto;
   padding-bottom: 6px;
   border-radius: 18px;
   background: var(--header-search-bg);

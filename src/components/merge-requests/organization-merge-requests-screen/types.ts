@@ -8,10 +8,8 @@ export const MR_RANGE_KEYS = ['1m', '3m', '6m', '1y'] as const;
 export type MyMRTabKey = typeof MY_MR_TAB_KEYS[number];
 export type MRListTabKey = typeof MR_LIST_TAB_KEYS[number];
 export type MRRangeKey = typeof MR_RANGE_KEYS[number];
-export type OrganizationMergeRequestsVariant = 'merge-requests' | 'deployments';
 
 export type OrganizationMergeRequestsScreenData = {
-  variant: OrganizationMergeRequestsVariant;
   breadcrumbLabel: string;
   pageTitle: string;
   myMRTab: MyMRTabKey;

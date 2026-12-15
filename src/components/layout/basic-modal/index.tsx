@@ -69,7 +69,7 @@ const BasicModal = Object.assign(function BasicModal({
       width={width}
       centered
       closable={false}
-      maskClosable={maskClosable}
+      mask={{ closable: maskClosable }}
       destroyOnHidden={destroyOnHidden}
       zIndex={zIndex}
       className={joinClassNames(styles.root, className)}

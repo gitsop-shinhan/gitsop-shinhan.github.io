@@ -1,3 +1,4 @@
+import { storiesFor, storyCommits, storyDiff } from './review-stories.ts';
 import { date, page, type Query } from './common.ts';
 import {
   frontendBranches, frontendCommits, frontendContents, frontendDiff, frontendFiles, frontendId,
@@ -25,7 +26,7 @@ export const servers = ['GitLab Runner', 'Jenkins'].map((cicdToolNm, i) => ({
   cicdTool: i ? 'jenkins' : 'gitlabrunner', host: 'demo.invalid', adminId: currentUser.userId,
 }));
 
-// Keep stable IDs for links from activity, reviews and deployments.
+// Keep stable IDs for links from activity and reviews.
 // Namespace metadata is only needed to resolve existing detail routes.
 type RepositorySeed = [
   id: number, subgroupIndex: number, name: string, description: string,
@@ -38,7 +39,7 @@ const repositorySeeds: RepositorySeed[] = [
   [111, 0, 'gitsop-admin-frontend', 'GitSOP administration console', 21, 27, 17],
   [113, 1, 'gitsop-admin-backend', 'GitSOP administration services', 23, 47, 14],
   [110, 3, 'gitsop-data', 'GitSOP reporting and analytics', 38, 2, 9],
-  [114, 0, 'sol-mobile-admin-frontend', 'Mobile operations console', 2, 0, 2],
+  [114, 0, 'sol-mobile-admin-frontend', 'Mobile operations console', 2, 2, 2],
   [115, 1, 'sol-mobile-admin-backend', 'Mobile operations services', 2, 4, 5],
   [116, 2, 'sol-mobile-frontend', 'Mobile banking client', 6, 4, 19],
   [117, 1, 'sol-mobile-backend', 'Mobile banking services', 8, 11, 23],
@@ -127,12 +128,61 @@ export const files = ['docs', 'src', ...Object.keys(contents)].map((path, i) => 
   mode: i < 2 ? '040000' : '100644', blame: { commitVo: commits[i % commits.length] },
 }));
 
+type Repository = typeof repositories[number];
+type Entry = typeof files[number];
+
+// The file viewer looks up a blob by ID without sending the branch again.
+// Keep a separate ID for every revision, including repeated settings.ts paths.
+function indexReviewFiles(project: Repository) {
+  const base = project.id === frontendId ? frontendFiles : files;
+  const defaults = new Map<string, Entry>(base.map(entry => [entry.path, entry]));
+  const refs = new Map<string, { changes: Map<string, Entry>; commits: typeof commits }>();
+  const blobs = new Map<string, string>();
+  for (const story of storiesFor(project)) {
+    const changes = new Map<string, Entry>();
+    const commits = storyCommits(story);
+    const snapshot = { changes, commits };
+    refs.set(story.branch, snapshot);
+    story.changes.forEach(([path, , revision], index) => {
+      const commitVo = commits[index];
+      refs.set(commitVo.id, snapshot);
+      refs.set(commitVo.short_id, snapshot);
+      const segments = path.split('/');
+      segments.forEach((name, depth) => {
+        const key = segments.slice(0, depth + 1).join('/');
+        const blob = key === path;
+        const entry = {
+          id: blob ? 'b' + commitVo.id.slice(0, 39) : 'tree:' + key,
+          name, path: key, type: blob ? 'blob' : 'tree', mode: blob ? '100644' : '040000',
+          blame: { commitVo },
+        };
+        if (blob) blobs.set(entry.id, revision.content);
+        if (!changes.has(key)) changes.set(key, entry);
+        if (!defaults.has(key)) defaults.set(key, entry);
+      });
+    });
+  }
+  return { defaults, refs, blobs };
+}
+
+const fileIndexes = new Map<number, ReturnType<typeof indexReviewFiles>>();
+export function repositorySnapshot(project: Repository, query: Query = {}) {
+  let index = fileIndexes.get(project.id);
+  if (!index) {
+    index = indexReviewFiles(project);
+    fileIndexes.set(project.id, index);
+  }
+  const ref = query.sha || query.ref || query.branchName || query.refName || query.ref_name;
+  const snapshot = index.refs.get(String(ref));
+  const entries = snapshot ? new Map([...index.defaults, ...snapshot.changes]) : index.defaults;
+  return { entries, blobs: index.blobs, commits: snapshot?.commits };
+}
+
 export function repositoryData(path: string, query: Query) {
   const [, , resource, key, section, kind, ref, action] = path.split('/');
   const project = repositories.find(item => item.id === Number(key)) ?? repositories[0];
   const isFrontend = project.id === frontendId;
   const history = isFrontend ? frontendCommits : commits;
-  const entries = isFrontend ? frontendFiles : files;
   const search = String(query.search || query.projectNm || '').toLowerCase();
   const matches = searchRepositories(search);
   if (resource === 'groups') {
@@ -155,7 +205,13 @@ export function repositoryData(path: string, query: Query) {
   }
   if (section === 'users') return { users: members };
   if (kind === 'branches') {
-    const refs = isFrontend ? frontendBranches : branches;
+    const base = isFrontend ? frontendBranches : branches;
+    const reviews = storiesFor(project).filter(story => story.state === 'O');
+    const reviewBranches = reviews.map(story => ({
+      name: story.branch, commit: storyCommits(story)[0], def: false, protect: false, can_push: true, merged: false,
+    }));
+    const refs = [...base.slice(0, 2), ...reviewBranches,
+      ...base.slice(2).filter(branch => !reviewBranches.some(item => item.name === branch.name))];
     const items = Array.from({ length: project.branchCnt }, (_, i) => {
       const branch = refs[i] ?? {
         name: 'release/v2.' + (i - refs.length), commit: history[i % history.length],
@@ -176,25 +232,43 @@ export function repositoryData(path: string, query: Query) {
   }
   const headerMap = { 'x-page': '1', 'x-total-pages': '1', 'x-next-page': '' };
   if (kind === 'commits') {
+    if (ref) {
+      for (const story of storiesFor(project)) {
+        const related = storyCommits(story);
+        const index = related.findIndex(commit => commit.id.startsWith(ref));
+        if (index >= 0) return action === 'diff'
+          ? { diffList: [storyDiff(story.changes[index])], headerMap }
+          : { commits: related[index], headerMap };
+      }
+    }
     if (action === 'diff') return { diffList: isFrontend ? frontendDiff(ref) : diffList, headerMap };
     if (ref) return { commits: history.find(commit => commit.id.startsWith(ref)) ?? history[0], headerMap };
-    const latest = entries.find(entry => entry.path === query.path)?.blame.commitVo;
-    return { commits: latest ? [latest] : history, headerMap };
+    const snapshot = repositorySnapshot(project, query);
+    const latest = snapshot.entries.get(String(query.path))?.blame.commitVo;
+    if (latest) return { commits: [latest], headerMap };
+    const list = snapshot.commits ?? history;
+    const start = query.sha ? list.findIndex(commit => commit.id.startsWith(String(query.sha))) : 0;
+    return { commits: start > 0 ? list.slice(start) : list, headerMap };
   }
   if (kind === 'tree') {
+    const entries = [...repositorySnapshot(project, query).entries.values()];
     const prefix = query.path ? query.path + '/' : '';
     const children = entries.filter(file => file.path.startsWith(prefix)
-      && (String(query.recursive) === 'true' || !file.path.slice(prefix.length).includes('/')));
+      && (String(query.recursive) === 'true' || !file.path.slice(prefix.length).includes('/')))
+      .sort((a, b) => Number(a.type === 'blob') - Number(b.type === 'blob'));
     return { files: children, headerMap };
   }
   if (kind === 'blobs' || kind === 'files') {
-    const name = kind === 'files' ? decodeURIComponent(ref).replace(/%2F/gi, '/') : entries.find(file => file.id === ref)?.path;
-    const fileCommit = entries.find(entry => entry.path === name)?.blame.commitVo ?? history[0];
-    const content = isFrontend ? frontendContents[name ?? ''] ?? '' : name === 'README.md'
+    const { entries, blobs } = repositorySnapshot(project, query);
+    if (kind === 'blobs' && blobs.has(ref)) return { file: blobs.get(ref) };
+    const name = kind === 'files' ? decodeURIComponent(ref).replace(/%2F/gi, '/') : [...entries.values()].find(file => file.id === ref)?.path;
+    const entry = entries.get(name ?? '');
+    const fileCommit = entry?.blame.commitVo ?? history[0];
+    const content = blobs.get(entry?.id ?? '') ?? (isFrontend ? frontendContents[name ?? ''] ?? '' : name === 'README.md'
       ? '# ' + project.name + '\n\n' + project.description + '\n\n## Getting started\n\n```sh\nnpm install\nnpm run dev\n```'
       : name === 'package.json'
         ? JSON.stringify({ name: project.name, version: '2.0.0' }, null, 2)
-        : contents[name ?? ''] ?? '';
+        : contents[name ?? ''] ?? '');
     if (action === 'blame') return { file: [{ commit: fileCommit, lines: content.split('\n') }] };
     return kind === 'blobs' ? { file: content } : content;
   }

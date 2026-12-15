@@ -60,7 +60,6 @@ export default function Sidebar({ collapsed, onCollapsedChange }: SidebarProps) 
     if (pathAfterOrg === '/dashboard' || pathAfterOrg === '' || pathAfterOrg === '/') return 'dashboard';
     if (pathAfterOrg.startsWith('/groups')) return 'groups';
     if (pathAfterOrg.startsWith('/merge-requests')) return 'merge-requests';
-    if (pathAfterOrg.startsWith('/deployments')) return 'deploy-request';
     if (pathAfterOrg.startsWith('/projects/milestones')) return 'milestones';
     if (pathAfterOrg.startsWith('/projects/tasks')) return 'tasks';
     if (pathAfterOrg.startsWith('/projects/kanban')) return 'kanban';
@@ -112,10 +111,10 @@ export default function Sidebar({ collapsed, onCollapsedChange }: SidebarProps) 
   }, [collapsed, expandedMenuKey]);
 
   const pmsSubItems: SubMenuItem[] = [
-    { key: 'projects', label: t('projectList') },
-    { key: 'tasks', label: t('tickets') },
-    { key: 'kanban', label: t('kanbanBoard') },
     { key: 'milestones', label: t('milestones') },
+    { key: 'kanban', label: t('kanbanBoard') },
+    { key: 'tasks', label: t('tickets') },
+    { key: 'projects', label: t('projectList') },
   ];
 
   const securitySubItems: SubMenuItem[] = [
@@ -129,7 +128,6 @@ export default function Sidebar({ collapsed, onCollapsedChange }: SidebarProps) 
     { key: 'dashboard', icon: 'ShiIconHome', label: t('dashboard') },
     { key: 'groups', icon: 'ShiIconBook', label: t('gitRepository') },
     { key: 'merge-requests', icon: 'ShiIconMergeRequest', label: t('mergeRequest') },
-    { key: 'deploy-request', icon: 'ShiIconUpload', label: t('deployTransfer') },
     { key: 'security-menu', icon: 'ShiIconKey', label: t('securityMenu'), subItems: securitySubItems },
     { key: 'pms', icon: 'ShiIconMenu', label: t('pms'), subItems: pmsSubItems },
   ];
@@ -214,9 +212,6 @@ export default function Sidebar({ collapsed, onCollapsedChange }: SidebarProps) 
         break;
       case 'merge-requests':
         router.push(`${basePath}/merge-requests`);
-        break;
-      case 'deploy-request':
-        router.push(`${basePath}/deployments`);
         break;
       case 'projects':
         router.push(`${basePath}/projects`);

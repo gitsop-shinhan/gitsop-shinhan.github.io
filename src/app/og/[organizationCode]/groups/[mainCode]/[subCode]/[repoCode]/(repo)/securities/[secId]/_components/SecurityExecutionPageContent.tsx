@@ -81,6 +81,8 @@ export default function SecurityExecutionPageContent({ secId }: SecurityExecutio
 
   const decodedSecId = decodeURIComponent(secId);
   const vulnDataId = searchParams.get('vulnDataId');
+  const systemEnv = searchParams.get('branch') || undefined;
+  const vulnType = searchParams.get('scanType') || searchParams.get('vulnType') || 'sast';
   const currentQueryString = searchParams.toString();
   const [visibleCount, setVisibleCount] = useState(CHUNK_SIZE);
 
@@ -90,12 +92,12 @@ export default function SecurityExecutionPageContent({ secId }: SecurityExecutio
     isError,
     isFetching,
   } = useQuery({
-    queryKey: ['security-execution-detail', projectId, decodedSecId],
+    queryKey: ['security-execution-detail', projectId, decodedSecId, systemEnv, vulnType],
     enabled: projectId > 0,
     queryFn: () => getMngtSecSecId(getApiClient(), {
       pathParams: { secId: decodedSecId },
       query: {
-        prjId: String(projectId),
+        prjId: String(projectId), systemEnv, vulnType,
       },
     }),
   });
@@ -292,7 +294,7 @@ export default function SecurityExecutionPageContent({ secId }: SecurityExecutio
         const latestResponse = await getMngtSecSecId(getApiClient(), {
           pathParams: { secId: decodedSecId },
           query: {
-            prjId: String(projectId),
+            prjId: String(projectId), systemEnv, vulnType,
           },
         });
         const latestDetail = normalizeSecurityExecutionDetail(
@@ -360,6 +362,8 @@ export default function SecurityExecutionPageContent({ secId }: SecurityExecutio
       refetch,
       router,
       systemEnvForPipeline,
+      systemEnv,
+      vulnType,
       tList,
       vulnerabilities.length,
     ],

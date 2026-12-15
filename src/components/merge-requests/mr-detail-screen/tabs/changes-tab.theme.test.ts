@@ -5,7 +5,7 @@ import {
   createChangesDiffTheme,
   createChangesTabStyleVars,
   resolveInitialChangesViewState,
-} from './changes-tab.theme';
+} from './changes-tab.theme.ts';
 
 const lightToken = {
   colorBgContainer: '#f6f8fc',
@@ -51,7 +51,7 @@ test('maps diff colors to the figma line treatment tokens', () => {
   const diffTheme = createChangesDiffTheme(lightToken);
 
   assert.equal(diffTheme.background, lightToken.colorBgBase);
-  assert.equal(diffTheme.headerBackground, lightToken.colorBgBase);
+  assert.equal(diffTheme.headerBackground, 'var(--ant-shi-color-neutral-3)');
   assert.equal(diffTheme.borderColor, lightToken.colorBorderSecondary);
   assert.equal(diffTheme.gutterSelectedBackground, lightToken.colorBgBase);
   assert.equal(diffTheme.codeSelectedBackground, lightToken.colorBgBase);

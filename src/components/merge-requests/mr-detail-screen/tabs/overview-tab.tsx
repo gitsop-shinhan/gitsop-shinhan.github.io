@@ -122,8 +122,9 @@ type ApprovalEntryView = {
 };
 
 const PLUGIN_LABEL_MAP: Record<string, string> = {
-  rinoSec: '지키리노',
-  mattermost: 'Matter Most',
+  rinoSec: 'RinoBot',
+  eCams: 'eCAMs',
+  mattermost: 'Mattermost',
   bxmCheck: 'BXM',
   aiAssistants: 'Tech AI',
 };
@@ -131,6 +132,7 @@ const PLUGIN_LABEL_MAP: Record<string, string> = {
 const PLUGIN_DESC_I18N_KEY_MAP: Record<string, string> = {
   aiAssistants: 'detail.pluginDescAiReview',
   rinoSec: 'detail.pluginDescJikirino',
+  eCams: 'detail.pluginDescEcams',
   mattermost: 'detail.pluginDescMattermost',
   bxmCheck: 'detail.pluginDescApi',
 };
@@ -426,7 +428,7 @@ export default function OverviewTab({
       fulfilled: !testApplyBlockedReasons.includes(rinoSecBlockedText),
     },
   ];
-  const testApplySummaryText = canTestApplyNow ? t('detail.mergeReady') : t('detail.testApplyBlockedGuide');
+  const testApplySummaryText = canTestApplyNow ? t('detail.testApplyReadyDescription') : t('detail.testApplyBlockedGuide');
   const testApplyStatusLabel = (fulfilled: boolean) =>
     fulfilled ? t('detail.testApplyRequirementMet') : t('detail.testApplyRequirementUnmet');
   const approvalEntryStatusClassName = (state: ApprovalEntryView['state']) => {
@@ -944,7 +946,7 @@ export default function OverviewTab({
                 <Flex justify="space-between" align="center" gap={12}>
                   <Flex gap={12} align="flex-start" style={{ flex: 1, minWidth: 0 }}>
                   <SecurityPanelIcon />
-                  <Flex vertical gap={4}>
+                  <Flex gap={12} align="center">
                     <Text strong style={{ fontSize: 16 }}>
                       {securitySummary?.status ? t('detail.securityCompleted') : t('detail.securityPending')}
                     </Text>
@@ -1036,7 +1038,7 @@ export default function OverviewTab({
                             ? styles.testApplyRequirementTagReady
                             : styles.testApplyRequirementTagBlocked
                         }`}
-                        bordered={false}
+                        variant="filled"
                       >
                         {testApplyStatusLabel(entry.fulfilled)}
                       </Tag>
@@ -1219,7 +1221,7 @@ export default function OverviewTab({
                 <Button
                   className={styles.activityFilterTrigger}
                   icon={<DownOutlinedSvg className={styles.activityFilterTriggerIcon} />}
-                  iconPosition="end"
+                  iconPlacement="end"
                 >
                   <span className={styles.activityFilterTriggerLabel}>{activitySummaryLabel}</span>
                 </Button>

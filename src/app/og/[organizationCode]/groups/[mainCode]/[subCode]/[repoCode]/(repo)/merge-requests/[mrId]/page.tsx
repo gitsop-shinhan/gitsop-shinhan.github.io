@@ -33,7 +33,7 @@ export default function MergeRequestDetailPage() {
   const pathname = usePathname();
   const params = useParams();
   const searchParams = useSearchParams();
-  const { organizationCode, projectId, mainCode, subCode, repoCode } = useRepoParams();
+  const { organizationCode, projectId, mainCode, subCode, repoCode, basePath } = useRepoParams();
   const baseActions = useMemo(
     () => createMRDetailPageActions(),
     [],
@@ -47,7 +47,6 @@ export default function MergeRequestDetailPage() {
           return;
         }
 
-        const basePath = pathname.replace(/\/merge-requests\/[^/]+\/?$/, '');
         const nextQuery = new URLSearchParams();
         nextQuery.set('branch', trimmedBranchName);
         router.push(`${basePath}?${nextQuery.toString()}`);
@@ -58,7 +57,6 @@ export default function MergeRequestDetailPage() {
           return;
         }
 
-        const basePath = pathname.replace(/\/merge-requests\/[^/]+\/?$/, '');
         const nextQuery = new URLSearchParams();
         if (branchName?.trim()) {
           nextQuery.set('branch', branchName.trim());
@@ -71,7 +69,6 @@ export default function MergeRequestDetailPage() {
         if (!trimmedCommitId) {
           return;
         }
-        const basePath = pathname.replace(/\/merge-requests\/[^/]+\/?$/, '');
         router.push(`${basePath}/commits/${encodeURIComponent(trimmedCommitId)}`);
       },
       onViewCommitFiles: ({
@@ -87,7 +84,6 @@ export default function MergeRequestDetailPage() {
           return;
         }
 
-        const basePath = pathname.replace(/\/merge-requests\/[^/]+\/?$/, '');
         const nextQuery = new URLSearchParams();
         if (branch?.trim()) {
           nextQuery.set('branch', branch.trim());
@@ -95,16 +91,14 @@ export default function MergeRequestDetailPage() {
         nextQuery.set('sha', trimmedCommitId);
         router.push(`${basePath}?${nextQuery.toString()}`);
       },
-      onSelectPipeline: (pipelineIid: string) => {
-        const basePath = pathname.replace(/\/merge-requests\/[^/]+\/?$/, '');
-        router.push(`${basePath}/pipelines/${encodeURIComponent(pipelineIid)}?branch=dev`);
+      onSelectPipeline: (pipelineIid: string, branchName?: string) => {
+        const query = branchName ? `?branch=${encodeURIComponent(branchName)}` : '';
+        router.push(`${basePath}/pipelines/${encodeURIComponent(pipelineIid)}${query}`);
       },
       onSelectJob: (pipelineIid: string, jobId: string) => {
-        const basePath = pathname.replace(/\/merge-requests\/[^/]+\/?$/, '');
         router.push(`${basePath}/pipelines/${encodeURIComponent(pipelineIid)}/jobs/${encodeURIComponent(jobId)}/log`);
       },
       onViewSecurityResult: ({ scanType, branch, deployCode }: { scanType: string; branch: string; deployCode?: string }) => {
-        const basePath = pathname.replace(/\/merge-requests\/[^/]+\/?$/, '');
         const nextQuery = new URLSearchParams();
         nextQuery.set('scanType', scanType);
         nextQuery.set('branch', branch);
@@ -131,7 +125,7 @@ export default function MergeRequestDetailPage() {
         router.push(nextPath);
       },
     }),
-    [baseActions, organizationCode, pathname, projectId, router],
+    [baseActions, basePath, organizationCode, projectId, router],
   );
   const mrId = params.mrId as string;
   const hasExplicitTab = searchParams.has(MR_DETAIL_TAB_QUERY_KEY);

@@ -93,6 +93,7 @@ function drawFrame(_payload: GameCanvasFramePayload) {
 
 export interface GameCanvasProps {
   actions?: GameCanvasActions;
+  paused?: boolean;
   dailyStats?: GameCanvasDailyStat[];
   initialCharacterPosition?: GameCanvasCharacterPosition;
   targetQuarter?: GameCanvasQuarter;
@@ -101,6 +102,7 @@ export interface GameCanvasProps {
 
 export default function GameCanvas({
   actions,
+  paused = false,
   dailyStats,
   initialCharacterPosition,
   targetQuarter,
@@ -207,8 +209,8 @@ export default function GameCanvas({
     const wrapper = wrapperRef.current;
     if (!wrapper) return;
     wrapper.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    if (spriteStatus === 'ready') wrapper.focus({ preventScroll: true });
-  }, [spriteStatus, targetQuarter]);
+    if (spriteStatus === 'ready' && !paused) wrapper.focus({ preventScroll: true });
+  }, [spriteStatus, targetQuarter, paused]);
 
   useEffect(() => {
     if (spriteStatus !== 'ready') return;
@@ -321,7 +323,6 @@ export default function GameCanvas({
         frameEndedAtMs: frameEndedAtRef.current,
         frameStartedAtMs: frameStart.frameStartedAtMs,
         height: CANVAS_SIZE,
-        isFocused: isFocusedRef.current,
         mapTiles,
         mapRenderOffsetPx: {
           x: mapRenderOffsetRef.current.x + blockedMoveShake.offsetPx.x,
@@ -505,6 +506,7 @@ export default function GameCanvas({
     <div
       ref={wrapperRef}
       role="application"
+      inert={paused}
       tabIndex={spriteStatus === 'ready' ? 0 : -1}
       aria-label={tCommon('gamification.canvasAriaLabel')}
       className={joinClassNames(styles.root, isFocused && styles.rootFocused)}

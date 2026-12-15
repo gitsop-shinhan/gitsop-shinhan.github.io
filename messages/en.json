@@ -68,6 +68,7 @@
       "markdownOutput": "Markdown output"
     },
     "gamification": {
+      "startGuide": "Click to Start. Use your keyboard to move and find hidden Quick Links with Soopi!",
       "canvasAriaLabel": "Forest map. Use arrow keys or WASD to move.",
       "loadError": "Could not load the forest map."
     }
@@ -77,10 +78,8 @@
     "gitRepository": "Git Repository",
     "mergeRequest": "Merge Request",
     "projects": "Projects",
-    "deployRequest": "Deploy Request",
     "board": "Board",
     "dashboard": "Dashboard",
-    "deployTransfer": "Deploy Transfer",
     "pms": "Project",
     "securityMenu": "Security",
     "audit": "Audit",
@@ -134,6 +133,15 @@
     "footerText": "Shinhan DevSecOps Platform"
   },
   "dashboard": {
+    "tooltips": {
+      "search": "Press <strong>/</strong> to open search.",
+      "quickLinksTitle": "Quick Links",
+      "quickLinks": "Open Shinhan’s internal tools from GitSOP.",
+      "mergeRequestsTitle": "Merge requests at a glance",
+      "mergeRequests": "Click a card to see request statuses and what needs your attention.",
+      "activityTitle": "Activity feed",
+      "activity": "Click <strong>View all</strong> to browse the full history of commits, merge requests, and comments."
+    },
     "juryWelcome": {
       "title": "GitSOP Demo for Jury Review",
       "intro": "GitSOP is Shinhan Bank’s internal platform for managing software development.",
@@ -247,7 +255,7 @@
     },
     "forest": {
       "title": "My Stats",
-      "switch": "Forest View",
+      "switch": "Stat View",
       "notice": "Notice",
       "emptyMessage": "There is no forest data to display.",
       "errorMessage": "Failed to load forest data.",
@@ -270,44 +278,7 @@
       },
       "gamification": {
         "pointStatusLabel": "Stat View",
-        "helpAriaLabel": "Game help",
-        "quarterNavAriaLabel": "Game quarter navigation",
-        "tutorial": {
-          "closeAriaLabel": "Close tutorial",
-          "previous": "Back",
-          "next": "Next",
-          "done": "Done",
-          "movement": {
-            "prefix": "Explore ",
-            "title": "the forest",
-            "firstLine": "Use the arrow keys or WASD to move.",
-            "secondLine": "Look for shortcuts around the map."
-          },
-          "score": {
-            "prefix": "Earn ",
-            "title": "activity points",
-            "firstLine": "Commits, reviews and comments earn points.",
-            "secondLine": "You can earn up to 14 points per day."
-          },
-          "growth": {
-            "prefix": "Watch ",
-            "title": "your forest grow",
-            "firstLine": "The more points you earn, the more plants grow.",
-            "secondLine": "Different flowers bloom each quarter."
-          },
-          "activity": {
-            "prefix": "",
-            "title": "Check your activity",
-            "firstLine": "Move onto a patch of grass to see",
-            "secondLine": "your activity for that day."
-          },
-          "quickLink": {
-            "prefix": "",
-            "title": "Use shortcuts",
-            "firstLine": "Walk up to a building and press Enter or Space",
-            "secondLine": "to open notices, merge requests or repositories."
-          }
-        }
+        "quarterNavAriaLabel": "Game quarter navigation"
       }
     }
   },
@@ -1410,12 +1381,6 @@
         "security": "Security",
         "settings": "Settings"
       }
-    },
-    "deploymentsPlaceholder": {
-      "imageAlt": "Service preparation notice",
-      "message": "Service in preparation.",
-      "goProductionScm": "Go to production SCM",
-      "goDevelopmentScm": "Go to development SCM"
     }
   },
   "mergeRequests": {
@@ -2921,6 +2886,7 @@
     }
   },
   "mr": {
+    "inlineCommentSummary": "<author>{name}</author> commented on <request>!{id}</request>.",
     "pageTitle": "Merge Requests",
     "breadcrumb": {
       "home": "Home",
@@ -3013,7 +2979,7 @@
       "noPipeline": "No Pipeline"
     },
     "detail": {
-      "allApproved": "All approvals completed. ({approved}/{required})",
+      "allApproved": "All approvals completed ({approved}/{required})",
       "approvalBefore": "Before approval ({approved}/{required})",
       "approvalMembersNeeded": "{remaining} more member approval(s) needed. ({approved}/{required})",
       "approvalApproversNeeded": "{remaining} more approver approval(s) needed. ({approved}/{required})",
@@ -3105,20 +3071,22 @@
       "mergeBlockedByRejection": "A user has blocked this MR.",
       "mergeBlockedByConflict": "Conflict detected.",
       "mergeBlockedHint": "Waiting for approver approval.",
+      "testApplyReadyDescription": "All merge requirements have been met. Test deployment is now available.",
+      "pluginDescEcams": "Connect to the configuration management system (eCAMs) for test deployment.",
       "testApply": "Apply to test",
-      "testApplyReadyTitle": "Ready for test apply",
-      "testApplyBlockedTitle": "Test apply blocked",
-      "testApplyManagementLink": "Open config management",
+      "testApplyReadyTitle": "Ready for test application!",
+      "testApplyBlockedTitle": "Test application blocked",
+      "testApplyManagementLink": "Open eCAMs",
       "testApplyBlockedByEcams": "eCAMS verification and inspection are required.",
       "testApplyBlockedByApprover": "Approver approval is required.",
       "testApplyBlockedByRinoSec": "Jikirino approval is required.",
       "testApplyBlockedByItbpi": "ITBPI pre-check has not been completed.",
       "testApplyBlockedGuide": "You can proceed after all merge conditions are met.",
-      "testApplyRequirementEcamsLabel": "Configuration management system review and inspection",
-      "testApplyRequirementItbpiLabel": "Artifact pre-check (ITBPI)",
-      "testApplyRequirementApproverLabel": "Approver approval",
-      "testApplyRequirementRinoSecLabel": "Vulnerability scan (Jikirino) approval",
-      "testApplyRequirementMet": "Met",
+      "testApplyRequirementEcamsLabel": "eCAMs verification and review",
+      "testApplyRequirementItbpiLabel": "Pre-delivery inspection (ITBPI)",
+      "testApplyRequirementApproverLabel": "All required approvals",
+      "testApplyRequirementRinoSecLabel": "RinoBot’s approval",
+      "testApplyRequirementMet": "Complete",
       "testApplyRequirementUnmet": "Unmet",
       "mergeDetailTitle": "Merge details",
       "mergeDetailSquashed": "Changes were merged with squash.",
@@ -3157,12 +3125,12 @@
       "milestoneStatusCompleted": "Completed",
       "milestoneStatusExpired": "Expired",
       "milestoneOverdueDays": "{days} day(s) overdue",
-      "pluginOptionsLabel": "Plugin Options",
+      "pluginOptionsLabel": "Plugins",
       "pluginOptionsEmpty": "No plugin options.",
-      "pluginDescAiReview": "View AI-suggested code improvement points.",
-      "pluginDescJikirino": "Run the Jikirino security pipeline.",
-      "pluginDescMattermost": "Notify this MR to a Matter Most channel.",
-      "pluginDescApi": "For legacy deployments, you can connect GITSOP results to the internal BXM system.",
+      "pluginDescAiReview": "View AI-suggested code improvements.",
+      "pluginDescJikirino": "Run the security pipeline RinoBot.",
+      "pluginDescMattermost": "Notify this MR in a Mattermost channel.",
+      "pluginDescApi": "Integrate GitSOP results with the internal system (BXM) for legacy deployment.",
       "pluginDescDefault": "Plugin description text.",
       "pluginWarningAiReview": "Do not include personal or sensitive information.",
       "assigneeLabel": "* Assignees",
@@ -3205,7 +3173,7 @@
       "securityRunning": "Security scan in progress",
       "securityPending": "Security scan pending",
       "securityCompleted": "Security scan result",
-      "securityViewResult": "View security results",
+      "securityViewResult": "View results",
       "noChanges": "No changes to display.",
       "activityTitle": "Activity",
       "tabs": {

@@ -5,7 +5,6 @@ import characterStandingPng from '@/assets/gamification/character_standing.png';
 import cropsPng from '@/assets/gamification/crops.png';
 import mapPng from '@/assets/gamification/map.png';
 import gameMapJson from '@/assets/gamification/map.json';
-import pausePng from '@/assets/gamification/pause.png';
 import popupEnterPng from '@/assets/gamification/popup_enter.png';
 import popupStatPng from '@/assets/gamification/popup_stat.png';
 import { resolveGameCanvasStartPointByDate } from './start-point';
@@ -61,11 +60,6 @@ export const defaultGameCanvasSpriteFiles: GameCanvasSpriteFile[] = [
   {
     id: 'popupEnter',
     src: resolveAssetSrc(popupEnterPng),
-    image: null,
-  },
-  {
-    id: 'pause',
-    src: resolveAssetSrc(pausePng),
     image: null,
   },
   {

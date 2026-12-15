@@ -2,7 +2,7 @@ import { buildData } from './builds.ts';
 import { date, page, type Query } from './common.ts';
 import { projectData, projects } from './projects.ts';
 import { creationRequests, defaultFavorites, repositories, repositoryData, searchRepositories } from './repositories.ts';
-import { activities } from './activities.ts';
+import { activities, reviewActivity } from './activities.ts';
 import { reviewData } from './reviews.ts';
 import { currentUser, members } from './team.ts';
 
@@ -30,7 +30,8 @@ function gitData(path: string, query: Query) {
   if (path.includes('/pipeline/') || path.startsWith('/mngt/sec')) return buildData(path, query);
   if (/^\/(git|mngt)\//.test(path)) return repositoryData(path, query);
   if (path === '/user/activity') {
-    const list = activities.filter(item => (!query.object || String(query.object).split(',').includes(item.object))
+    const feed = query.mrinfoseq ? reviewActivity(Number(query.mrinfoseq)) : activities;
+    const list = feed.filter(item => (!query.object || String(query.object).split(',').includes(item.object))
       && (!query.projectId || String(query.projectId) === item.projectId)
       && (!query.mrinfoseq || String(query.mrinfoseq) === item.mrInfoSeq)
       && (!query.taskId || String(query.taskId) === item.taskId));

@@ -1,16 +1,14 @@
 'use client';
 
-import { Space, Tabs } from 'antd';
+import { Tabs } from 'antd';
 import type { TabsProps } from 'antd';
 import { useTranslations } from 'next-intl';
-import { AppIcon } from '@/components/common/icons';
-import type { AppIconName } from '@/components/common/icons';
+import styles from '../layout.module.css';
 import { unsavedChangesNavigationProps } from '@/lib/unsaved-changes-navigation';
 
 export type RepoTopTabKey =
   | 'files'
   | 'merge-requests'
-  | 'deployments'
   | 'pipelines'
   | 'commits'
   | 'branches'
@@ -22,7 +20,6 @@ export type RepoTopTabKey =
 export type RepoTopTabItem = {
   key: RepoTopTabKey;
   label: string;
-  iconName?: AppIconName;
 };
 
 export interface RepoTopTabsProps {
@@ -40,16 +37,8 @@ export default function RepoTopTabs({
   const tabItems: TabsProps['items'] = items.map((item) => ({
     key: item.key,
     label: (
-      <span {...unsavedChangesNavigationProps}>
-        <Space size={4} align="center">
-          {item.iconName ? (
-            <AppIcon
-              name={item.iconName}
-              aria-hidden="true"
-            />
-          ) : null}
-          <span>{item.label}</span>
-        </Space>
+      <span className={styles.repoTabLabel} {...unsavedChangesNavigationProps}>
+        {item.label}
       </span>
     ),
   }));
@@ -57,6 +46,8 @@ export default function RepoTopTabs({
   return (
     <nav aria-label={tRepo('topTabsNavigationAriaLabel')}>
       <Tabs
+        className={styles.repoTabs}
+        tabBarGutter={32}
         activeKey={activeKey}
         items={tabItems}
         onChange={(key) => onTabClick(key as RepoTopTabKey)}

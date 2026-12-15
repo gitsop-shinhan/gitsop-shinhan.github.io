@@ -13,11 +13,6 @@ const dashboardPageCssSource = readFileSync(
   'utf8',
 );
 
-const deploymentsPageCssSource = readFileSync(
-  join(process.cwd(), 'src/app/og/[organizationCode]/deployments/_components/OrganizationDeploymentsPageContent.module.css'),
-  'utf8',
-);
-
 const repoLayoutCssSource = readFileSync(
   join(process.cwd(), 'src/app/og/[organizationCode]/groups/[mainCode]/[subCode]/[repoCode]/(repo)/layout.module.css'),
   'utf8',
@@ -57,7 +52,6 @@ test('applies horizontal padding to the 1604 fixed-width content shell', () => {
 
 test('keeps 1604 wrapper classes from overriding horizontal padding', () => {
   assert.doesNotMatch(dashboardPageCssSource, /\.container\s*\{[^}]*padding:\s*32px 0;/);
-  assert.doesNotMatch(deploymentsPageCssSource, /\.page\s*\{[^}]*padding:\s*32px 0;/);
   assert.doesNotMatch(repoLayoutCssSource, /\.pageContainer\s*\{[^}]*padding:\s*32px 0 0;/);
   assert.doesNotMatch(securitiesPageCssSource, /\.container\s*\{[^}]*padding:\s*24px 0;/);
   assert.doesNotMatch(dashboardFeedCssSource, /\.screen\s*\{[^}]*padding:\s*32px 0 48px;/);

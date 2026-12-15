@@ -14,7 +14,7 @@ const tsx = readFileSync(
 test('table MR empty state uses the shared repository empty illustration', () => {
   assert.match(
     tsx,
-    /import \{ Avatar, Empty, Table, theme \} from 'antd';/,
+    /import \{ Empty, Table, theme \} from 'antd';/,
   );
   assert.match(
     tsx,
@@ -22,7 +22,7 @@ test('table MR empty state uses the shared repository empty illustration', () =>
   );
   assert.match(
     tsx,
-    /const emptyContent = \(\s*<Empty[\s\S]*?className=\{styles\.emptyState\}/,
+    /const emptyContent = \(\s*<Empty[\s\S]*?className=\{[^}]*styles\.emptyState/,
   );
   assert.match(
     tsx,

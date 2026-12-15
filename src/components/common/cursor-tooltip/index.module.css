@@ -1,0 +1,52 @@
+.tooltip {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 1070;
+  pointer-events: none;
+  width: max-content;
+  max-width: min(500px, calc(100vw - 16px));
+  border-radius: 20px;
+  overflow: hidden;
+  background: #32353c;
+  color: white;
+  font-family: var(--font-family);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.withTitle {
+  width: 500px;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid #ffffff26;
+  background: #50535b;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.heading::before {
+  content: '';
+  flex: 0 0 19.1475px;
+  height: 16px;
+  background: var(--tooltip-symbol) center no-repeat;
+}
+
+.body {
+  padding: 20px;
+}
+
+.withTitle .body {
+  padding-top: 16px;
+}
+
+.body strong {
+  font-weight: 700;
+}

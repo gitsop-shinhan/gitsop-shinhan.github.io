@@ -108,7 +108,6 @@ export default function RepoLayout({
   const { isManager } = useUserRole();
   const { resolvedThemeMode } = useThemeOverride();
   const tRepo = useTranslations('repository');
-  const tNav = useTranslations('nav');
   const tGroups = useTranslations('groups');
   const { message } = App.useApp();
   const { token } = theme.useToken();
@@ -301,7 +300,6 @@ export default function RepoLayout({
 
   const getActiveTab = () => {
     if (pathname.includes('/merge-requests')) return 'merge-requests';
-    if (pathname.includes('/deployments')) return 'deployments';
     if (pathname.includes('/pipelines') || pathname.includes('/pipeline')) return 'pipelines';
     if (pathname.includes('/commits')) return 'commits';
     if (pathname.includes('/branches')) return 'branches';
@@ -337,7 +335,6 @@ export default function RepoLayout({
     const items: RepoTopTabItem[] = [
       { key: 'files', label: tRepo('ui.tabLabels.files') },
       { key: 'merge-requests', label: tRepo('ui.tabLabels.mergeRequests') },
-      { key: 'deployments', label: tNav('deployTransfer'), iconName: 'ShiIconUpload' },
       { key: 'pipelines', label: tRepo('ui.tabLabels.pipelines') },
       { key: 'commits', label: tRepo('ui.tabLabels.commits') },
       { key: 'branches', label: tRepo('ui.tabLabels.branches') },
@@ -351,7 +348,7 @@ export default function RepoLayout({
     }
 
     return items;
-  }, [isManager, tNav, tRepo]);
+  }, [isManager, tRepo]);
 
   const handleTabChange = (key: RepoTopTabKey) => {
     if (key === 'files') {
@@ -377,19 +374,13 @@ export default function RepoLayout({
       queryParams.delete('sha');
     }
 
-    if (key === 'merge-requests' || key === 'deployments') {
-      queryParams.delete('targetBranch');
-    } else {
-      queryParams.delete('targetBranch');
+    queryParams.delete('targetBranch');
+    for (const param of ['requestId', 'mrInfoSeq', 'mrinfoseq', MR_DETAIL_TAB_QUERY_KEY, 'section']) {
+      queryParams.delete(param);
     }
-
     const queryString = queryParams.toString();
     const query = queryString ? `?${queryString}` : '';
-    const nextKey = key === 'security'
-      ? 'securities'
-      : key === 'deployments'
-          ? 'deployments'
-          : key;
+    const nextKey = key === 'security' ? 'securities' : key;
 
     router.push(`${basePath}/${nextKey}${query}`);
   };
