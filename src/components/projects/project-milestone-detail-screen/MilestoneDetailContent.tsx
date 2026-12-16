@@ -9,6 +9,7 @@ import {
   Typography,
 } from 'antd';
 import type { TableColumnsType } from 'antd';
+import type { FilterValue } from 'antd/es/table/interface';
 import {
   createTableMultiFilterDropdown,
   renderTableFilterIcon,
@@ -37,7 +38,7 @@ export type ProjectMilestoneDetailContentClassNames = {
   progressHeader: string;
   progressLabel: string;
   progressBar: string;
-  progressBarFill: string;
+  progressBarFill?: string;
   progressValue: string;
   infoGrid: string;
   infoItem: string;
@@ -52,6 +53,7 @@ export type ProjectMilestoneDetailContentClassNames = {
   ticketTagTrigger: string;
   assigneeCell: string;
   assigneeAvatar: string;
+  assigneeExtra?: string;
   assigneeName: string;
 };
 
@@ -60,6 +62,10 @@ type MilestoneDetailContentProps = {
   classNames: ProjectMilestoneDetailContentClassNames;
   progressRailColor: string;
   progressStrokeColor: string;
+  drawer?: {
+    filters: Record<string, FilterValue | null>;
+    onFilterChange: (filters: Record<string, FilterValue | null>) => void;
+  };
   titleLevel?: 1 | 2 | 3 | 4 | 5;
   headerLeading?: ReactNode;
   headerActions?: ReactNode;
@@ -80,6 +86,10 @@ type MilestoneDetailContentProps = {
   };
 };
 
+const progressFilterKey = (row: ProjectMilestoneDetailTicketRow) => (
+  row.progressStatus === 'completed' ? 'completed' : String(row.statusColumnId ?? row.progressStatus)
+);
+
 const getStatusTone = (status: string): StatusTagTone => {
   switch (status) {
     case 'completed':
@@ -92,12 +102,12 @@ const getStatusTone = (status: string): StatusTagTone => {
   }
 };
 
-const getPriorityTone = (priority: ProjectMilestoneDetailTicketRow['priority']): ShiTagBasicStatusTone => {
+const getPriorityTone = (priority: ProjectMilestoneDetailTicketRow['priority'], inDrawer: boolean): ShiTagBasicStatusTone => {
   switch (priority) {
     case 'high':
       return 'red';
     case 'medium':
-      return 'yellow';
+      return inDrawer ? 'green' : 'yellow';
     case 'low':
     default:
       return 'blue';
@@ -109,6 +119,7 @@ export default function MilestoneDetailContent({
   classNames,
   progressRailColor,
   progressStrokeColor,
+  drawer,
   titleLevel = 2,
   headerLeading,
   headerActions,
@@ -118,6 +129,7 @@ export default function MilestoneDetailContent({
   ticketQuickEdit,
 }: MilestoneDetailContentProps) {
   const t = useTranslations('repository.projectPage.milestoneDetail');
+  const tCommon = useTranslations('common');
   const tMr = useTranslations('mr');
 
   const statusLabelMap = useMemo<Record<ProjectMilestoneDetailScreenData['status'], string>>(() => ({
@@ -144,6 +156,14 @@ export default function MilestoneDetailContent({
     completed: t('status.completed'),
   }), [t]);
 
+  const progressOptions = useMemo(() => {
+    const labels = new Map<string, string>();
+    for (const row of data.ticketRows) {
+      labels.set(progressFilterKey(row), row.progressBoardName?.trim() || progressLabelMap[row.progressStatus]);
+    }
+    return Array.from(labels, ([value, label]) => ({ value, label }));
+  }, [data.ticketRows, progressLabelMap]);
+
   const resetLabel = tMr('table.filterReset');
   const doneLabel = tMr('table.filterDone');
   const priorityQuickEditOptions = useMemo<Array<{
@@ -161,7 +181,7 @@ export default function MilestoneDetailContent({
         title: t('columns.ticket'),
         dataIndex: 'title',
         key: 'title',
-        width: 420,
+        width: drawer ? undefined : 420,
         render: (_value, row) => (
           <div className={classNames.ticketNameCell}>
             {onOpenTicket ? (
@@ -188,6 +208,7 @@ export default function MilestoneDetailContent({
         title: t('columns.type'),
         dataIndex: 'type',
         key: 'type',
+        ...(drawer && { filteredValue: drawer.filters.type ?? null }),
         width: 120,
         filterDropdown: createTableMultiFilterDropdown({
           options: [
@@ -224,7 +245,7 @@ export default function MilestoneDetailContent({
                     key: option.value,
                     label: (
                       <ShiTagBasicStatus
-                        tone={getPriorityTone(option.value)}
+                        tone={getPriorityTone(option.value, Boolean(drawer))}
                         value={option.label}
                       />
                     ),
@@ -250,7 +271,7 @@ export default function MilestoneDetailContent({
                   }}
                 >
                   <ShiTagBasicStatus
-                    tone={getPriorityTone(value)}
+                    tone={getPriorityTone(value, Boolean(drawer))}
                     value={priorityLabelMap[value]}
                   />
                 </button>
@@ -260,7 +281,7 @@ export default function MilestoneDetailContent({
 
           return (
             <ShiTagBasicStatus
-              tone={getPriorityTone(value)}
+              tone={getPriorityTone(value, Boolean(drawer))}
               value={priorityLabelMap[value]}
             />
           );
@@ -270,7 +291,14 @@ export default function MilestoneDetailContent({
         title: t('columns.progressStatus'),
         dataIndex: 'progressStatus',
         key: 'progressStatus',
-        width: 200,
+        width: drawer ? 160 : 200,
+        ...(drawer && {
+          filteredValue: drawer.filters.progressStatus ?? null,
+          filterDropdown: createTableMultiFilterDropdown({ options: progressOptions, resetLabel, doneLabel }),
+          filterIcon: renderTableFilterIcon,
+          filterMultiple: true,
+          onFilter: (value, row) => progressFilterKey(row) === value,
+        }),
         render: (_value: ProjectMilestoneDetailTicketRow['progressStatus'], row) => {
           if (ticketQuickEdit) {
             const selectedProgressStatusValue = typeof row.statusColumnId === 'number'
@@ -290,7 +318,7 @@ export default function MilestoneDetailContent({
                     key: option.value,
                     label: (
                       <ShiTagBasicStatus
-                        tone='darkneutral'
+                        tone={drawer ? 'neutral' : 'darkneutral'}
                         value={option.label}
                       />
                     ),
@@ -313,7 +341,7 @@ export default function MilestoneDetailContent({
                   }}
                 >
                   <ShiTagBasicStatus
-                    tone='darkneutral'
+                    tone={drawer ? 'neutral' : 'darkneutral'}
                     value={row.progressBoardName?.trim() || progressLabelMap[row.progressStatus]}
                   />
                 </button>
@@ -323,7 +351,7 @@ export default function MilestoneDetailContent({
 
           return (
             <ShiTagBasicStatus
-              tone='darkneutral'
+              tone={drawer ? 'neutral' : 'darkneutral'}
               value={row.progressBoardName?.trim() || progressLabelMap[row.progressStatus]}
             />
           );
@@ -333,16 +361,23 @@ export default function MilestoneDetailContent({
         title: t('columns.assignee'),
         dataIndex: 'assigneeLabel',
         key: 'assigneeLabel',
-        width: 180,
+        width: drawer ? 300 : 240,
         render: (_value, row) => (
           <div className={classNames.assigneeCell}>
             <ProfileAvatar
               name={row.assigneeLabel}
               avatarSrc={row.assigneeAvatarSrc}
-              size={28}
+              size={drawer ? 36 : 28}
               className={classNames.assigneeAvatar}
             />
-            <span className={classNames.assigneeName}>{row.assigneeLabel}</span>
+            {drawer && row.assigneeCount > 1 ? (
+              <span className={classNames.assigneeExtra} aria-hidden>+{row.assigneeCount - 1}</span>
+            ) : null}
+            <span className={classNames.assigneeName}>
+              {row.assigneeCount > 1
+                ? tCommon('assigneeGroup', { name: row.assigneeLabel, count: row.assigneeCount - 1 })
+                : row.assigneeLabel}
+            </span>
           </div>
         ),
       },
@@ -350,12 +385,15 @@ export default function MilestoneDetailContent({
   }, [
     classNames,
     doneLabel,
+    drawer,
     onOpenTicket,
+    progressOptions,
     priorityLabelMap,
     priorityQuickEditOptions,
     progressLabelMap,
     resetLabel,
     t,
+    tCommon,
     ticketQuickEdit,
     typeLabelMap,
   ]);
@@ -369,14 +407,15 @@ export default function MilestoneDetailContent({
           <div className={classNames.titleGroup}>
             <Title level={titleLevel} className={classNames.title}>{data.title}</Title>
             <div className={classNames.metaRow}>
-              <CommonStatusTag
-                tone={getStatusTone(data.status)}
-                label={statusLabelMap[data.status]}
-              />
+              {drawer ? (
+                <ShiTagBasicStatus tone='neutral' value={statusLabelMap[data.status]} />
+              ) : (
+                <CommonStatusTag tone={getStatusTone(data.status)} label={statusLabelMap[data.status]} />
+              )}
               {data.metaItems.map((item, index) => (
                 <Fragment key={`${item}-${index}`}>
-                  <span className={classNames.metaDivider}>•</span>
-                  <Text type='secondary'>{item}</Text>
+                  {(!drawer || index > 0) && <span className={classNames.metaDivider}>•</span>}
+                  <Text type={drawer && index === 0 ? undefined : 'secondary'}>{item}</Text>
                 </Fragment>
               ))}
             </div>
@@ -430,6 +469,7 @@ export default function MilestoneDetailContent({
           rowKey='key'
           columns={columns}
           dataSource={data.ticketRows}
+          onChange={drawer ? (_, filters) => drawer.onFilterChange(filters) : undefined}
           pagination={false}
           scroll={tableScroll}
           locale={{

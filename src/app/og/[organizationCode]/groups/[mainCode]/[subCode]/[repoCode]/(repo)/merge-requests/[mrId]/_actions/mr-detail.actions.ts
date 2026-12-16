@@ -1,5 +1,6 @@
 'use client';
 
+import { clientFeedback } from '@/i18n/client-feedback';
 import {
   createMergeRequestDetailActions,
   type MRDetailCommentPayload,
@@ -136,11 +137,11 @@ import { buildMrDetailUpdateRequestBody } from '@/lib/merge-requests/mr-detail-u
 import { resolveMrSecurityResolutionFromResponse } from '@/lib/merge-requests/mr-security-resolution';
 import {
   getTaskMilestoneStatus,
-  getTaskMilestoneStatusLabel,
 } from '@/lib/merge-requests/task-milestone-status';
 import { canCurrentUserApproveAllMembers } from '@/lib/merge-requests/all-members-approval';
 import { resolveApprovalScope } from '@/lib/merge-requests/approval-scope';
 import { isPmsClosedColumn } from '@/lib/projects/pms-task-normalizer';
+import { resolveProjectOptionLabel } from '@/lib/projects/project-display';
 import {
   fetchPmsMilestoneProjectResource,
   resolvePmsMilestoneRouteContext,
@@ -188,17 +189,6 @@ const resolveUserDisplayName = (userId?: string | null, userName?: string | null
   }
 
   return normalizedUserName;
-};
-
-const normalizeProjectLabel = (project: PmsProjectItem) => {
-  const pmsName = project.pmsName?.trim();
-  const pmsCode = project.pmsCode?.trim();
-
-  if (pmsName && pmsCode && pmsName !== pmsCode) {
-    return `${pmsName} (${pmsCode})`;
-  }
-
-  return pmsName || pmsCode || `PMS-${project.pmsId}`;
 };
 
 const buildTaskOptionValue = (pmsId: number, taskId: number) => `${String(pmsId)}:${String(taskId)}`;
@@ -265,19 +255,16 @@ const buildTaskMilestoneDetail = (
     ? Math.round((completedTaskCount / totalTaskCount) * 100)
     : 0;
   const overdueDays = progressPercent < 100 ? toPositiveDayDiff(milestone.endDate) : undefined;
-  const statusLabel = getTaskMilestoneStatusLabel(getTaskMilestoneStatus({
-    progressPercent,
-    endDate: milestone.endDate,
-  }));
+  const status = getTaskMilestoneStatus({ progressPercent, endDate: milestone.endDate });
 
   return {
     milestoneId: milestone.milestoneId,
     name: milestone.name || `Milestone ${String(milestone.milestoneId)}`,
-    statusLabel,
+    status,
     progressPercent,
     startDate: milestone.startDate,
     endDate: milestone.endDate,
-    overdueText: typeof overdueDays === 'number' ? '만료됨' : undefined,
+    overdueDays,
   };
 };
 
@@ -301,7 +288,7 @@ const buildTaskProjectOptions = async (
       .filter((project) => project.pmsId > 0)
       .map((project) => ({
         value: `project:${String(project.pmsId)}`,
-        label: normalizeProjectLabel(project),
+        label: resolveProjectOptionLabel(project),
         projectId: project.pmsId,
       }) satisfies MRCreateTaskProjectOption),
   );
@@ -345,7 +332,7 @@ const buildTaskOptions = async (
       const milestonesById = new Map(
         milestones.map((milestone) => [milestone.milestoneId, milestone]),
       );
-      const projectLabel = normalizeProjectLabel(project);
+      const projectLabel = resolveProjectOptionLabel(project);
 
       return taskItems.map<MRCreateTaskOption>((task) => {
         const matchedMilestone = typeof task.milestoneId === 'number'
@@ -1983,7 +1970,7 @@ export const createMRDetailPageActions = (
 
         resolvedMergeRequestIid = toText(baseMrInfo.mergeRequestIid)?.trim() ?? '';
         if (!resolvedMergeRequestIid) {
-          throw new Error('mergeRequestIid가 없어 프로젝트 기반 MR 상세를 조회할 수 없습니다.');
+          throw new Error(clientFeedback('missingMr'));
         }
 
         currentLoadPayload = {
@@ -3008,7 +2995,7 @@ export const createMRDetailPageActions = (
     onToggleMrStatus: async () => {
       // API 호출 이유:
       // - 현재 SDK에 MR 상태 토글 전용 endpoint는 close만 노출되어 있어 해당 API를 사용.
-      await closeMergeRequestInternal('close');
+      await closeMergeRequestInternal('');
 
       const requestId = currentLoadPayload?.requestId;
       if (!requestId || requestId <= 0) {
@@ -3298,7 +3285,7 @@ export const createMRDetailPageActions = (
             status: toPipelineStatus(pipeline.status),
             refName: pipeline.ref ?? '-',
             commitSha,
-            commitTitle: commitSha === '-' ? 'Pipeline 실행' : `Commit ${commitSha.slice(0, 8)}`,
+            commitTitle: commitSha === '-' ? clientFeedback('pipelineRun') : `Commit ${commitSha.slice(0, 8)}`,
             triggeredBy: '-',
             jobsCount: 0,
             startedAt,
@@ -3441,7 +3428,7 @@ export const createMRDetailPageActions = (
       if (payload.variables !== undefined) {
         const meta = await loadPipelineActionMeta(projectId, payload.pipelineIid);
         if (!meta.manualJobId) {
-          throw new Error('manual job id가 없어 수동 실행을 트리거할 수 없습니다.');
+          throw new Error(clientFeedback('missingJob'));
         }
 
         await postGitlabrunnerBuildPipelineProjectIdJobJobIdPlay(getApiClient(), {

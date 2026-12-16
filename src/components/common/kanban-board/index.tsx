@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import ProfileAvatar from '@/components/common/profile-avatar';
 import { CheckCircleOutlined, MessageOutlined } from '@/components/common/icons';
 import ShiTagBasicStatus, { type ShiTagBasicStatusTone } from '@/components/common/shi-tag/basic-status';
+import { getPaletteTokenValue } from '@/lib/theme/paletteToken';
 import { theme } from 'antd';
 import type { GlobalToken } from 'antd';
 import type {
@@ -54,6 +55,8 @@ export const buildKanbanBoardStyleVars = (token: KanbanBoardThemeToken): CSSProp
     ['--kanban-warning-bg' as string]: token.colorWarningBg,
     ['--kanban-warning-text' as string]: token.colorWarningText,
     ['--kanban-shadow' as string]: token.boxShadowSecondary,
+    // Both board themes use the same light shadow on ticket hover.
+    ['--kanban-card-hover-shadow' as string]: getPaletteTokenValue('boxShadowSecondary', false),
     ['--kanban-shadow-strong' as string]: token.boxShadow,
   };
 };

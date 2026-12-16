@@ -1,6 +1,3 @@
-import {
-  getMilestoneAssigneeLabel,
-} from '@/lib/projects/milestone-model';
 import { buildProjectDetailMetaItems } from '@/lib/projects/project-detail-meta';
 import { buildPmsMilestoneSummaries } from '@/lib/projects/pms-milestone-runtime';
 import type { TranslationValues } from 'next-intl';
@@ -85,7 +82,7 @@ export const buildProjectMilestoneDetailScreenDataFromPms = ({
       progressStatus: ticket.progressStatus,
       statusColumnId: ticket.statusColumnId,
       progressBoardName: ticket.statusColumnName,
-      assigneeLabel: getMilestoneAssigneeLabel([ticket]),
+      assigneeLabel: ticket.assigneeNames[0]?.trim() || '-',
       assigneeCount: ticket.assigneeNames.length,
       assigneeAvatarSrc: ticket.assigneeAvatarSrc,
     })),

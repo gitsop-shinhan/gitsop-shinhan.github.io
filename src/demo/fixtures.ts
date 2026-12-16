@@ -1,9 +1,13 @@
-import { buildData } from './builds.ts';
+import { buildData, saveScanComment } from './builds.ts';
 import { date, page, type Query } from './common.ts';
-import { projectData, projects } from './projects.ts';
-import { creationRequests, defaultFavorites, repositories, repositoryData, searchRepositories } from './repositories.ts';
-import { activities, reviewActivity } from './activities.ts';
-import { addReviewComment, editReviewComment, reviewData } from './reviews.ts';
+import { editProjectData, projectData, projects } from './projects.ts';
+import {
+  creationRequests, defaultFavorites, editRepositoryMembers, editRepositorySettings,
+  repositories, repositoryData, repositoryMembers, searchRepositories,
+} from './repositories.ts';
+import { activities, reviewActivity, ticketActivity } from './activities.ts';
+import { addReviewComment, editApprovers, editReview, editReviewComment, reviewData } from './reviews.ts';
+import { addTicketComment } from './ticket-comments.ts';
 import { currentUser, members } from './team.ts';
 import { PROJECT_ROLE_CODES, PROJECT_ROLE_LABEL_BY_CODE } from '../lib/constants/auth.ts';
 
@@ -31,7 +35,8 @@ function gitData(path: string, query: Query) {
   if (path.includes('/pipeline/') || path.startsWith('/mngt/sec')) return buildData(path, query);
   if (/^\/(git|mngt)\//.test(path)) return repositoryData(path, query);
   if (path === '/user/activity') {
-    const feed = query.mrinfoseq ? reviewActivity(Number(query.mrinfoseq)) : activities;
+    const feed = query.mrinfoseq ? reviewActivity(Number(query.mrinfoseq))
+      : query.taskId ? ticketActivity(Number(query.taskId)) : activities;
     const list = feed.filter(item => (!query.object || String(query.object).split(',').includes(item.object))
       && (!query.projectId || String(query.projectId) === item.projectId)
       && (!query.mrinfoseq || String(query.mrinfoseq) === item.mrInfoSeq)
@@ -80,7 +85,10 @@ function gitData(path: string, query: Query) {
     const languages = [{ codeDept1: 'TypeScript', codeDept2: '5', codeDept3: 'React', codeDept4: 'npm' }];
     return { ProjectsCodeList: query.dept1 === 'LANG' ? languages : [] };
   }
-  if (path.endsWith('/members')) return { users: members, userList: members };
+  if (path.endsWith('/members')) {
+    const users = repositoryMembers(path.split('/')[2]);
+    return { users, userList: users };
+  }
 }
 
 function read(path: string, query: Query) {
@@ -94,6 +102,36 @@ function read(path: string, query: Query) {
 }
 
 export function demoResponse(method: string, path: string, query: Query = {}, body?: unknown) {
+  if (method !== 'get' && path.startsWith('/projects/')) {
+    const result = editProjectData(method, path, body);
+    if (result !== undefined) return structuredClone(result);
+  }
+  if ((method === 'put' || method === 'delete') && /^\/project\/\d+\/members$/.test(path)) {
+    editRepositoryMembers(path.split('/')[2], method, body);
+  }
+  if (method === 'put' && /^\/git\/projects\/\d+$/.test(path)) {
+    editRepositorySettings(path.split('/')[3], body);
+  }
+  if (method === 'put' && /^\/git\/projects\/\d+\/merge\/requests$/.test(path)) {
+    editReview(Number(path.split('/')[3]), body);
+  }
+  if (method === 'post' && /^\/git\/merge\/requests\/\d+\/approver$/.test(path)) {
+    editApprovers(Number(path.split('/')[4]), body);
+  }
+  if (method === 'post' && /^\/user\/activity\/\d+$/.test(path)) {
+    const taskId = Number(path.split('/').at(-1));
+    if (!projectData('/projects/tasks/' + taskId, {})) throw new Error('Invalid ticket');
+    activities.unshift(addTicketComment(taskId, body));
+  }
+  if (method === 'post' && /^\/mngt\/sec\/\d+$/.test(path)) {
+    saveScanComment(path.split('/')[3], query, body);
+  }
+  if (method === 'post' && /^\/git\/projects\/merge\/requests\/\d+\/close$/.test(path)) {
+    const comment = (body as { comment?: string } | undefined)?.comment?.trim();
+    if (comment) {
+      addReviewComment({ mrInfoSeq: path.split('/')[5], reviewText: { type: 'Review comment', comment } });
+    }
+  }
   if (method === 'post' && path === '/git/projects/merge/review') addReviewComment(body);
   if (method === 'put' && /^\/git\/projects\/merge\/reviews\/\d+$/.test(path)) {
     editReviewComment(Number(path.split('/').at(-1)), body);

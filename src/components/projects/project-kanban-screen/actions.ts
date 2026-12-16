@@ -30,6 +30,7 @@ export type ProjectKanbanScreenActions = {
     payload: ProjectTicketDetailCommentPayload,
   ) => Promise<void> | void;
   onOpenTicketPanelMergeRequest?: (mergeRequestId: string) => Promise<void> | void;
+  onOpenTicketPanelMilestone: (milestoneId: string) => void;
   onDeleteTicketPanel: (ticketId: string) => Promise<void> | void;
   onDeleteTask: (card: ProjectKanbanSelectedCardDetail) => Promise<void> | void;
   onMoveCard: (payload: {
@@ -62,6 +63,7 @@ export const createProjectKanbanScreenActions = (
   onCloseCardDetail: async () => {},
   onEditTask: async () => {},
   onSubmitTicketPanelEdit: async () => {},
+  onOpenTicketPanelMilestone: () => {},
   onDeleteTicketPanel: async () => {},
   onDeleteTask: async () => {},
   onMoveCard: async () => {},

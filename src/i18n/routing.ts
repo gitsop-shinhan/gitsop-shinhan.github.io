@@ -4,9 +4,7 @@ export const routing = defineRouting({
   locales: ['ko', 'en'],
   defaultLocale: 'en',
   localePrefix: 'never',
-  localeCookie: {
-    name: 'NEXT_LOCALE',
-  },
+  localeCookie: false,
 });
 
 export type Locale = (typeof routing.locales)[number];

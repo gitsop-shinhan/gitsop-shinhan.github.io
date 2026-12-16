@@ -34,7 +34,7 @@ import RepositoryEmptyStateImage from '@/components/common/repository-empty-stat
 import { useTranslations } from 'next-intl';
 import { getRelativeTime } from '@/lib/utils/date';
 import { useUnsavedChangesGuard } from '@/lib/hooks/use-unsaved-changes-guard';
-import { getMrApproverHelpText } from '@/lib/merge-requests/approver-help-text';
+import { getMrApproverHelpKey } from '@/lib/merge-requests/approver-help-text';
 import type { MRCreateLoadPayload, MRCreateScreenActions } from './actions';
 import type {
   MRCreateCommitSummary,
@@ -45,7 +45,7 @@ import type {
 } from './types';
 import { copyToClipboard } from '@/lib/utils/clipboard';
 import {
-  MR_TEXT_LIMIT,
+  MR_DESCRIPTION_LIMIT,
   constrainMrTextLength,
   getMrTextCounterLabel,
   isMrTextOverLimit,
@@ -144,6 +144,13 @@ const normalizeInitialValues = (data: MRCreateScreenData): MRCreateFormValues =>
 };
 
 function TaskMilestoneCard({ milestone }: { milestone: MRCreateTaskMilestoneDetail }) {
+  const tDetail = useTranslations('mr.detail');
+  const statusLabels = {
+    not_started: tDetail('milestoneStatusNotStarted'),
+    in_progress: tDetail('milestoneStatusInProgress'),
+    completed: tDetail('milestoneStatusCompleted'),
+    expired: tDetail('milestoneStatusExpired'),
+  };
   const tMrCreate = useTranslations('mergeRequests.mrCreateScreen');
 
   return (
@@ -152,7 +159,7 @@ function TaskMilestoneCard({ milestone }: { milestone: MRCreateTaskMilestoneDeta
         <span className={styles.taskMilestoneLabel}>{tMrCreate('taskMilestone.milestone')}</span>
         <div className={styles.taskMilestoneNameWrap}>
           <span className={styles.taskMilestoneName}>{milestone.name}</span>
-          <span className={styles.taskMilestoneStatus}>{milestone.statusLabel}</span>
+          <span className={styles.taskMilestoneStatus}>{statusLabels[milestone.status]}</span>
         </div>
       </div>
       <div className={styles.taskMilestoneRow}>
@@ -175,8 +182,8 @@ function TaskMilestoneCard({ milestone }: { milestone: MRCreateTaskMilestoneDeta
         <span className={styles.taskMilestoneLabel}>{tMrCreate('taskMilestone.endDate')}</span>
         <div className={styles.taskMilestoneEndWrap}>
           <span className={styles.taskMilestoneValue}>{formatDateOnly(milestone.endDate)}</span>
-          {milestone.overdueText ? (
-            <span className={styles.taskMilestoneOverdue}>{milestone.overdueText}</span>
+          {milestone.overdueDays && milestone.overdueDays > 0 ? (
+            <span className={styles.taskMilestoneOverdue}>{tDetail('milestoneStatusExpired')}</span>
           ) : null}
         </div>
       </div>
@@ -302,6 +309,7 @@ const emptyMRCreateScreenData: MRCreateScreenData = {
 export default function MRCreateScreen({ data, actions, loadPayload }: MRCreateScreenProps) {
   const tCommon = useTranslations('common');
   const tMrCreate = useTranslations('mergeRequests.mrCreateScreen');
+  const tDetail = useTranslations('mr.detail');
   const { token } = theme.useToken();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [loadedData, setLoadedData] = useState<MRCreateScreenData | null>(data ?? null);
@@ -678,10 +686,7 @@ export default function MRCreateScreen({ data, actions, loadPayload }: MRCreateS
     ),
     [resolvedData.reviewerOptions],
   );
-  const approverHelpText = useMemo(
-    () => getMrApproverHelpText({ createType: loadPayload?.mrCreateType }),
-    [loadPayload?.mrCreateType],
-  );
+  const approverHelpText = tDetail(getMrApproverHelpKey({ createType: loadPayload?.mrCreateType }));
 
   const currentValues = useMemo<MRCreateFormValues>(() => ({
     sourceBranch,
@@ -761,8 +766,8 @@ export default function MRCreateScreen({ data, actions, loadPayload }: MRCreateS
 
   const hasTitleLengthIssue = titleCore.length > 0
     && (titleCore.length < titleMinLength || titleCore.length > titleMaxLength);
-  const descriptionCounterLabel = getMrTextCounterLabel(description);
-  const isDescriptionOverLimit = isMrTextOverLimit(description);
+  const descriptionCounterLabel = getMrTextCounterLabel(description, MR_DESCRIPTION_LIMIT);
+  const isDescriptionOverLimit = isMrTextOverLimit(description, MR_DESCRIPTION_LIMIT);
 
   const createDisabled = createSubmitting
     || sourceLoading
@@ -1349,12 +1354,12 @@ export default function MRCreateScreen({ data, actions, loadPayload }: MRCreateS
                       <MarkdownEditor
                         actions={{
                           onChange: (nextMarkdown) => {
-                            setDescription((prev) => constrainMrTextLength(prev, nextMarkdown));
+                            setDescription((prev) => constrainMrTextLength(prev, nextMarkdown, MR_DESCRIPTION_LIMIT));
                           },
                         }}
                         value={description}
                         placeholder={tMrCreate('form.descriptionPlaceholder')}
-                        maxLength={MR_TEXT_LIMIT}
+                        maxLength={MR_DESCRIPTION_LIMIT}
                       />
                       <div className={`${styles.fieldCounter} ${isDescriptionOverLimit ? styles.fieldCounterError : ''}`}>
                         {descriptionCounterLabel}
@@ -1558,9 +1563,9 @@ export default function MRCreateScreen({ data, actions, loadPayload }: MRCreateS
                             <div className={styles.sidebarPluginRow} key={plugin.id}>
                               <div className={styles.pluginText}>
                                 <Text className={styles.pluginName}>{plugin.name}</Text>
-                                {plugin.description ? (
+                                {plugin.descriptionKey ? (
                                   <Text className={styles.pluginDescription} style={tertiaryTextStyle}>
-                                    {plugin.description}
+                                    {tDetail(plugin.descriptionKey)}
                                   </Text>
                                 ) : null}
                               </div>
@@ -1577,9 +1582,9 @@ export default function MRCreateScreen({ data, actions, loadPayload }: MRCreateS
                                   });
                                 }}
                               />
-                              {plugin.warningText ? (
+                              {plugin.warningKey ? (
                                 <Text className={styles.pluginWarning} style={{ color: 'var(--mr-create-warning)' }}>
-                                  {plugin.warningText}
+                                  {tDetail(plugin.warningKey)}
                                 </Text>
                               ) : null}
                             </div>

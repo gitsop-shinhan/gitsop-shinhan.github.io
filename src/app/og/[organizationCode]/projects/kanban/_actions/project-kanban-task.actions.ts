@@ -171,11 +171,12 @@ export const createProjectKanbanTaskActionOverrides = ({
       }
 
       await postPmsTicketComment({
+        queryClient,
+        pmsId: selectedProjectId,
+        threadId: payload.threadId,
         taskId: numericTicketId,
         message: payload.text,
       });
-
-      await queryClient.invalidateQueries({ queryKey: ['pms-project-ticket-activity', numericTicketId] });
     },
     onDeleteTask: async (card) => {
       if (!selectedProjectId) {

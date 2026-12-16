@@ -597,6 +597,7 @@ export default function ProjectKanbanScreen({ data, actions }: ProjectKanbanScre
             className={styles.filterSelect}
             suffix={filterSelectSuffixIcon}
             options={filterOptions}
+            labelRender={({ label }) => t('sortBy', { option: String(label) })}
             onOpenChange={setIsFilterSelectDropdownOpen}
             onChange={(nextFilterKey) => {
               void runAction(() => actions.onFilterChange(String(nextFilterKey || 'created_desc')));
@@ -625,6 +626,7 @@ export default function ProjectKanbanScreen({ data, actions }: ProjectKanbanScre
           void guardedActions.onCloseCardDetail();
         }}
         onSubmitEdit={handleSubmitTicketEdit}
+        onOpenMilestone={actions.onOpenTicketPanelMilestone}
         onAddComment={typeof actions.onAddTicketPanelComment === 'function'
           ? async (payload) => {
               const ticketId = data.ticketDetailPanel?.ticketId;

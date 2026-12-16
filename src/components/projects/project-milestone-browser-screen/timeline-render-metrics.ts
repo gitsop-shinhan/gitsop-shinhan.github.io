@@ -44,7 +44,7 @@ const getTimelineMilestoneMinimumContentWidthPx = (
   if (layout === 'full') {
     return Math.max(
       TIMELINE_MILESTONE_FULL_LAYOUT_MIN_WIDTH,
-      12 + 1 + 8 + 16 + 4 + labelWidth + 8 + 115 + 4 + 1 + 12,
+      12 + 1 + 8 + 16 + 4 + labelWidth + 8 + 162 + 8 + 1 + 12,
     );
   }
 

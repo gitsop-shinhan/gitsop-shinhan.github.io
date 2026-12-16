@@ -1,9 +1,11 @@
+import { clientFeedback } from '@/i18n/client-feedback';
+
 const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 const parseDate = (value: string) => {
   const match = DATE_PATTERN.exec(value);
   if (!match) {
-    throw new Error(`유효한 날짜 형식이 아닙니다: ${value}`);
+    throw new Error(`${clientFeedback('date')}: ${value}`);
   }
 
   const [, year, month, day] = match;

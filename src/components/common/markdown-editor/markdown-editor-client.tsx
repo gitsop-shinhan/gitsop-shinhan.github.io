@@ -14,6 +14,7 @@ import {
   List,
   Markdown,
   Paragraph,
+  Table,
   Undo,
   type EditorConfig,
 } from 'ckeditor5';
@@ -57,6 +58,7 @@ export default function MarkdownEditorClient({
         CodeBlock,
         Autoformat,
         Markdown,
+        Table,
         Undo,
       ],
       placeholder: resolvedPlaceholder,

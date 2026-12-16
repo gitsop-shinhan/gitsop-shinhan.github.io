@@ -129,7 +129,7 @@ export const buildProjectTaskAssignee = (
 
   return {
     type: 'group',
-    name: `${primaryName} 외 ${userIds.length - 1}명`,
+    name: primaryName,
     extraCount: userIds.length - 1,
     userIds,
     avatarImageSrc,
@@ -163,6 +163,7 @@ const mapTaskRow = (
     key: `task-${project.pmsId}-${task.taskId || taskCode}`,
     pmsId: project.pmsId,
     taskId: task.taskId,
+    milestoneId: task.milestoneId,
     mrInfoSeq: task.mrInfoSeq,
     projectName,
     taskName,

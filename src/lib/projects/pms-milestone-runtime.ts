@@ -6,7 +6,6 @@ import type {
 } from '@/lib/projects/milestone-model';
 import {
   compareMilestones,
-  getMilestoneAssigneeLabel,
   getMilestoneAssigneeNames,
   getMilestoneProgressPercent,
   getMilestoneStatus,
@@ -230,7 +229,7 @@ const toMilestoneSummary = (
     ticketCount: tickets.length,
     completedTicketCount: tickets.filter((ticket) => ticket.progressStatus === 'completed').length,
     status,
-    assigneeLabel: getMilestoneAssigneeLabel(tickets),
+    assigneeLabel: assigneeNames[0] ?? '-',
     assigneeCount: assigneeNames.length,
   };
 };

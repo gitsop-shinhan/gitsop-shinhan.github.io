@@ -318,7 +318,11 @@ export default function ProjectMilestoneBrowserPageContent() {
     const activeProjectLabel = activeProject ? resolveProjectOptionLabel(activeProject) : selectedProjectId;
 
     messageApi.warning(
-      `일정 데이터가 올바르지 않은 마일스톤이 있어 프로젝트를 열지 않았습니다. 프로젝트: ${activeProjectLabel} / 마일스톤: ${invalidMilestoneLabels.join(', ')}${remainingCount > 0 ? ` 외 ${remainingCount}건` : ''}`,
+      t('invalidDates', {
+        project: activeProjectLabel,
+        milestones: invalidMilestoneLabels.join(', '),
+        count: remainingCount,
+      }),
     );
 
     setTimelineSearchCriteria({});
@@ -339,6 +343,7 @@ export default function ProjectMilestoneBrowserPageContent() {
     now,
     projectResourceQuery.data,
     selectedProjectId,
+    t,
   ]);
 
   const summaries = useMemo(() => {

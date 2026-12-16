@@ -210,6 +210,26 @@ const previewRevisions: Partial<Record<string, number[]>> = {
   'feature/service-health': [0, 1, 3, 4, 7, 8, 9, 12],
 };
 
+const groupMembers = new Map(subgroups.map(group => [group.id, [...members]]));
+
+export function repositoryMembers(groupId: string) {
+  return groupMembers.get(groupId) ?? members;
+}
+
+export function editRepositoryMembers(groupId: string, method: string, body: unknown) {
+  const ids = new Set((body as { userIds: string }).userIds.split(','));
+  const next = method === 'delete'
+    ? repositoryMembers(groupId).filter(user => !ids.has(user.userId))
+    : members.filter(user => ids.has(user.userId));
+  groupMembers.set(groupId, next);
+}
+
+export function editRepositorySettings(projectId: string, body: unknown) {
+  const repo = repositories.find(item => item.projectId === projectId);
+  if (!repo || !body || typeof body !== 'object') throw new Error('Invalid repository settings');
+  Object.assign(repo, { pluginsInfo: structuredClone(body), updateUser: currentUser, updateDttm: date() });
+}
+
 export function repositoryData(path: string, query: Query) {
   const [, , resource, key, section, kind, ref, action] = path.split('/');
   const project = repositories.find(item => item.id === Number(key)) ?? repositories[0];
@@ -235,7 +255,7 @@ export function repositoryData(path: string, query: Query) {
     const stats = { branchCnt: project.branchCnt, commitCnt: history.length };
     return { project, ...stats, status: { ...stats, gitProject: project } };
   }
-  if (section === 'users') return { users: members };
+  if (section === 'users') return { users: repositoryMembers(project.groupId) };
   if (kind === 'branches') {
     const base = isFrontend ? frontendBranches : branches;
     const reviews = storiesFor(project).filter(story => story.state === 'O');

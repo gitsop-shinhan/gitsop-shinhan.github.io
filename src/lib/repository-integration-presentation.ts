@@ -15,7 +15,7 @@ const KNOWN_REPOSITORY_INTEGRATIONS: Record<string, RepositoryIntegrationDefinit
     tooltipKey: 'techAi',
   },
   rinosec: {
-    label: '지키리노',
+    label: 'Jikirino',
     tooltipKey: 'jikirino',
   },
   mattermost: {

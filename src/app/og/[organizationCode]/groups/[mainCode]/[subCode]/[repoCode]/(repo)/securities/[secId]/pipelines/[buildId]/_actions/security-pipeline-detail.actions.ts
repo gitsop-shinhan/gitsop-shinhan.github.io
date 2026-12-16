@@ -1,5 +1,6 @@
 'use client';
 
+import { clientFeedback } from '@/i18n/client-feedback';
 import {
   createPipelineDatailActions,
   type PipelineDatailActions,
@@ -59,7 +60,7 @@ export const createSecurityPipelineDetailPageActions = (
 
   const requirePayload = () => {
     if (!latestLoadPayload) {
-      throw new Error('Security pipeline detail context가 없습니다.');
+      throw new Error(clientFeedback('securityDetail'));
     }
 
     return latestLoadPayload;
@@ -98,7 +99,7 @@ export const createSecurityPipelineDetailPageActions = (
         requiresVariableInput: false,
         refName: payload.ref ?? '-',
         commitSha: '-',
-        commitTitle: '보안 파이프라인',
+        commitTitle: clientFeedback('securityPipeline'),
         triggeredBy: '-',
         status: toSecurityPipelineExecutionStatus(snapshot.detail.status ?? snapshot.status),
         createdAt: jobs[0]?.startedAt,

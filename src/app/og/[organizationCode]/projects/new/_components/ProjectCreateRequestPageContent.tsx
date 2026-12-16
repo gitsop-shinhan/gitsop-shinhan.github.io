@@ -1,5 +1,6 @@
 'use client';
 
+import { clientFeedback } from '@/i18n/client-feedback';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { notFound, useParams, useRouter } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -67,7 +68,7 @@ export default function ProjectCreateRequestPageContent() {
 
     const errorMessage = itbpiProjectQuery.error instanceof Error
       ? itbpiProjectQuery.error.message
-      : 'ITBPI 프로젝트 목록 조회에 실패했습니다.';
+      : clientFeedback('itbpiList');
     if (itbpiProjectToastMessageRef.current === errorMessage) {
       return;
     }

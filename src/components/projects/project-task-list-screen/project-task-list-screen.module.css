@@ -35,9 +35,8 @@
   min-width: 0;
 }
 
-.searchBuilderWrap > * {
-  width: 100%;
-  max-width: 100%;
+.searchBuilderWrap > div {
+  width: min(100%, 560px);
 }
 
 .tableWrap {

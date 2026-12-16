@@ -17,11 +17,10 @@ import { formatRelativeOrDate } from '@/lib/utils/date';
 import { hasIdentity } from '@/lib/auth/user-identity';
 import { useUnsavedChangesGuard } from '@/lib/hooks/use-unsaved-changes-guard';
 import { resolveApprovalScope } from '@/lib/merge-requests/approval-scope';
-import { getMrApproverHelpText, isReleaseTransferMrTargetBranch } from '@/lib/merge-requests/approver-help-text';
+import { getMrApproverHelpKey, isReleaseTransferMrTargetBranch } from '@/lib/merge-requests/approver-help-text';
 import { resolveMrMergeEligibility } from '@/lib/merge-requests/mr-merge-eligibility';
 import {
   getTaskMilestoneStatus,
-  getTaskMilestoneStatusLabel,
 } from '@/lib/merge-requests/task-milestone-status';
 import type { MRDetailLoadPayload, MergeRequestDetailActions } from './actions';
 import type {
@@ -46,7 +45,7 @@ import type { MRCommitItem, MRDiffComment, MRDiffPreview, MRTabKey } from './tab
 import { resolveProjectMrProjectId } from '@/lib/merge-requests/project-mr-project-id';
 import { resolveMergeRequestPmsLinkContext } from '@/lib/merge-requests/mr-pms-info';
 import { resolveRejectedApprovalActor } from '@/lib/merge-requests/mr-detail-rejection';
-import { constrainMrTextLength, isMrTextOverLimit } from '@/lib/text-limit';
+import { MR_DESCRIPTION_LIMIT, constrainMrTextLength, isMrTextOverLimit } from '@/lib/text-limit';
 import styles from './mr-detail-screen.module.css';
 
 const { Title, Text } = Typography;
@@ -71,7 +70,7 @@ const CONFLICT_GUIDE_CODE_LINES = [
   'git rebase $my-target-branch',
   '',
   'Step 2. Resolve conflict',
-  '충돌 소스 블록 수정',
+  'Edit the conflicting sections of the source files.',
   '',
   'Step 3. Push the result at the merge to GitLab',
   'git add .',
@@ -274,11 +273,11 @@ const toTaskMilestoneDetail = (
   return {
     milestoneId: Number(summary.id),
     name: summary.name,
-    statusLabel: getTaskMilestoneStatusLabel(summary.status),
+    status: summary.status,
     progressPercent: summary.progressPercent,
     startDate: summary.startDate,
     endDate: summary.endDate,
-    overdueText: typeof summary.overdueDays === 'number' && summary.overdueDays > 0 ? '만료됨' : undefined,
+    overdueDays: summary.overdueDays,
   };
 };
 
@@ -478,6 +477,7 @@ export default function MRDetailScreen({
   initialIsEditing = false,
 }: MRDetailScreenProps) {
   const t = useTranslations('mr');
+  const tCreate = useTranslations('mergeRequests.mrCreateScreen');
   const tCommon = useTranslations('common');
   const { token } = theme.useToken();
   const { message } = App.useApp();
@@ -1078,8 +1078,8 @@ export default function MRDetailScreen({
     ].map((option) => [String(option.value), option.label] as const),
   ), [mergedTaskOptions, selectedTaskProjectOption, taskProjectOptions]);
   const taskSelectPopupTitle = typeof activeTaskProjectId === 'number'
-    ? '티켓 선택'
-    : '프로젝트(PMS) 선택';
+    ? tCreate('ticket.popupTitle.ticket')
+    : tCreate('ticket.popupTitle.project');
   const selectedIssueId = useMemo(() => {
     if (!taskValue) {
       return undefined;
@@ -1408,10 +1408,10 @@ export default function MRDetailScreen({
   }, [actions.onSearchTaskProjects, actions.onSearchTasks, activeTaskProjectId, taskSearchText, taskSelectOpen]);
 
   const taskSelectNotFoundContent = isTaskSearchLoading
-    ? (activeTaskProjectId ? '티켓을 검색 중입니다.' : '프로젝트를 검색 중입니다.')
+    ? (activeTaskProjectId ? tCreate('ticket.search.loadingTicket') : tCreate('ticket.search.loadingProject'))
     : taskSearchText.trim().length > 0
-      ? (activeTaskProjectId ? '검색된 티켓이 없습니다.' : '검색된 프로젝트가 없습니다.')
-      : (activeTaskProjectId ? '선택 가능한 티켓이 없습니다.' : '선택 가능한 프로젝트가 없습니다.');
+      ? (activeTaskProjectId ? tCreate('ticket.search.emptySearchedTicket') : tCreate('ticket.search.emptySearchedProject'))
+      : (activeTaskProjectId ? tCreate('ticket.search.emptyAvailableTicket') : tCreate('ticket.search.emptyAvailableProject'));
 
   const clearTaskSelection = useCallback(() => {
     setTaskValue(undefined);
@@ -1513,10 +1513,10 @@ export default function MRDetailScreen({
     }
 
     void Promise.resolve(nextAction()).catch((error: unknown) => {
-      const errorMessage = error instanceof Error ? error.message : '페이지 이동에 실패했습니다.';
+      const errorMessage = error instanceof Error ? error.message : tCreate('error.pageNavigationFailed');
       message.error(errorMessage);
     });
-  }, [message]);
+  }, [message, tCreate]);
 
   const handleTabChangeRequest = useCallback((nextTab: MRTabKey) => {
     if (isEditDirty) {
@@ -1759,7 +1759,7 @@ export default function MRDetailScreen({
   const normalizedTargetBranch = (resolvedData.mr.targetBranchNm ?? '').trim().toLowerCase();
   const isTestApplyTarget = normalizedTargetBranch === 'test';
   const isReleaseTransferMr = isReleaseTransferMrTargetBranch(resolvedData.mr.targetBranchNm);
-  const reviewerHelpText = getMrApproverHelpText({ targetBranch: resolvedData.mr.targetBranchNm });
+  const reviewerHelpText = t('detail.' + getMrApproverHelpKey({ targetBranch: resolvedData.mr.targetBranchNm }));
   const isPmOrPlApprovalFlow =
     isReleaseTransferMr
     && approvalScope === 'assignedApprovers'
@@ -2346,12 +2346,12 @@ export default function MRDetailScreen({
     await refreshDetailAfterMutation();
   };
 
-  const isDescriptionOverLimit = isMrTextOverLimit(descriptionDraft);
+  const isDescriptionOverLimit = isMrTextOverLimit(descriptionDraft, MR_DESCRIPTION_LIMIT);
   const isDraftOverLimit = isMrTextOverLimit(draft);
   const canSubmitComment = draft.trim().length > 0 && !isDraftOverLimit && !isSubmitting && !isApproving;
   const canSubmitApprovalAction = !isSubmitting && !isApproving;
   const handleDescriptionDraftChange = (nextValue: string) => {
-    setDescriptionDraft((prev) => constrainMrTextLength(prev, nextValue));
+    setDescriptionDraft((prev) => constrainMrTextLength(prev, nextValue, MR_DESCRIPTION_LIMIT));
   };
   const handleDraftChange = (nextValue: string) => {
     if (nextValue.trim()) {

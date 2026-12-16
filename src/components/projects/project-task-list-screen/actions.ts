@@ -6,6 +6,7 @@ import type {
 } from './types';
 
 export type ProjectTaskListScreenActions = {
+  onClearCompletedMilestone: () => void;
   onSearch: (criteria: ProjectTaskSearchCriteria) => Promise<void> | void;
   onChangeFilters: (filters: ProjectTaskListFilters) => Promise<void> | void;
   onCreateTask: () => Promise<void> | void;
@@ -23,6 +24,7 @@ export type ProjectTaskListScreenActions = {
 export const createProjectTaskListScreenActions = (
   overrides: Partial<ProjectTaskListScreenActions> = {},
 ): ProjectTaskListScreenActions => ({
+  onClearCompletedMilestone: () => {},
   onSearch: async () => {},
   onChangeFilters: async () => {},
   onCreateTask: async () => {},

@@ -1,3 +1,4 @@
+import { clientFeedback } from '@/i18n/client-feedback';
 import { getApiClient } from '@/demo/client';
 import { toRecord, toText } from '@/lib/normalizers/primitive';
 
@@ -118,7 +119,7 @@ const resolveChannelSource = (source: unknown) => {
 export async function lookupMattermostChannel(channelId: string): Promise<MattermostChannelLookupResult> {
   const normalizedChannelId = channelId.trim();
   if (!normalizedChannelId) {
-    throw new Error('Mattermost 채널 ID가 비어 있습니다.');
+    throw new Error(clientFeedback('missingChannel'));
   }
 
   try {
@@ -140,6 +141,6 @@ export async function lookupMattermostChannel(channelId: string): Promise<Matter
       teamId: toText(channel?.team_id),
     };
   } catch (error) {
-    throw toRequestError(error, 'Mattermost 채널 조회에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('channel'));
   }
 }

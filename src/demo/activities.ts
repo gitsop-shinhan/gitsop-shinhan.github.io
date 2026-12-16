@@ -4,9 +4,11 @@ import { pipelineRuns, scanBreakdown } from './builds.ts';
 import { repositories } from './repositories.ts';
 import { commentsFor, requests, storyById, toRequest } from './reviews.ts';
 import { members } from './team.ts';
+import { ticketCommentEvents } from './ticket-comments.ts';
+import { findProjectTask } from './projects.ts';
 import type { ActivityListItem } from '../lib/activity/review-threads.ts';
 
-const [emma, maya, lucas, priya, mateo, felix] = members;
+const [emma, maya, lucas, , , felix] = members;
 const techAI: Author = { name: 'Tech AI', userId: 'tech-ai', actor: 'BOT' };
 const scanner: Author = { name: 'RinoBot', userId: 'jikirino', actor: 'SECURITY' };
 const pipeline: Author = { name: 'Pipeline', userId: 'system', actor: 'SYSTEM' };
@@ -27,13 +29,12 @@ function repositoryEvent(
 }
 
 function projectEvent(
-  minutes: number, author: Author, taskId: number, object: 'TICKET' | 'TICKET_COMMENT' | 'MILESTONE',
-  action: string, message?: string,
+  minutes: number, author: Author, taskId: number, object: 'TICKET' | 'MILESTONE',
+  action: string,
 ): Activity {
   return {
     context: 'PROJECT', actor: 'USER', object, action, taskId: String(taskId),
     userId: author.userId, userNm: author.name, createDttm: date(0, minutes),
-    comments: message ? { message } : undefined,
   };
 }
 
@@ -102,14 +103,14 @@ const timeline: Activity[] = [
   highlight(4, 'COMMENT', 'CREATED', 'USER'),
   highlight(2, 'DIFF_COMMENT', 'CREATED'),
   highlight(1, 'COMMENT', 'CREATED', 'BOT'),
-  projectEvent(160, mateo, 101, 'TICKET_COMMENT', 'CREATED', 'The inbox now keeps the selected filter when you return from a notification.'),
+  ticketCommentEvents(101)[0],
   projectEvent(188, maya, 2, 'MILESTONE', 'CHANGED'),
   highlight(5, 'MR', 'MERGED'),
   highlight(5, 'PIPELINE', 'SUCCEEDED'),
   highlight(5, 'PIPELINE', 'STARTED'),
   highlight(1, 'SECURITY', 'DETECTED'),
   projectEvent(305, lucas, 3, 'TICKET', 'CHANGED'),
-  projectEvent(362, priya, 4, 'TICKET_COMMENT', 'CREATED', 'I added examples for keyboard focus and disabled buttons.'),
+  ticketCommentEvents(4)[0],
   highlight(0, 'MR', 'CREATED'),
   repositoryEvent(421, emma, requests[0], 'BRANCH', 'CREATED'),
   projectEvent(490, emma, 103, 'MILESTONE', 'CREATED'),
@@ -120,3 +121,17 @@ const timeline: Activity[] = [
 export const activities = timeline.map((item, index) => ({
   ...item, id: item.id ?? 1001 + index, updateDttm: item.createDttm,
 })).sort((a, b) => String(b.createDttm).localeCompare(String(a.createDttm)));
+
+export function ticketActivity(taskId: number): Activity[] {
+  const events = activities.filter(item => item.taskId === String(taskId) && item.object !== 'TICKET_COMMENT');
+  const task = findProjectTask(taskId);
+  const creator = members.find(member => member.userId === task?.creatorUserId);
+  const history: Activity[] = [...events, ...ticketCommentEvents(taskId)];
+  if (task && creator && !events.some(item => item.object === 'TICKET' && item.action === 'CREATED')) {
+    history.push({
+      ...projectEvent(0, creator, taskId, 'TICKET', 'CREATED'),
+      id: 9_000_000 + taskId, createDttm: task.createdAt, updateDttm: task.createdAt,
+    });
+  }
+  return history.sort((a, b) => String(b.createDttm).localeCompare(String(a.createDttm)));
+}

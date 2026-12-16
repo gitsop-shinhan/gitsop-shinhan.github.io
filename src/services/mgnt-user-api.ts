@@ -1,3 +1,4 @@
+import { clientFeedback } from '@/i18n/client-feedback';
 import {
   getApiClient,
   getMgntUserInfo,
@@ -150,7 +151,7 @@ export async function searchMgntUserOptions(keyword: string): Promise<MgntUserOp
     if (error instanceof Error) {
       throw error;
     }
-    throw new Error('멤버 목록 조회에 실패했습니다.');
+    throw new Error(clientFeedback('members'));
   }
 }
 

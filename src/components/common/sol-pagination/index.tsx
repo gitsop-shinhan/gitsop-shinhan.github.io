@@ -1,5 +1,7 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+
 import { LeftOutlined, RightOutlined } from '@/components/common/icons';
 import { useThemeOverride } from '@/lib/providers/theme-override-provider';
 import styles from './index.module.css';
@@ -45,6 +47,7 @@ export default function SolPagination({
   className,
   windowSize = DEFAULT_WINDOW_SIZE,
 }: SolPaginationProps) {
+  const t = useTranslations('common');
   const { resolvedThemeMode } = useThemeOverride();
 
   const totalPages = total > 0 ? Math.ceil(total / pageSize) : 0;
@@ -87,12 +90,12 @@ export default function SolPagination({
       data-align={align}
       data-disabled={disabled ? 'true' : 'false'}
       data-theme-mode={resolvedThemeMode}
-      aria-label="페이지 이동"
+      aria-label={t('pagination')}
     >
       <button
         type="button"
         className={styles.item}
-        aria-label="이전 페이지"
+        aria-label={t('previousPage')}
         disabled={isPrevDisabled}
         onClick={() => onChange(currentPage - 1)}
       >
@@ -124,7 +127,7 @@ export default function SolPagination({
       <button
         type="button"
         className={styles.item}
-        aria-label="다음 페이지"
+        aria-label={t('nextPage')}
         disabled={isNextDisabled}
         onClick={() => onChange(currentPage + 1)}
       >

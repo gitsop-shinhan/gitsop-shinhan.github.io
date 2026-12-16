@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import CriteriaSearchBuilder, {
+  type CriteriaSearchBuilderProps,
   type CriteriaSearchField,
 } from '@/components/common/criteria-search-builder';
 import type {
@@ -12,6 +13,7 @@ import type {
 } from './types';
 
 export interface ProjectTaskListSearchBuilderProps {
+  scope?: CriteriaSearchBuilderProps<ProjectTaskSearchField>['scope'];
   placeholder: string;
   criteria: ProjectTaskSearchCriteria;
   suggestions: ProjectTaskSearchSuggestions;
@@ -20,6 +22,7 @@ export interface ProjectTaskListSearchBuilderProps {
 }
 
 export default function ProjectTaskListSearchBuilder({
+  scope,
   placeholder,
   criteria,
   suggestions,
@@ -57,6 +60,7 @@ export default function ProjectTaskListSearchBuilder({
 
   return (
     <CriteriaSearchBuilder
+      scope={scope}
       placeholder={placeholder}
       criteria={criteria}
       fields={fields}

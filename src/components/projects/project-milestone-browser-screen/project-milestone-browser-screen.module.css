@@ -71,6 +71,20 @@
   gap: 8px;
 }
 
+.timelineCard .timelineToolbar button:global(.ant-btn) {
+  gap: 8px;
+  font-weight: 400;
+  box-shadow: none;
+}
+
+.timelineCard .timelineToolbar > button:global(.ant-btn) {
+  padding-inline: 11px;
+}
+
+.timelineToolbarIcon {
+  font-size: 16px;
+}
+
 .listSearchInput {
   width: 360px;
 }
@@ -588,6 +602,7 @@
 
 .timelineHeaderCellToday {
   font-weight: 700;
+  cursor: pointer;
 }
 
 .timelineHeaderCellLabel {
@@ -632,8 +647,7 @@
   pointer-events: none;
 }
 
-.timelineTodayLine::before {
-  content: '';
+.timelineTodayDot {
   position: absolute;
   top: 0;
   left: 50%;
@@ -767,6 +781,7 @@
 
 .timelineMilestoneTooltipAnchor {
   position: absolute;
+  top: 100%;
   width: 1px;
   height: 1px;
   pointer-events: none;
@@ -835,6 +850,12 @@
 
 .timelineSummaryBar {
   color: var(--milestone-timeline-bar-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.timelineSummaryBar:is(:hover, :focus-visible) .timelineTaskBarLabel {
+  text-decoration: underline;
 }
 
 .timelineSummaryBarDuration {
@@ -933,6 +954,10 @@
   width: 96px;
 }
 
+.timelineMilestoneBarCompact .timelineMilestoneBarMetaGroup {
+  gap: 4px;
+}
+
 .timelineMilestoneBarCompact .timelineMilestoneBarStart,
 .timelineMilestoneBarTight .timelineMilestoneBarStart {
   flex: 0 0 auto;
@@ -968,35 +993,33 @@
   font-size: var(--milestone-milestone-icon-size);
 }
 
-.timelineMilestoneBarLabel,
-.timelineMilestoneBarValue {
+.timelineMilestoneBarLabel {
   font-size: var(--milestone-milestone-font-size);
   line-height: var(--milestone-milestone-line-height);
-}
-
-.timelineMilestoneBarLabel {
   color: var(--milestone-timeline-bar-text);
   font-weight: var(--milestone-font-weight-strong);
 }
 
 .timelineMilestoneBarValue {
-  color: var(--milestone-timeline-bar-fill);
-  font-weight: var(--milestone-font-weight-strong);
+  color: var(--milestone-timeline-bar-text);
+  font-size: var(--milestone-task-font-size);
+  line-height: var(--milestone-task-line-height);
+  font-weight: 400;
 }
 
 .timelineMilestoneBarMetaGroup {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
 
 .timelineMilestoneBarMeta {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 6px;
-  width: 115px;
+  gap: 12px;
+  width: 162px;
 }
 
 .timelineMilestoneBarDividerEnd {
@@ -1019,22 +1042,22 @@
   background: var(--milestone-timeline-bar-fill);
 }
 
-.detailDrawer :global(.ant-drawer-content) {
-  background: var(--milestone-drawer-bg, var(--milestone-panel-bg));
-}
-
-.detailDrawer :global(.ant-drawer-body) {
-  padding: 0;
-  background: var(--milestone-drawer-bg, var(--milestone-panel-bg));
+.detailDrawer {
+  font-family: var(--font-pretendard, var(--font-family));
 }
 
 .detailDrawerContent {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
+  max-width: 1028px;
   min-height: 100%;
-  padding: 24px;
+  margin-inline: auto;
+  padding: 32px 24px;
   box-sizing: border-box;
+  color: var(--milestone-timeline-bar-text);
+  font-size: 14px;
+  line-height: 22px;
 }
 
 .detailDrawerEditForm {
@@ -1072,11 +1095,13 @@
   flex: 1 1 auto;
   min-width: 0;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 .detailDrawerTitle {
   margin: 0 !important;
+  font: 600 30px/38px var(--font-pretendard, var(--font-family));
+  overflow-wrap: anywhere;
 }
 
 .detailDrawerMetaRow {
@@ -1086,9 +1111,9 @@
   gap: 8px;
 }
 
-.detailDrawerMetaDivider {
-  color: currentColor;
-  color: color-mix(in srgb, currentColor 40%, transparent);
+.detailDrawerMetaDivider,
+.detailDrawerMetaRow :global(.ant-typography-secondary) {
+  color: var(--milestone-text-tertiary);
 }
 
 .detailDrawerHeaderActions {
@@ -1098,122 +1123,90 @@
   flex: 0 0 auto;
 }
 
+.detailDrawerHeaderActions button:global(.ant-btn) {
+  box-shadow: none;
+}
+
 .detailDrawerCloseButton {
-  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: var(--milestone-text-secondary);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.detailDrawerCloseButton:hover {
+  background: var(--milestone-header-bg);
 }
 
 .detailDrawerSummaryCard {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 16px 0 0;
+  padding-top: 24px;
   border-top: 1px solid var(--milestone-border-color);
-  border-right: 0;
-  border-bottom: 0;
-  border-left: 0;
-  border-radius: 0;
-  background: transparent;
-}
-
-.detailDrawerTableCard {
-  border: 1px solid var(--milestone-border-color);
-  border-radius: 24px;
-  background: var(--milestone-panel-bg);
 }
 
 .detailDrawerProgressSection {
   display: grid;
-  grid-template-columns: 52px 306px auto;
+  grid-template-columns: 82px minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: flex-start;
+  width: min(400px, 100%);
   gap: 8px;
 }
 
-.detailDrawerProgressHeader {
-  display: flex;
-  align-items: center;
-  gap: 0;
+.detailDrawerProgressHeader,
+.detailDrawerProgressValue {
+  line-height: 22px;
 }
 
-.detailDrawerProgressLabel {
-  flex: 0 0 auto;
-  font-size: 12px;
+.detailDrawerProgressLabel,
+.detailDrawerInfoLabel {
   font-weight: 600;
-  line-height: 20px;
   white-space: nowrap;
 }
 
-.detailDrawerProgressBar {
-  --milestone-detail-drawer-progress-rail: var(--milestone-panel-subtle-bg);
+.detailDrawerProgressSection .detailDrawerProgressBar {
   display: flex;
   align-items: center;
-  width: 306px;
-  max-width: 306px;
-  min-width: 306px;
+  min-width: 0;
   height: 22px;
   margin: 0;
 }
 
-@supports (color: color-mix(in srgb, white 50%, black)) {
-  .detailDrawerProgressBar {
-    --milestone-detail-drawer-progress-rail: color-mix(
-      in srgb,
-      var(--milestone-timeline-bar-fill) 14%,
-      transparent
-    );
-  }
-}
-
-.detailDrawerProgressBarFill {
-  height: 100%;
-  border-radius: inherit;
-  background: var(--milestone-timeline-bar-fill);
-}
-
-.detailDrawerProgressValue {
-  font-size: 12px;
-  line-height: 20px;
-  text-align: left;
-}
-
 .detailDrawerInfoGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
+  gap: 12px;
 }
 
 .detailDrawerInfoItem {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-columns: 82px minmax(0, 1fr);
   gap: 12px;
   align-items: center;
 }
 
-.detailDrawerInfoLabel {
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 20px;
-  white-space: nowrap;
-}
-
-.detailDrawerInfoValue {
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 20px;
-}
-
 .detailDrawerInfoItem[data-tone='secondary'] .detailDrawerInfoValue {
-  color: var(--milestone-text-secondary);
+  color: var(--milestone-text-tertiary);
 }
 
 .detailDrawerDescription {
-  margin: 0;
-  font-size: 12px;
-  line-height: 20px;
+  margin: 20px 0 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .detailDrawerTableCard {
   overflow: hidden;
+  border: 1px solid var(--milestone-border-strong);
+  border-radius: 12px;
+  background: var(--milestone-drawer-bg);
 }
 
 .detailDrawerEmptyState {
@@ -1238,7 +1231,24 @@
 }
 
 .detailDrawerTableCard :global(.ant-table-thead > tr > th) {
-  background: var(--milestone-panel-subtle-bg);
+  height: 40px;
+  padding: 8px 20px;
+  background: var(--milestone-header-bg);
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.detailDrawer .detailDrawerTableCard :global(.ant-table-tbody > tr.ant-table-row > td.ant-table-cell) {
+  box-sizing: border-box;
+  height: 64px;
+  padding: 7px 20px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.detailDrawerTableCard :global(.ant-table-tbody > tr:last-child > td) {
+  border-bottom: 0;
 }
 
 .detailTicketNameCell {
@@ -1251,7 +1261,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
+  gap: 4px;
   width: 100%;
   padding: 0;
   border: 0;
@@ -1269,16 +1279,16 @@
 }
 
 .detailTicketName {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 22px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
 }
 
 .detailTicketCode {
   font-size: 12px;
   line-height: 20px;
-  color: currentColor;
-  color: color-mix(in srgb, currentColor 72%, transparent);
+  color: var(--milestone-text-secondary);
 }
 
 .detailTicketTagTrigger {
@@ -1298,18 +1308,33 @@
 .detailAssigneeCell {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 16px;
 }
 
-.detailAssigneeAvatar {
-  background: var(--milestone-panel-subtle-bg);
-  background: color-mix(in srgb, var(--milestone-timeline-bar-fill) 16%, transparent);
-  color: inherit;
+.detailAssigneeAvatar,
+.detailAssigneeExtra {
+  border: 1px solid var(--milestone-border-strong);
+}
+
+.detailAssigneeExtra {
+  position: relative;
+  display: grid;
+  box-sizing: border-box;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  margin-left: -20px;
+  border-radius: 50%;
+  background: var(--milestone-assignee-bg);
+  color: var(--milestone-assignee-color);
+  font-size: 12px;
 }
 
 .detailAssigneeName {
-  font-size: 13px;
-  line-height: 20px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ticketDetailDrawer :global(.ant-drawer-content) {
@@ -1810,4 +1835,238 @@
 .ticketDetailMilestoneOverdue {
   font-size: 14px;
   line-height: 22px;
+}
+
+/* The board drawer is rendered in a portal outside the milestone screen. */
+.boardTicketDrawer {
+  --milestone-timeline-bar-text: var(--kanban-text-primary);
+  --milestone-timeline-bar-fill: var(--kanban-primary);
+  --milestone-text-secondary: var(--kanban-text-secondary);
+  --milestone-text-tertiary: var(--kanban-text-tertiary);
+  --milestone-border-color: var(--kanban-border-secondary);
+  --milestone-grid-bg: var(--kanban-layout-bg);
+  --milestone-panel-subtle-bg: var(--kanban-fill-secondary);
+  color: var(--kanban-text-primary);
+  font-family: var(--font-pretendard, var(--font-family));
+}
+
+.boardTicketDrawer .ticketDetailCloseButton {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: var(--kanban-text-secondary);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.boardTicketDrawer .ticketDetailCloseButton:hover {
+  background: var(--kanban-fill-secondary);
+}
+
+.boardTicketDrawer .ticketDetailContent,
+.boardTicketDrawer .ticketDetailEditForm {
+  max-width: 1028px;
+  margin-inline: auto;
+  padding: 32px 24px;
+}
+
+.boardTicketDrawer .ticketDetailContent {
+  gap: 20px;
+}
+
+.boardTicketDrawer .ticketDetailTitle {
+  font: 600 30px/38px var(--font-pretendard, var(--font-family));
+  overflow-wrap: anywhere;
+}
+
+.boardTicketDrawer .ticketDetailMetaLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.boardTicketDrawer .ticketDetailMetaLine span:first-child {
+  color: var(--kanban-text-primary);
+}
+
+.boardTicketDrawer .ticketDetailMetaLine span + span::before {
+  content: '•';
+  margin-right: 8px;
+}
+
+.boardTicketDrawer .ticketDetailHeaderActions button:global(.ant-btn) {
+  box-shadow: none;
+}
+
+.boardTicketDrawer .ticketDetailHeaderActions button:global(.ant-btn-color-danger):not(:hover) {
+  border-color: var(--kanban-error-border);
+}
+
+.boardTicketDrawer .ticketDetailLayout {
+  padding-top: 0;
+}
+
+.boardTicketDrawer .ticketDetailMain,
+.boardTicketDrawer .ticketDetailSidebar {
+  padding-top: 24px;
+  gap: 32px;
+}
+
+.boardTicketDrawer .ticketDetailSidebar {
+  box-sizing: border-box;
+  flex: 0 0 324px;
+  width: auto;
+  min-width: 0;
+  padding-left: 23px;
+}
+
+.boardTicketDrawer .ticketDetailMetaGrid {
+  gap: 16px;
+}
+
+.boardTicketDrawer .ticketDetailLabel,
+.boardTicketDrawer .ticketDetailAssigneeName {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.boardTicketDrawer .ticketDetailDescription {
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.boardTicketDrawer .ticketDetailDescription :is(h1, h2, h3, h4) {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.boardTicketDrawer .ticketDetailDescription li {
+  margin-bottom: 0;
+}
+
+.boardTicketDrawer .ticketDetailDescription :not(pre) > code {
+  display: inline-block;
+  padding: 4px 8px;
+  background: var(--kanban-fill);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.boardTicketDrawer .ticketDetailDescription > :last-child {
+  margin-bottom: 0;
+}
+
+.boardTicketDrawer .ticketDetailSectionTitle {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.boardTicketDrawer .ticketDetailActivitySection {
+  gap: 16px;
+}
+
+.boardTicketDrawer .ticketDetailActivityFilter {
+  width: min(294px, 60%);
+}
+
+.boardTicketDrawer .boardHighPriority {
+  background: var(--ant-red-2);
+  color: var(--ant-red-8);
+}
+
+.boardTicketDrawer .ticketDetailLinkedMrTag {
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.boardMrIcon {
+  font-size: 12px;
+  color: var(--kanban-text-primary);
+}
+
+.boardTicketDrawer .ticketDetailMilestoneCard {
+  border-color: var(--kanban-border);
+  padding: 15px;
+  display: grid;
+  grid-template-columns: minmax(60px, max-content) minmax(0, 1fr);
+}
+
+.boardTicketDrawer .ticketDetailMilestoneRow {
+  display: contents;
+}
+
+.boardTicketDrawer .ticketDetailMilestoneLabel {
+  width: auto;
+  white-space: nowrap;
+}
+
+.boardTicketDrawer .ticketDetailMilestoneHeader {
+  gap: 12px;
+}
+
+.boardTicketDrawer .ticketDetailMilestoneLink:hover {
+  text-decoration: underline;
+}
+
+.boardMilestoneStatus {
+  flex-shrink: 0;
+  border-radius: 999px;
+  padding: 1px 10px;
+  background: var(--kanban-fill-secondary);
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.boardTicketDrawer .ticketDetailMilestoneProgressTrack {
+  min-width: 0;
+}
+
+.boardTicketDrawer .ticketDetailMilestoneProgressValue {
+  color: var(--kanban-text-primary);
+}
+
+.boardTicketDrawer .ticketDetailMilestoneValue {
+  color: var(--kanban-text-tertiary);
+  white-space: nowrap;
+}
+
+.boardTicketDrawer .ticketDetailMilestoneEndWrap {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.boardTicketDrawer .ticketDetailMilestoneOverdue {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--ant-color-warning);
+}
+
+@media (max-width: 860px) {
+  .boardTicketDrawer .ticketDetailLayout,
+  .boardTicketDrawer .ticketDetailHeader {
+    flex-direction: column;
+  }
+
+  .boardTicketDrawer .ticketDetailSidebar {
+    flex-basis: auto;
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid var(--kanban-border-secondary);
+  }
 }

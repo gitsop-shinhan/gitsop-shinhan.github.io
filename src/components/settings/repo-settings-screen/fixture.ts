@@ -8,13 +8,13 @@ export const mockRepoSettingsScreenData: RepoSettingsScreenData = {
     enabled: true,
     apiItems: [
       { key: 'techAi', label: 'Tech AI', checked: true },
-      { key: 'jikirino', label: '지키리노', checked: true },
+      { key: 'jikirino', label: 'Jikirino', checked: true },
       { key: 'mattermost', label: 'Mattermost', checked: true },
       { key: 'bxm', label: 'BXM', checked: true },
     ],
     mattermostChannels: [
-      { key: 'direct', channelType: '개인', channelId: 'dlakjsdfjjasoidjf' },
-      { key: 'team', channelType: '팀', channelId: 'dlakjsdfjjasoidjf' },
+      { key: 'direct', channelType: 'Direct', channelId: 'dlakjsdfjjasoidjf' },
+      { key: 'team', channelType: 'Team', channelId: 'dlakjsdfjjasoidjf' },
     ],
   },
 };
@@ -27,7 +27,7 @@ export const mockRepoSettingsScreenEmptyData: RepoSettingsScreenData = {
     enabled: false,
     apiItems: [
       { key: 'techAi', label: 'Tech AI', checked: false },
-      { key: 'jikirino', label: '지키리노', checked: false },
+      { key: 'jikirino', label: 'Jikirino', checked: false },
       { key: 'mattermost', label: 'Mattermost', checked: false },
       { key: 'bxm', label: 'BXM', checked: false },
     ],
@@ -37,5 +37,5 @@ export const mockRepoSettingsScreenEmptyData: RepoSettingsScreenData = {
 
 export const mockRepoSettingsScreenErrorData: RepoSettingsScreenData = {
   ...mockRepoSettingsScreenData,
-  errorMessage: '저장소 설정 정보를 불러오지 못했습니다.',
+  errorMessage: 'Failed to load repository settings.',
 };

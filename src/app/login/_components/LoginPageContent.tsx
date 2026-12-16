@@ -44,6 +44,7 @@ export default function LoginPageContent() {
         idPlaceholder: t('idPlaceholder'),
         passwordPlaceholder: t('passwordPlaceholder'),
         login: t('login'),
+        testLogin: t('testLogin'),
         footerText: t('footerText'),
       }}
       pending={pending}

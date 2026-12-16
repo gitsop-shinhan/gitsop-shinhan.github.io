@@ -17,8 +17,8 @@ export type HeaderQuickLinkEnvironmentButton = {
 };
 
 export const DEFAULT_HEADER_QUICK_LINK_ENVIRONMENT_LABELS: HeaderQuickLinkEnvironmentLabels = {
-  prod: '운영',
-  dev: '개발',
+  prod: 'Production',
+  dev: 'Development',
 };
 
 export const buildHeaderQuickLinkEnvironmentButtons = (

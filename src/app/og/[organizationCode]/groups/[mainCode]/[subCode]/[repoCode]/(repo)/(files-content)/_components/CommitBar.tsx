@@ -58,7 +58,7 @@ export default function CommitBar({ latestCommit, pipelineStatus, tagName }: Com
   const handleOpenCommitDetail = () => {
     const commitId = latestCommit.id || latestCommit.short_id;
     if (!commitId) {
-      message.warning('Commit ID가 없습니다.');
+      message.warning(tRepo('missingCommitId'));
       return;
     }
 

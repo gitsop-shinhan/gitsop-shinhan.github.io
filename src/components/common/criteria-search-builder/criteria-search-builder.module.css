@@ -10,7 +10,6 @@
 .control {
   width: 100%;
   min-width: 100%;
-  height: var(--criteria-search-control-height);
   min-height: var(--criteria-search-control-height);
   display: flex;
   align-items: center;
@@ -42,10 +41,13 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 0 4px;
+  padding: 4px;
 }
 
 .placeholder {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--criteria-search-placeholder);
   font-size: 14px;
   line-height: 22px;
@@ -54,6 +56,9 @@
 
 .criteriaTag {
   margin-inline-end: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .pendingFieldWrap {
@@ -87,7 +92,7 @@
   position: relative;
 }
 
-.searchButton:global(.ant-btn) {
+.control .searchButton:global(.ant-btn) {
   height: auto;
   display: inline-flex;
   align-items: center;

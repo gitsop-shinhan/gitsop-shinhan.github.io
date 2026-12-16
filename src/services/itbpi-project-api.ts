@@ -1,3 +1,4 @@
+import { clientFeedback } from '@/i18n/client-feedback';
 import { toRecord, toRecordArray, toText, type RawRecord } from '@/lib/normalizers/primitive';
 import { getApiClient, getProjectItbpiMembers, getProjectMapping } from '@/services/apis';
 
@@ -24,7 +25,7 @@ const extractResultList = (source: unknown): RawRecord[] => {
   const root = toRecord(source);
   const result = toRecord(root?.result);
   if (!result || !Array.isArray(result.itbpiList)) {
-    throw new Error('ITBPI 프로젝트 목록 조회에 실패했습니다.');
+    throw new Error(clientFeedback('itbpiList'));
   }
 
   return toRecordArray(result.itbpiList);
@@ -125,7 +126,7 @@ export async function fetchItbpiProjectMappings(): Promise<ItbpiProjectMappingIt
     if (error instanceof Error) {
       throw error;
     }
-    throw new Error('ITBPI 프로젝트 목록 조회에 실패했습니다.');
+    throw new Error(clientFeedback('itbpiList'));
   }
 }
 
@@ -171,6 +172,6 @@ export async function fetchItbpiProjectMembers(projectCode: string): Promise<Itb
     if (error instanceof Error) {
       throw error;
     }
-    throw new Error('ITBPI 프로젝트 멤버 조회에 실패했습니다.');
+    throw new Error(clientFeedback('itbpiMembers'));
   }
 }

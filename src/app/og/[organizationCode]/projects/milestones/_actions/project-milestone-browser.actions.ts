@@ -368,11 +368,12 @@ export const createProjectMilestoneBrowserPageActions = ({
       }
 
       await postPmsTicketComment({
+        queryClient,
+        pmsId: selectedProjectNumericId,
+        threadId: payload.threadId,
         taskId: numericTicketId,
         message: payload.text,
       });
-
-      await queryClient.invalidateQueries({ queryKey: ['pms-milestones', 'ticket-detail', selectedProjectNumericId] });
     },
     onDeleteTicketPanel: async (ticketId) => {
       if (!selectedProjectNumericId) {
@@ -435,7 +436,7 @@ export const createProjectMilestoneBrowserPageActions = ({
       setVisibleCount((current) => current + MILESTONE_BROWSER_LIST_PAGE_SIZE);
     },
     onExportCsv: async () => {
-      const csvContent = buildMilestoneCsv(filteredListSummaries);
+      const csvContent = buildMilestoneCsv(filteredListSummaries, tMilestoneBrowser);
       const now = new Date();
       downloadTextFile({
         content: csvContent,

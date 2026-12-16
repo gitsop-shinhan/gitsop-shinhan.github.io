@@ -1,5 +1,6 @@
 'use client';
 
+import { clientFeedback } from '@/i18n/client-feedback';
 import {
   useCallback,
   useEffect,
@@ -399,7 +400,7 @@ export default function ProjectCreateRequestScreen({
     try {
       await actions.onSearchProjectMembers(keyword);
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : '멤버 목록 조회에 실패했습니다.';
+      const errorMessage = error instanceof Error ? error.message : clientFeedback('members');
       messageApi.error(errorMessage);
     }
   };
@@ -420,7 +421,7 @@ export default function ProjectCreateRequestScreen({
       try {
         await actions.onSelectItbpiProject('');
       } catch (error) {
-        const errorMessage = error instanceof Error ? error.message : 'ITBPI 프로젝트 멤버 조회에 실패했습니다.';
+        const errorMessage = error instanceof Error ? error.message : clientFeedback('itbpiMembers');
         messageApi.error(errorMessage);
       }
       return;
@@ -460,7 +461,7 @@ export default function ProjectCreateRequestScreen({
           return;
         }
 
-        const errorMessage = error instanceof Error ? error.message : 'ITBPI 프로젝트 멤버 조회에 실패했습니다.';
+        const errorMessage = error instanceof Error ? error.message : clientFeedback('itbpiMembers');
         messageApi.error(errorMessage);
       }
     })();

@@ -50,6 +50,7 @@ export type CriteriaSearchField<Field extends string> =
   | CriteriaSearchDateField<Field>;
 
 export interface CriteriaSearchBuilderProps<Field extends string> {
+  scope?: { label: string; onClear: () => void };
   className?: string;
   placeholder: string;
   criteria: CriteriaSearchCriteria<Field>;
@@ -143,6 +144,7 @@ const getInitialViewMonth = <Field extends string>(
 };
 
 export default function CriteriaSearchBuilder<Field extends string>({
+  scope,
   className,
   placeholder,
   criteria,
@@ -565,6 +567,19 @@ export default function CriteriaSearchBuilder<Field extends string>({
           }}
         >
           <div className={styles.content}>
+            {scope ? (
+              <Tag
+                closable
+                className={styles.criteriaTag}
+                onClose={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  scope.onClear();
+                }}
+              >
+                {scope.label}
+              </Tag>
+            ) : null}
             {fields.map((field) => {
               const value = draftCriteria[field.key];
               if (!value) {
@@ -629,7 +644,7 @@ export default function CriteriaSearchBuilder<Field extends string>({
               </div>
             ) : null}
 
-            {fields.every((field) => !draftCriteria[field.key]) && !pendingTextField && !pendingDateField ? (
+            {!scope && fields.every((field) => !draftCriteria[field.key]) && !pendingTextField && !pendingDateField ? (
               <span className={styles.placeholder}>{placeholder}</span>
             ) : null}
           </div>

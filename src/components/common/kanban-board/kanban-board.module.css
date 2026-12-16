@@ -86,27 +86,24 @@
   margin-bottom: 20px;
 }
 
-.columnTitleWrap {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .columnTitleButton {
   all: unset;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.columnTitleWrap,
+.columnTitleButton {
   box-sizing: border-box;
+  height: 28px;
   flex: 1 1 auto;
   min-width: 0;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 2px 0;
-  border-radius: 10px;
-  cursor: pointer;
-  text-align: left;
-  transition: background-color 0.2s ease;
 }
 
 .columnTitleButton:hover {
@@ -119,34 +116,39 @@
   outline-offset: 2px;
 }
 
-.columnTitle {
-  overflow: hidden;
+.columnTitle,
+.columnHeaderTop input.columnTitleInput {
   color: var(--kanban-text-secondary);
+  font-family: inherit;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.5;
+}
+
+.columnTitle {
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.completedColumnIcon {
+.columnCompleted .completedColumnIcon {
+  flex-shrink: 0;
   color: var(--kanban-primary);
-  font-size: 16px;
+  font-size: 24px;
 }
 
 .columnCount {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  min-width: 20px;
   height: 20px;
   padding: 0 6px;
+  overflow: hidden;
   border-radius: 16px;
-  background: var(--kanban-text-tertiary);
-  color: var(--color-text-inverse);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.5714;
+  background: var(--ant-color-icon, var(--kanban-text-tertiary));
+  color: var(--ant-color-text-light-solid, var(--color-text-inverse));
+  font: 500 14px/22px var(--font-pretendard, var(--font-family));
 }
 
 .columnActionGroup {
@@ -155,25 +157,15 @@
   gap: 8px;
 }
 
-.columnTitleInput {
+.columnHeaderTop input.columnTitleInput {
   flex: 1 1 auto;
   min-width: 0;
-  height: 28px;
+  height: 24px;
+  transition: none;
   border: 0 !important;
   padding: 0 !important;
   box-shadow: none !important;
   background: transparent !important;
-}
-
-.columnTitleInput :global(.ant-input) {
-  padding: 0 !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  background: transparent !important;
-  color: var(--kanban-text-secondary);
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.5;
 }
 
 .columnTitleInput::placeholder {
@@ -206,6 +198,18 @@
   gap: 16px;
 }
 
+.columnBody .viewMoreButton:global(.ant-btn) {
+  gap: 6px;
+  background: var(--kanban-fill-secondary);
+  color: var(--kanban-text-primary);
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.columnBody .viewMoreButton:global(.ant-btn):hover {
+  background: var(--kanban-fill);
+}
+
 .card {
   all: unset;
   box-sizing: border-box;
@@ -220,6 +224,7 @@
   background: var(--kanban-card-bg);
   cursor: pointer;
   transition:
+    background-color 0.2s ease,
     border-color 0.2s ease,
     box-shadow 0.2s ease,
     transform 0.2s ease;
@@ -230,14 +235,15 @@
   cursor: default;
 }
 
-.card:hover {
-  border-color: var(--kanban-border-strong);
-  box-shadow: var(--kanban-shadow);
-  transform: translateY(-1px);
+.card:hover:not(:where(.cardReadOnly, .cardDragging, .cardOverlay)) {
+  background-color: var(--kanban-panel-bg);
+  border-color: var(--kanban-text-tertiary);
+  box-shadow: var(--kanban-card-hover-shadow);
 }
 
 .cardReadOnly:hover {
-  transform: none;
+  border-color: var(--kanban-border-strong);
+  box-shadow: var(--kanban-shadow);
 }
 
 .cardActive {
@@ -362,6 +368,8 @@
 }
 
 .assigneeExtra {
+  position: relative;
+  z-index: 1;
   background: var(--kanban-warning-bg);
   color: var(--kanban-warning-text);
 }
@@ -380,7 +388,8 @@
 }
 
 .commentWrap :global(.anticon) {
-  font-size: 14px;
+  color: var(--ant-color-icon, var(--kanban-text-tertiary));
+  font-size: 16px;
 }
 
 .emptyCard {

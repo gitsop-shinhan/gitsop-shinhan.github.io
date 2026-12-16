@@ -13,7 +13,7 @@ import { CloseOutlined, DeleteOutlined, EditOutlined } from '@/components/common
 import TicketDetailContent from '@/components/projects/project-milestone-ticket-detail-screen/TicketDetailContent';
 import type { ProjectMilestoneTicketFormValues } from '@/components/projects/project-milestone-ticket-form-screen/types';
 import { BasicModal } from '@/components/layout';
-import { projectSidePanelDrawerSize } from '@/lib/constants/drawer';
+import { PROJECT_SIDE_PANEL_DRAWER_GUTTER_PX, projectSidePanelDrawerSize } from '@/lib/constants/drawer';
 import { PMS_NAME_MAX_LENGTH, isNameOverMaxLength } from '@/lib/projects/name-length';
 import { useTranslations } from 'next-intl';
 import type { ProjectTicketDetailCommentPayload, ProjectTicketDetailPanelData } from './types';
@@ -45,6 +45,7 @@ const serializeTicketDetailEditValues = (values: Partial<TicketDetailEditFormVal
 };
 
 type ProjectTicketDetailPanelProps = {
+  isBoard?: boolean;
   panel: ProjectTicketDetailPanelData;
   rootStyle: CSSProperties;
   isEditing: boolean;
@@ -68,6 +69,7 @@ type ProjectTicketDetailPanelProps = {
 };
 
 export default function ProjectTicketDetailPanel({
+  isBoard = false,
   panel,
   rootStyle,
   isEditing,
@@ -154,17 +156,38 @@ export default function ProjectTicketDetailPanel({
     });
   };
 
+  const closeButton = isBoard ? (
+    <button type="button" className={styles.ticketDetailCloseButton} aria-label={tCommon('close')} onClick={onClose}>
+      <CloseOutlined />
+    </button>
+  ) : (
+    <Button
+      shape="circle"
+      className={styles.ticketDetailCloseButton}
+      icon={<CloseOutlined />}
+      aria-label={tCommon('close')}
+      onClick={onClose}
+    />
+  );
+
   return (
     <>
       <Drawer
         open
-        size={projectSidePanelDrawerSize}
+        size={isBoard ? `min(1220px, calc(100vw - ${PROJECT_SIDE_PANEL_DRAWER_GUTTER_PX}px))` : projectSidePanelDrawerSize}
         title={null}
+        extra={isBoard ? closeButton : undefined}
+        styles={isBoard ? {
+          header: { flex: '0 0 64px', padding: '25px 24px 16px', borderColor: 'var(--kanban-border-secondary)' },
+          body: { padding: 0 },
+          section: { borderRadius: '12px 0 0 12px', background: 'var(--kanban-page-bg)' },
+          wrapper: { borderRadius: '12px 0 0 12px', boxShadow: 'var(--kanban-shadow)' },
+        } : undefined}
         closable={false}
         mask={false}
         destroyOnHidden
         rootStyle={rootStyle}
-        className={styles.ticketDetailDrawer}
+        className={isBoard ? styles.boardTicketDrawer : styles.ticketDetailDrawer}
         onClose={onClose}
       >
         {isEditing ? (
@@ -181,15 +204,7 @@ export default function ProjectTicketDetailPanel({
                   <p className={styles.ticketDetailEditDescription}>{tEdit('description')}</p>
                 </div>
 
-                <div className={styles.ticketDetailHeaderActions}>
-                  <Button
-                    shape='circle'
-                    className={styles.ticketDetailCloseButton}
-                    icon={<CloseOutlined />}
-                    aria-label={tCommon('close')}
-                    onClick={onClose}
-                  />
-                </div>
+                {!isBoard && <div className={styles.ticketDetailHeaderActions}>{closeButton}</div>}
               </div>
 
               <Form.Item label={tForm('fields.project')}>
@@ -305,23 +320,22 @@ export default function ProjectTicketDetailPanel({
         ) : (
           <TicketDetailContent
             panel={panel}
+            isBoard={isBoard}
             activityComposer={{
               showComposer: activityComposer.showComposer,
               draft: activityComposer.draft,
               activeThreadId: activityComposer.activeThreadId,
               canSubmit: activityComposer.canSubmit,
-              focusComposerSignal: activityComposer.focusComposerSignal,
+              focusComposerSignal: activityComposer.focusComposerSignal || undefined,
               onDraftChange: activityComposer.handleDraftChange,
-              onSubmit: async () => {
-                await activityComposer.handleSubmit();
-              },
+              onSubmit: activityComposer.handleSubmit,
               onReply: activityComposer.handleReply,
               onCancel: activityComposer.handleCancel,
             }}
             headerActions={(
               <>
                 <Button
-                  icon={<EditOutlined />}
+                  icon={isBoard ? undefined : <EditOutlined />}
                   disabled={!canEdit}
                   onClick={() => {
                     onStartEdit(panel.ticketId);
@@ -332,19 +346,13 @@ export default function ProjectTicketDetailPanel({
                 {onRequestDelete ? (
                   <Button
                     danger
-                    icon={<DeleteOutlined />}
+                    icon={isBoard ? undefined : <DeleteOutlined />}
                     onClick={onRequestDelete}
                   >
                     {tCommon('delete')}
                   </Button>
                 ) : null}
-                <Button
-                  shape='circle'
-                  className={styles.ticketDetailCloseButton}
-                  icon={<CloseOutlined />}
-                  aria-label={tCommon('close')}
-                  onClick={onClose}
-                />
+                {!isBoard && closeButton}
               </>
             )}
             onOpenMilestone={panel.canOpenLinkedMilestone ? onOpenMilestone : undefined}

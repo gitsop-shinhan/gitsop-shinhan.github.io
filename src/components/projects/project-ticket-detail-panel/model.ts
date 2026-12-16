@@ -10,7 +10,6 @@ import { normalizeProjectTaskTypeCode } from '@/lib/projects/task-type';
 import { formatDateOnly } from '@/lib/utils/date';
 import { parsePmsAssigneeIds } from '@/lib/projects/pms-form-helpers';
 import { resolveProjectDetailCreatedByName } from '@/lib/projects/project-detail-meta';
-import type { PmsTaskItem } from '@/services/pms-api';
 import type { PmsTicketDetailResource } from '@/services/pms-ticket-detail-api';
 import type { ProjectTicketDetailPanelData } from './types';
 
@@ -88,14 +87,6 @@ const resolveTicketTypeLabel = (type: string, tMilestoneDetail: TranslationFn) =
     default:
       return tMilestoneDetail('ticketType.task');
   }
-};
-
-const buildApiTicketDescription = (task: Pick<PmsTaskItem, 'title' | 'description'>) => {
-  const description = task.description?.trim();
-  if (description) {
-    return description;
-  }
-  return `${task.title} 작업의 상세 기준과 검수 포인트를 확인할 수 있도록 정리한 티켓입니다.`;
 };
 
 type BuildProjectTicketDetailPanelDataFromPmsTicketResourceOptions = {
@@ -188,7 +179,7 @@ export const buildProjectTicketDetailPanelDataFromPmsTicketResource = ({
     projectName: project.pmsName || '-',
     ticketTypeFieldLabel: tDetail('fields.ticketType'),
     ticketTypeLabel: resolveTicketTypeLabel(task.type, tMilestoneDetail),
-    description: buildApiTicketDescription(task),
+    description: task.description?.trim() || tCommon('noDescription'),
     assigneeFieldLabel: tDetail('fields.assignee'),
     assignees,
     priorityFieldLabel: tDetail('fields.priority'),

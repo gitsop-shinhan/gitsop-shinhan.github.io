@@ -185,20 +185,6 @@ export const getMilestoneAssigneeNames = (tickets: MilestoneTicket[]) => {
   );
 };
 
-export const getMilestoneAssigneeLabel = (tickets: MilestoneTicket[]) => {
-  const names = getMilestoneAssigneeNames(tickets);
-
-  if (names.length === 0) {
-    return '-';
-  }
-
-  if (names.length === 1) {
-    return names[0] as string;
-  }
-
-  return `${names[0]} 외 ${String(names.length - 1)}명`;
-};
-
 export const getMilestoneSearchTokens = (summary: MilestoneSummary) => {
   return [
     summary.milestone.name,
@@ -355,8 +341,11 @@ export const toTimelineBarMetrics = (
   };
 };
 
-export const buildMilestoneCsv = (summaries: MilestoneSummary[]) => {
-  const header = ['마일스톤명', '마일스톤ID', '시작일', '종료일', '상태', '티켓 수', '진행도'];
+export const buildMilestoneCsv = (summaries: MilestoneSummary[], t: (key: string) => string) => {
+  const header = [
+    t('columns.name'), t('searchFields.milestoneId'), t('columns.startDate'), t('columns.endDate'),
+    t('columns.status'), t('columns.ticketCount'), t('columns.progress'),
+  ];
   const rows = summaries.map((summary) => [
     summary.milestone.name,
     summary.milestone.code,

@@ -1,3 +1,4 @@
+import { clientFeedback } from '@/i18n/client-feedback';
 import {
   deleteProjectProjectIdMembers,
   getProjectProjectIdMembers,
@@ -76,21 +77,21 @@ export async function fetchProjectMembers(projectId: number): Promise<ProjectMem
         pathParams: { projectId: numericProjectId },
       }),
       15_000,
-      '프로젝트 멤버 조회가 지연되고 있습니다. 잠시 후 다시 시도해 주세요.',
+      clientFeedback('memberDelay'),
     );
 
     return extractUserList(response)
       .map(normalizeProjectMember)
       .filter((member): member is ProjectMemberItem => Boolean(member));
   } catch (error) {
-    throw toRequestError(error, '프로젝트 멤버 목록 조회에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('projectMembers'));
   }
 }
 
 export async function replaceProjectMembers(projectId: number, userIds: string[]): Promise<void> {
   const numericProjectId = Number(projectId);
   if (!Number.isFinite(numericProjectId) || numericProjectId <= 0) {
-    throw new Error('유효한 프로젝트 ID가 필요합니다.');
+    throw new Error(clientFeedback('projectId'));
   }
 
   const normalizedUserIds = normalizeUserIds(userIds);
@@ -104,17 +105,17 @@ export async function replaceProjectMembers(projectId: number, userIds: string[]
         },
       }),
       15_000,
-      '프로젝트 멤버 변경이 지연되고 있습니다. 잠시 후 다시 시도해 주세요.',
+      clientFeedback('updateMemberDelay'),
     );
   } catch (error) {
-    throw toRequestError(error, '프로젝트 멤버 변경에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('updateMember'));
   }
 }
 
 export async function deleteProjectMembers(projectId: number, userIds: string[]): Promise<void> {
   const numericProjectId = Number(projectId);
   if (!Number.isFinite(numericProjectId) || numericProjectId <= 0) {
-    throw new Error('유효한 프로젝트 ID가 필요합니다.');
+    throw new Error(clientFeedback('projectId'));
   }
 
   const normalizedUserIds = normalizeUserIds(userIds);
@@ -131,9 +132,9 @@ export async function deleteProjectMembers(projectId: number, userIds: string[])
         },
       }),
       15_000,
-      '프로젝트 멤버 삭제가 지연되고 있습니다. 잠시 후 다시 시도해 주세요.',
+      clientFeedback('removeMemberDelay'),
     );
   } catch (error) {
-    throw toRequestError(error, '프로젝트 멤버 삭제에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('removeMember'));
   }
 }

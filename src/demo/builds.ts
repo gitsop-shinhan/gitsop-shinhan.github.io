@@ -67,12 +67,24 @@ export function scanBreakdown(scan: ReviewStory['scan']) {
   }));
 }
 
+const scanComments = new Map<string, string>();
+const scanKey = (projectId: string, branch: string, type: Query[string]) =>
+  JSON.stringify([projectId, branch, type || 'sast']);
+
+export function saveScanComment(secId: string, query: Query, body: unknown) {
+  const repo = repositories.find(item => item.projectId === secId);
+  const comment = (body as { comment?: string } | undefined)?.comment?.trim();
+  if (!repo || !comment) throw new Error('Invalid scan comment');
+  scanComments.set(scanKey(secId, String(query.systemEnv || repo.default_branch), query.vulnType), comment);
+}
+
 // The same scan can be opened from the organization, repository or MR.
 function scanRecord(repo: Repository, query: Query) {
   const review = storiesFor(repo).find(item => query.deployCode
     ? item.id === Number(query.deployCode)
     : item.branch === query.systemEnv && item.scan);
   const branch = review?.branch ?? String(query.systemEnv || repo.default_branch);
+  const comment = scanComments.get(scanKey(repo.projectId, branch, query.vulnType));
   const run = pipelineRuns(repo).find(item => item.ref === branch);
   const levels = scanBreakdown(review ? review.scan : repo.id % 2 ? 'clear' : { medium: 1 });
   const created = date(0, review ? automatedReviewMinutes(review).scanFinished : 15 + repo.id % 60);
@@ -96,7 +108,8 @@ function scanRecord(repo: Repository, query: Query) {
     bankCode: review ? String(review.id) : 'DEV-' + repo.id,
     deployCode: review ? String(review.id) : undefined,
     jenkinsId: run?.id.toString(),
-    status: review ? 'Y' : 'SUCCESS', approveCheck: vulnData.length ? 'N' : 'Y', createAt: created,
+    status: review ? 'Y' : 'SUCCESS', approveCheck: vulnData.length && !comment ? 'N' : 'Y', createAt: created,
+    ...(comment && { comment, commentUserId: currentUser.userId, commentUserNm: currentUser.name }),
     secInfoData: {
       vulnId: repo.projectId, vulnDataSeverity: Object.fromEntries(levels.map(({ key, count }) => [key, count])),
       vulnData,

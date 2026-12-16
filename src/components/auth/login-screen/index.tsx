@@ -15,6 +15,7 @@ export interface LoginScreenProps {
     idPlaceholder: string;
     passwordPlaceholder: string;
     login: string;
+    testLogin: string;
     footerText: string;
   };
   pending?: boolean;
@@ -240,7 +241,7 @@ export default function LoginScreen({
             </LoginAuthButton>
             {/* Temporary jury preview. Remove this button and onTest together. */}
             <LoginAuthButton htmlType="button" disabled={pending} onClick={onTest}>
-              테스트
+              {labels.testLogin}
             </LoginAuthButton>
           </div>
           {error && <div role="alert" className={styles.error}>{error}</div>}

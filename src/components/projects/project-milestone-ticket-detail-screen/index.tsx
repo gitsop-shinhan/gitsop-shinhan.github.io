@@ -167,9 +167,7 @@ export default function ProjectMilestoneTicketDetailScreen({
               canSubmit: activityComposer.canSubmit,
               focusComposerSignal: activityComposer.focusComposerSignal,
               onDraftChange: activityComposer.handleDraftChange,
-              onSubmit: async () => {
-                await activityComposer.handleSubmit();
-              },
+              onSubmit: activityComposer.handleSubmit,
               onReply: activityComposer.handleReply,
               onCancel: activityComposer.handleCancel,
             }}

@@ -767,9 +767,9 @@ export default function PipelineJobLogScreen({ data, actions, loadPayload }: Pip
               <Spin size="large" />
             </div>
           ) : hasLoadError ? (
-            <Empty image={(<RepositoryEmptyStateImage />)} description="잡 로그를 불러오지 못했습니다.">
+            <Empty image={(<RepositoryEmptyStateImage />)} description={tJobLog('loadFailed')}>
               <Button onClick={() => void handleRetryLoadJobLog()}>
-                다시 시도
+                {tCommonDate('retry')}
               </Button>
             </Empty>
           ) : (

@@ -1,5 +1,6 @@
 'use client';
 
+import { clientFeedback } from '@/i18n/client-feedback';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { message } from 'antd';
@@ -152,7 +153,7 @@ export function useGroupMembersPage() {
     queryFn: () => withRequestTimeout(
       getGitGroups(getApiClient(), { pathParams: {} }),
       15_000,
-      '그룹 목록 조회가 지연되고 있습니다. 잠시 후 다시 시도해 주세요.',
+      clientFeedback('groupDelay'),
     ),
     retry: false,
     ...NO_CACHE_QUERY_OPTIONS,
@@ -170,7 +171,7 @@ export function useGroupMembersPage() {
     queryFn: () => withRequestTimeout(
       getGitGroupsGroupId(getApiClient(), { pathParams: { groupId: rootGroupId! } }),
       15_000,
-      '서브그룹 목록 조회가 지연되고 있습니다. 잠시 후 다시 시도해 주세요.',
+      clientFeedback('subgroupDelay'),
     ),
     enabled: !!rootGroupId,
     retry: false,
@@ -208,19 +209,19 @@ export function useGroupMembersPage() {
     messageApi,
     rootGroupQuery.isError,
     rootGroupQuery.error,
-    '그룹 목록 조회에 실패했습니다.',
+    clientFeedback('groups'),
   );
   useQueryErrorMessage(
     messageApi,
     subGroupQuery.isError,
     subGroupQuery.error,
-    '서브그룹 목록 조회에 실패했습니다.',
+    clientFeedback('subgroups'),
   );
   useQueryErrorMessage(
     messageApi,
     membersQuery.isError,
     membersQuery.error,
-    '프로젝트 멤버 목록 조회에 실패했습니다.',
+    clientFeedback('projectMembers'),
   );
 
   useEffect(() => {
@@ -382,7 +383,7 @@ export function useGroupMembersPage() {
 
     const resolvedProjectId = projectId;
     if (!resolvedProjectId) {
-      messageApi.error('프로젝트 ID를 확인할 수 없습니다.');
+      messageApi.error(clientFeedback('unknownProject'));
       return;
     }
 
@@ -400,7 +401,7 @@ export function useGroupMembersPage() {
       setShowAddPanel(false);
       await invalidateMemberQueries(resolvedProjectId);
     } catch (error) {
-      messageApi.error(getErrorMessage(error, '프로젝트 멤버 추가에 실패했습니다.'));
+      messageApi.error(getErrorMessage(error, clientFeedback('addMember')));
     } finally {
       setIsMembersUpdating(false);
     }
@@ -436,7 +437,7 @@ export function useGroupMembersPage() {
 
     const resolvedProjectId = projectId;
     if (!resolvedProjectId) {
-      messageApi.error('프로젝트 ID를 확인할 수 없습니다.');
+      messageApi.error(clientFeedback('unknownProject'));
       return;
     }
 
@@ -450,7 +451,7 @@ export function useGroupMembersPage() {
       });
       await invalidateMemberQueries(resolvedProjectId);
     } catch (error) {
-      messageApi.error(getErrorMessage(error, '프로젝트 멤버 삭제에 실패했습니다.'));
+      messageApi.error(getErrorMessage(error, clientFeedback('removeMember')));
     } finally {
       setIsMembersUpdating(false);
     }

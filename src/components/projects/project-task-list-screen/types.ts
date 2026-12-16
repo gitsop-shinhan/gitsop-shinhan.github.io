@@ -37,6 +37,7 @@ export interface ProjectTaskRow {
   key: string;
   pmsId: number;
   taskId: number;
+  milestoneId?: number;
   mrInfoSeq?: number;
   projectName: string;
   taskName: string;
@@ -62,6 +63,7 @@ export interface ProjectTaskListScreenData {
   title: string;
   createButtonLabel: string;
   createdToastMessage?: string;
+  completedMilestoneLabel?: string;
   isLoading: boolean;
   searchPlaceholder: string;
   emptyDescription: string;

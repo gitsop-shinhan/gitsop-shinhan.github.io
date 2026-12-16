@@ -29,6 +29,7 @@ export const constrainTextLength = (
   return nextCharacters.slice(0, limit).join('');
 };
 
+export const MR_DESCRIPTION_LIMIT = 5000;
 export const MR_TEXT_LIMIT = DEFAULT_TEXT_LIMIT;
 export const getMrTextLength = getTextLength;
 export const isMrTextOverLimit = isTextOverLimit;

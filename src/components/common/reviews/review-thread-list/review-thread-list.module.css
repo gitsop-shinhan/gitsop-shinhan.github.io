@@ -560,6 +560,31 @@
   margin-left: auto;
 }
 
+/* Let long ticket and project names wrap within the sentence. */
+:global([data-board-ticket]) .activityRootCommentHeaderMeta,
+:global([data-board-ticket]) .activityHeadlineMeta {
+  display: block;
+  overflow-wrap: anywhere;
+  line-height: 22px;
+}
+
+:global([data-board-ticket]) .activityRootCommentAuthor,
+:global([data-board-ticket]) .activityActorName {
+  margin-right: 4px;
+}
+
+:global([data-board-ticket]) .activityTimeLabel {
+  margin-left: 8px;
+}
+
+:global([data-board-ticket]) .activityRootCommentHeaderActions:empty {
+  display: none;
+}
+
+:global([data-board-ticket]) .activityRail {
+  background: linear-gradient(var(--activity-color-rail) 0 100%) center / 2px 100% no-repeat;
+}
+
 .activityPanelToggle {
   border: none;
   background: transparent;

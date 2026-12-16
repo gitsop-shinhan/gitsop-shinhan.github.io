@@ -1,3 +1,4 @@
+import { clientFeedback } from '@/i18n/client-feedback';
 import { getApiClient } from '@/demo/client';
 import {
   normalizePmsKanbanColumnType,
@@ -313,7 +314,7 @@ export async function fetchPmsProjects(
     const records = extractRecordArray(responseData);
     return records.map(normalizeProjectItem);
   } catch (error) {
-    throw toRequestError(error, '프로젝트 목록 조회에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('projects'));
   }
 }
 
@@ -322,7 +323,7 @@ export async function fetchPmsProjectDetail(
 ): Promise<PmsProjectRequestDetail> {
   const numericPmsId = Number(pmsId);
   if (!Number.isFinite(numericPmsId) || numericPmsId <= 0) {
-    throw new Error('유효한 프로젝트 ID가 필요합니다.');
+    throw new Error(clientFeedback('projectId'));
   }
 
   try {
@@ -332,12 +333,12 @@ export async function fetchPmsProjectDetail(
 
     const record = extractFirstRecord(responseData) ?? toRecord(responseData);
     if (!record) {
-      throw new Error('프로젝트 상세 응답이 비어 있습니다.');
+      throw new Error(clientFeedback('projectEmpty'));
     }
 
     return normalizeProjectItem(record);
   } catch (error) {
-    throw toRequestError(error, '프로젝트 상세 조회에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('projectDetails'));
   }
 }
 
@@ -350,14 +351,14 @@ export async function fetchPmsTemplates(): Promise<PmsTemplateItem[]> {
     const records = extractRecordArray(responseData);
     return records.map(normalizeTemplateItem);
   } catch (error) {
-    throw toRequestError(error, '템플릿 목록 조회에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('templates'));
   }
 }
 
 export async function fetchPmsTemplateById(templateId: number): Promise<PmsTemplateItem> {
   const numericTemplateId = Number(templateId);
   if (!Number.isFinite(numericTemplateId) || numericTemplateId <= 0) {
-    throw new Error('유효한 템플릿 ID가 필요합니다.');
+    throw new Error(clientFeedback('templateId'));
   }
 
   try {
@@ -367,12 +368,12 @@ export async function fetchPmsTemplateById(templateId: number): Promise<PmsTempl
 
     const record = extractTemplateRecord(responseData) ?? toRecord(responseData);
     if (!record) {
-      throw new Error('템플릿 상세 응답이 비어 있습니다.');
+      throw new Error(clientFeedback('templateEmpty'));
     }
 
     return normalizeTemplateItem(record);
   } catch (error) {
-    throw toRequestError(error, '템플릿 상세 조회에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('templateDetails'));
   }
 }
 
@@ -443,7 +444,7 @@ export async function createPmsProject(
 
     return normalizeProjectItem(record);
   } catch (error) {
-    throw toRequestError(error, '프로젝트 생성에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('createProject'));
   }
 }
 
@@ -466,7 +467,7 @@ export async function updatePmsProjectRequest(
 ): Promise<PmsProjectRequestDetail> {
   const numericPmsId = Number(payload.pmsId);
   if (!Number.isFinite(numericPmsId) || numericPmsId <= 0) {
-    throw new Error('유효한 프로젝트 ID가 필요합니다.');
+    throw new Error(clientFeedback('projectId'));
   }
 
   try {
@@ -512,7 +513,7 @@ export async function updatePmsProjectRequest(
 
     return normalizeProjectItem(record);
   } catch (error) {
-    throw toRequestError(error, '프로젝트 요청 저장에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('saveProjectRequest'));
   }
 }
 
@@ -521,7 +522,7 @@ export async function cancelPmsProjectRequest(
 ): Promise<PmsProjectRequestDetail> {
   const numericPmsId = Number(pmsId);
   if (!Number.isFinite(numericPmsId) || numericPmsId <= 0) {
-    throw new Error('유효한 프로젝트 ID가 필요합니다.');
+    throw new Error(clientFeedback('projectId'));
   }
 
   try {
@@ -549,7 +550,7 @@ export async function cancelPmsProjectRequest(
 
     return normalizeProjectItem(record);
   } catch (error) {
-    throw toRequestError(error, '프로젝트 요청 취소에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('cancelProjectRequest'));
   }
 }
 
@@ -565,7 +566,7 @@ export async function checkPmsCodeAvailability(input: {
 }): Promise<PmsCodeAvailabilityResult> {
   const pmsCode = toText(input.pmsCode)?.trim().toUpperCase();
   if (!pmsCode) {
-    throw new Error('유효한 프로젝트 ID가 필요합니다.');
+    throw new Error(clientFeedback('projectId'));
   }
 
   try {
@@ -592,7 +593,7 @@ export async function checkPmsCodeAvailability(input: {
       duplicated,
     };
   } catch (error) {
-    throw toRequestError(error, '프로젝트 ID 중복 확인에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('checkProject'));
   }
 }
 
@@ -621,7 +622,7 @@ export async function addPmsProjectMembers(
       body,
     });
   } catch (error) {
-    throw toRequestError(error, '프로젝트 멤버 등록에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('registerMember'));
   }
 }
 
@@ -644,7 +645,7 @@ export async function removePmsProjectMember(
       },
     });
   } catch (error) {
-    throw toRequestError(error, '프로젝트 멤버 삭제에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('removeMember'));
   }
 }
 
@@ -682,7 +683,7 @@ export async function fetchPmsProjectMembers(
     const records = extractRecordArray(responseData);
     return records.map(normalizeProjectMemberItem);
   } catch (error) {
-    throw toRequestError(error, '프로젝트 멤버 목록 조회에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('projectMembers'));
   }
 }
 
@@ -746,7 +747,7 @@ export async function fetchPmsProjectMilestones(
     const records = extractRecordArray(responseData);
     return records.map(normalizeMilestoneItem);
   } catch (error) {
-    throw toRequestError(error, '마일스톤 목록 조회에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('milestones'));
   }
 }
 
@@ -758,11 +759,11 @@ export async function fetchPmsProjectMilestoneDetail(
   const numericMilestoneId = Number(milestoneId);
 
   if (!Number.isFinite(numericPmsId) || numericPmsId <= 0) {
-    throw new Error('유효한 프로젝트 ID가 필요합니다.');
+    throw new Error(clientFeedback('projectId'));
   }
 
   if (!Number.isFinite(numericMilestoneId) || numericMilestoneId <= 0) {
-    throw new Error('유효한 마일스톤 ID가 필요합니다.');
+    throw new Error(clientFeedback('milestoneId'));
   }
 
   try {
@@ -775,12 +776,12 @@ export async function fetchPmsProjectMilestoneDetail(
 
     const record = extractFirstRecord(responseData) ?? toRecord(responseData);
     if (!record) {
-      throw new Error('마일스톤 상세 응답이 비어 있습니다.');
+      throw new Error(clientFeedback('milestoneEmpty'));
     }
 
     return normalizeMilestoneItem(record);
   } catch (error) {
-    throw toRequestError(error, '마일스톤 상세 조회에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('milestoneDetails'));
   }
 }
 
@@ -800,11 +801,11 @@ export async function createPmsProjectMilestone(
   const name = toText(payload.name)?.trim();
 
   if (!Number.isFinite(numericPmsId) || numericPmsId <= 0) {
-    throw new Error('유효한 프로젝트 ID가 필요합니다.');
+    throw new Error(clientFeedback('projectId'));
   }
 
   if (!name) {
-    throw new Error('마일스톤명을 입력해 주세요.');
+    throw new Error(clientFeedback('milestoneName'));
   }
 
   try {
@@ -834,7 +835,7 @@ export async function createPmsProjectMilestone(
 
     return normalizeMilestoneItem(record);
   } catch (error) {
-    throw toRequestError(error, '마일스톤 생성에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('createMilestone'));
   }
 }
 
@@ -855,11 +856,11 @@ export async function updatePmsProjectMilestone(
   const numericMilestoneId = Number(payload.milestoneId);
 
   if (!Number.isFinite(numericPmsId) || numericPmsId <= 0) {
-    throw new Error('유효한 프로젝트 ID가 필요합니다.');
+    throw new Error(clientFeedback('projectId'));
   }
 
   if (!Number.isFinite(numericMilestoneId) || numericMilestoneId <= 0) {
-    throw new Error('유효한 마일스톤 ID가 필요합니다.');
+    throw new Error(clientFeedback('milestoneId'));
   }
 
   try {
@@ -877,12 +878,12 @@ export async function updatePmsProjectMilestone(
 
     const enrichedRecord = extractFirstRecord(response.data) ?? toRecord(response.data);
     if (!enrichedRecord) {
-      throw new Error('마일스톤 수정 응답이 비어 있습니다.');
+      throw new Error(clientFeedback('milestoneUpdateEmpty'));
     }
 
     return normalizeMilestoneItem(enrichedRecord);
   } catch (error) {
-    throw toRequestError(error, '마일스톤 수정에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('updateMilestone'));
   }
 }
 
@@ -894,11 +895,11 @@ export async function deletePmsProjectMilestone(
   const numericMilestoneId = Number(milestoneId);
 
   if (!Number.isFinite(numericPmsId) || numericPmsId <= 0) {
-    throw new Error('유효한 프로젝트 ID가 필요합니다.');
+    throw new Error(clientFeedback('projectId'));
   }
 
   if (!Number.isFinite(numericMilestoneId) || numericMilestoneId <= 0) {
-    throw new Error('유효한 마일스톤 ID가 필요합니다.');
+    throw new Error(clientFeedback('milestoneId'));
   }
 
   try {
@@ -909,7 +910,7 @@ export async function deletePmsProjectMilestone(
       },
     });
   } catch (error) {
-    throw toRequestError(error, '마일스톤 삭제에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('deleteMilestone'));
   }
 }
 
@@ -925,6 +926,7 @@ export type PmsTaskItem = {
   title: string;
   description: string;
   assigneeId: string;
+  commentCount?: number;
   milestoneId?: number;
   mrInfoSeq?: number;
   orderNo?: number;
@@ -983,6 +985,7 @@ const normalizeTaskItem = (source: RawRecord): PmsTaskItem => {
     title: toText(source.title) ?? '',
     description: toText(source.description) ?? '',
     assigneeId: toText(source.assigneeId) ?? '',
+    commentCount: toNumber(source.commentCount),
     milestoneId: toNumber(source.milestoneId),
     mrInfoSeq: toNumber(source.mrInfoSeq),
     orderNo: toNumber(source.orderNo),
@@ -1096,15 +1099,15 @@ export async function createPmsTask(
   const title = toText(payload.title)?.trim();
 
   if (!Number.isFinite(numericPmsId) || numericPmsId <= 0) {
-    throw new Error('유효한 프로젝트를 선택해 주세요.');
+    throw new Error(clientFeedback('selectProject'));
   }
 
   if (!Number.isFinite(numericStatusColumnId) || numericStatusColumnId <= 0) {
-    throw new Error('진행 상태를 선택해 주세요.');
+    throw new Error(clientFeedback('selectStatus'));
   }
 
   if (!title) {
-    throw new Error('티켓명을 입력해 주세요.');
+    throw new Error(clientFeedback('ticketName'));
   }
 
   const body: LegacyCreatePmsTaskRequestBody = {
@@ -1162,7 +1165,7 @@ export async function createPmsTask(
 
     return normalizeTaskItem(record);
   } catch (error) {
-    throw toRequestError(error, '티켓 생성에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('createTicket'));
   }
 }
 
@@ -1196,7 +1199,7 @@ export async function fetchPmsProjectTasks(
     const records = extractRecordArray(responseData);
     return records.map(normalizeTaskItem);
   } catch (error) {
-    throw toRequestError(error, '티켓 목록 조회에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('tickets'));
   }
 }
 
@@ -1241,7 +1244,7 @@ export async function fetchPmsProjectMyTasks(
     const records = extractRecordArray(responseData);
     return records.map(normalizeTaskItem);
   } catch (error) {
-    throw toRequestError(error, '내 티켓 목록 조회에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('myTickets'));
   }
 }
 
@@ -1279,12 +1282,12 @@ export async function fetchPmsMyProjectSummary(
 
     const record = extractMyProjectSummaryRecord(responseData);
     if (!record) {
-      throw new Error('내 프로젝트 요약 응답이 비어 있습니다.');
+      throw new Error(clientFeedback('myProjectsEmpty'));
     }
 
     return normalizeMyProjectSummary(record);
   } catch (error) {
-    throw toRequestError(error, '내 프로젝트 요약 조회에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('myProjects'));
   }
 }
 
@@ -1296,11 +1299,11 @@ export async function fetchPmsProjectTaskDetail(
   const numericTaskId = Number(taskId);
 
   if (!Number.isFinite(numericPmsId) || numericPmsId <= 0) {
-    throw new Error('유효한 프로젝트 ID가 필요합니다.');
+    throw new Error(clientFeedback('projectId'));
   }
 
   if (!Number.isFinite(numericTaskId) || numericTaskId <= 0) {
-    throw new Error('유효한 티켓 ID가 필요합니다.');
+    throw new Error(clientFeedback('ticketId'));
   }
 
   try {
@@ -1313,12 +1316,12 @@ export async function fetchPmsProjectTaskDetail(
 
     const record = extractFirstRecord(responseData) ?? toRecord(responseData);
     if (!record) {
-      throw new Error('티켓 상세 응답이 비어 있습니다.');
+      throw new Error(clientFeedback('ticketEmpty'));
     }
 
     return normalizeTaskItem(record);
   } catch (error) {
-    throw toRequestError(error, '티켓 상세 조회에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('ticketDetails'));
   }
 }
 
@@ -1328,7 +1331,7 @@ export async function fetchPmsTaskDetailByTaskId(
   const numericTaskId = Number(taskId);
 
   if (!Number.isFinite(numericTaskId) || numericTaskId <= 0) {
-    throw new Error('유효한 티켓 ID가 필요합니다.');
+    throw new Error(clientFeedback('ticketId'));
   }
 
   try {
@@ -1340,12 +1343,12 @@ export async function fetchPmsTaskDetailByTaskId(
 
     const record = extractFirstRecord(responseData) ?? toRecord(responseData);
     if (!record) {
-      throw new Error('티켓 상세 응답이 비어 있습니다.');
+      throw new Error(clientFeedback('ticketEmpty'));
     }
 
     return normalizeTaskItem(record);
   } catch (error) {
-    throw toRequestError(error, '티켓 상세 조회에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('ticketDetails'));
   }
 }
 
@@ -1370,11 +1373,11 @@ export async function updatePmsTask(
   const numericTaskId = Number(payload.taskId);
 
   if (!Number.isFinite(numericPmsId) || numericPmsId <= 0) {
-    throw new Error('유효한 프로젝트 ID가 필요합니다.');
+    throw new Error(clientFeedback('projectId'));
   }
 
   if (!Number.isFinite(numericTaskId) || numericTaskId <= 0) {
-    throw new Error('유효한 티켓 ID가 필요합니다.');
+    throw new Error(clientFeedback('ticketId'));
   }
 
   try {
@@ -1396,12 +1399,12 @@ export async function updatePmsTask(
 
     const record = extractFirstRecord(response.data) ?? toRecord(response.data);
     if (!record) {
-      throw new Error('티켓 수정 응답이 비어 있습니다.');
+      throw new Error(clientFeedback('ticketUpdateEmpty'));
     }
 
     return normalizeTaskItem(record);
   } catch (error) {
-    throw toRequestError(error, '티켓 수정에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('updateTicket'));
   }
 }
 
@@ -1413,11 +1416,11 @@ export async function deletePmsTask(
   const numericTaskId = Number(taskId);
 
   if (!Number.isFinite(numericPmsId) || numericPmsId <= 0) {
-    throw new Error('유효한 프로젝트 ID가 필요합니다.');
+    throw new Error(clientFeedback('projectId'));
   }
 
   if (!Number.isFinite(numericTaskId) || numericTaskId <= 0) {
-    throw new Error('유효한 티켓 ID가 필요합니다.');
+    throw new Error(clientFeedback('ticketId'));
   }
 
   try {
@@ -1428,7 +1431,7 @@ export async function deletePmsTask(
       },
     });
   } catch (error) {
-    throw toRequestError(error, '티켓 삭제에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('deleteTicket'));
   }
 }
 
@@ -1448,19 +1451,19 @@ export async function movePmsTask(
   const numericOrderNo = Number(payload.orderNo);
 
   if (!Number.isFinite(numericPmsId) || numericPmsId <= 0) {
-    throw new Error('유효한 프로젝트 ID가 필요합니다.');
+    throw new Error(clientFeedback('projectId'));
   }
 
   if (!Number.isFinite(numericTaskId) || numericTaskId <= 0) {
-    throw new Error('유효한 티켓 ID가 필요합니다.');
+    throw new Error(clientFeedback('ticketId'));
   }
 
   if (!Number.isFinite(numericToColumnId) || numericToColumnId <= 0) {
-    throw new Error('유효한 대상 보드 ID가 필요합니다.');
+    throw new Error(clientFeedback('boardId'));
   }
 
   if (!Number.isFinite(numericOrderNo) || numericOrderNo < 0) {
-    throw new Error('유효한 티켓 순서가 필요합니다.');
+    throw new Error(clientFeedback('ticketOrder'));
   }
 
   try {
@@ -1475,7 +1478,7 @@ export async function movePmsTask(
       },
     });
   } catch (error) {
-    throw toRequestError(error, '티켓 이동에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('moveTicket'));
   }
 }
 
@@ -1496,7 +1499,7 @@ export async function fetchPmsProjectColumns(
     const columns = records.map(normalizeKanbanColumnItem);
     return [...columns].sort((left, right) => left.orderNo - right.orderNo);
   } catch (error) {
-    throw toRequestError(error, '티켓 컬럼 조회에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('ticketColumns'));
   }
 }
 
@@ -1515,7 +1518,7 @@ export async function createPmsProjectColumn(
   const name = toText(payload.name)?.trim();
 
   if (!Number.isFinite(numericPmsId) || numericPmsId <= 0 || !name) {
-    throw new Error('유효한 프로젝트와 보드 이름이 필요합니다.');
+    throw new Error(clientFeedback('boardFields'));
   }
 
   const body: {
@@ -1559,6 +1562,6 @@ export async function createPmsProjectColumn(
 
     return normalizeKanbanColumnItem(record);
   } catch (error) {
-    throw toRequestError(error, '보드 생성에 실패했습니다.');
+    throw toRequestError(error, clientFeedback('createBoard'));
   }
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { clientFeedback } from '@/i18n/client-feedback';
 import {
   createPipelineJobLogActions,
   type PipelineJobLogActions,
@@ -819,7 +820,7 @@ export const createPipelineJobLogPageActions = (
 
   const requirePayload = () => {
     if (!latestLoadPayload) {
-      throw new Error('Pipeline job log context가 없습니다. onLoadJobLog를 먼저 호출해주세요.');
+      throw new Error(clientFeedback('pipelineLog'));
     }
     return latestLoadPayload;
   };

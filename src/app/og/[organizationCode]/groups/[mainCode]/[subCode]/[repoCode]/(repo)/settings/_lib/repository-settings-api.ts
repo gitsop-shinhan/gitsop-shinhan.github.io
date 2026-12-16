@@ -1,3 +1,4 @@
+import { clientFeedback } from '@/i18n/client-feedback';
 import { getApiClient, getGitProjectsProjectId, updateGitProjectsProjectId } from '@/services/apis';
 import { toNumber, toRecord, toRecordArray, toText, type RawRecord } from '@/lib/normalizers/primitive';
 import { buildRepositoryDisplayLabel } from '@/lib/utils/repository-path';
@@ -388,7 +389,7 @@ export async function submitRepositorySettingsEdit(
 ): Promise<void> {
   const normalizedProjectId = toNumber(input.context.projectId);
   if (!normalizedProjectId || normalizedProjectId <= 0) {
-    throw new Error('유효한 저장소 projectId가 없습니다.');
+    throw new Error(clientFeedback('repoId'));
   }
 
   await updateGitProjectsProjectId(getApiClient(), {

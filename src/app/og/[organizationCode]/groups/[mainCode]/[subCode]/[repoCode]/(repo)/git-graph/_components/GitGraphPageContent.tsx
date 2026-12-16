@@ -1,5 +1,6 @@
 'use client';
 
+import { clientFeedback } from '@/i18n/client-feedback';
 import { useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
@@ -88,7 +89,7 @@ const toErrorMessage = (error: unknown) => {
   if (error instanceof Error && error.message) {
     return error.message;
   }
-  return '커밋 그래프 조회 중 오류가 발생했습니다.';
+  return clientFeedback('graph');
 };
 
 const normalizeCommits = (commits: RepositoryCommit[]): NormalizedCommit[] => {
@@ -374,7 +375,7 @@ export default function GitGraphPageContent() {
       isRefreshing: isFetching && !isFetchingNextPage,
       errorMessage:
         projectId <= 0 && !isProjectIdResolving
-          ? 'projectId가 없어 Git Graph를 조회할 수 없습니다.'
+          ? clientFeedback('graphProject')
           : error
             ? toErrorMessage(error)
             : undefined,

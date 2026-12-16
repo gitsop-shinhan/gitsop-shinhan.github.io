@@ -5,13 +5,5 @@ type ProjectOptionLabelSource = Pick<PmsProjectItem, 'pmsId'> & {
   pmsCode?: string;
 };
 
-export const resolveProjectOptionLabel = (project: ProjectOptionLabelSource) => {
-  const projectName = project.pmsName?.trim();
-  const projectCode = project.pmsCode?.trim();
-
-  if (projectName && projectCode && projectName !== projectCode) {
-    return `${projectName} (${projectCode})`;
-  }
-
-  return projectName || projectCode || `PMS-${project.pmsId}`;
-};
+export const resolveProjectOptionLabel = (project: ProjectOptionLabelSource) =>
+  project.pmsName?.trim() || project.pmsCode?.trim() || `PMS-${project.pmsId}`;

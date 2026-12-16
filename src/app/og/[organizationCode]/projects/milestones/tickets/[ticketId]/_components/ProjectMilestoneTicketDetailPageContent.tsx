@@ -170,11 +170,12 @@ export default function ProjectMilestoneTicketDetailPageContent() {
         }
 
         await postPmsTicketComment({
+          queryClient,
+          pmsId: routeContext.pmsId,
+          threadId: payload.threadId,
           taskId: routeContext.taskId,
           message: payload.text,
         });
-
-        await queryClient.invalidateQueries({ queryKey: ['pms-milestone-ticket-detail'] });
       },
       onOpenTaskList: async () => {
         router.push(`/og/${organizationCode}/projects/tasks`);

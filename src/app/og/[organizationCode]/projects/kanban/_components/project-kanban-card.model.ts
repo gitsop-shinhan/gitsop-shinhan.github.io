@@ -197,9 +197,11 @@ const mapTaskToCard = (
   resolvedAssigneeMaps?: ProjectKanbanResolvedAssigneeMaps,
 ): ProjectKanbanCard => {
   const projectCode = (project.pmsCode || `PMS-${project.pmsId}`).toUpperCase();
-  const assigneeIds = parseAssignees(task.assigneeId);
+  const [primaryId, ...otherIds] = parseAssignees(task.assigneeId);
+  const primaryName = primaryId ? resolveAssigneeDisplayName(primaryId, {
+    displayNameByUserId: resolvedAssigneeMaps?.displayNameByUserId,
+  }) : '-';
   const { taskTypeLabel, priorityLabel } = taskLabels(task, tMilestoneDetail);
-  const visibleAssigneeIds = assigneeIds.slice(0, 2);
 
   return {
     key: `task-${project.pmsId}-${task.taskId || task.orderNo || 0}`,
@@ -209,20 +211,12 @@ const mapTaskToCard = (
     taskName: task.title || '-',
     categoryLabel: taskTypeLabel,
     priorityLabel,
-    assignees: visibleAssigneeIds.map((userId) => toAssigneeAvatar(
-      userId,
-      resolveAssigneeDisplayName(userId, {
-        displayNameByUserId: resolvedAssigneeMaps?.displayNameByUserId,
-      }),
-      resolvedAssigneeMaps?.avatarSrcByUserId?.get(userId),
-    )),
-    assigneeSummary: buildAssigneeSummary(assigneeIds, {
-      displayNameByUserId: resolvedAssigneeMaps?.displayNameByUserId,
-    }),
-    extraAssigneeCount: assigneeIds.length > visibleAssigneeIds.length
-      ? assigneeIds.length - visibleAssigneeIds.length
-      : undefined,
-    commentCount: 0,
+    assignees: primaryId
+      ? [toAssigneeAvatar(primaryId, primaryName, resolvedAssigneeMaps?.avatarSrcByUserId?.get(primaryId))]
+      : [],
+    assigneeSummary: primaryName,
+    extraAssigneeCount: otherIds.length || undefined,
+    commentCount: task.commentCount ?? 0,
     description: task.description || '',
   };
 };

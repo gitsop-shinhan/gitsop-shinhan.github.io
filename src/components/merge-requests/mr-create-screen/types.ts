@@ -1,3 +1,5 @@
+import type { TaskMilestoneStatus } from '@/lib/merge-requests/task-milestone-status';
+
 export type MRCreatePipelineStatus =
   | 'passed'
   | 'failed'
@@ -35,8 +37,8 @@ export type MRCreateSelectOption = {
 export type MRCreatePluginOption = {
   id: string;
   name: string;
-  description?: string;
-  warningText?: string;
+  descriptionKey?: string;
+  warningKey?: string;
   disabled?: boolean;
   defaultEnabled?: boolean;
 };
@@ -44,11 +46,11 @@ export type MRCreatePluginOption = {
 export type MRCreateTaskMilestoneDetail = {
   milestoneId: number;
   name: string;
-  statusLabel: string;
+  status: TaskMilestoneStatus;
   progressPercent: number;
   startDate: string;
   endDate: string;
-  overdueText?: string;
+  overdueDays?: number;
 };
 
 export type MRCreateTaskOption = {

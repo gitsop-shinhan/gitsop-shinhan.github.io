@@ -49,6 +49,7 @@ export default function MergeRequestCreatePageContent() {
   const { user } = useAuth();
   const { mainCode, subCode, repoCode, projectId } = useRepoParams();
   const tGroups = useTranslations('groups');
+  const tCreate = useTranslations('mergeRequests.mrCreateScreen');
 
   const organizationCode = params?.organizationCode ?? '';
   const currentUserIdentity = useMemo(() => getCurrentUserIdentityFromAuthUser(user), [user]);
@@ -91,12 +92,12 @@ export default function MergeRequestCreatePageContent() {
         href: repoBasePath,
       },
       {
-        label: 'MR 생성',
+        label: tCreate('page.title'),
       },
     );
 
     return items;
-  }, [mainCode, organizationCode, repoBasePath, repoCode, subCode, tGroups]);
+  }, [mainCode, organizationCode, repoBasePath, repoCode, subCode, tCreate, tGroups]);
 
   const loadPayload = useMemo<MRCreateLoadPayload>(() => ({
     organizationCode,

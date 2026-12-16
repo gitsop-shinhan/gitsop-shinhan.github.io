@@ -1,5 +1,6 @@
 'use client';
 
+import { clientFeedback } from '@/i18n/client-feedback';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
@@ -269,7 +270,7 @@ export default function SecurityExecutionPageContent({ secId }: SecurityExecutio
       onDownload: async () => {
         const downloadVulnId = detail.vulnId?.trim();
         if (!downloadVulnId) {
-          throw new Error('현재는 다운로드 할 수 없습니다.');
+          throw new Error(clientFeedback('download'));
         }
 
         try {
@@ -283,7 +284,7 @@ export default function SecurityExecutionPageContent({ secId }: SecurityExecutio
             filename: `security-execution-${decodedSecId}.csv`,
           });
         } catch {
-          throw new Error('현재는 다운로드 할 수 없습니다.');
+          throw new Error(clientFeedback('download'));
         }
       },
       onLoadCommentState: async () => {

@@ -7,7 +7,7 @@ import {
   ShiIconGitCommitLine,
   TagOutlined,
 } from '@/components/common/icons';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { theme } from 'antd';
 import styles from './index.module.css';
 
@@ -17,6 +17,7 @@ export interface ShiTagLabelProps {
   type: ShiTagLabelType;
   value: string;
   showIcon?: boolean;
+  icon?: ReactNode;
   className?: string;
   maxWidth?: number | string;
   onClick?: () => void;
@@ -110,6 +111,7 @@ export function ShiTagLabel({
   type,
   value,
   showIcon = true,
+  icon,
   className,
   maxWidth,
   onClick,
@@ -176,7 +178,7 @@ export function ShiTagLabel({
     </span>
   ) : (
     <>
-      {showIcon && type !== 'branch' ? renderLabelIcon(type) : null}
+      {showIcon && type !== 'branch' ? icon ?? renderLabelIcon(type) : null}
       {pipelineParts ? (
         <span className={styles.pipelineWrap} title={safeValue}>
           <span className={styles.pipelinePrefix}>{pipelineParts[1]}</span>

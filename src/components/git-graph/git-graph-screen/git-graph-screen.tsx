@@ -94,6 +94,7 @@ export interface GitGraphScreenProps {
 
 export default function GitGraphScreen({ data, actions }: GitGraphScreenProps) {
   const tCommon = useTranslations('common');
+  const tGraph = useTranslations('repository.gitGraph');
   const { token } = theme.useToken();
   const [layout, setLayout] = useState<GraphLayout | null>(null);
   const tableContainerRef = useRef<HTMLDivElement | null>(null);
@@ -347,7 +348,7 @@ export default function GitGraphScreen({ data, actions }: GitGraphScreenProps) {
         render: () => <div className={styles.graphCellPlaceholder} />,
       },
       {
-        title: 'Commit 메시지',
+        title: tGraph('message'),
         key: 'title',
         ellipsis: true,
         render: (_value, commit) => (
@@ -362,7 +363,7 @@ export default function GitGraphScreen({ data, actions }: GitGraphScreenProps) {
         ),
       },
       {
-        title: '작성자',
+        title: tGraph('author'),
         dataIndex: 'authorName',
         key: 'authorName',
         width: 160,
@@ -385,7 +386,7 @@ export default function GitGraphScreen({ data, actions }: GitGraphScreenProps) {
         },
       },
       {
-        title: 'Commit 날짜',
+        title: tGraph('date'),
         dataIndex: 'committedAt',
         key: 'committedAt',
         width: 160,
@@ -413,7 +414,7 @@ export default function GitGraphScreen({ data, actions }: GitGraphScreenProps) {
         ),
       },
     ],
-    [actions, graphColumnWidth, tCommon],
+    [actions, graphColumnWidth, tCommon, tGraph],
   );
 
   const graphStyleVars = useMemo<GitGraphStyleVars>(
@@ -461,7 +462,7 @@ export default function GitGraphScreen({ data, actions }: GitGraphScreenProps) {
 
         <div className={styles.rightControls}>
           <Text type="secondary" className={styles.summaryText}>
-            총 {data.totalCount}개
+            {tGraph('total', { count: data.totalCount })}
           </Text>
           <Button
             icon={<ReloadOutlined />}
@@ -470,7 +471,7 @@ export default function GitGraphScreen({ data, actions }: GitGraphScreenProps) {
             }}
             loading={data.isRefreshing}
           >
-            새로고침
+            {tGraph('refresh')}
           </Button>
         </div>
       </div>
@@ -480,7 +481,7 @@ export default function GitGraphScreen({ data, actions }: GitGraphScreenProps) {
           className={styles.alert}
           type="error"
           showIcon
-          title="Git Graph를 불러오지 못했습니다."
+          title={tGraph('loadFailed')}
           description={data.errorMessage}
         />
       ) : null}
@@ -564,7 +565,7 @@ export default function GitGraphScreen({ data, actions }: GitGraphScreenProps) {
             loading={data.isLoading}
             pagination={false}
             locale={{
-              emptyText: '표시할 커밋이 없습니다.',
+              emptyText: tGraph('empty'),
             }}
             scroll={{ x: tableScrollX }}
           />

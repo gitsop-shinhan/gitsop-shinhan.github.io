@@ -13,6 +13,7 @@ import type {
 } from '@/components/projects/project-kanban-screen/types';
 import { parsePmsAssigneeIds } from '@/lib/projects/pms-form-helpers';
 import { buildPmsMilestoneProjectLabel } from '@/lib/projects/pms-milestone-runtime';
+import { buildPmsMilestoneDetailPath, buildPmsMilestoneQueryString } from '@/lib/projects/pms-milestone-route';
 import { toPositiveInteger } from '@/lib/projects/pms-ticket-route';
 import {
   normalizePmsTaskPriority,
@@ -554,6 +555,10 @@ export default function ProjectKanbanPageContent() {
         taskCreateCancelHandlerRef,
         taskEditCancelHandlerRef,
       }),
+      onOpenTicketPanelMilestone: (milestoneId: string) => {
+        const path = buildPmsMilestoneDetailPath(organizationCode, milestoneId);
+        router.push(path + buildPmsMilestoneQueryString({ pmsId: selectedProjectId }));
+      },
       onOpenTicketPanelMergeRequest: async (mergeRequestId: string) => {
         const normalizedMergeRequestId = mergeRequestId.trim();
         if (!normalizedMergeRequestId || normalizedMergeRequestId === '-') {

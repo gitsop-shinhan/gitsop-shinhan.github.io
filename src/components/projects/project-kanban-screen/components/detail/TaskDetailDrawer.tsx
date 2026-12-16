@@ -20,6 +20,7 @@ type TaskDetailDrawerProps = {
   onConfirmDelete: () => void;
   onSubmitEdit: (values: ProjectMilestoneTicketFormValues) => Promise<void>;
   onAddComment?: (payload: ProjectTicketDetailCommentPayload) => Promise<void>;
+  onOpenMilestone: (milestoneId: string) => void;
   onOpenMergeRequest?: (mergeRequestId: string) => Promise<void> | void;
   isSubmittingEdit: boolean;
   deleteConfirmTitle: string;
@@ -39,6 +40,7 @@ export default function TaskDetailDrawer({
   onConfirmDelete,
   onSubmitEdit,
   onAddComment,
+  onOpenMilestone,
   onOpenMergeRequest,
   isSubmittingEdit,
   deleteConfirmTitle,
@@ -96,6 +98,8 @@ export default function TaskDetailDrawer({
   return (
     <>
       <ProjectTicketDetailPanel
+        isBoard
+        key={panel.ticketId}
         panel={panel}
         rootStyle={screenStyle}
         isEditing={isEditing}
@@ -116,7 +120,7 @@ export default function TaskDetailDrawer({
           setIsEditDirty(false);
         }}
         onAddComment={onAddComment}
-        onOpenMilestone={() => {}}
+        onOpenMilestone={onOpenMilestone}
         onOpenMergeRequest={onOpenMergeRequest}
         onRequestDelete={onRequestDelete}
         isDeleteConfirmOpen={isDeleteConfirmOpen}

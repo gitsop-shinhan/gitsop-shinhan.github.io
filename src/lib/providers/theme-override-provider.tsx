@@ -20,11 +20,6 @@ import {
 import {
   AppThemeMode,
   AppThemeOverrideMode,
-  THEME_OVERRIDE_MODES,
-  getLegacyThemeOverrideStorageKey,
-  getThemeModeStorageKey,
-  getThemeOverrideStorageKey,
-  isAppThemeMode,
   mergeThemeConfig,
   parseThemeOverrideJson,
 } from '@/lib/theme/themeOverride';
@@ -52,7 +47,6 @@ const ThemeOverrideContext = createContext<ThemeOverrideContextType | undefined>
 
 export function ThemeOverrideProvider({ children }: { children: ReactNode }) {
   // Always start with server-safe defaults to avoid hydration mismatch.
-  // localStorage / matchMedia are synced in useEffect after mount.
   const [themeMode, setThemeModeState] = useState<AppThemeMode>(DEFAULT_THEME_MODE);
   const [systemThemeMode, setSystemThemeMode] =
     useState<AppThemeOverrideMode>('light');
@@ -62,51 +56,6 @@ export function ThemeOverrideProvider({ children }: { children: ReactNode }) {
     useState<OverrideThemeMap>(EMPTY_OVERRIDE_THEMES);
   const [overrideRawJsons, setOverrideRawJsons] =
     useState<OverrideRawJsonMap>(EMPTY_OVERRIDE_RAW_JSONS);
-
-  // Restore persisted theme mode from localStorage after mount
-  useEffect(() => {
-    const storedMode = localStorage.getItem(getThemeModeStorageKey());
-    if (isAppThemeMode(storedMode)) {
-      setThemeModeState(storedMode);
-    }
-  }, []);
-
-  useEffect(() => {
-    const legacyStorageKey = getLegacyThemeOverrideStorageKey();
-    const lightStorageKey = getThemeOverrideStorageKey('light');
-    const legacyStored = localStorage.getItem(legacyStorageKey);
-
-    if (legacyStored && !localStorage.getItem(lightStorageKey)) {
-      localStorage.setItem(lightStorageKey, legacyStored);
-    }
-
-    if (legacyStored) {
-      localStorage.removeItem(legacyStorageKey);
-    }
-
-    const nextOverrideThemes: OverrideThemeMap = { ...EMPTY_OVERRIDE_THEMES };
-    const nextOverrideRawJsons: OverrideRawJsonMap = { ...EMPTY_OVERRIDE_RAW_JSONS };
-
-    THEME_OVERRIDE_MODES.forEach((mode) => {
-      const storageKey = getThemeOverrideStorageKey(mode);
-      const stored = localStorage.getItem(storageKey);
-
-      if (!stored) {
-        return;
-      }
-
-      try {
-        const parsed = parseThemeOverrideJson(stored);
-        nextOverrideThemes[mode] = parsed;
-        nextOverrideRawJsons[mode] = stored;
-      } catch {
-        localStorage.removeItem(storageKey);
-      }
-    });
-
-    setOverrideThemes(nextOverrideThemes);
-    setOverrideRawJsons(nextOverrideRawJsons);
-  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') {
@@ -126,10 +75,6 @@ export function ThemeOverrideProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  useEffect(() => {
-    localStorage.setItem(getThemeModeStorageKey(), themeMode);
-  }, [themeMode]);
-
   const resolvedThemeMode =
     routeThemeMode ?? (themeMode === 'system' ? systemThemeMode : themeMode);
 
@@ -147,17 +92,11 @@ export function ThemeOverrideProvider({ children }: { children: ReactNode }) {
 
   const saveThemeOverride = useCallback((mode: AppThemeOverrideMode, rawJson: string) => {
     const parsed = parseThemeOverrideJson(rawJson);
-    const storageKey = getThemeOverrideStorageKey(mode);
-
-    localStorage.setItem(storageKey, rawJson);
     setOverrideThemes((prev) => ({ ...prev, [mode]: parsed }));
     setOverrideRawJsons((prev) => ({ ...prev, [mode]: rawJson }));
   }, []);
 
   const resetThemeOverride = useCallback((mode: AppThemeOverrideMode) => {
-    const storageKey = getThemeOverrideStorageKey(mode);
-
-    localStorage.removeItem(storageKey);
     setOverrideThemes((prev) => ({ ...prev, [mode]: null }));
     setOverrideRawJsons((prev) => ({ ...prev, [mode]: null }));
   }, []);

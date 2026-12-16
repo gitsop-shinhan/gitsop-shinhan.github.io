@@ -1,5 +1,6 @@
 'use client';
 
+import { clientFeedback } from '@/i18n/client-feedback';
 import { getApiClient } from '@/demo/client';
 import {
   deleteProjectColumn,
@@ -61,7 +62,7 @@ export const updateProjectKanbanColumnName = async (
       body: { name },
     });
   } catch (error) {
-    throw toActionError(error, '보드 이름 수정에 실패했습니다.');
+    throw toActionError(error, clientFeedback('renameBoard'));
   }
 };
 
@@ -75,7 +76,7 @@ export const reorderProjectKanbanColumns = async (
       body: columnIds,
     });
   } catch (error) {
-    throw toActionError(error, '보드 순서 변경에 실패했습니다.');
+    throw toActionError(error, clientFeedback('moveBoard'));
   }
 };
 
@@ -91,6 +92,6 @@ export const deleteProjectKanbanColumn = async (
       },
     });
   } catch (error) {
-    throw toActionError(error, '보드 삭제에 실패했습니다.');
+    throw toActionError(error, clientFeedback('deleteBoard'));
   }
 };

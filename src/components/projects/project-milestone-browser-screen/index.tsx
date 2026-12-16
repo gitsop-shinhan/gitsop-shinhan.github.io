@@ -57,10 +57,10 @@ import type { TooltipRef } from 'antd/es/tooltip';
 import {
   ArrowLeftOutlined,
   ArrowRightOutlined,
+  CalendarOutlined,
   CheckCircleOutlined,
   CloseOutlined,
   DownOutlined,
-  EditOutlined,
   ExportOutlined,
   LeftOutlined,
   PlusOutlined,
@@ -77,7 +77,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import CommonStatusTag, { type StatusTagTone } from '@/components/common/shi-tag/status';
 import { BasicModal } from '@/components/layout';
 import MilestoneDetailContent from '@/components/projects/project-milestone-detail-screen/MilestoneDetailContent';
-import { projectSidePanelDrawerSize } from '@/lib/constants/drawer';
+import { PROJECT_SIDE_PANEL_DRAWER_GUTTER_PX } from '@/lib/constants/drawer';
 import { PMS_NAME_MAX_LENGTH, isNameOverMaxLength } from '@/lib/projects/name-length';
 import {
   getMilestoneTimelineDayOffset,
@@ -166,10 +166,6 @@ type TimelineMilestoneResizeStartPayload = {
 type TimelineMilestoneDropPayload = {
   type: 'milestone_target';
   milestoneId: string;
-};
-type MilestoneTooltipPointer = {
-  x: number;
-  y: number;
 };
 type TimelinePostJumpReveal = {
   rowKey: string;
@@ -446,6 +442,8 @@ function HeaderLabel({ label }: { label: string }) {
 }
 
 type MilestoneDetailDrawerProps = {
+  filters: Record<string, FilterValue | null>;
+  onFilterChange: (filters: Record<string, FilterValue | null>) => void;
   panel: ProjectMilestoneBrowserDetailPanelData;
   rootStyle: CSSProperties;
   isEditing: boolean;
@@ -463,6 +461,8 @@ type MilestoneDetailDrawerProps = {
 };
 
 function MilestoneDetailDrawer({
+  filters,
+  onFilterChange,
   panel,
   rootStyle,
   isEditing,
@@ -608,8 +608,19 @@ function MilestoneDetailDrawer({
   return (
     <Drawer
       open
-      size={projectSidePanelDrawerSize}
+      size={`min(1220px, calc(100vw - ${PROJECT_SIDE_PANEL_DRAWER_GUTTER_PX}px))`}
       title={null}
+      extra={(
+        <button type='button' className={styles.detailDrawerCloseButton} aria-label={tCommon('close')} onClick={onClose}>
+          <CloseOutlined />
+        </button>
+      )}
+      styles={{
+        header: { flex: '0 0 64px', padding: '25px 24px 16px', borderColor: 'var(--milestone-border-color)' },
+        body: { padding: 0 },
+        section: { borderRadius: '12px 0 0 12px', background: 'var(--milestone-drawer-bg)' },
+        wrapper: { borderRadius: '12px 0 0 12px' },
+      }}
       closable={false}
       mask={false}
       destroyOnHidden
@@ -630,15 +641,6 @@ function MilestoneDetailDrawer({
                 <div className={styles.detailDrawerHeaderMain}>
                   <Title level={3} className={styles.detailDrawerTitle}>{tEdit('title')}</Title>
                   <Text type='secondary'>{tEdit('description')}</Text>
-                </div>
-                <div className={styles.detailDrawerHeaderActions}>
-                  <Button
-                    shape='circle'
-                    className={styles.detailDrawerCloseButton}
-                    icon={<CloseOutlined />}
-                    aria-label={tCommon('close')}
-                    onClick={onClose}
-                  />
                 </div>
               </div>
 
@@ -751,7 +753,8 @@ function MilestoneDetailDrawer({
         ) : (
           <MilestoneDetailContent
             data={panel.detail}
-            progressRailColor='var(--milestone-detail-drawer-progress-rail)'
+            drawer={{ filters, onFilterChange }}
+            progressRailColor='var(--milestone-header-bg)'
             progressStrokeColor='var(--milestone-timeline-bar-fill)'
             classNames={{
               header: styles.detailDrawerHeader,
@@ -766,7 +769,6 @@ function MilestoneDetailDrawer({
               progressHeader: styles.detailDrawerProgressHeader,
               progressLabel: styles.detailDrawerProgressLabel,
               progressBar: styles.detailDrawerProgressBar,
-              progressBarFill: styles.detailDrawerProgressBarFill,
               progressValue: styles.detailDrawerProgressValue,
               infoGrid: styles.detailDrawerInfoGrid,
               infoItem: styles.detailDrawerInfoItem,
@@ -781,31 +783,16 @@ function MilestoneDetailDrawer({
               ticketTagTrigger: styles.detailTicketTagTrigger,
               assigneeCell: styles.detailAssigneeCell,
               assigneeAvatar: styles.detailAssigneeAvatar,
+              assigneeExtra: styles.detailAssigneeExtra,
               assigneeName: styles.detailAssigneeName,
             }}
-            titleLevel={3}
-            headerActions={(
-              <>
-                {canEdit ? (
-                  <Button
-                    icon={<EditOutlined />}
-                    onClick={() => {
-                      onStartEdit(panel.milestoneId);
-                    }}
-                  >
-                    {t('editButton')}
-                  </Button>
-                ) : null}
-                <Button
-                  shape='circle'
-                  className={styles.detailDrawerCloseButton}
-                  icon={<CloseOutlined />}
-                  aria-label={tCommon('close')}
-                  onClick={onClose}
-                />
-              </>
-            )}
-            tableScroll={{ x: 760 }}
+            titleLevel={2}
+            headerActions={canEdit ? (
+              <Button onClick={() => onStartEdit(panel.milestoneId)}>
+                {t('editButton')}
+              </Button>
+            ) : null}
+            tableScroll={{ x: 920 }}
             onOpenTicket={onOpenTicket}
             ticketQuickEdit={canQuickEditTickets
               ? {
@@ -845,7 +832,7 @@ type TimelineSidebarRowProps = {
   collapseRowLabel: string;
   expandRowLabel: string;
   onToggleMilestone: (row: ProjectMilestoneTimelineRow) => void;
-  onSelectMilestone: (milestoneId: string) => void;
+  onSelectMilestone: (milestoneId: string, completedOnly?: boolean) => void;
   onSelectTicket: (ticketId: string) => void;
 };
 
@@ -865,7 +852,9 @@ function TimelineSidebarRow({
     ? () => onSelectMilestone(row.milestoneId)
     : ticketId
       ? () => onSelectTicket(ticketId)
-      : undefined;
+      : row.kind === 'completed_summary'
+        ? () => onSelectMilestone(row.milestoneId, true)
+        : undefined;
   const handleSidebarKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (!handleSidebarSelect) {
       return;
@@ -954,7 +943,6 @@ function TimelineSidebarRow({
 type TimelineBodyRowProps = {
   row: TimelineRenderedRow;
   canManageMilestones: boolean;
-  locale: string;
   isDropTarget: boolean;
   timelineGridBackgroundStyle: CSSProperties;
   timelineDayWidth: number;
@@ -976,14 +964,13 @@ type TimelineBodyRowProps = {
       preferredDirection: 'left' | 'right';
     },
   ) => void;
-  onSelectMilestone: (milestoneId: string) => void;
+  onSelectMilestone: (milestoneId: string, completedOnly?: boolean) => void;
   onSelectTicket: (ticketId: string) => void;
 };
 
 function TimelineBodyRow({
   row,
   canManageMilestones,
-  locale,
   isDropTarget,
   timelineGridBackgroundStyle,
   timelineDayWidth,
@@ -1083,8 +1070,7 @@ function TimelineBodyRow({
   const [isMilestoneMoveArmed, setIsMilestoneMoveArmed] = useState(false);
   const [isMilestoneMoveDragging, setIsMilestoneMoveDragging] = useState(false);
   const [milestoneMovePreviewDeltaPx, setMilestoneMovePreviewDeltaPx] = useState(0);
-  const [milestoneTooltipPointer, setMilestoneTooltipPointer] = useState<MilestoneTooltipPointer | null>(null);
-  const milestoneProgressTrackRef = useRef<HTMLSpanElement | null>(null);
+  const [milestoneTooltipX, setMilestoneTooltipX] = useState<number | null>(null);
   const milestoneTooltipRef = useRef<TooltipRef | null>(null);
   const milestoneMoveHoldTimerRef = useRef<number | null>(null);
   const milestoneMovePointerIdRef = useRef<number | null>(null);
@@ -1309,7 +1295,7 @@ function TimelineBodyRow({
     } satisfies CSSProperties)
     : undefined;
   const milestoneTooltipTitle = isMilestoneRow && row.startDate && row.endDate
-    ? formatMilestoneTimelineRangeLabel(row.startDate, row.endDate, locale)
+    ? formatMilestoneTimelineRangeLabel(row.startDate, row.endDate)
     : undefined;
   const milestoneResizeHandleStyle = {
     width: `${TIMELINE_MILESTONE_RESIZE_EDGE_PX}px`,
@@ -1331,66 +1317,20 @@ function TimelineBodyRow({
     || Boolean(milestoneResizeStartTransform)
     || Boolean(milestoneResizeTransform)
   );
-  const updateMilestoneTooltipPointer = useCallback((event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (!milestoneTooltipTitle || isMilestoneTimelineAdjusting) {
-      setMilestoneTooltipPointer(null);
-      return;
+  const updateMilestoneTooltip = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (milestoneTooltipTitle && !isMilestoneTimelineAdjusting) {
+      setMilestoneTooltipX(event.clientX - event.currentTarget.getBoundingClientRect().left);
     }
+  };
 
-    const progressTrackRect = milestoneProgressTrackRef.current?.getBoundingClientRect();
-    if (!progressTrackRect) {
-      setMilestoneTooltipPointer(null);
-      return;
-    }
-    const isPointerOverProgressTrack = (
-      event.clientX >= progressTrackRect.left
-      && event.clientX <= progressTrackRect.right
-      && event.clientY >= progressTrackRect.top
-      && event.clientY <= progressTrackRect.bottom
-    );
-    if (!isPointerOverProgressTrack) {
-      setMilestoneTooltipPointer(null);
-      return;
-    }
-
-    const barRect = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX - barRect.left;
-    const y = event.clientY - barRect.top;
-    setMilestoneTooltipPointer((current) => (
-      current && current.x === x && current.y === y
-        ? current
-        : { x, y }
-    ));
-  }, [isMilestoneTimelineAdjusting, milestoneTooltipTitle]);
-  const handleMilestoneBarPointerMove = useCallback((event: ReactPointerEvent<HTMLButtonElement>) => {
-    updateMilestoneTooltipPointer(event);
-  }, [updateMilestoneTooltipPointer]);
-  const handleMilestoneBarPointerEnter = useCallback((event: ReactPointerEvent<HTMLButtonElement>) => {
-    updateMilestoneTooltipPointer(event);
-  }, [updateMilestoneTooltipPointer]);
-  const handleMilestoneBarPointerLeave = useCallback(() => {
-    setMilestoneTooltipPointer(null);
-  }, []);
-  const milestoneTooltipAnchorStyle = milestoneTooltipPointer
-    ? ({
-      left: `${milestoneTooltipPointer.x}px`,
-      top: `${milestoneTooltipPointer.y}px`,
-    } satisfies CSSProperties)
-    : undefined;
   useEffect(() => {
-    if (!isMilestoneTimelineAdjusting) {
-      return;
+    if (isMilestoneTimelineAdjusting) {
+      setMilestoneTooltipX(null);
+    } else if (milestoneTooltipX !== null) {
+      milestoneTooltipRef.current?.forceAlign();
     }
+  }, [isMilestoneTimelineAdjusting, milestoneTooltipX]);
 
-    setMilestoneTooltipPointer(null);
-  }, [isMilestoneTimelineAdjusting]);
-  useEffect(() => {
-    if (!milestoneTooltipPointer) {
-      return;
-    }
-
-    milestoneTooltipRef.current?.forceAlign();
-  }, [milestoneTooltipPointer]);
   const offscreenState = resolveTimelineOffscreenState({
     row,
     timelineScrollLeft,
@@ -1440,16 +1380,14 @@ function TimelineBodyRow({
                 <Tooltip
                   ref={milestoneTooltipRef}
                   title={milestoneTooltipTitle}
-                  placement='top'
-                  open={
-                    Boolean(milestoneTooltipTitle)
-                    && Boolean(milestoneTooltipPointer)
-                    && !isMilestoneTimelineAdjusting
-                  }
+                  placement='bottom'
+                  trigger={[]}
+                  styles={{ root: { pointerEvents: 'none' } }}
+                  open={milestoneTooltipX !== null && !isMilestoneTimelineAdjusting}
                 >
                   <span
                     className={styles.timelineMilestoneTooltipAnchor}
-                    style={milestoneTooltipAnchorStyle}
+                    style={{ left: milestoneTooltipX ?? 0 }}
                     aria-hidden
                   />
                 </Tooltip>
@@ -1461,9 +1399,9 @@ function TimelineBodyRow({
                       : styles.timelineMilestoneBarCompact
                   }`}
                   style={contentBarMinWidthStyle}
-                  onPointerEnter={handleMilestoneBarPointerEnter}
-                  onPointerMove={handleMilestoneBarPointerMove}
-                  onPointerLeave={handleMilestoneBarPointerLeave}
+                  onPointerEnter={updateMilestoneTooltip}
+                  onPointerMove={updateMilestoneTooltip}
+                  onPointerLeave={() => setMilestoneTooltipX(null)}
                   onClick={() => {
                     if (skipMilestoneClickRef.current) {
                       skipMilestoneClickRef.current = false;
@@ -1481,10 +1419,7 @@ function TimelineBodyRow({
                   </span>
                   <span className={styles.timelineMilestoneBarMetaGroup}>
                     <span className={styles.timelineMilestoneBarMeta}>
-                      <span
-                        ref={milestoneProgressTrackRef}
-                        className={styles.timelineMilestoneProgressTrack}
-                      >
+                      <span className={styles.timelineMilestoneProgressTrack}>
                         <span
                           className={styles.timelineMilestoneProgressFill}
                           style={{ width: `${row.renderedBar.progressPercent ?? 0}%` }}
@@ -1536,29 +1471,33 @@ function TimelineBodyRow({
               aria-hidden
             />
             <div className={styles.timelineBarContentShell} style={contentBarStyle}>
-              <div
-                ref={isTicketRow ? setTicketDraggableNodeRef : undefined}
-                className={`${styles.timelineBarContent} ${
-                  row.renderedBar.tone === 'completed_summary'
-                    ? styles.timelineSummaryBar
-                    : styles.timelineTicketBar
-                } ${isTicketRow ? styles.timelineBarContentDraggable : ''}`}
-                style={contentBarMinWidthStyle}
-                {...(isTicketRow ? ticketAttributes : {})}
-                {...(isTicketRow ? ticketListeners : {})}
-                onClick={ticketId ? () => onSelectTicket(ticketId) : undefined}
-              >
-                {row.renderedBar.tone === 'completed_summary' ? (
+              {row.kind === 'completed_summary' ? (
+                <button
+                  type='button'
+                  className={[styles.timelineBarContent, styles.timelineSummaryBar].join(' ')}
+                  style={contentBarMinWidthStyle}
+                  onClick={() => onSelectMilestone(row.milestoneId, true)}
+                >
                   <CheckCircleOutlined
-                    className={`${styles.timelineInlineStatusIcon} ${styles.timelineInlineStatusIconSummary}`}
+                    className={[styles.timelineInlineStatusIcon, styles.timelineInlineStatusIconSummary].join(' ')}
                   />
-                ) : (
+                  <span className={styles.timelineTaskBarLabel}>{row.label}</span>
+                </button>
+              ) : (
+                <div
+                  ref={setTicketDraggableNodeRef}
+                  className={[styles.timelineBarContent, styles.timelineTicketBar, styles.timelineBarContentDraggable].join(' ')}
+                  style={contentBarMinWidthStyle}
+                  {...ticketAttributes}
+                  {...ticketListeners}
+                  onClick={ticketId ? () => onSelectTicket(ticketId) : undefined}
+                >
                   <ShiIconCircleDot
-                    className={`${styles.timelineInlineStatusIcon} ${styles.timelineInlineStatusIconTicket}`}
+                    className={[styles.timelineInlineStatusIcon, styles.timelineInlineStatusIconTicket].join(' ')}
                   />
-                )}
-                <span className={styles.timelineTaskBarLabel}>{row.label}</span>
-              </div>
+                  <span className={styles.timelineTaskBarLabel}>{row.label}</span>
+                </div>
+              )}
             </div>
           </>
         )
@@ -1623,6 +1562,7 @@ export default function ProjectMilestoneBrowserScreen({
   const loadMoreLockRef = useRef(false);
   const [draggingTicket, setDraggingTicket] = useState<TimelineTicketDragPayload | undefined>(undefined);
   const [dropTargetMilestoneId, setDropTargetMilestoneId] = useState<string | undefined>(undefined);
+  const [detailFilters, setDetailFilters] = useState<Record<string, FilterValue | null>>({});
   const [editingMilestoneId, setEditingMilestoneId] = useState<string | undefined>(undefined);
   const [isSubmittingMilestoneEdit, setIsSubmittingMilestoneEdit] = useState(false);
   const [isMilestoneEditDirty, setIsMilestoneEditDirty] = useState(false);
@@ -2290,9 +2230,9 @@ export default function ProjectMilestoneBrowserScreen({
           },
         }}
       >
-        <Button>
+        <Button icon={<ShiIconCircleDot className={styles.timelineToolbarIcon} />}>
           {selectedTimelineStatusLabel}
-          <DownOutlined />
+          <DownOutlined className={styles.timelineToolbarIcon} />
         </Button>
       </Dropdown>
       <Dropdown
@@ -2309,14 +2249,14 @@ export default function ProjectMilestoneBrowserScreen({
           },
         }}
       >
-        <Button>
+        <Button icon={<CalendarOutlined className={styles.timelineToolbarIcon} />}>
           {selectedTimelineScaleLabel}
-          <DownOutlined />
+          <DownOutlined className={styles.timelineToolbarIcon} />
         </Button>
       </Dropdown>
       <Button
-        color='primary'
-        variant='outlined'
+        type='primary'
+        ghost
         onClick={() => {
           resetTimelineAutoShiftState(1200);
           setIsTodayScrollPending(true);
@@ -2329,7 +2269,7 @@ export default function ProjectMilestoneBrowserScreen({
         <Button
           color='default'
           variant='outlined'
-          icon={<LeftOutlined />}
+          icon={<LeftOutlined className={styles.timelineToolbarIcon} />}
           aria-label={data.timeline.previousButtonLabel}
           onClick={() => {
             void runAction(() => actions.onShiftTimeline('prev'));
@@ -2338,7 +2278,7 @@ export default function ProjectMilestoneBrowserScreen({
         <Button
           color='default'
           variant='outlined'
-          icon={<RightOutlined />}
+          icon={<RightOutlined className={styles.timelineToolbarIcon} />}
           aria-label={data.timeline.nextButtonLabel}
           onClick={() => {
             void runAction(() => actions.onShiftTimeline('next'));
@@ -2364,6 +2304,16 @@ export default function ProjectMilestoneBrowserScreen({
   const todayLineLeft = typeof data.timeline.todayOffsetPercent === 'number'
     ? (timelineGridWidth * data.timeline.todayOffsetPercent) / 100
     : undefined;
+  const [todayTooltipOpen, setTodayTooltipOpen] = useState(false);
+  const todayHoverHandlers = {
+    onMouseEnter: () => setTodayTooltipOpen(true),
+    onMouseLeave: () => setTodayTooltipOpen(false),
+  };
+  const projectTitle = (
+    <Title level={4} className={styles.timelinePanelTitle}>
+      {data.timeline.projectTitle}
+    </Title>
+  );
   const todayTooltipTitle = useMemo(() => (
     formatMilestoneTimelineTodayLabel(new Date(), locale, data.timeline.todayButtonLabel)
   ), [data.timeline.todayButtonLabel, locale]);
@@ -2422,8 +2372,8 @@ export default function ProjectMilestoneBrowserScreen({
     '--milestone-sidebar-width': `${timelineSidebarWidth}px`,
     '--milestone-item-radius': `${token.borderRadius}px`,
     '--milestone-top-section-row-gap': `${token.marginXL}px`,
-    '--milestone-toolbar-height': `${Number(token.controlHeight) + (Number(token.marginXS) * 2)}px`,
-    '--milestone-toolbar-padding-block': `${token.marginXS}px`,
+    '--milestone-toolbar-height': `${Number(token.controlHeight) + (Number(token.paddingSM) * 2)}px`,
+    '--milestone-toolbar-padding-block': `${token.paddingSM}px`,
     '--milestone-toolbar-padding-inline-start': `${token.padding}px`,
     '--milestone-toolbar-padding-inline-end': '0px',
     '--milestone-row-height': `${timelineRowHeight}px`,
@@ -2448,6 +2398,8 @@ export default function ProjectMilestoneBrowserScreen({
     '--milestone-sidebar-bg': token.colorBgBase,
     '--milestone-panel-subtle-bg': token.colorFillAlter,
     '--milestone-header-bg': token.colorFillSecondary,
+    '--milestone-assignee-bg': token.colorWarningBg,
+    '--milestone-assignee-color': token.colorWarningText,
     '--milestone-badge-bg': token.colorFill,
     '--milestone-row-hover-bg': token.colorFillQuaternary,
     '--milestone-grid-bg': token.colorBgLayout,
@@ -2597,17 +2549,19 @@ export default function ProjectMilestoneBrowserScreen({
     timelineRowsWithRenderBar.length,
   ]);
 
-  const handleSelectMilestone = useCallback((milestoneId: string) => {
+  const handleSelectMilestone = useCallback((milestoneId: string, completedOnly = false) => {
     const selectMilestone = () => {
       if (skipMilestoneSelectionRef.current === milestoneId) {
         skipMilestoneSelectionRef.current = undefined;
         return;
       }
 
+      setEditingMilestoneId(undefined);
+      setDetailFilters(completedOnly ? { progressStatus: ['completed'] } : {});
       return runAction(() => actions.onSelectMilestone(milestoneId));
     };
 
-    if (editingMilestoneId && milestoneId !== data.detailPanel?.milestoneId) {
+    if (editingMilestoneId) {
       runWithMilestoneLeaveGuard(selectMilestone);
       return;
     }
@@ -2620,7 +2574,6 @@ export default function ProjectMilestoneBrowserScreen({
     runMilestoneLeaveAction(selectMilestone);
   }, [
     actions,
-    data.detailPanel?.milestoneId,
     editingMilestoneId,
     editingTicketId,
     runAction,
@@ -3296,9 +3249,7 @@ export default function ProjectMilestoneBrowserScreen({
                 {isTimelineSidebarCollapsed ? (
                   <div className={styles.timelineToolbarHeaderCollapsed}>
                     <div className={styles.timelineToolbarTitleCluster}>
-                      <Title level={4} className={styles.timelinePanelTitle}>
-                        {data.timeline.projectTitle}
-                      </Title>
+                      {projectTitle}
                       {renderTimelineSidebarToggleButton()}
                     </div>
 
@@ -3307,9 +3258,7 @@ export default function ProjectMilestoneBrowserScreen({
                 ) : (
                   <Fragment>
                     <div className={styles.timelinePanelHeader}>
-                      <Title level={4} className={styles.timelinePanelTitle}>
-                        {data.timeline.projectTitle}
-                      </Title>
+                      {projectTitle}
 
                       {renderTimelineSidebarToggleButton()}
                     </div>
@@ -3419,6 +3368,7 @@ export default function ProjectMilestoneBrowserScreen({
                             {data.timeline.headerCells.map((cell) => (
                               <div
                                 key={cell.key}
+                                {...(cell.isToday ? todayHoverHandlers : {})}
                                 className={[
                                   styles.timelineHeaderCell,
                                   data.timeline.selectedScale === 'month' ? styles.timelineHeaderCellMonth : '',
@@ -3447,15 +3397,23 @@ export default function ProjectMilestoneBrowserScreen({
 
                       <div ref={timelineBodyRef} className={styles.timelineBody}>
                         {typeof todayLineLeft === 'number' ? (
-                          <Tooltip title={todayTooltipTitle}>
-                            <span
-                              className={styles.timelineTodayLineHitArea}
-                              style={{ left: `${todayLineLeft}px` }}
-                              aria-hidden
+                          <span
+                            className={styles.timelineTodayLineHitArea}
+                            style={{ left: `${todayLineLeft}px` }}
+                            {...todayHoverHandlers}
+                            aria-hidden
+                          >
+                            <span className={styles.timelineTodayLine} />
+                            <Tooltip
+                              title={todayTooltipTitle}
+                              placement='bottom'
+                              trigger={[]}
+                              open={todayTooltipOpen}
+                              styles={{ root: { pointerEvents: 'none' } }}
                             >
-                              <span className={styles.timelineTodayLine} />
-                            </span>
-                          </Tooltip>
+                              <span className={styles.timelineTodayDot} />
+                            </Tooltip>
+                          </span>
                         ) : null}
                         {visibleTimelineRows.length === 0 ? (
                           <div className={styles.timelineEmptyBody}>
@@ -3468,7 +3426,6 @@ export default function ProjectMilestoneBrowserScreen({
                                 key={row.key}
                                 row={row}
                                 canManageMilestones={canManageMilestones}
-                                locale={locale}
                                 isDropTarget={row.kind === 'milestone' && dropTargetMilestoneId === row.milestoneId}
                                 timelineGridBackgroundStyle={timelineGridBackgroundStyle}
                                 timelineDayWidth={timelineDayWidth}
@@ -3505,6 +3462,8 @@ export default function ProjectMilestoneBrowserScreen({
 
         {data.detailPanel ? (
           <MilestoneDetailDrawer
+            filters={detailFilters}
+            onFilterChange={setDetailFilters}
             panel={data.detailPanel}
             rootStyle={rootStyle}
             isEditing={editingMilestoneId === data.detailPanel.milestoneId}

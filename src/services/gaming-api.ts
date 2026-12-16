@@ -1,3 +1,4 @@
+import { clientFeedback } from '@/i18n/client-feedback';
 import { getApiClient } from '@/demo/client';
 import {
   buildForestHeatmapSkeleton,
@@ -139,7 +140,7 @@ const fetchQuarterDailyStats = async ({
       return stat ? [stat] : [];
     });
   } catch (error) {
-    throw toRequestError(error, `나의 숲 데이터를 불러오지 못했습니다. (${from} ~ ${to})`);
+    throw toRequestError(error, `${clientFeedback('forest')} (${from} ~ ${to})`);
   }
 };
 
@@ -173,7 +174,7 @@ async function fetchGameCanvasDailyStatsChunk({
       return stat ? [stat] : [];
     });
   } catch (error) {
-    throw toRequestError(error, `게임 일별 데이터를 불러오지 못했습니다. (${from} ~ ${to})`);
+    throw toRequestError(error, `${clientFeedback('game')} (${from} ~ ${to})`);
   }
 }
 

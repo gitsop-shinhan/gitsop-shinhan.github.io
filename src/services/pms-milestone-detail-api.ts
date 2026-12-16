@@ -1,3 +1,4 @@
+import { clientFeedback } from '@/i18n/client-feedback';
 import {
   fetchPmsProjectColumns,
   fetchPmsProjectDetail,
@@ -46,7 +47,7 @@ export async function fetchPmsMilestoneProjectResource(
 ): Promise<PmsMilestoneProjectResource> {
   const numericPmsId = toPositiveInteger(pmsId);
   if (!numericPmsId) {
-    throw new Error('유효한 프로젝트 ID가 필요합니다.');
+    throw new Error(clientFeedback('projectId'));
   }
 
   const [project, members, milestones, tasks, columns] = await Promise.all([

@@ -1,5 +1,6 @@
 'use client';
 
+import { clientFeedback } from '@/i18n/client-feedback';
 import {
   createPipelineListActions,
   type PipelineListDetailItem,
@@ -646,7 +647,7 @@ const mapPipelinesToItems = (pipelines: BuildPipelineItem[]): PipelineListItem[]
         status: toPipelineStatus(pipeline.status),
         refName: pipeline.ref ?? '-',
         commitSha,
-        commitTitle: commitSha === '-' ? 'Pipeline 실행' : `Commit ${commitSha.slice(0, 8)}`,
+        commitTitle: commitSha === '-' ? clientFeedback('pipelineRun') : `Commit ${commitSha.slice(0, 8)}`,
         commitSummary: pipeline.web_url,
         triggeredBy: '-',
         jobsCount: 0,
@@ -971,7 +972,7 @@ export const createPipelineListPageActions = (
 
   const requirePayload = () => {
     if (!latestLoadPayload) {
-      throw new Error('Pipeline list context가 없습니다. onLoadList를 먼저 호출해주세요.');
+      throw new Error(clientFeedback('pipelineList'));
     }
     return latestLoadPayload;
   };
@@ -979,7 +980,7 @@ export const createPipelineListPageActions = (
   const requireProjectId = () => {
     const payload = requirePayload();
     if (payload.projectId <= 0) {
-      throw new Error('projectId가 없어 Pipeline API를 호출할 수 없습니다.');
+      throw new Error(clientFeedback('pipelineProject'));
     }
     return payload.projectId;
   };
@@ -1222,7 +1223,7 @@ export const createPipelineListPageActions = (
       if (payload.variables !== undefined) {
         const snapshot = await resolvePipelineDetailSnapshot(payload.pipelineIid);
         if (!snapshot.manualJobId) {
-          throw new Error('manual job id가 없어 수동 실행을 트리거할 수 없습니다.');
+          throw new Error(clientFeedback('missingJob'));
         }
 
         await postGitlabrunnerBuildPipelineProjectIdJobJobIdPlay(getApiClient(), {
@@ -1254,7 +1255,7 @@ export const createPipelineListPageActions = (
       const projectId = requireProjectId();
       const manualJobId = toPositiveNumber(payload.jobId);
       if (!manualJobId) {
-        throw new Error('manual job id가 유효하지 않아 수동 실행을 트리거할 수 없습니다.');
+        throw new Error(clientFeedback('invalidJob'));
       }
       await postGitlabrunnerBuildPipelineProjectIdJobJobIdPlay(getApiClient(), {
         pathParams: {
@@ -1299,7 +1300,7 @@ export const createPipelineListPageActions = (
 
       const branch = payload.branch.trim();
       if (!branch) {
-        throw new Error('branch가 비어 있어 Pipeline 실행을 요청할 수 없습니다.');
+        throw new Error(clientFeedback('pipelineBranch'));
       }
 
       const gitlabRunnerId = resolveGitlabRunnerId();

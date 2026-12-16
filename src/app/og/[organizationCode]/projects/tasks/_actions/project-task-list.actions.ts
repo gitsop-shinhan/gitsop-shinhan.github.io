@@ -1,5 +1,6 @@
 'use client';
 
+import { clientFeedback } from '@/i18n/client-feedback';
 import type { Dispatch, SetStateAction } from 'react';
 import type { QueryClient } from '@tanstack/react-query';
 import {
@@ -17,6 +18,7 @@ import {
 } from '@/lib/projects/pms-task-normalizer';
 import {
   buildPmsTaskDetailPath,
+  buildPmsTaskListPath,
   buildPmsTicketQueryString,
 } from '@/lib/projects/pms-ticket-route';
 import {
@@ -103,6 +105,7 @@ export const createProjectTaskListPageActions = ({
   updateTask = updatePmsTask,
 }: CreateProjectTaskListPageActionsOptions): ProjectTaskListScreenActions => {
   return createProjectTaskListScreenActions({
+    onClearCompletedMilestone: () => navigate(buildPmsTaskListPath(organizationCode)),
     onSearch: async (criteria) => {
       setSearchCriteria(criteria);
     },
@@ -141,7 +144,7 @@ export const createProjectTaskListPageActions = ({
       const nextStatusColumn = projectColumns.find((column) => column.columnId === nextStatusColumnId);
 
       if (!nextStatusColumn) {
-        throw new Error('진행 상태 컬럼을 찾지 못했습니다.');
+        throw new Error(clientFeedback('missingColumn'));
       }
 
       const nextProgressStatusLabel = nextStatusColumn.name?.trim();

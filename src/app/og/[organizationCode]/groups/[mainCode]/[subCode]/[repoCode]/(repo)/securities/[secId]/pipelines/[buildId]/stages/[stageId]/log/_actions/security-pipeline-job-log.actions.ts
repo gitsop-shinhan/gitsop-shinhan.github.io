@@ -1,5 +1,6 @@
 'use client';
 
+import { clientFeedback } from '@/i18n/client-feedback';
 import {
   createPipelineJobLogActions,
   type PipelineJobLogActions,
@@ -67,7 +68,7 @@ export const createSecurityPipelineJobLogPageActions = (
 
   const requirePayload = () => {
     if (!latestLoadPayload) {
-      throw new Error('Security pipeline job log context가 없습니다.');
+      throw new Error(clientFeedback('securityLog'));
     }
 
     return latestLoadPayload;

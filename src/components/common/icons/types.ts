@@ -444,6 +444,7 @@ export type AppIconName =
   | 'VideoCameraAddOutlined'
   | 'VideoCameraOutlined'
   | 'WalletOutlined'
+  | 'WarningFilled'
   | 'WarningOutlined'
   | 'WifiOutlined'
   | 'WomanOutlined'

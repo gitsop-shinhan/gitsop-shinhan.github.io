@@ -1,3 +1,4 @@
+import { clientFeedback } from '@/i18n/client-feedback';
 import { getApiClient, postGitProjectsProjectIdGitlabci } from '@/services/apis';
 
 export type GitlabCiValidationViewState = {
@@ -40,7 +41,7 @@ function toValidationMessages(values: unknown): string[] {
 }
 
 export function formatGitlabCiInvalidMessage(detailMessage?: string): string {
-  const baseMessage = '이 Gitlab CI/CD 구성은 유효하지 않습니다.';
+  const baseMessage = clientFeedback('invalidCi');
   const trimmedDetail = detailMessage?.trim();
 
   if (!trimmedDetail) {

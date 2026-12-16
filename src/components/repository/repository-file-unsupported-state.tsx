@@ -21,7 +21,7 @@ export default function RepositoryFileUnsupportedState({
       <div style={{ position: 'relative', width: 176, height: 194 }}>
         <Image
           src={unsupportedImage}
-          alt='지원하지 않는 파일 형식 안내'
+          alt=""
           fill
           sizes='176px'
           priority

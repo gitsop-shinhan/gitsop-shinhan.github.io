@@ -1,5 +1,6 @@
 'use client';
 
+import { clientFeedback } from '@/i18n/client-feedback';
 import {
   createMRCreateScreenActions,
   type MRCreateLoadPayload,
@@ -42,9 +43,9 @@ import { buildMergeRequestPmsInfo } from '@/lib/merge-requests/mr-pms-info';
 import { MR_STATUS } from '@/lib/constants/mr-status';
 import {
   getTaskMilestoneStatus,
-  getTaskMilestoneStatusLabel,
 } from '@/lib/merge-requests/task-milestone-status';
 import { isPmsClosedColumn } from '@/lib/projects/pms-task-normalizer';
+import { resolveProjectOptionLabel } from '@/lib/projects/project-display';
 import { toText, toPositiveNumber } from '@/lib/normalizers/primitive';
 import { buildRepositoryBasePath } from '@/lib/utils/repository-path';
 import {
@@ -151,7 +152,6 @@ const UI_PLUGIN_ID_TO_PLUGIN_KEY: Record<string, string> = {
   bxmCheck: 'bxmCheck',
 };
 const IMMUTABLE_PLUGIN_IDS = new Set(['rinoSec']);
-const DUPLICATE_BRANCH_PAIR_MESSAGE = '현재 소스 브랜치와 타겟 브랜치 조합으로 생성된 MR이 이미 있습니다. 기존 MR에서 계속 진행해 주세요.';
 
 const normalizeTaskIdentity = (value: string) => value.trim().toLowerCase().replace(/\s+/g, '');
 
@@ -191,17 +191,6 @@ const parseBooleanLike = (value: unknown): boolean | undefined => {
 
 const resolveCurrentUserId = (payload?: MRCreateLoadPayload | null) =>
   toText(payload?.currentUserId)?.trim() ?? '';
-
-const normalizeProjectLabel = (project: PmsProjectItem) => {
-  const pmsName = project.pmsName?.trim();
-  const pmsCode = project.pmsCode?.trim();
-
-  if (pmsName && pmsCode && pmsName !== pmsCode) {
-    return `${pmsName} (${pmsCode})`;
-  }
-
-  return pmsName || pmsCode || `PMS-${project.pmsId}`;
-};
 
 const toPositiveDayDiff = (value?: string) => {
   if (!value) {
@@ -267,19 +256,16 @@ const buildMilestoneDetail = (
     ? Math.round((completedTaskCount / totalTaskCount) * 100)
     : 0;
   const overdueDays = progressPercent < 100 ? toPositiveDayDiff(milestone.endDate) : undefined;
-  const statusLabel = getTaskMilestoneStatusLabel(getTaskMilestoneStatus({
-    progressPercent,
-    endDate: milestone.endDate,
-  }));
+  const status = getTaskMilestoneStatus({ progressPercent, endDate: milestone.endDate });
 
   return {
     milestoneId: milestone.milestoneId,
     name: milestone.name || `Milestone ${String(milestone.milestoneId)}`,
-    statusLabel,
+    status,
     progressPercent,
     startDate: milestone.startDate,
     endDate: milestone.endDate,
-    overdueText: typeof overdueDays === 'number' ? '만료됨' : undefined,
+    overdueDays,
   };
 };
 
@@ -303,7 +289,7 @@ const buildTaskProjectOptions = async (
       .filter((project) => project.pmsId > 0)
       .map((project) => ({
         value: `project:${String(project.pmsId)}`,
-        label: normalizeProjectLabel(project),
+        label: resolveProjectOptionLabel(project),
         projectId: project.pmsId,
       }) satisfies MRCreateTaskProjectOption),
   );
@@ -347,7 +333,7 @@ const buildTaskOptions = async (
       const milestonesById = new Map(
         milestones.map((milestone) => [milestone.milestoneId, milestone]),
       );
-      const projectLabel = normalizeProjectLabel(project);
+      const projectLabel = resolveProjectOptionLabel(project);
 
       return taskItems.map<MRCreateTaskOption>((task) => {
         const matchedMilestone = typeof task.milestoneId === 'number'
@@ -863,7 +849,7 @@ const withBranchPairRule = async ({
           sourceBranch: normalizedSourceBranch,
           targetBranch: normalizedTargetBranch,
           code: 'already_exists',
-          message: DUPLICATE_BRANCH_PAIR_MESSAGE,
+          message: clientFeedback('duplicateMr'),
         },
       ],
     };
@@ -893,7 +879,7 @@ export const createMRCreatePageActions = (
 
   const requirePayload = () => {
     if (!latestLoadPayload) {
-      throw new Error('MR 생성 컨텍스트가 없습니다. onLoadForm을 먼저 호출해주세요.');
+      throw new Error(clientFeedback('mrForm'));
     }
     return latestLoadPayload;
   };
@@ -970,7 +956,7 @@ export const createMRCreatePageActions = (
       latestApprovedProjects = [];
 
       if (payload.projectId <= 0) {
-        const emptyData = createEmptyData(payload.repoCode, 'projectId가 없어 MR 생성 정보를 불러올 수 없습니다.');
+        const emptyData = createEmptyData(payload.repoCode, clientFeedback('mrFormProject'));
         callbacks?.onUpdate?.(emptyData);
         callbacks?.onComplete?.(emptyData);
         return emptyData;
@@ -1223,7 +1209,7 @@ export const createMRCreatePageActions = (
       //    - MR 생성 성공 상태는 유지(생성 실패로 롤백하지 않음).
       const payload = requirePayload();
       if (payload.projectId <= 0) {
-        throw new Error('projectId가 없어 MR을 생성할 수 없습니다.');
+        throw new Error(clientFeedback('mrProject'));
       }
 
       const approverBody = buildApproverBootstrapBody(formValues.approverIds, latestReviewerNameById);
@@ -1268,7 +1254,7 @@ export const createMRCreatePageActions = (
       const createdRequestId = toPositiveNumber(response?.result?.res?.mrInfoSeq);
       const createResultMessage = toText(response?.resultMessage)?.trim() ?? '';
       if (!createdRequestId) {
-        throw new Error(createResultMessage || 'MR 생성에 실패했습니다. 다시 시도해 주세요.');
+        throw new Error(createResultMessage || clientFeedback('createMr'));
       }
 
       if (approverBody) {

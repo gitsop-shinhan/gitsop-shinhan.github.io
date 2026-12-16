@@ -1,5 +1,6 @@
 'use client';
 
+import { clientFeedback } from '@/i18n/client-feedback';
 import { sitePath } from '@/lib/utils/site-path';
 import { useMemo, useState, useCallback } from 'react';
 import Image from 'next/image';
@@ -486,7 +487,7 @@ export default function ContentsHeader({
           open={branchModalOpen}
           onClose={() => setBranchModalOpen(false)}
           onSubmit={async (input) => {
-            if (!projectId) throw new Error('projectId가 없어 Branch를 생성할 수 없습니다.');
+            if (!projectId) throw new Error(clientFeedback('branchProject'));
             await postGitProjectsProjectIdRepositoryBranches(getApiClient(), {
               pathParams: { projectId },
               body: { branchName: input.name, ref: input.ref },
@@ -502,7 +503,7 @@ export default function ContentsHeader({
           open={tagModalOpen}
           onClose={() => setTagModalOpen(false)}
           onSubmit={async (input) => {
-            if (!projectId) throw new Error('projectId가 없어 Tag를 생성할 수 없습니다.');
+            if (!projectId) throw new Error(clientFeedback('tagProject'));
             const response = await postGitProjectsProjectIdRepositoryTags(getApiClient(), {
               pathParams: { projectId },
               body: { name: input.name, target: input.targetRef, message: input.description },

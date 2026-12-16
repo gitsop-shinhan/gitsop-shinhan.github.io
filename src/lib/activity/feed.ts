@@ -147,7 +147,7 @@ export const resolveActivityActorDisplayName = (input: {
     return '';
   }
   if (actor.includes('RINO')) {
-    return '지키리노';
+    return 'RinoBot';
   }
   if (actor.includes('BOT')) {
     return 'AI Review Bot';

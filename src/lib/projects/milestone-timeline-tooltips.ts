@@ -1,3 +1,5 @@
+import { clientFeedback } from '@/i18n/client-feedback';
+
 const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 const normalizeLocale = (locale: string) => {
@@ -16,7 +18,7 @@ const toUtcCalendarDate = (value: string | Date) => {
   if (typeof value === 'string') {
     const match = DATE_PATTERN.exec(value);
     if (!match) {
-      throw new Error(`유효한 날짜 형식이 아닙니다: ${value}`);
+      throw new Error(`${clientFeedback('date')}: ${value}`);
     }
 
     const [, year, month, day] = match;
@@ -55,9 +57,12 @@ export const formatMilestoneTimelineDateLabel = (
 export const formatMilestoneTimelineRangeLabel = (
   startDate: string,
   endDate: string,
-  locale: string,
 ) => {
-  return `${formatMilestoneTimelineDateLabel(startDate, locale)} ~ ${formatMilestoneTimelineDateLabel(endDate, locale)}`;
+  if (!DATE_PATTERN.test(startDate) || !DATE_PATTERN.test(endDate)) {
+    return undefined;
+  }
+
+  return `${startDate} ~ ${endDate}`;
 };
 
 export const formatMilestoneTimelineTodayLabel = (

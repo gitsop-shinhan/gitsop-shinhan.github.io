@@ -40,17 +40,3 @@ export const getTaskMilestoneStatus = (
 
   return 'not_started';
 };
-
-export const getTaskMilestoneStatusLabel = (status: TaskMilestoneStatus) => {
-  switch (status) {
-    case 'expired':
-      return '만료됨';
-    case 'completed':
-      return '진행완료';
-    case 'in_progress':
-      return '진행중';
-    case 'not_started':
-    default:
-      return '시작전';
-  }
-};

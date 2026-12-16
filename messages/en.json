@@ -17,6 +17,7 @@
     "confirm": "Confirm",
     "close": "Close",
     "comments": "Comments",
+    "assigneeGroup": "{name} and {count} more",
     "retry": "Retry",
     "goHome": "Go to Home",
     "error": {
@@ -71,6 +72,15 @@
       "startGuide": "Click to Start. Use your keyboard to move and find hidden Quick Links with Soopi!",
       "canvasAriaLabel": "Forest map. Use arrow keys or WASD to move.",
       "loadError": "Could not load the forest map."
+    },
+    "pagination": "Pagination",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "searchExperiment": {
+      "baseline": "Default",
+      "layout-fix": "Layout",
+      "ime-fix": "IME",
+      "both-fix": "Both"
     }
   },
   "nav": {
@@ -130,7 +140,8 @@
     "passwordPlaceholder": "Enter your password",
     "loginFailed": "Incorrect ID or password.",
     "loginError": "Unable to log in. Please try again.",
-    "footerText": "Shinhan DevSecOps Platform"
+    "footerText": "Shinhan DevSecOps Platform",
+    "testLogin": "Test login"
   },
   "dashboard": {
     "tooltips": {
@@ -606,6 +617,7 @@
         "projectEmptyMessage": "No projects",
         "recentProjectOption": "Most recently visited project",
         "filterSelectPlaceholder": "Newest tickets",
+        "sortBy": "Sort by: {option}",
         "assigneeLabel": "Assignee",
         "emptyGuideMessage": "Please search or select a project.",
         "boardEmptyTitle": "No boards yet.",
@@ -622,7 +634,7 @@
         "detailLinkedMrEmpty": "No merge request is linked.",
         "detailLinkedMilestoneEmpty": "No milestone is linked.",
         "addBoardLabel": "Add board",
-        "loadMoreLabel": "Load more",
+        "loadMoreLabel": "View more",
         "createCardAriaLabel": "Add ticket",
         "detailActions": {
           "edit": "Edit",
@@ -748,7 +760,7 @@
       },
       "milestoneBrowser": {
         "title": "Milestones",
-        "createButtonLabel": "Create milestone",
+        "createButtonLabel": "Create Milestone",
         "listSearchPlaceholder": "Search by milestone name or milestone ID.",
         "searchEmpty": "No matching options found.",
         "searchFields": {
@@ -790,12 +802,12 @@
           "jumpToRightItemAriaLabel": "Jump to {label} (right)",
           "completedTickets": "View {count} completed tickets",
           "statusOptions": {
-            "all": "All"
+            "all": "All tickets"
           },
           "scale": {
-            "month": "Month",
-            "quarter": "Quarter",
-            "year": "Year"
+            "month": "Monthly",
+            "quarter": "Quarterly",
+            "year": "Yearly"
           }
         },
         "ticketDetail": {
@@ -818,6 +830,8 @@
           "activity": {
             "title": "Activity",
             "filterAll": "All activity",
+            "filterComments": "Comments",
+            "filterHistory": "Ticket history",
             "empty": "No activity to display.",
             "commentPlaceholder": "Write a comment.",
             "commentButton": "Add comment"
@@ -833,7 +847,8 @@
             "linkedMilestone": "There is no linked milestone."
           },
           "overdueDays": "{days} days overdue"
-        }
+        },
+        "invalidDates": "Could not open {project}. Check the dates for these milestones: {milestones}{count, plural, =0 {} other { and # more}}."
       },
       "milestoneDetail": {
         "titleFallback": "Milestone Detail",
@@ -1424,6 +1439,16 @@
         "security": "Security",
         "settings": "Settings"
       }
+    },
+    "missingCommitId": "Commit ID is missing.",
+    "gitGraph": {
+      "message": "Commit message",
+      "author": "Author",
+      "date": "Commit date",
+      "total": "{count, plural, one {# commit} other {# commits}}",
+      "refresh": "Refresh",
+      "loadFailed": "Failed to load the Git graph.",
+      "empty": "No commits to display."
     }
   },
   "mergeRequests": {
@@ -1726,7 +1751,9 @@
       "mattermostLookupSuccess": "This channel is available. Major notifications will be sent to this channel.",
       "submitSuccess": "Repository creation request completed.\nYou can check approval status in Git Repository > Requested Repositories.",
       "submitFailed": "Failed to submit repository creation request."
-    }
+    },
+    "host": "{tool} Host",
+    "hostPlaceholder": "Select {tool} host"
   },
   "activity": {
     "title": "Activity",
@@ -2457,7 +2484,9 @@
         "low": "Low",
         "veryLow": "Very Low",
         "rebaseRequired": "Rebase Required",
-        "conflictsDetected": "Conflicts Detected"
+        "conflictsDetected": "Conflicts Detected",
+        "onHold": "On hold",
+        "delayed": "Delayed"
       }
     },
     "templates": {
@@ -3288,7 +3317,12 @@
         "close": "Close",
         "cancelRun": "Cancel run",
         "cancelConfirmDescription": "Do you want to cancel the selected pipeline run?"
-      }
+      },
+      "cancelMrApproval": "Cancel MR approval",
+      "approveMr": "Approve MR",
+      "rejectMr": "Reject MR",
+      "approverHelp": "If no approver is selected, any project member can approve this MR.",
+      "releaseApproverHelp": "If no approver is selected, any project lead or project manager can approve this MR."
     },
     "list": {
       "cardTitle": "Merge Request List"
@@ -3418,7 +3452,8 @@
         "openJobLogFailed": "Failed to open selected job log",
         "searchKeywordRequired": "Please enter a search keyword.",
         "searchNoResult": "No matching text found."
-      }
+      },
+      "loadFailed": "Failed to load the job log."
     },
     "list": {
       "columns": {
@@ -3498,5 +3533,101 @@
         }
       }
     }
+  },
+  "feedback": {
+    "groupDelay": "Loading groups is taking longer than expected. Try again shortly.",
+    "subgroupDelay": "Loading subgroups is taking longer than expected. Try again shortly.",
+    "groups": "Failed to load groups.",
+    "subgroups": "Failed to load subgroups.",
+    "unknownProject": "Could not find the project ID.",
+    "addMember": "Failed to add the project member.",
+    "branchProject": "A project ID is required to create a branch.",
+    "tagProject": "A project ID is required to create a tag.",
+    "graph": "Failed to load the commit graph.",
+    "graphProject": "A project ID is required to load the Git graph.",
+    "missingMr": "A merge request ID is required to load details.",
+    "pipelineRun": "Pipeline run",
+    "missingJob": "A job ID is required to start a manual job.",
+    "invalidJob": "A valid job ID is required to start a manual job.",
+    "duplicateMr": "A merge request already exists for these branches. Continue in the existing merge request.",
+    "mrForm": "Load the merge request form first.",
+    "mrFormProject": "A project ID is required to load the merge request form.",
+    "mrProject": "A project ID is required to create a merge request.",
+    "createMr": "Failed to create the merge request. Try again.",
+    "pipelineDetail": "Load the pipeline details first.",
+    "pipelineProject": "A project ID is required to access pipelines.",
+    "pipelineLog": "Load the job log first.",
+    "pipelineList": "Load the pipeline list first.",
+    "pipelineBranch": "Select a branch to run the pipeline.",
+    "download": "Download is currently unavailable.",
+    "securityDetail": "Security pipeline details are unavailable.",
+    "securityPipeline": "Security pipeline",
+    "securityLog": "The security pipeline job log is unavailable.",
+    "repoId": "A valid repository project ID is required.",
+    "renameBoard": "Failed to rename the board.",
+    "moveBoard": "Failed to reorder the board.",
+    "deleteBoard": "Failed to delete the board.",
+    "itbpiList": "Failed to load ITBPI projects.",
+    "itbpiMembers": "Failed to load ITBPI project members.",
+    "missingColumn": "The progress status column was not found.",
+    "members": "Failed to load members.",
+    "missingChannel": "Enter a Mattermost channel ID.",
+    "channel": "Failed to load the Mattermost channel.",
+    "projects": "Failed to load projects.",
+    "projectId": "A valid project ID is required.",
+    "projectEmpty": "No project details were returned.",
+    "projectDetails": "Failed to load project details.",
+    "templates": "Failed to load templates.",
+    "templateId": "A valid template ID is required.",
+    "templateEmpty": "No template details were returned.",
+    "templateDetails": "Failed to load template details.",
+    "createProject": "Failed to create the project.",
+    "saveProjectRequest": "Failed to save the project request.",
+    "cancelProjectRequest": "Failed to cancel the project request.",
+    "checkProject": "Failed to check whether this project ID is available.",
+    "registerMember": "Failed to register the project member.",
+    "removeMember": "Failed to remove the project member.",
+    "projectMembers": "Failed to load project members.",
+    "milestones": "Failed to load milestones.",
+    "milestoneId": "A valid milestone ID is required.",
+    "milestoneEmpty": "No milestone details were returned.",
+    "milestoneDetails": "Failed to load milestone details.",
+    "milestoneName": "Enter a milestone name.",
+    "createMilestone": "Failed to create the milestone.",
+    "milestoneUpdateEmpty": "The milestone update returned no data.",
+    "updateMilestone": "Failed to update the milestone.",
+    "deleteMilestone": "Failed to delete the milestone.",
+    "selectProject": "Select a valid project.",
+    "selectStatus": "Select a progress status.",
+    "ticketName": "Enter a ticket name.",
+    "createTicket": "Failed to create the ticket.",
+    "tickets": "Failed to load tickets.",
+    "myTickets": "Failed to load your tickets.",
+    "myProjectsEmpty": "No project summary was returned.",
+    "myProjects": "Failed to load your project summary.",
+    "ticketId": "A valid ticket ID is required.",
+    "ticketEmpty": "No ticket details were returned.",
+    "ticketDetails": "Failed to load ticket details.",
+    "ticketUpdateEmpty": "The ticket update returned no data.",
+    "updateTicket": "Failed to update the ticket.",
+    "deleteTicket": "Failed to delete the ticket.",
+    "boardId": "A valid destination board ID is required.",
+    "ticketOrder": "A valid ticket position is required.",
+    "moveTicket": "Failed to move the ticket.",
+    "ticketColumns": "Failed to load ticket columns.",
+    "boardFields": "Select a project and enter a board name.",
+    "createBoard": "Failed to create the board.",
+    "ticketComment": "Failed to post the ticket comment.",
+    "memberDelay": "Loading project members is taking longer than expected. Try again shortly.",
+    "updateMemberDelay": "Updating the project member is taking longer than expected. Try again shortly.",
+    "updateMember": "Failed to update the project member.",
+    "removeMemberDelay": "Removing the project member is taking longer than expected. Try again shortly.",
+    "invalidCi": "This GitLab CI/CD configuration is invalid.",
+    "themeJson": "Invalid JSON. Check the syntax and try again.",
+    "themeObject": "The top level of the JSON must be an object.",
+    "themeFields": "Provide at least one of `token` or `components`.",
+    "forest": "Failed to load My Forest data.",
+    "game": "Failed to load daily game data.",
+    "date": "Invalid date format"
   }
 }

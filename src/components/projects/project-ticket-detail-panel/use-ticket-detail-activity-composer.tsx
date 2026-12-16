@@ -38,7 +38,7 @@ export const useTicketDetailActivityComposer = ({
   const handleSubmit = useCallback(async () => {
     const trimmed = draft.trim();
     if (!enabled || !onSubmitComment || !trimmed || isSubmitting) {
-      return;
+      return false;
     }
 
     setIsSubmitting(true);
@@ -51,9 +51,11 @@ export const useTicketDetailActivityComposer = ({
       setDraft('');
       setActiveThreadId(null);
       messageApi.success(tMr('detail.commentCreated'));
+      return true;
     } catch (error) {
       const fallbackMessage = tMr('detail.commentFailed');
       messageApi.error(error instanceof Error ? error.message : fallbackMessage);
+      return false;
     } finally {
       setIsSubmitting(false);
     }

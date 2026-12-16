@@ -426,6 +426,7 @@ import VerticalRightOutlinedSvg from '@/assets/icons/hddn/VerticalRightOutlined.
 import VideoCameraAddOutlinedSvg from '@/assets/icons/hddn/VideoCameraAddOutlined.svg';
 import VideoCameraOutlinedSvg from '@/assets/icons/hddn/VideoCameraOutlined.svg';
 import WalletOutlinedSvg from '@/assets/icons/hddn/WalletOutlined.svg';
+import WarningFilledSvg from '@/assets/icons/hddn/WarningFilled.svg';
 import WarningOutlinedSvg from '@/assets/icons/hddn/WarningOutlined.svg';
 import WifiOutlinedSvg from '@/assets/icons/hddn/WifiOutlined.svg';
 import WomanOutlinedSvg from '@/assets/icons/hddn/WomanOutlined.svg';
@@ -873,6 +874,7 @@ export const VerticalRightOutlined = wrapSvgIcon(VerticalRightOutlinedSvg, 'Vert
 export const VideoCameraAddOutlined = wrapSvgIcon(VideoCameraAddOutlinedSvg, 'VideoCameraAddOutlined');
 export const VideoCameraOutlined = wrapSvgIcon(VideoCameraOutlinedSvg, 'VideoCameraOutlined');
 export const WalletOutlined = wrapSvgIcon(WalletOutlinedSvg, 'WalletOutlined');
+export const WarningFilled = wrapSvgIcon(WarningFilledSvg, 'WarningFilled');
 export const WarningOutlined = wrapSvgIcon(WarningOutlinedSvg, 'WarningOutlined');
 export const WifiOutlined = wrapSvgIcon(WifiOutlinedSvg, 'WifiOutlined');
 export const WomanOutlined = wrapSvgIcon(WomanOutlinedSvg, 'WomanOutlined');
@@ -1304,6 +1306,7 @@ export const appIconRegistry: Record<AppIconName, AppIconComponent> = {
   VideoCameraAddOutlined,
   VideoCameraOutlined,
   WalletOutlined,
+  WarningFilled,
   WarningOutlined,
   WifiOutlined,
   WomanOutlined,

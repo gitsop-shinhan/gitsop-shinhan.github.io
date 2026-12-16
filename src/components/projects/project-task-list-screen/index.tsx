@@ -464,7 +464,7 @@ export default function ProjectTaskListScreen({ data, actions }: ProjectTaskList
                   />
                   <Avatar>+{row.assignee.extraCount}</Avatar>
                 </Avatar.Group>
-                <Text>{assigneeName}</Text>
+                <Text>{tCommon('assigneeGroup', { name: assigneeName, count: row.assignee.extraCount })}</Text>
               </Space>
             );
           }
@@ -503,6 +503,7 @@ export default function ProjectTaskListScreen({ data, actions }: ProjectTaskList
     resolveProgressStatusLabel,
     resetLabel,
     t,
+    tCommon,
     taskTypeLabelMap,
   ]);
 
@@ -519,6 +520,10 @@ export default function ProjectTaskListScreen({ data, actions }: ProjectTaskList
       <div className={styles.controls}>
         <div className={styles.searchBuilderWrap}>
           <ProjectTaskListSearchBuilder
+            scope={data.completedMilestoneLabel ? {
+              label: data.completedMilestoneLabel,
+              onClear: actions.onClearCompletedMilestone,
+            } : undefined}
             placeholder={data.searchPlaceholder}
             criteria={data.searchCriteria}
             suggestions={data.searchSuggestions}

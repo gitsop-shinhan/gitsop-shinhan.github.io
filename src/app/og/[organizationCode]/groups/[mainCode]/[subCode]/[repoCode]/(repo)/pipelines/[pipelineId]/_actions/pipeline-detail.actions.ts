@@ -1,5 +1,6 @@
 'use client';
 
+import { clientFeedback } from '@/i18n/client-feedback';
 import {
   createPipelineDatailActions,
   type PipelineDatailActions,
@@ -771,7 +772,7 @@ export const createPipelineDetailPageActions = (
 
   const requirePayload = () => {
     if (!latestLoadPayload) {
-      throw new Error('Pipeline detail context가 없습니다. onLoadDetail를 먼저 호출해주세요.');
+      throw new Error(clientFeedback('pipelineDetail'));
     }
     return latestLoadPayload;
   };
@@ -779,7 +780,7 @@ export const createPipelineDetailPageActions = (
   const requireProjectId = () => {
     const payload = requirePayload();
     if (payload.projectId <= 0) {
-      throw new Error('projectId가 없어 Pipeline API를 호출할 수 없습니다.');
+      throw new Error(clientFeedback('pipelineProject'));
     }
     return payload.projectId;
   };
@@ -1084,7 +1085,7 @@ export const createPipelineDetailPageActions = (
       const projectId = requireProjectId();
       if (payload.variables !== undefined) {
         if (!latestManualJobId) {
-          throw new Error('manual job id가 없어 수동 실행을 트리거할 수 없습니다.');
+          throw new Error(clientFeedback('missingJob'));
         }
 
         await postGitlabrunnerBuildPipelineProjectIdJobJobIdPlay(getApiClient(), {
@@ -1117,7 +1118,7 @@ export const createPipelineDetailPageActions = (
       const projectId = requireProjectId();
       const manualJobId = toPositiveNumber(payload.jobId);
       if (!manualJobId) {
-        throw new Error('manual job id가 유효하지 않아 수동 실행을 트리거할 수 없습니다.');
+        throw new Error(clientFeedback('invalidJob'));
       }
       await postGitlabrunnerBuildPipelineProjectIdJobJobIdPlay(getApiClient(), {
         pathParams: {

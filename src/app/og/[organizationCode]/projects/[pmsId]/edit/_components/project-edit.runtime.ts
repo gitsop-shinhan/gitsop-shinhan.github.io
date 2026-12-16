@@ -179,7 +179,7 @@ export const submitProjectEdit = async (input: {
       pmsId: input.pmsId,
       startDate: toDateYmd(input.values.projectStartDate),
       endDate: toDateYmd(input.values.projectEndDate),
-      description: input.values.projectDescription?.trim() || undefined,
+      description: input.values.projectDescription?.trim() ?? '',
       linkedPms: input.detail?.linkedPms,
       useMattermost: Boolean(input.values.useMattermost),
       templateId: input.detail?.templateId,

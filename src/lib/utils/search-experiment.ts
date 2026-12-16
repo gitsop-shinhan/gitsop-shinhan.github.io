@@ -20,16 +20,6 @@ export const SEARCH_EXPERIMENT_MODES = [
 
 export type SearchExperimentMode = (typeof SEARCH_EXPERIMENT_MODES)[number];
 
-export const SEARCH_EXPERIMENT_OPTIONS: Array<{
-  value: SearchExperimentMode;
-  label: string;
-}> = [
-  { value: 'baseline', label: '기본' },
-  { value: 'layout-fix', label: '레이아웃' },
-  { value: 'ime-fix', label: 'IME' },
-  { value: 'both-fix', label: '둘 다' },
-];
-
 const SEARCH_EXPERIMENT_MODE_SET = new Set<SearchExperimentMode>(SEARCH_EXPERIMENT_MODES);
 
 export const resolveSearchExperimentMode = (

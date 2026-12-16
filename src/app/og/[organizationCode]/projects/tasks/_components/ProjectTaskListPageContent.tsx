@@ -16,11 +16,13 @@ import type {
 import {
   buildPmsTaskListPath,
   resolvePmsTaskListToast,
+  toPositiveInteger,
 } from '@/lib/projects/pms-ticket-route';
 import {
   buildResolvedUserMapsById,
   resolveProfilesByUserIds,
 } from '@/lib/utils/user-profile-avatar';
+import { fetchPmsProjectMilestones } from '@/services/pms-api';
 import { PROJECT_TASK_TYPE_CODES } from '@/lib/projects/task-type';
 import { createProjectTaskListPageActions } from '../_actions/project-task-list.actions';
 import {
@@ -94,9 +96,30 @@ export default function ProjectTaskListPageContent() {
     staleTime: 0,
   });
 
+  const pmsId = toPositiveInteger(searchParams.get('pmsId'));
+  const milestoneId = toPositiveInteger(searchParams.get('milestoneId'));
+  const showCompletedMilestone = Boolean(pmsId && milestoneId && searchParams.get('status') === 'completed');
+  const { data: milestones } = useQuery({
+    queryKey: ['pms-project-milestones', pmsId],
+    queryFn: () => fetchPmsProjectMilestones(pmsId ?? 0),
+    enabled: showCompletedMilestone,
+  });
+  const scopedRows = useMemo(() => showCompletedMilestone
+    ? rawTaskRows.filter((row) => (
+      row.pmsId === pmsId && row.milestoneId === milestoneId && row.progressStatus === 'completed'
+    ))
+    : rawTaskRows, [milestoneId, pmsId, rawTaskRows, showCompletedMilestone]);
+  const completedMilestoneLabel = showCompletedMilestone
+    ? [
+      rawTaskRows.find((row) => row.pmsId === pmsId)?.projectName,
+      milestones?.find((milestone) => milestone.milestoneId === milestoneId)?.name ?? '#' + milestoneId,
+      progressStatusFallbackLabelMap.completed,
+    ].filter(Boolean).join(' · ')
+    : undefined;
+
   const assigneeLookupUserIds = useMemo(
-    () => Array.from(new Set(rawTaskRows.flatMap((row) => row.assignee.userIds))),
-    [rawTaskRows],
+    () => Array.from(new Set(scopedRows.flatMap((row) => row.assignee.userIds))),
+    [scopedRows],
   );
 
   const userDetailsQuery = useQuery({
@@ -111,7 +134,7 @@ export default function ProjectTaskListPageContent() {
   }, [userDetailsQuery.data]);
 
   const taskRows = useMemo(() => {
-    return rawTaskRows.map((row) => ({
+    return scopedRows.map((row) => ({
       ...row,
       progressStatusLabel: row.progressStatusLabel.trim() || progressStatusFallbackLabelMap[row.progressStatus],
       assignee: buildProjectTaskAssignee(row.assignee.userIds.join(','), {
@@ -119,7 +142,7 @@ export default function ProjectTaskListPageContent() {
         avatarSrcByUserId,
       }),
     }));
-  }, [avatarSrcByUserId, displayNameByUserId, progressStatusFallbackLabelMap, rawTaskRows]);
+  }, [avatarSrcByUserId, displayNameByUserId, progressStatusFallbackLabelMap, scopedRows]);
 
   const searchFilteredRows = useMemo(() => {
     return taskRows.filter((row) => matchesProjectTaskSearchCriteria(row, searchCriteria));
@@ -165,6 +188,7 @@ export default function ProjectTaskListPageContent() {
       ],
       title: tTask('title'),
       createButtonLabel: tTask('createButtonLabel'),
+      completedMilestoneLabel,
       createdToastMessage: toastType === 'created' ? tTask('detailActivity.created') : undefined,
       isLoading: status === 'pending'
         || (assigneeLookupUserIds.length > 0 && userDetailsQuery.isLoading && !userDetailsQuery.data),
@@ -181,6 +205,7 @@ export default function ProjectTaskListPageContent() {
     };
   }, [
     assigneeLookupUserIds.length,
+    completedMilestoneLabel,
     error,
     filterOptions,
     filters,

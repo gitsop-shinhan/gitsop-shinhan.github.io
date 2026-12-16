@@ -1,16 +1,15 @@
 'use client';
 
-import type { ReactNode } from 'react';
-import { CheckCircleOutlined } from '@ant-design/icons';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { useDroppable } from '@dnd-kit/core';
 import {
   SortableContext,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
-import { Button, Input } from 'antd';
+import { Button, Input, type InputRef } from 'antd';
 import { useTranslations } from 'next-intl';
 import { kanbanBoardStyles } from '@/components/common/kanban-board';
-import { PlusOutlined } from '@/components/common/icons';
+import { CheckCircleOutlined, PlusOutlined } from '@/components/common/icons';
 import type { ProjectKanbanScreenActions } from '../../actions';
 import type { ProjectKanbanCard, ProjectKanbanColumn, ProjectKanbanScreenData } from '../../types';
 import ColumnMenu from './ColumnMenu';
@@ -42,6 +41,11 @@ export default function KanbanColumn({
   const isDraft = column.tone === 'draft';
   const isEditing = Boolean(column.isTitleEditing);
   const canEditTitle = Boolean(column.columnId) && !isDraft && !isInteractionLocked;
+  const titleInput = useRef<InputRef>(null);
+
+  useLayoutEffect(() => {
+    if (isEditing) titleInput.current?.focus({ preventScroll: !isDraft });
+  }, [isEditing, isDraft]);
 
   const { setNodeRef } = useDroppable({
     id: dropZoneId,
@@ -53,10 +57,14 @@ export default function KanbanColumn({
   });
 
   const renderHeaderTitle = () => {
+    const completedIcon = isCompleted ? (
+      <CheckCircleOutlined className={kanbanBoardStyles.completedColumnIcon} />
+    ) : null;
+
     if (isEditing) {
-      return (
+      const editor = (
         <Input
-          autoFocus
+          ref={titleInput}
           value={column.titleInputValue}
           maxLength={data.columnTitleMaxLength}
           placeholder={data.columnTitlePlaceholder}
@@ -116,13 +124,18 @@ export default function KanbanColumn({
           }}
         />
       );
+
+      return (
+        <div className={kanbanBoardStyles.columnTitleWrap}>
+          {completedIcon}
+          {editor}
+        </div>
+      );
     }
 
     const titleContent = (
       <>
-        {isCompleted ? (
-          <CheckCircleOutlined className={kanbanBoardStyles.completedColumnIcon} />
-        ) : null}
+        {completedIcon}
         <span className={kanbanBoardStyles.columnTitle}>{column.title}</span>
         <span className={kanbanBoardStyles.columnCount}>{column.count}</span>
       </>
@@ -225,16 +238,17 @@ export default function KanbanColumn({
 
         {column.canLoadMore ? (
           <Button
+            className={kanbanBoardStyles.viewMoreButton}
             color='default'
             variant='filled'
             size='large'
+            icon={<PlusOutlined style={{ fontSize: 18 }} />}
             block
             onClick={() => {
               void onRunAction(() => actions.onLoadMore(column));
             }}
           >
-            <PlusOutlined />
-            <span>{data.loadMoreLabel}</span>
+            {data.loadMoreLabel}
           </Button>
         ) : null}
 

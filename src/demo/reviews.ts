@@ -3,18 +3,63 @@ import { currentUser, members } from './team.ts';
 import { commits, repositories } from './repositories.ts';
 import { frontendCommits, frontendId } from './frontend-repository.ts';
 import { projects, projectTasks } from './projects.ts';
+import type { MergeRequestPmsInfo } from '../lib/merge-requests/mr-pms-info.ts';
+import type { PostGitMergeRequestsRequestIdApproverRequestBody } from '../../lib/api-sdk/src/types/git.ts';
 import type { ReviewCreateRequest, ReviewItem } from '../types/review.ts';
 import {
   automatedReviewMinutes, eventMinutes, featured, storiesFor, storyCommits, storyDiff, updatedMinutes, type ReviewStory,
 } from './review-stories.ts';
 
+type ReviewEdit = {
+  mrInfoSeq: number;
+  mrDesc?: string;
+  delYn?: string;
+  pluginsInfo?: Record<string, unknown>;
+  pmsInfo?: MergeRequestPmsInfo;
+};
+
+const reviewEdits = new Map<number, ReviewEdit>();
+const approverEdits = new Map<number, PostGitMergeRequestsRequestIdApproverRequestBody>();
+
+export function editReview(projectId: number, body: unknown) {
+  const edit = body as ReviewEdit;
+  const id = Number(edit.mrInfoSeq);
+  if (storyById(id)?.projectId !== projectId) throw new Error('Unknown merge request');
+  reviewEdits.set(id, { ...reviewEdits.get(id), ...structuredClone(edit) });
+}
+
+export function editApprovers(id: number, body: unknown) {
+  const change = body as PostGitMergeRequestsRequestIdApproverRequestBody;
+  if (!storyById(id) || !Array.isArray(change.mrApproveUsers)) throw new Error('Invalid reviewers');
+  approverEdits.set(id, structuredClone(change));
+}
+
+function approversFor(story: ReviewStory) {
+  const edit = approverEdits.get(story.id);
+  const users = edit?.mrApproveUsers?.map((user, i) => {
+    const member = members.find(item => item.userId === user.userId);
+    return {
+      ...member, ...user, userId: user.userId ?? '', userNm: member?.name ?? user.userNm ?? '',
+      status: Boolean(user.status), reviewId: user.reviewId ?? story.id * 100 + 10 + i,
+    };
+  }) ?? story.reviewers.map((index, i) => ({
+    ...members[index], status: i < story.approved, reviewId: story.id * 100 + 10 + i,
+  }));
+  return {
+    type: edit?.type ?? 'reviewer',
+    process: { total: users.length, processing: users.filter(user => user.status).length },
+    mrApproveUsers: users,
+  };
+}
+
 export function toRequest(story: ReviewStory) {
   const repo = repositories.find(item => item.id === story.projectId)!;
   const requester = members[story.author];
-  const reviewers = story.reviewers.map(index => members[index]);
+  const edit = reviewEdits.get(story.id);
+  const { mrApproveUsers: reviewers, process } = approversFor(story);
   const reviewer = reviewers[0];
   const approveStatus = story.state === 'M' ? 'RM' : story.state === 'C' ? 'R1'
-    : story.approved === reviewers.length ? 'RP' : 'R';
+    : process.processing === reviewers.length ? 'RP' : 'R';
   const project = projects.find(item => item.pmsId === repo.pmsInfo.pmsId)!;
   const task = story.ticket ? projectTasks(project.pmsId).find(item => item.taskId === story.ticket) : undefined;
   return {
@@ -22,16 +67,16 @@ export function toRequest(story: ReviewStory) {
     headSha: storyCommits(story)[0].id,
     prjId: repo.projectId, prjNm: repo.name, sourceBranchNm: story.branch,
     targetBranchNm: repo.id === frontendId ? 'dev' : story.id < 10000 ? 'develop' : 'main',
-    mrTitle: story.title, mrDesc: story.description,
+    mrTitle: story.title, mrDesc: edit?.mrDesc ?? story.description,
     requestDttm: date(0, story.age), reviewerDttm: date(0, updatedMinutes(story)), mrStatus: story.state,
     approveStatus, mrRequesterId: requester.userId, mrRequesterNm: requester.name, requester,
-    reviewerIds: reviewers.map(user => user.userId).join(','), reviewerId: reviewer.userId, reviewerNm: reviewer.name, reviewer,
-    reviewerApproveStatus: approveStatus, delYn: 'N',
-    pluginsInfo: { aiAssistants: true, rinoSec: !!story.scan, mattermost: story.changes.length > 1 },
-    pmsInfo: task && {
+    reviewerIds: reviewers.map(user => user.userId).join(','), reviewerId: reviewer?.userId, reviewerNm: reviewer?.userNm, reviewer,
+    reviewerApproveStatus: approveStatus, delYn: edit?.delYn ?? 'N',
+    pluginsInfo: edit?.pluginsInfo ?? { aiAssistants: true, rinoSec: !!story.scan, mattermost: story.changes.length > 1 },
+    pmsInfo: edit?.pmsInfo ?? (task && {
       pmsId: task.pmsId, pmsCode: project.pmsCode, taskId: task.taskId, issuId: String(task.taskId),
-      milestoneId: task.milestoneId, milestone: String(task.milestoneId),
-    },
+      ...(task.milestoneId && { milestoneId: task.milestoneId, milestone: String(task.milestoneId) }),
+    }),
   };
 }
 
@@ -154,14 +199,7 @@ export function reviewData(path: string, query: Query) {
     return { mrStatus: existing ? { mrStatus: existing.mrStatus, mrId: existing.mergeRequestIid } : {} };
   }
   const story = storyById(Number(id)) ?? featured[0];
-  if (path.endsWith('/approver')) {
-    return { mrApproveInfoVo: {
-      type: 'reviewer', process: { total: story.reviewers.length, processing: story.approved },
-      mrApproveUsers: story.reviewers.map((index, i) => ({
-        ...members[index], status: i < story.approved, reviewId: story.id * 100 + 10 + i,
-      })),
-    } };
-  }
+  if (path.endsWith('/approver')) return { mrApproveInfoVo: approversFor(story) };
   if (path.endsWith('/commits')) return { commits: storyCommits(story) };
   if (path.endsWith('/newdiff')) {
     const comments = commentsFor(story);
@@ -183,7 +221,7 @@ export function reviewData(path: string, query: Query) {
   if (path.startsWith('/git/project/')) {
     return { mr: {
       id: story.id, iid: story.id, projectId: story.projectId,
-      title: story.title, description: story.description, author: request.requester,
+      title: request.mrTitle, description: request.mrDesc, author: request.requester,
       createdAt: request.requestDttm, updatedAt: request.reviewerDttm,
       sourceBranch: story.branch, targetBranch: request.targetBranchNm,
       state: story.state === 'O' ? 'opened' : story.state === 'M' ? 'merged' : 'closed',
@@ -193,7 +231,7 @@ export function reviewData(path: string, query: Query) {
   if (Number(id)) return { mrInfo: request };
   const history = id === 'hist';
   const source = history ? repositoryHistory(parts[3]) : [
-    ...requests,
+    ...featured.map(toRequest),
     ...repositories.flatMap(repo => storiesFor(repo).filter(story => story.subjects).map(toRequest)),
   ];
   const filtered = source.filter(item =>

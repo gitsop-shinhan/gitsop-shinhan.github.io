@@ -37,5 +37,5 @@ export const mockRepoSettingsEditScreenEmptyData: RepoSettingsEditScreenData = {
 
 export const mockRepoSettingsEditScreenErrorData: RepoSettingsEditScreenData = {
   ...mockRepoSettingsEditScreenData,
-  errorMessage: '저장소 수정 화면을 불러오지 못했습니다.',
+  errorMessage: 'Failed to load the repository editor.',
 };

@@ -131,8 +131,8 @@ export default function RepoCreateRequestScreen({
     ? cicdToolNameMap.get(selectedCicdTool) ?? selectedCicdTool
     : '';
   const isOtherCicdTool = hasTextValue(selectedCicdTool) && !isJenkinsTool && !isGitLabTool;
-  const customCicdHostLabel = `${selectedCicdToolLabel} 호스트`;
-  const customCicdHostPlaceholder = `${selectedCicdToolLabel} 호스트 선택`;
+  const customCicdHostLabel = t('host', { tool: selectedCicdToolLabel });
+  const customCicdHostPlaceholder = t('hostPlaceholder', { tool: selectedCicdToolLabel });
   const composedRepositoryName = projectNameValue || '';
   const channelTypeOptions = useMemo(() => ([
     { value: 'user', label: t('field.channelTypePrivate') },

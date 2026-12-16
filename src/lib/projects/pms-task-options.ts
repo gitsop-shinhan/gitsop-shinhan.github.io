@@ -3,7 +3,7 @@ import type {
   PmsProjectItem,
   PmsProjectMemberItem,
 } from '@/services/pms-api';
-import { toTrimmedText } from './pms-form-helpers';
+import { resolveProjectOptionLabel } from './project-display';
 
 type TranslateFn = (key: string) => string;
 
@@ -18,17 +18,10 @@ export const buildPmsTaskProjectOptions = (
 ): PmsSelectOption[] => {
   const approvedProjects = projects.filter((project) => project.status === 'APPROVED');
 
-  return approvedProjects.map((project) => {
-    const primaryName = toTrimmedText(project.pmsName) ?? project.pmsCode;
-    const displayLabel = primaryName === project.pmsCode
-      ? primaryName
-      : `${primaryName} (${project.pmsCode})`;
-
-    return {
-      value: String(project.pmsId),
-      label: displayLabel,
-    };
-  });
+  return approvedProjects.map((project) => ({
+    value: String(project.pmsId),
+    label: resolveProjectOptionLabel(project),
+  }));
 };
 
 export const buildPmsTaskColumnOptions = (

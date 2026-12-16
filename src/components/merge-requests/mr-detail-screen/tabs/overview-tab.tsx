@@ -45,7 +45,7 @@ import type {
 import { buildPmsMilestoneDetailPath, buildPmsMilestoneQueryString } from '@/lib/projects/pms-milestone-route';
 import { buildPmsTaskDetailPath, buildPmsTicketQueryString } from '@/lib/projects/pms-ticket-route';
 import { resolveTicketLinkDisplayState } from '@/lib/merge-requests/ticket-link-display-state';
-import { MR_TEXT_LIMIT, getMrTextCounterLabel, isMrTextOverLimit } from '@/lib/text-limit';
+import { MR_DESCRIPTION_LIMIT, MR_TEXT_LIMIT, getMrTextCounterLabel, isMrTextOverLimit } from '@/lib/text-limit';
 import styles from '../mr-detail-screen.module.css';
 
 const { Text } = Typography;
@@ -405,8 +405,8 @@ export default function OverviewTab({
   const approverBlockedText = t('detail.testApplyBlockedByApprover');
   const ecamsBlockedText = t('detail.testApplyBlockedByEcams');
   const rinoSecBlockedText = t('detail.testApplyBlockedByRinoSec');
-  const descriptionCounterLabel = getMrTextCounterLabel(descriptionDraft);
-  const isDescriptionOverLimit = isMrTextOverLimit(descriptionDraft);
+  const descriptionCounterLabel = getMrTextCounterLabel(descriptionDraft, MR_DESCRIPTION_LIMIT);
+  const isDescriptionOverLimit = isMrTextOverLimit(descriptionDraft, MR_DESCRIPTION_LIMIT);
   const securitySeverityCounts = securitySummary?.severityCounts ?? EMPTY_SECURITY_SEVERITY_COUNTS;
   const securityOverviewItems = SECURITY_LEVELS.map((level) => ({
     level,
@@ -860,7 +860,7 @@ export default function OverviewTab({
                   }}
                   value={descriptionDraft}
                   placeholder={t('detail.descriptionPlaceholder')}
-                  maxLength={MR_TEXT_LIMIT}
+                  maxLength={MR_DESCRIPTION_LIMIT}
                 />
                 <div className={`${styles.fieldCounter} ${isDescriptionOverLimit ? styles.fieldCounterError : ''}`}>
                   {descriptionCounterLabel}

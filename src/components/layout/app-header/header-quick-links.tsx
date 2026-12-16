@@ -30,7 +30,6 @@ type HeaderQuickLinksProps = {
   defaultOpenServiceKey?: string;
   ariaLabel?: string;
   disabled?: boolean;
-  storageKey?: string;
   labels?: Partial<HeaderQuickLinkEnvironmentLabels> & {
     openServiceMenu?: (serviceName: string) => string;
   };
@@ -93,22 +92,6 @@ const getAbsoluteMattermostHref = () => {
   return `${protocol}//${host}/mattermost`;
 };
 
-const readStoredExpanded = (storageKey: string | undefined, defaultExpanded: boolean) => {
-  if (!storageKey || typeof window === 'undefined') {
-    return defaultExpanded;
-  }
-
-  const storedValue = window.localStorage.getItem(storageKey);
-  if (storedValue === 'true') {
-    return true;
-  }
-  if (storedValue === 'false') {
-    return false;
-  }
-
-  return defaultExpanded;
-};
-
 export default function HeaderQuickLinks({
   items = [],
   showDashboardTip = false,
@@ -116,7 +99,6 @@ export default function HeaderQuickLinks({
   defaultOpenServiceKey,
   ariaLabel = 'Quick access',
   disabled = false,
-  storageKey,
   labels,
 }: HeaderQuickLinksProps) {
   const { token } = theme.useToken();
@@ -145,10 +127,6 @@ export default function HeaderQuickLinks({
       href: legacyMattermostHref,
     },
   ];
-
-  useEffect(() => {
-    setExpanded(readStoredExpanded(storageKey, defaultExpanded));
-  }, [defaultExpanded, storageKey]);
 
   useEffect(() => {
     setLegacyMattermostHref(getAbsoluteMattermostHref());
@@ -366,19 +344,8 @@ export default function HeaderQuickLinks({
             border: `1px solid ${shiColorNeutral5 ?? neutralItemBorder}`,
           }}
           onClick={() => {
-            setExpanded((previous) => {
-              const nextExpanded = !previous;
-
-              if (!nextExpanded) {
-                setOpenServiceKey(null);
-              }
-
-              if (storageKey && typeof window !== 'undefined') {
-                window.localStorage.setItem(storageKey, String(nextExpanded));
-              }
-
-              return nextExpanded;
-            });
+            if (expanded) setOpenServiceKey(null);
+            setExpanded(!expanded);
           }}
           aria-label={ariaLabel}
           aria-expanded={expanded}

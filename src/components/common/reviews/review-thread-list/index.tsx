@@ -308,6 +308,7 @@ export default function ReviewThreadList({
   const tRepo = useTranslations('repository');
   const tDetail = useTranslations('mr.detail');
   const tActivity = useTranslations('activity');
+  const tProgress = useTranslations('repository.projectPage.taskList.progressStatus');
   const tCommon = useTranslations('common');
   const tRepoWithHas = tRepo as typeof tRepo & { has?: (key: string) => boolean };
   const tActivityWithHas = tActivity as typeof tActivity & { has?: (key: string) => boolean };
@@ -881,11 +882,12 @@ export default function ReviewThreadList({
 
   const severityLabels: Record<string, string> = {
     '치명적': tActivity('labels.state.critical'),
-    '매우 위험': tActivity('labels.state.veryHigh'),
+    '매우위험': tActivity('labels.state.veryHigh'),
+    '높음': tActivity('labels.state.high'),
     '위험': tActivity('labels.state.high'),
     '중간': tActivity('labels.state.medium'),
     '낮음': tActivity('labels.state.low'),
-    '매우 낮음': tActivity('labels.state.veryLow'),
+    '매우낮음': tActivity('labels.state.veryLow'),
   };
 
   const emptySecurityBadges = [
@@ -896,6 +898,16 @@ export default function ReviewThreadList({
     { label: '낮음', count: '0', tone: 'low' as const },
     { label: '매우 낮음', count: '0', tone: 'low' as const },
   ];
+
+  const ticketStatusLabels: Record<string, string> = {
+    '완료': tProgress('completed'),
+    '진행완료': tProgress('completed'),
+    '진행중': tProgress('inProgress'),
+    '진행전': tProgress('notStarted'),
+    '시작전': tProgress('notStarted'),
+    '보류': tActivity('labels.state.onHold'),
+    '지연': tActivity('labels.state.delayed'),
+  };
 
   const resolveActivityTicketStatusDisplay = (
     review: ReviewThread['reviews'][number],
@@ -936,7 +948,7 @@ export default function ReviewThreadList({
     const normalized = matchedStatus.replace(/\s+/g, '').toLowerCase();
     let tone: ShiTagBasicStatusTone = 'neutral';
 
-    if (['완료', 'closed', 'done', 'resolved'].includes(normalized)) {
+    if (['완료', '진행완료', 'closed', 'done', 'resolved'].includes(normalized)) {
       tone = 'darkneutral';
     } else if (['inreview', 'review', '진행중', 'inprogress', 'open'].includes(normalized)) {
       tone = 'blue';
@@ -945,7 +957,7 @@ export default function ReviewThreadList({
     }
 
     return {
-      label: matchedStatus,
+      label: ticketStatusLabels[normalized] ?? matchedStatus,
       tone,
     };
   };
@@ -1624,7 +1636,7 @@ export default function ReviewThreadList({
                   onClick={onCancelApproval}
                   disabled={!canSubmitApprovalAction}
                 >
-                  MR 승인 취소
+                  {tDetail('cancelMrApproval')}
                 </Button>
               ) : null
             ) : (
@@ -1636,7 +1648,7 @@ export default function ReviewThreadList({
                     onClick={onApproveWithComment}
                     disabled={!canSubmitApprovalAction || disableApprovalCommentActions}
                   >
-                    MR 승인
+                    {tDetail('approveMr')}
                   </Button>
                 ) : null}
                 {onRejectWithComment ? (
@@ -1646,7 +1658,7 @@ export default function ReviewThreadList({
                     onClick={onRejectWithComment}
                     disabled={!canSubmitApprovalAction || disableApprovalCommentActions || rejectWithCommentDisabled}
                   >
-                    승인 반려
+                    {tDetail('rejectMr')}
                   </Button>
                 ) : null}
               </>
@@ -1704,7 +1716,7 @@ export default function ReviewThreadList({
             {approvedByCurrentUser ? (
               onCancelApproval ? (
                 <Button onClick={onCancelApproval} disabled={!canSubmitApprovalAction}>
-                  MR 승인 취소
+                  {tDetail('cancelMrApproval')}
                 </Button>
               ) : null
             ) : (
@@ -1715,7 +1727,7 @@ export default function ReviewThreadList({
                     onClick={onApproveWithComment}
                     disabled={!canSubmitApprovalAction || disableApprovalCommentActions}
                   >
-                    MR 승인
+                    {tDetail('approveMr')}
                   </Button>
                 ) : null}
                 {onRejectWithComment ? (
@@ -1724,7 +1736,7 @@ export default function ReviewThreadList({
                     onClick={onRejectWithComment}
                     disabled={!canSubmitApprovalAction || disableApprovalCommentActions || rejectWithCommentDisabled}
                   >
-                    승인 반려
+                    {tDetail('rejectMr')}
                   </Button>
                 ) : null}
               </>
@@ -2032,7 +2044,7 @@ export default function ReviewThreadList({
                 className={styles.activitySeverityBadge}
               >
                 {resolveActivitySeverityIcon(badge)}
-                <span className={styles.activitySeverityLabel}>{severityLabels[badge.label] ?? badge.label}</span>
+                <span className={styles.activitySeverityLabel}>{severityLabels[badge.label.replace(/\s+/g, '')] ?? badge.label}</span>
                 {badge.count ? (
                   <span className={styles.activitySeverityCount}>{badge.count}</span>
                 ) : null}

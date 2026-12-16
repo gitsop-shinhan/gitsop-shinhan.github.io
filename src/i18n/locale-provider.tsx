@@ -14,17 +14,11 @@ export default function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>(routing.defaultLocale);
 
   useEffect(() => {
-    const saved = document.cookie.match(/(?:^|;\s*)NEXT_LOCALE=(en|ko)(?:;|$)/)?.[1];
-    if (saved === 'ko' || saved === 'en') setLocale(saved);
-  }, []);
-
-  useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
 
   function changeLocale(value: string) {
     if (value !== 'ko' && value !== 'en') return;
-    document.cookie = `NEXT_LOCALE=${value}; path=${process.env.NEXT_PUBLIC_BASE_PATH || '/'}; max-age=31536000; SameSite=Lax`;
     setLocale(value);
   }
 

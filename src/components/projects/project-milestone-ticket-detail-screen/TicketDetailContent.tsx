@@ -1,6 +1,7 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useTranslations } from 'next-intl';
 import {
   Avatar,
   Button,
@@ -10,7 +11,7 @@ import {
   Select,
   Typography,
 } from 'antd';
-import { DownOutlined } from '@/components/common/icons';
+import { DownOutlined, ShiIconMergeRequest, WarningFilled } from '@/components/common/icons';
 import RepositoryEmptyStateImage from '@/components/common/repository-empty-state-image';
 import ProfileAvatar from '@/components/common/profile-avatar';
 import ReviewThreadList from '@/components/common/reviews/review-thread-list';
@@ -62,7 +63,7 @@ function TicketDetailActivityItem({
       <div className={styles.ticketDetailActivityRail}>
         {item.type === 'comment' ? (
           <Avatar size={24} className={styles.ticketDetailActivityAvatar}>
-            김
+            {item.title.trim().charAt(0) || '?'}
           </Avatar>
         ) : (
           <span className={styles.ticketDetailActivityDot} />
@@ -99,6 +100,7 @@ function TicketDetailActivityItem({
 }
 
 type TicketDetailContentProps = {
+  isBoard?: boolean;
   panel: ProjectMilestoneBrowserTicketDetailPanelData;
   headerLeading?: ReactNode;
   headerActions?: ReactNode;
@@ -111,7 +113,7 @@ type TicketDetailContentProps = {
     canSubmit: boolean;
     focusComposerSignal?: number;
     onDraftChange: (value: string) => void;
-    onSubmit: () => Promise<void> | void;
+    onSubmit: () => Promise<boolean>;
     onReply: (threadId: number) => void;
     onCancel: () => void;
     submitLabel?: string;
@@ -121,6 +123,7 @@ type TicketDetailContentProps = {
 };
 
 export default function TicketDetailContent({
+  isBoard = false,
   panel,
   headerLeading,
   headerActions,
@@ -128,13 +131,32 @@ export default function TicketDetailContent({
   onOpenMergeRequest,
   activityComposer,
 }: TicketDetailContentProps) {
+  const content = useRef<HTMLDivElement>(null);
+  const activityList = useRef<HTMLDivElement>(null);
+  // The edit form shares the drawer's scroll container with the ticket.
+  useLayoutEffect(() => {
+    if (isBoard) content.current?.parentElement?.scrollTo({ top: 0 });
+  }, [isBoard, panel.ticketId]);
+
+  const tActivity = useTranslations('repository.projectPage.milestoneBrowser.ticketDetail.activity');
+  const [filter, setFilter] = useState<'all' | 'comments' | 'history'>('all');
+  const submitComment = async () => {
+    if (await activityComposer?.onSubmit() && !activityComposer?.activeThreadId) {
+      if (filter === 'history') setFilter('all');
+      requestAnimationFrame(() => activityList.current?.scrollIntoView({ block: 'end', inline: 'nearest' }));
+    }
+  };
   const showSharedComposer = Boolean(activityComposer?.showComposer);
-  const activityThreads = panel.activityThreads ?? [];
+  const allThreads = panel.activityThreads ?? [];
+  const activityThreads = filter === 'all' ? allThreads : allThreads.filter(thread => {
+    const isComment = thread.reviews[0]?.reviewText.type.includes('COMMENT') ?? false;
+    return filter === 'comments' ? isComment : !isComment;
+  });
   const activityRenderPreset = activityComposer?.activityRenderPreset
     ?? (showSharedComposer ? 'mrDetailFigma' : 'ticketDetail');
 
   return (
-    <div className={styles.ticketDetailContent}>
+    <div ref={content} className={styles.ticketDetailContent} data-board-ticket={isBoard || undefined}>
       <header className={styles.ticketDetailHeader}>
         <div
           className={`${styles.ticketDetailHeaderMain} ${headerLeading ? '' : styles.ticketDetailHeaderMainNoLeading}`}
@@ -146,11 +168,13 @@ export default function TicketDetailContent({
           ) : null}
 
           <div className={styles.ticketDetailHeaderTitleWrap}>
-            <Title level={3} className={styles.ticketDetailTitle}>{panel.title}</Title>
+            <Title level={isBoard ? 2 : 3} className={styles.ticketDetailTitle}>{panel.title}</Title>
           </div>
 
           <p className={styles.ticketDetailMetaLine}>
-            {panel.metaItems.join(' ∙ ')}
+            {isBoard ? panel.metaItems.map((item, index) => (
+              <span key={index}>{item}</span>
+            )) : panel.metaItems.join(' ∙ ')}
           </p>
         </div>
 
@@ -185,16 +209,25 @@ export default function TicketDetailContent({
             <div className={styles.ticketDetailSectionHeader}>
               <h3 className={styles.ticketDetailSectionTitle}>{panel.activityTitle}</h3>
               <Select
-                value='all'
-                disabled
+                value={filter}
+                onChange={setFilter}
+                disabled={!isBoard}
+                aria-label={panel.activityTitle}
                 className={styles.ticketDetailActivityFilter}
                 suffix={<DownOutlined className={styles.ticketDetailSelectIcon} />}
-                options={[{ value: 'all', label: panel.activityFilterLabel }]}
+                options={[
+                  { value: 'all', label: panel.activityFilterLabel },
+                  { value: 'comments', label: tActivity('filterComments') },
+                  { value: 'history', label: tActivity('filterHistory') },
+                ]}
               />
             </div>
 
             {activityThreads.length > 0 || showSharedComposer ? (
-              <div className={styles.ticketDetailActivityThreadList}>
+              <div ref={activityList} className={styles.ticketDetailActivityThreadList}>
+                {filter !== 'all' && !activityThreads.length && showSharedComposer && (
+                  <p className={styles.ticketDetailEmptyText}>{panel.activityEmptyLabel}</p>
+                )}
                 <ReviewThreadList
                   threads={activityThreads}
                   mode='activity'
@@ -204,7 +237,7 @@ export default function TicketDetailContent({
                   draft={activityComposer?.draft ?? ''}
                   activeThreadId={activityComposer?.activeThreadId ?? null}
                   onDraftChange={activityComposer?.onDraftChange}
-                  onSubmit={activityComposer?.onSubmit}
+                  onSubmit={submitComment}
                   onReply={activityComposer?.onReply}
                   onCancel={activityComposer?.onCancel}
                   canSubmit={activityComposer?.canSubmit ?? false}
@@ -267,6 +300,7 @@ export default function TicketDetailContent({
           <div className={styles.ticketDetailSidebarSection}>
             <span className={styles.ticketDetailLabel}>{panel.priorityFieldLabel}</span>
             <ShiTagBasicStatus
+              className={isBoard && panel.priorityTone === 'high' ? styles.boardHighPriority : undefined}
               tone={getPriorityTone(panel.priorityTone)}
               value={panel.priorityLabel}
             />
@@ -277,6 +311,7 @@ export default function TicketDetailContent({
             {panel.linkedMergeRequestId ? (
               <ShiTagLabel
                 type='mr'
+                icon={isBoard ? <ShiIconMergeRequest className={styles.boardMrIcon} /> : undefined}
                 value={panel.linkedMergeRequestId}
                 onClick={onOpenMergeRequest
                   ? () => {
@@ -301,6 +336,7 @@ export default function TicketDetailContent({
                       <button
                         type='button'
                         className={styles.ticketDetailMilestoneLink}
+                        title={panel.linkedMilestone.name}
                         onClick={() => {
                           onOpenMilestone(panel.linkedMilestone!.milestoneId);
                         }}
@@ -310,10 +346,14 @@ export default function TicketDetailContent({
                     ) : (
                       <span className={styles.ticketDetailValue}>{panel.linkedMilestone.name}</span>
                     )}
-                    <CommonStatusTag
-                      tone={getStatusTone(panel.linkedMilestone.statusLabel)}
-                      label={panel.linkedMilestone.statusLabel}
-                    />
+                    {isBoard ? (
+                      <span className={styles.boardMilestoneStatus}>{panel.linkedMilestone.statusLabel}</span>
+                    ) : (
+                      <CommonStatusTag
+                        tone={getStatusTone(panel.linkedMilestone.statusLabel)}
+                        label={panel.linkedMilestone.statusLabel}
+                      />
+                    )}
                   </div>
                 </div>
 
@@ -323,7 +363,7 @@ export default function TicketDetailContent({
                     <Progress
                       percent={panel.linkedMilestone.progressPercent}
                       showInfo={false}
-                      size={{ height: 6 }}
+                      size={{ height: isBoard ? 8 : 6 }}
                       strokeLinecap='round'
                       strokeColor='var(--milestone-timeline-bar-fill)'
                       railColor='var(--milestone-panel-subtle-bg)'
@@ -346,6 +386,7 @@ export default function TicketDetailContent({
                     <span className={styles.ticketDetailMilestoneValue}>{panel.linkedMilestone.endDate}</span>
                     {panel.linkedMilestone.overdueText ? (
                       <Text type='warning' className={styles.ticketDetailMilestoneOverdue}>
+                        {isBoard && <WarningFilled />}
                         {panel.linkedMilestone.overdueText}
                       </Text>
                     ) : null}

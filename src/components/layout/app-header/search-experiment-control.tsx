@@ -1,8 +1,9 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { Button, Flex, Typography, theme } from 'antd';
 import {
-  SEARCH_EXPERIMENT_OPTIONS,
+  SEARCH_EXPERIMENT_MODES,
   type SearchExperimentMode,
 } from '@/lib/utils/search-experiment';
 
@@ -18,6 +19,7 @@ export default function SearchExperimentControl({
   onClose,
 }: SearchExperimentControlProps) {
   const { token } = theme.useToken();
+  const t = useTranslations('common');
 
   return (
     <div
@@ -39,19 +41,19 @@ export default function SearchExperimentControl({
             Search Exp
           </Typography.Text>
           <Button type="text" size="small" onClick={onClose}>
-            끄기
+            {t('close')}
           </Button>
         </Flex>
 
         <Flex gap={4} style={{ flexWrap: 'wrap' }}>
-          {SEARCH_EXPERIMENT_OPTIONS.map((option) => (
+          {SEARCH_EXPERIMENT_MODES.map((mode) => (
             <Button
-              key={option.value}
+              key={mode}
               size="small"
-              type={activeMode === option.value ? 'primary' : 'default'}
-              onClick={() => onModeChange(option.value)}
+              type={activeMode === mode ? 'primary' : 'default'}
+              onClick={() => onModeChange(mode)}
             >
-              {option.label}
+              {t('searchExperiment.' + mode)}
             </Button>
           ))}
         </Flex>

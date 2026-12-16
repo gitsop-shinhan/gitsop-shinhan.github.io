@@ -1,3 +1,5 @@
+import { clientFeedback } from '@/i18n/client-feedback';
+import type { QueryClient } from '@tanstack/react-query';
 import {
   collectActivityLatestReviewTargets,
   overlayActivityLatestReviewComments,
@@ -135,6 +137,9 @@ const resolveLatestSecurityPipeline = (pipelines: Array<{
 };
 
 export const postPmsTicketComment = async (input: {
+  queryClient: QueryClient;
+  pmsId: number;
+  threadId?: number | null;
   taskId: number;
   message: string;
 }) => {
@@ -156,14 +161,25 @@ export const postPmsTicketComment = async (input: {
     },
     body: {
       message,
+      ...(input.threadId ? { parentId: input.threadId } : {}),
     },
   });
 
   const resultCode = Number(response?.resultCode);
   if (Number.isFinite(resultCode) && resultCode !== 200) {
     const resultMessage = toText(response?.resultMessage) ?? '';
-    throw new Error(resultMessage || '티켓 코멘트를 등록하지 못했습니다.');
+    throw new Error(resultMessage || clientFeedback('ticketComment'));
   }
+
+  const { queryClient, pmsId } = input;
+  await Promise.all([
+    ['pms-project-ticket-activity', taskId],
+    ['pms-project-tasks', pmsId],
+    ['pms-milestones', 'ticket-detail', pmsId],
+    ['pms-milestone-ticket-detail', 'detail', pmsId, taskId],
+    ['dashboardUserActivity'],
+    ['dashboardUserActivityFeed'],
+  ].map(queryKey => queryClient.invalidateQueries({ queryKey })));
 };
 
 export const fetchPmsTicketActivityData = async (input: {
@@ -304,7 +320,8 @@ export const fetchPmsTicketActivityData = async (input: {
       }
     }
 
-    const mapped = mapActivityListToReviewData(activityListWithResolvedUsers, {
+    // The activity API pages newest first. Show the latest ticket comment next to the editor.
+    const mapped = mapActivityListToReviewData([...activityListWithResolvedUsers].reverse(), {
       context: {
         fallbackMrInfoSeq: '',
         projectId: resolvedMrProjectId,

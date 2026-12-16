@@ -33,7 +33,6 @@ const HEADER_HEIGHT = 64;
 const SIDEBAR_WIDTH = 236;
 const HEADER_LOGO_FULL_WIDTH = 136;
 const HEADER_LOGO_SYMBOL_WIDTH = 36;
-const HEADER_QUICK_LINKS_STORAGE_KEY = 'headerQuickLinksExpanded';
 
 interface AppHeaderProps {
   organizationCode: string;
@@ -234,7 +233,6 @@ export default function AppHeader({
             showDashboardTip={/\/dashboard\/?$/.test(pathname)}
             ariaLabel={tDashboard('quickAccess')}
             disabled={quickLinksError}
-            storageKey={HEADER_QUICK_LINKS_STORAGE_KEY}
             labels={{
               prod: tDashboard('quickAccessProduction'),
               dev: tDashboard('quickAccessDevelopment'),
