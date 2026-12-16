@@ -298,7 +298,7 @@ export default function RepoFilesPage() {
           rowKey={getFileRowKey}
           pagination={false}
           tableLayout="fixed"
-          size="middle"
+          size="medium"
           showHeader
           onRow={(record) => ({
             style: { cursor: 'pointer' },

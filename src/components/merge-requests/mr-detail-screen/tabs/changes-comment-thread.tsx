@@ -123,6 +123,44 @@ const renderReplyItem = (
   );
 };
 
+function CommentComposer({ composer }: { composer: ComposerProps }) {
+  return (
+    <div className={styles.composerPanel}>
+      <MarkdownEditor
+        className={styles.editorRoot}
+        actions={{ onChange: composer.onChange }}
+        placeholder={composer.placeholder}
+        value={composer.draft}
+        autoFocus
+        minHeight={52}
+        maxLength={composer.maxLength}
+      />
+      <div className={styles.composerActions}>
+        <Button
+          className={styles.composerButton}
+          loading={composer.loading}
+          disabled={!composer.draft.trim() || composer.overLimit}
+          onClick={composer.onSubmit}
+        >
+          {composer.submitLabel}
+        </Button>
+        <Button
+          className={styles.composerButton}
+          onClick={composer.onCancel}
+          disabled={composer.loading}
+        >
+          {composer.cancelLabel}
+        </Button>
+        {composer.draft && (
+          <span className={composer.overLimit ? styles.counterError : styles.counter}>
+            {composer.counterLabel}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function ChangesCommentThread({
   thread,
   formatTime,
@@ -145,11 +183,10 @@ export default function ChangesCommentThread({
     const query = nextSearchParams.toString();
     return query ? `${pathname}?${query}` : pathname;
   })();
-  const isStandaloneComposer = composerOnly && Boolean(composer);
   const threadStyle: CSSProperties = {
     width: '100%',
     minWidth: 0,
-    paddingLeft: isStandaloneComposer ? 0 : 16,
+    paddingLeft: 16,
     boxSizing: 'border-box',
     position: 'relative',
   };
@@ -171,77 +208,11 @@ export default function ChangesCommentThread({
     width: 1,
     background: 'var(--mr-changes-border-secondary)',
   };
-  const composerShellStyle: CSSProperties = {
-    position: 'relative',
-    marginTop: 12,
-    padding: isStandaloneComposer
-      ? '0'
-      : '16px 16px 16px 56px',
-    background: isStandaloneComposer ? 'transparent' : 'var(--mr-changes-layout-bg)',
-    width: '100%',
-    boxSizing: 'border-box',
-  };
-  const composerGutterStyle: CSSProperties = {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    width: isStandaloneComposer ? 24 : 40,
-    background: 'var(--mr-changes-surface-bg)',
-    borderRight: '1px solid var(--mr-changes-border-secondary)',
-  };
-  const composerPanelStyle: CSSProperties = {
-    width: '100%',
-    maxWidth: '100%',
-    minWidth: 0,
-    boxSizing: 'border-box',
-    overflow: 'hidden',
-  };
 
   if (composerOnly && composer) {
     return (
-      <div className={styles.thread} style={threadStyle}>
-        <div
-          className={`${styles.composerShell} ${styles.composerShellStandalone}`}
-          style={composerShellStyle}
-        >
-          {isStandaloneComposer ? null : <div aria-hidden style={composerGutterStyle} />}
-          <div className={styles.composerPanel} style={composerPanelStyle}>
-            <MarkdownEditor
-              className={styles.editorRoot}
-              actions={{
-                onChange: composer.onChange,
-              }}
-              placeholder={composer.placeholder}
-              value={composer.draft}
-              autoFocus
-              maxLength={composer.maxLength}
-            />
-            <div className={styles.composerFooterRow}>
-              <div className={styles.composerActions}>
-                <Button
-                  type="primary"
-                  className={styles.composerButton}
-                  loading={composer.loading}
-                  disabled={composer.draft.trim().length === 0 || composer.overLimit}
-                  onClick={composer.onSubmit}
-                >
-                  {composer.submitLabel}
-                </Button>
-                <Button
-                  className={styles.composerButton}
-                  onClick={composer.onCancel}
-                  disabled={composer.loading}
-                >
-                  {composer.cancelLabel}
-                </Button>
-              </div>
-              <div className={`${styles.counter} ${composer.overLimit ? styles.counterError : ''}`}>
-                {composer.counterLabel}
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className={styles.composerShell}>
+        <CommentComposer composer={composer} />
       </div>
     );
   }
@@ -283,39 +254,7 @@ export default function ChangesCommentThread({
               ) : null}
               {composer ? (
                 <div className={styles.footerComposer}>
-                  <MarkdownEditor
-                    className={styles.editorRoot}
-                    actions={{
-                      onChange: composer.onChange,
-                    }}
-                    placeholder={composer.placeholder}
-                    value={composer.draft}
-                    autoFocus
-                    maxLength={composer.maxLength}
-                  />
-                  <div className={styles.composerFooterRow}>
-                    <div className={styles.composerActions}>
-                      <Button
-                        type="primary"
-                        className={styles.composerButton}
-                        loading={composer.loading}
-                        disabled={composer.draft.trim().length === 0 || composer.overLimit}
-                        onClick={composer.onSubmit}
-                      >
-                        {composer.submitLabel}
-                      </Button>
-                      <Button
-                        className={styles.composerButton}
-                        onClick={composer.onCancel}
-                        disabled={composer.loading}
-                      >
-                        {composer.cancelLabel}
-                      </Button>
-                    </div>
-                    <div className={`${styles.counter} ${composer.overLimit ? styles.counterError : ''}`}>
-                      {composer.counterLabel}
-                    </div>
-                  </div>
+                  <CommentComposer composer={composer} />
                 </div>
               ) : null}
             </div>

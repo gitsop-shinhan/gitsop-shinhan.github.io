@@ -123,7 +123,7 @@ function InlineTagEditor<TValue extends string>({
     <Dropdown
       trigger={['click']}
       placement='bottomLeft'
-      overlayClassName={styles.inlineTagDropdownOverlay}
+      classNames={{ root: styles.inlineTagDropdownOverlay }}
       open={open}
       onOpenChange={(nextOpen) => {
         if (disabled) {

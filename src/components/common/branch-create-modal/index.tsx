@@ -109,9 +109,8 @@ export default function BranchCreateModal({
               value: option,
               label: option,
             }))}
-            suffixIcon={<BranchesOutlined />}
-            showSearch
-            optionFilterProp="label"
+            suffix={<BranchesOutlined />}
+            showSearch={{ optionFilterProp: 'label' }}
           />
         </Form.Item>
       </Form>

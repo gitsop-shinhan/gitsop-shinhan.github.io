@@ -125,7 +125,7 @@ export default function HeaderProfileMenu({
           placeholder={labels.languageSelectPlaceholder}
           disabled={disabled || localeOptions.length === 0}
           prefix={<GlobalOutlined />}
-          suffixIcon={<DownOutlined />}
+          suffix={<DownOutlined />}
           popupMatchSelectWidth
           getPopupContainer={(triggerNode) => triggerNode.parentElement ?? document.body}
         />

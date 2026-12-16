@@ -6,7 +6,12 @@ import { useState, useTransition, type CSSProperties } from 'react';
 import { Button, Flex, Spin, theme } from 'antd';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
-import { BellOutlined, LeftOutlined, RightOutlined } from '@/components/common/icons';
+import tutorialStep1ImageUrl from '@/assets/gamification/tutorialImage-1.png';
+import tutorialStep2ImageUrl from '@/assets/gamification/tutorialImage-2.png';
+import tutorialStep3ImageUrl from '@/assets/gamification/tutorialImage-3.png';
+import tutorialStep4ImageUrl from '@/assets/gamification/tutorialImage-4.png';
+import tutorialStep5ImageUrl from '@/assets/gamification/tutorialImage-5.png';
+import { BellOutlined, CloseOutlined, LeftOutlined, QuestionCircleOutlined, RightOutlined } from '@/components/common/icons';
 import dynamic from 'next/dynamic';
 import type { GameCanvasActions } from '@/components/gamification/game-canvas/actions';
 import type { GameCanvasDailyStat } from '@/components/gamification/game-canvas/types';
@@ -43,17 +48,29 @@ const FOREST_SWITCH_BUTTON_ICON_SRC = sitePath('/assets/images/my-forest/forest-
 const GAMIFICATION_POINT_BUTTON_ICON_SRC = sitePath('/assets/images/my-forest/stat-view.svg');
 const FOREST_START_SRC = sitePath('/assets/images/my-forest/forest-start.svg');
 
+const GAMIFICATION_TUTORIAL_STEPS = [
+  { key: 'movement', imageSrc: tutorialStep1ImageUrl },
+  { key: 'score', imageSrc: tutorialStep2ImageUrl },
+  { key: 'growth', imageSrc: tutorialStep3ImageUrl },
+  { key: 'activity', imageSrc: tutorialStep4ImageUrl },
+  { key: 'quickLink', imageSrc: tutorialStep5ImageUrl },
+] as const;
+
 const DEFAULT_ACTIONS = createDashboardPersonalPanelActions();
 
 const joinClassNames = (...tokens: Array<string | undefined | null | false>) => tokens.filter(Boolean).join(' ');
 
 function DashboardPersonalPanelGamificationViewWithActions({
   actions,
+  tutorialOpen,
+  onCloseTutorial,
   dailyStats,
   targetQuarter,
   targetYear,
 }: {
   actions: GameCanvasActions;
+  tutorialOpen: boolean;
+  onCloseTutorial: () => void;
   dailyStats: GameCanvasDailyStat[];
   targetQuarter: ForestQuarterPeriod['quarter'];
   targetYear: number;
@@ -65,7 +82,7 @@ function DashboardPersonalPanelGamificationViewWithActions({
     <div className={styles.gamificationStage}>
       <GameCanvas
         actions={actions}
-        paused={!started}
+        paused={!started || tutorialOpen}
         dailyStats={dailyStats}
         targetQuarter={targetQuarter}
         targetYear={targetYear}
@@ -74,12 +91,14 @@ function DashboardPersonalPanelGamificationViewWithActions({
         <button
           type="button"
           className={styles.startGuide}
+          hidden={tutorialOpen}
           aria-label={t('startGuide')}
           onClick={() => setStarted(true)}
         >
           <Image src={FOREST_START_SRC} width={608} height={608} alt="" unoptimized loading="eager" />
         </button>
       )}
+      {tutorialOpen && <DashboardPersonalPanelGamificationTutorialOverlay onClose={onCloseTutorial} />}
     </div>
   );
 }
@@ -91,6 +110,8 @@ function DashboardPersonalPanelGamificationHeader({
   periodLabel,
   targetYear,
   onOpenNotice,
+  onOpenTutorial,
+  helpButtonAriaLabel,
   onShiftQuarter,
   onToggleView,
   quarterNavAriaLabel,
@@ -104,6 +125,8 @@ function DashboardPersonalPanelGamificationHeader({
   periodLabel: string;
   targetYear: number;
   onOpenNotice: () => void;
+  onOpenTutorial: () => void;
+  helpButtonAriaLabel: string;
   onShiftQuarter: (delta: number) => void;
   onToggleView?: () => void;
   quarterNavAriaLabel: string;
@@ -115,7 +138,17 @@ function DashboardPersonalPanelGamificationHeader({
   return (
     <div className={joinClassNames(styles.header, styles.gamificationHeader)}>
       <div className={styles.gamificationHeaderMeta}>
-        <p className={styles.title}>{title}</p>
+        <div className={styles.gamificationHeaderTitleGroup}>
+          <p className={styles.title}>{title}</p>
+          <button
+            type='button'
+            className={styles.gamificationHelpButton}
+            aria-label={helpButtonAriaLabel}
+            onClick={onOpenTutorial}
+          >
+            <QuestionCircleOutlined />
+          </button>
+        </div>
         <div className={styles.gamificationQuarterButton} aria-label={quarterNavAriaLabel} role='group'>
           <button
             type='button'
@@ -169,6 +202,78 @@ function DashboardPersonalPanelGamificationHeader({
   );
 }
 
+function DashboardPersonalPanelGamificationTutorialOverlay({ onClose }: { onClose: () => void }) {
+  const [stepIndex, setStepIndex] = useState(0);
+  const t = useTranslations('dashboard.forest.gamification.tutorial');
+  const step = GAMIFICATION_TUTORIAL_STEPS[stepIndex];
+  const isLastStep = stepIndex === GAMIFICATION_TUTORIAL_STEPS.length - 1;
+  const onPrevious = () => setStepIndex(stepIndex - 1);
+  const onNext = () => setStepIndex(stepIndex + 1);
+
+  return (
+    <div className={styles.tutorialOverlay}>
+      <div className={styles.tutorialMask} />
+      <div className={styles.tutorialCard}>
+        <button
+          type='button'
+          className={styles.tutorialCloseButton}
+          aria-label={t('closeAriaLabel')}
+          onClick={onClose}
+        >
+          <CloseOutlined />
+        </button>
+        <div className={styles.tutorialContent}>
+          <div className={styles.tutorialStage}>
+            <Image
+              src={step.imageSrc}
+              alt=''
+              fill
+              aria-hidden
+              className={styles.tutorialStageImage}
+            />
+          </div>
+          <div className={styles.tutorialTextBlock} aria-live="polite">
+            <p className={styles.tutorialTitle}>
+              {t(`${step.key}.prefix`)}
+              <span className={styles.tutorialTitleHighlight}>{t(`${step.key}.title`)}</span>
+            </p>
+            <div className={styles.tutorialDescriptionList}>
+              {(['firstLine', 'secondLine'] as const).map((line) => (
+                <p key={line} className={styles.tutorialDescription}>
+                  {t(`${step.key}.${line}`)}
+                </p>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className={styles.tutorialFooter}>
+          <div className={styles.tutorialIndicatorList}>
+            {GAMIFICATION_TUTORIAL_STEPS.map((tutorialStep, index) => (
+              <span
+                key={tutorialStep.key}
+                className={joinClassNames(
+                  styles.tutorialIndicator,
+                  index === stepIndex && styles.tutorialIndicatorActive,
+                )}
+              />
+            ))}
+          </div>
+          <div className={styles.tutorialFooterActions}>
+            {stepIndex > 0 ? (
+              <button type='button' className={styles.tutorialPreviousButton} onClick={onPrevious}>
+                {t('previous')}
+              </button>
+            ) : null}
+            <button type='button' className={styles.tutorialNextButton} onClick={isLastStep ? onClose : onNext}>
+              {t(isLastStep ? 'done' : 'next')}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function DashboardPersonalPanelForestView({
   activeViewKey = 'forest',
   className,
@@ -201,6 +306,7 @@ function DashboardPersonalPanelForestView({
   );
   const [isPending, startTransition] = useTransition();
   const [noticeModalOpen, setNoticeModalOpen] = useState(false);
+  const [tutorialOpen, setTutorialOpen] = useState(false);
   const resolvedActions = actions ?? DEFAULT_ACTIONS;
   const resolvedTitle = title ?? tDashboard('forest.title');
   const resolvedSwitchLabel = switchLabel ?? tDashboard('forest.switch');
@@ -346,10 +452,15 @@ function DashboardPersonalPanelForestView({
           periodLabel={formattedPeriodLabel}
           targetYear={period.year}
           onOpenNotice={handleOpenNotice}
+          onOpenTutorial={() => setTutorialOpen(true)}
+          helpButtonAriaLabel={tDashboard('forest.gamification.helpAriaLabel')}
           onShiftQuarter={(delta) => {
             handleChangeQuarter(delta);
           }}
-          onToggleView={onToggleView}
+          onToggleView={() => {
+            setTutorialOpen(false);
+            onToggleView?.();
+          }}
           quarterNavAriaLabel={resolvedGamificationQuarterNavAriaLabel}
           previousQuarterAriaLabel={resolvedPreviousQuarterAriaLabel}
           nextQuarterAriaLabel={resolvedNextQuarterAriaLabel}
@@ -392,6 +503,8 @@ function DashboardPersonalPanelForestView({
         {isGamificationView ? (
           <DashboardPersonalPanelGamificationViewWithActions
             actions={gameCanvasActions}
+            tutorialOpen={tutorialOpen}
+            onCloseTutorial={() => setTutorialOpen(false)}
             dailyStats={gamificationQuery.data ?? []}
             targetQuarter={period.quarter}
             targetYear={period.year}

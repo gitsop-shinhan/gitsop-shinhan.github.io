@@ -929,58 +929,31 @@ export default function ChangesTab({
               ? '-'
               : null;
         return (
-          <span
-            className={`${styles.gutterWrap} ${activeLineKeyForFile === lineKey ? styles.gutterWrapActive : ''}`}
+          <button
+            type="button"
+            className={styles.gutterWrap}
+            aria-label={`${t('detail.lineCommentAria')} ${lineRef.lineNumber}`}
+            aria-expanded={activeLineKeyForFile === lineKey}
+            onClick={() => openLineComposer(preview, lineRef, 'create')}
           >
             {marker ? (
-              <span
-                className={`solgit-gutter-indicator ${marker === '+' ? 'solgit-gutter-indicator-add' : 'solgit-gutter-indicator-remove'}`}
-                aria-hidden
-              >
-                {marker}
-              </span>
+              <span className={styles.gutterMarker} aria-hidden>{marker}</span>
             ) : null}
-            <Button
-              className={`solgit-line-comment-button ${activeLineKeyForFile === lineKey ? 'solgit-line-comment-button-active' : ''}`}
-              size="small"
-              type="text"
-              icon={<MessageOutlined />}
-              aria-label={t('detail.lineCommentAria')}
-              onClick={(event) => {
-                event.stopPropagation();
-                openLineComposer(preview, lineRef, 'create');
-              }}
-            />
-            {renderDefault()}
-          </span>
+            <span className={styles.lineCommentIcon} aria-hidden>
+              <MessageOutlined />
+            </span>
+            <span className={styles.lineNumber}>{renderDefault()}</span>
+          </button>
         );
       }
       : undefined;
     const codeEvents: EventMap | undefined = enableComments
       ? {
-        onClick: ({ side, change }: { side?: 'old' | 'new'; change: ChangeData | null }) => {
-          if (!side || !change) {
-            return;
-          }
-          const lineRef = getLineRefFromChange(change, side);
-          if (!lineRef) {
-            return;
-          }
-          openLineComposer(preview, lineRef, 'create');
-        },
-      }
-      : undefined;
-    const gutterEvents: EventMap | undefined = enableComments
-      ? {
-        onClick: ({ side, change }: { side?: 'old' | 'new'; change: ChangeData | null }) => {
-          if (!side || !change) {
-            return;
-          }
-          const lineRef = getLineRefFromChange(change, side);
-          if (!lineRef) {
-            return;
-          }
-          openLineComposer(preview, lineRef, 'create');
+        onClick: ({ side, change }) => {
+          if (!change) return;
+          // Unified rows have one code cell and don't supply a side.
+          const lineRef = getLineRefFromChange(change, side ?? (change.type === 'delete' ? 'old' : 'new'));
+          if (lineRef) openLineComposer(preview, lineRef, 'create');
         },
       }
       : undefined;
@@ -1166,7 +1139,7 @@ export default function ChangesTab({
       : undefined;
 
     return (
-      <div className={styles.diffSection}>
+      <div className={styles.diffSection} data-comments={enableComments}>
         <CodeDiffViewer
           filename={preview.filename}
           codeA={preview.oldCode}
@@ -1224,7 +1197,6 @@ export default function ChangesTab({
           showLanguage={false}
           renderGutter={renderGutter}
           codeEvents={codeEvents}
-          gutterEvents={gutterEvents}
           widgets={widgets}
           lineClassName="solgit-changes-line"
         />

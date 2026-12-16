@@ -1,4 +1,4 @@
-import { eventMinutes, reviewRuns, storiesFor, storyCommits } from './review-stories.ts';
+import { automatedReviewMinutes, commitPushMinutes, reviewRuns, storiesFor, storyCommits, type ReviewStory } from './review-stories.ts';
 import { date, type Query } from './common.ts';
 import { frontendBranches, frontendId } from './frontend-repository.ts';
 import { branches, repositories, servers } from './repositories.ts';
@@ -13,20 +13,58 @@ export const jobIdFor = (pipelineId: string | number, stageId: string) => String
 
 type Repository = typeof repositories[number];
 
-function pipelineRuns(repo: Repository) {
+function earlierBuildStatus(
+  story: ReviewStory, index: number, count: number,
+): 'success' | 'failed' | 'pending' | 'running' {
+  if (count < 2) return 'success';
+  const failed = story.id % count;
+  if (index === failed) return 'failed';
+
+  // Space out active builds without replacing the failed run or changing the MR head.
+  const slot = index < failed ? index : index - 1;
+  if (slot === Math.floor((count - 1) / 4)) {
+    return count >= 5 || story.pipeline === 'running' || story.id % 2 === 0 ? 'pending' : 'running';
+  }
+  if (count >= 5 && slot === Math.floor((count - 1) * 2 / 3)) return 'running';
+  return 'success';
+}
+
+export function pipelineRuns(repo: Repository) {
   const refs = repo.id === frontendId ? frontendBranches : branches;
   const reviews = storiesFor(repo).filter(story => story.pipeline);
   return [
     ...refs.slice(0, 2).map((branch, i) => ({
-      ref: branch.name, sha: branch.commit.id, status: 'success', started: i * 1440 + 10,
+      ref: branch.name, sha: branch.commit.id, status: 'success' as const, started: i * 1440 + 10,
     })),
     ...reviews.flatMap(story => reviewRuns(story).map(attempt => ({
       ...attempt, ref: story.branch, sha: storyCommits(story)[0].id, author: members[story.author].name,
     }))),
     ...refs.slice(2 + reviews.length).map((branch, i) => ({
-      ref: branch.name, sha: branch.commit.id, status: 'success', started: (i + 2) * 1440,
+      ref: branch.name, sha: branch.commit.id, status: 'success' as const, started: (i + 2) * 1440,
     })),
-  ];
+    // Append older builds so existing pipeline links and retry IDs stay stable.
+    ...reviews.flatMap(story => storyCommits(story).slice(1).map((commit, index, earlier) => ({
+      ref: story.branch, sha: commit.id, author: commit.author_name,
+      status: earlierBuildStatus(story, index, earlier.length),
+      started: commitPushMinutes(story, index + 1) - 1,
+    }))),
+  ].map((run, i) => ({ ...run, id: 301 - i }));
+}
+
+// The security API uses localized keys, while activity and detail rows use display labels.
+const scanLevels = [
+  ['critical', '치명적', 'Critical', 'Access control'],
+  ['veryHigh', '매우 위험', 'Very high', 'Workspace isolation'],
+  ['high', '위험', 'High', 'Data exposure'],
+  ['medium', '중간', 'Medium', 'Input validation'],
+  ['low', '낮음', 'Low', 'Error handling'],
+  ['veryLow', '매우 낮음', 'Very low', 'Code quality'],
+] as const;
+
+export function scanBreakdown(scan: ReviewStory['scan']) {
+  return scanLevels.map(([level, key, label, checker]) => ({
+    key, label, checker, count: scan && scan !== 'clear' ? scan[level] ?? 0 : 0,
+  }));
 }
 
 // The same scan can be opened from the organization, repository or MR.
@@ -35,24 +73,33 @@ function scanRecord(repo: Repository, query: Query) {
     ? item.id === Number(query.deployCode)
     : item.branch === query.systemEnv && item.scan);
   const branch = review?.branch ?? String(query.systemEnv || repo.default_branch);
-  const run = pipelineRuns(repo).findIndex(item => item.ref === branch);
-  const clear = review ? review.scan === 'clear' : repo.id % 2 === 1;
-  const created = date(0, review ? eventMinutes(review, 0.85) : 15 + repo.id % 60);
-  const file = review?.changes[0][0] ?? 'src/index.ts';
+  const run = pipelineRuns(repo).find(item => item.ref === branch);
+  const levels = scanBreakdown(review ? review.scan : repo.id % 2 ? 'clear' : { medium: 1 });
+  const created = date(0, review ? automatedReviewMinutes(review).scanFinished : 15 + repo.id % 60);
+  const locations = review?.changes.flatMap(([file, , revision]) =>
+    revision.content.split('\n').flatMap((line, index) =>
+      line.trim() ? [{ file, line: index + 1 }] : []),
+  ) ?? [{ file: 'src/index.ts', line: 1 }];
+  let index = 0;
+  const vulnData = levels.flatMap(({ label, checker, count }) => Array.from({ length: count }, () => {
+    const { file, line } = locations[index % locations.length];
+    index++;
+    return {
+      ID: String(index), Type: review ? checker + ' review' : 'Code quality review', Severity: label,
+      File: file, Language: 'TypeScript', Line: String(line),
+      'Detected at': created, Checker: review ? checker : 'Style check',
+    };
+  }));
   return {
     id: repo.id, prjId: repo.projectId, prjNm: repo.name, vulnType: query.vulnType ?? 'sast',
     systemEnv: branch, branchName: branch, gitType: currentUser.gitType,
     bankCode: review ? String(review.id) : 'DEV-' + repo.id,
     deployCode: review ? String(review.id) : undefined,
-    jenkinsId: run < 0 ? undefined : String(301 - run),
-    status: review ? 'Y' : 'SUCCESS', approveCheck: clear ? 'Y' : 'N', createAt: created,
+    jenkinsId: run?.id.toString(),
+    status: review ? 'Y' : 'SUCCESS', approveCheck: vulnData.length ? 'N' : 'Y', createAt: created,
     secInfoData: {
-      vulnId: repo.projectId, vulnDataSeverity: { Medium: clear ? 0 : 1 },
-      vulnData: clear ? [] : [{
-        ID: '1', Type: review ? 'Cache scope review' : 'Code quality review', Severity: 'Medium',
-        File: file, Language: 'TypeScript', Line: String(review?.changes[0][2].line ?? 1),
-        'Detected at': created, Checker: review ? 'Workspace isolation' : 'Style check',
-      }],
+      vulnId: repo.projectId, vulnDataSeverity: Object.fromEntries(levels.map(({ key, count }) => [key, count])),
+      vulnData,
     },
   };
 }
@@ -74,11 +121,11 @@ export function buildData(path: string, query: Query) {
     return { secList };
   }
   const runs = pipelineRuns(repo);
-  const pipeline = runs.map(({ ref, sha, status, started }, i) => ({
-    id: 301 - i, project_id: repo.id, sha, ref, status,
+  const pipeline = runs.map(({ id, ref, sha, status, started }) => ({
+    id, project_id: repo.id, sha, ref, status,
     created_at: date(0, started), updated_at: date(0, Math.max(0, started - 4)),
     projectNm: repo.name, jobName: repo.name,
-    builds: [{ id: String(301 - i), displayName: '#' + (301 - i), timestamp: Date.parse(date(0, started)),
+    builds: [{ id: String(id), displayName: '#' + id, timestamp: Date.parse(date(0, started)),
       result: status === 'success' ? 'SUCCESS' : status === 'failed' ? 'FAILURE' : status === 'canceled' ? 'ABORTED' : null,
       inProgress: status === 'running', actions: [{ parameters: [{ name: 'BRANCH', value: ref }] }] }],
   }));
@@ -89,12 +136,14 @@ export function buildData(path: string, query: Query) {
     const source = runs[pipeline.indexOf(run)];
     const triggeredBy = 'author' in source ? source.author : currentUser.name;
     const steps = stages.map((stage, index) => {
-      const status = run.status === 'success' || index === 0 ? 'success' : index === 1 ? run.status : 'skipped';
+      const status = run.status === 'pending' ? 'pending'
+        : run.status === 'success' || index === 0 ? 'success' : index === 1 ? run.status : 'skipped';
       const start = Date.parse(run.created_at) + index * 60000;
       const job = {
         id: jobIdFor(run.id, stage.id), name: ['compile', 'regression-tests', 'code-review', 'preview'][index],
-        status, started_at: new Date(start).toISOString(),
-        finished_at: status === 'running' || status === 'skipped' ? undefined : new Date(start + stage.durationMillis).toISOString(),
+        status, started_at: status === 'pending' ? undefined : new Date(start).toISOString(),
+        finished_at: status === 'running' || status === 'skipped' || status === 'pending'
+          ? undefined : new Date(start + stage.durationMillis).toISOString(),
       };
       return {
         ...stage, status, startTimeMillis: start, created_at: run.created_at,

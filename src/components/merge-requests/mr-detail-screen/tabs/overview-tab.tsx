@@ -1,6 +1,8 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   CheckCircleFilled,
@@ -13,6 +15,7 @@ import rehypeSanitize from 'rehype-sanitize';
 import rehypeRaw from 'rehype-raw';
 import remarkGfm from 'remark-gfm';
 import { gitlabHtmlSanitizeSchema } from '@/lib/markdown/gitlab-html-schema';
+import { formatRelativeOrDate } from '@/lib/utils/date';
 import ProfileAvatar from '@/components/common/profile-avatar';
 import ReviewThreadList from '@/components/common/reviews/review-thread-list';
 import type { ActivityObjectClickPayload } from '@/components/common/reviews/review-thread-list/types';
@@ -39,6 +42,8 @@ import type {
   MergeRequestLinkedTicketSummary,
   SecuritySummary,
 } from '../types';
+import { buildPmsMilestoneDetailPath, buildPmsMilestoneQueryString } from '@/lib/projects/pms-milestone-route';
+import { buildPmsTaskDetailPath, buildPmsTicketQueryString } from '@/lib/projects/pms-ticket-route';
 import { resolveTicketLinkDisplayState } from '@/lib/merge-requests/ticket-link-display-state';
 import { MR_TEXT_LIMIT, getMrTextCounterLabel, isMrTextOverLimit } from '@/lib/text-limit';
 import styles from '../mr-detail-screen.module.css';
@@ -210,6 +215,7 @@ export interface OverviewTabProps {
   collapseLabel?: string;
   expandLabel?: string;
   commentInputPlaceholder?: string;
+  mrInfoSeq?: number;
   linkedTicketSummary?: MergeRequestLinkedTicketSummary;
   linkedMilestoneSummary?: MergeRequestLinkedMilestoneSummary;
   submitLabel?: string;
@@ -318,6 +324,7 @@ export default function OverviewTab({
   collapseLabel,
   expandLabel,
   commentInputPlaceholder,
+  mrInfoSeq,
   linkedTicketSummary,
   linkedMilestoneSummary,
   submitLabel,
@@ -357,6 +364,7 @@ export default function OverviewTab({
   onActivityObjectClick,
 }: OverviewTabProps) {
   const { token } = theme.useToken();
+  const tCommon = useTranslations('common');
   const tSecurity = useTranslations('repository.securityPage');
   const activityFilterValueSet = new Set(selectedActivityFilters);
   const pluginEntries = Object.entries(pluginSettings);
@@ -367,9 +375,6 @@ export default function OverviewTab({
   const sidebarSelectClassName = styles.sidebarSelect;
   const shouldShowSecurityPanel = Boolean(pluginSettings?.rinoSec);
   const shouldRenderTestApplyPanel = !isEditModeOnly && isTestApplyTarget && mergePanelState !== 'merged';
-  const approvalPanelSequenceItemClassName = showMergeStatusPanel
-    ? `${styles.panelSequenceItem} ${styles.panelSequenceItemConnected}`
-    : styles.panelSequenceItem;
   const [isApprovalCollapsed, setIsApprovalCollapsed] = useState(false);
 
   useEffect(() => {
@@ -381,6 +386,10 @@ export default function OverviewTab({
   const selectedIssueOption = selectedTask
     ? { value: `task:${selectedTask.value}`, label: selectedTask.label }
     : undefined;
+  const { organizationCode } = useParams<{ organizationCode: string }>();
+  const pmsId = selectedTask?.projectId;
+  const ticketQuery = buildPmsTicketQueryString({ pmsId, taskId: selectedTask?.taskId, mrInfoSeq });
+  const milestoneQuery = buildPmsMilestoneQueryString({ pmsId });
   const resolvedLinkedMilestoneSummary = linkedMilestoneSummary;
   const ticketDisplayState = resolveTicketLinkDisplayState({
     ticketSummary: linkedTicketSummary,
@@ -404,6 +413,8 @@ export default function OverviewTab({
     label: tSecurity(`severity.${level}`),
     count: securitySeverityCounts[level] ?? 0,
   }));
+  const findingCount = securityOverviewItems.reduce((sum, item) => sum + item.count, 0);
+  const hasFindings = securitySummary?.status && findingCount > 0;
   const isDraftOverLimit = isMrTextOverLimit(draft);
   const itbpiBlockedText = t('detail.testApplyBlockedByItbpi');
   const testApplyRequirements = [
@@ -453,16 +464,22 @@ export default function OverviewTab({
   const renderMilestoneSummaryCard = (milestone: MergeRequestLinkedMilestoneSummary) => (
     <div className={styles.sidebarMilestoneCard}>
       <div className={styles.sidebarMilestoneRow}>
-        <Text className={styles.sidebarMilestoneLabel}>{t('detail.milestoneLabel')}</Text>
+        <span className={styles.sidebarMilestoneLabel}>{t('detail.milestoneLabel')}</span>
         <div className={styles.sidebarMilestoneValueGroup}>
-          <Text className={styles.sidebarMilestoneName}>{milestone.name}</Text>
-          <Tag className={`${styles.sidebarStatusTag} ${styles.sidebarStatusTagNeutral}`}>
+          <Link
+            className={styles.sidebarMilestoneName}
+            href={buildPmsMilestoneDetailPath(organizationCode, milestone.id) + milestoneQuery}
+            title={milestone.name}
+          >
+            {milestone.name}
+          </Link>
+          <span className={styles.sidebarMilestoneStatus}>
             {milestoneStatusLabelMap[milestone.status]}
-          </Tag>
+          </span>
         </div>
       </div>
       <div className={styles.sidebarMilestoneRow}>
-        <Text className={styles.sidebarMilestoneLabel}>{t('detail.milestoneProgressLabel')}</Text>
+        <span className={styles.sidebarMilestoneLabel}>{t('detail.milestoneProgressLabel')}</span>
         <div className={styles.sidebarMilestoneProgressWrap}>
           <div className={styles.sidebarMilestoneProgressTrack}>
             <span
@@ -470,21 +487,21 @@ export default function OverviewTab({
               style={{ width: `${milestone.progressPercent}%` }}
             />
           </div>
-          <Text className={styles.sidebarMilestoneValue}>{milestone.progressPercent}%</Text>
+          <span className={styles.sidebarMilestonePercent}>{milestone.progressPercent}%</span>
         </div>
       </div>
       <div className={styles.sidebarMilestoneRow}>
-        <Text className={styles.sidebarMilestoneLabel}>{t('detail.milestoneStartDateLabel')}</Text>
-        <Text className={styles.sidebarMilestoneValue}>{milestone.startDate}</Text>
+        <span className={styles.sidebarMilestoneLabel}>{t('detail.milestoneStartDateLabel')}</span>
+        <span className={styles.sidebarMilestoneValue}>{milestone.startDate}</span>
       </div>
       <div className={styles.sidebarMilestoneRow}>
-        <Text className={styles.sidebarMilestoneLabel}>{t('detail.milestoneEndDateLabel')}</Text>
+        <span className={styles.sidebarMilestoneLabel}>{t('detail.milestoneEndDateLabel')}</span>
         <div className={styles.sidebarMilestoneEndWrap}>
-          <Text className={styles.sidebarMilestoneValue}>{milestone.endDate}</Text>
+          <span className={styles.sidebarMilestoneValue}>{milestone.endDate}</span>
           {typeof milestone.overdueDays === 'number' ? (
-            <Text className={styles.sidebarMilestoneOverdue}>
+            <span className={styles.sidebarMilestoneOverdue}>
               {t('detail.milestoneOverdueDays', { days: milestone.overdueDays })}
-            </Text>
+            </span>
           ) : null}
         </div>
       </div>
@@ -498,7 +515,12 @@ export default function OverviewTab({
           <div className={styles.sidebarTicketRow}>
             <Text className={styles.sidebarFieldLabel}>{ticketSectionLabel}</Text>
             <div className={styles.sidebarTicketValueGroup}>
-              <Text className={styles.sidebarLinkValue}>{ticketDisplayState.ticketLabel}</Text>
+              <Link
+                className={styles.sidebarLinkValue}
+                href={buildPmsTaskDetailPath(organizationCode, selectedTask?.taskId ?? ticketDisplayState.ticketId) + ticketQuery}
+              >
+                {ticketDisplayState.ticketLabel}
+              </Link>
               {ticketDisplayState.ticketStatusLabel ? (
                 <Tag className={`${styles.sidebarStatusTag} ${styles.sidebarStatusTagNeutral}`}>
                   {ticketDisplayState.ticketStatusLabel}
@@ -536,7 +558,7 @@ export default function OverviewTab({
             <Flex align="center" className={styles.approvalHeadButtons}>
               {approvalPanelState !== 'rejected' && onHeaderCancelApproval ? (
                 <Button
-                  size="middle"
+                  size="medium"
                   className={styles.statusPanelActionButton}
                   onClick={onHeaderCancelApproval}
                   disabled={isApproving}
@@ -546,7 +568,7 @@ export default function OverviewTab({
               ) : null}
               {approvalPanelState === 'pending' && onHeaderApprove ? (
                 <Button
-                  size="middle"
+                  size="medium"
                   type="primary"
                   className={styles.statusPanelActionButton}
                   onClick={onHeaderApprove}
@@ -557,7 +579,7 @@ export default function OverviewTab({
               ) : null}
             </Flex>
             <Button
-              size="middle"
+              size="medium"
               type="text"
               className={styles.statusPanelIconButton}
               aria-label={isApprovalCollapsed ? t('detail.expandComments') : t('detail.collapseComments')}
@@ -668,9 +690,10 @@ export default function OverviewTab({
   const renderReadOnlySidebar = () => renderSidebarRail(
     <>
       <div className={styles.sidebarRailSection}>
+        <div className={styles.sidebarRailSectionTitle}>{t('detail.generalInformation')}</div>
         <div className={styles.sidebarReviewerBlock}>
           <div className={styles.sidebarRailField}>
-            <Text className={styles.sidebarFieldLabel}>{reviewerSectionLabel}</Text>
+            <Text className={styles.sidebarFieldLabel}>{t('detail.approver')}</Text>
             <div className={styles.sidebarReviewerList}>
               {approvalEntries.length > 0 ? (
                 <div className={styles.sidebarReviewerChips}>
@@ -729,11 +752,9 @@ export default function OverviewTab({
           {selectedTask ? (
             <Select
               allowClear={isEditing}
-              showSearch
+              showSearch={{ searchValue: taskSearchText, filterOption: false, onSearch: onTaskSearchChange }}
               labelInValue
               open={taskSelectOpen}
-              searchValue={taskSearchText}
-              filterOption={false}
               placeholder={t('detail.ticketPlaceholder')}
               options={visibleTaskSelectOptions}
               value={selectedIssueOption}
@@ -745,7 +766,6 @@ export default function OverviewTab({
               )}
               notFoundContent={taskSelectNotFoundContent}
               onOpenChange={onTaskSelectOpenChange}
-              onSearch={onTaskSearchChange}
               onClear={onTaskClear}
               onSelect={(selectedValue, option) => {
                 onTaskSelect(
@@ -764,10 +784,8 @@ export default function OverviewTab({
             <Select
               mode="multiple"
               allowClear
-              showSearch
+              showSearch={{ searchValue: taskSearchText, filterOption: false, onSearch: onTaskSearchChange }}
               open={taskSelectOpen}
-              searchValue={taskSearchText}
-              filterOption={false}
               maxTagCount={1}
               placeholder={t('detail.ticketPlaceholder')}
               options={visibleTaskSelectOptions}
@@ -780,7 +798,6 @@ export default function OverviewTab({
               )}
               notFoundContent={taskSelectNotFoundContent}
               onOpenChange={onTaskSelectOpenChange}
-              onSearch={onTaskSearchChange}
               tagRender={({ value, closable, onClose }) => (
                 <span className={styles.taskSelectTag}>
                   <span>{taskSelectTagLabels.get(String(value)) ?? value}</span>
@@ -902,54 +919,67 @@ export default function OverviewTab({
           </div>
         ) : null}
 
+        <div className={styles.panelSequence}>
         {!isEditModeOnly && latestPipeline && (
-          <Card
-            variant="borderless"
-            className={`${styles.cardDense} ${styles.overviewCardBorder} ${styles.pipelineSummaryPanel}`}
-            styles={{ body: { padding: '16px 24px 16px 16px' } }}
-          >
-            <Flex gap={12}>
-              <PipelineStatusIcon status={latestPipeline.status} />
-              <Flex vertical gap={8} style={{ flex: 1, minWidth: 0 }}>
-                <Flex align="center" gap={4} wrap>
-                  <Text strong style={{ fontSize: 16 }}>
-                    {t('detail.pipelineTitle')}
-                  </Text>
-                  <button
-                    type="button"
-                    className={styles.pipelineNumberLink}
-                    onClick={() => onSelectPipeline?.(latestPipeline.iid, latestPipeline.refName)}
-                  >
-                    {t('detail.pipelineNumber', { iid: latestPipeline.iid })}
-                  </button>
-                  <Text strong style={{ fontSize: 16 }}>
-                    {t(`detail.pipelineStatus${latestPipeline.status.charAt(0).toUpperCase()}${latestPipeline.status.slice(1)}` as Parameters<TranslateFn>[0])}
-                  </Text>
+          <div className={styles.panelSequenceItem}>
+            <Card
+              variant="borderless"
+              className={`${styles.cardDense} ${styles.overviewCardBorder} ${styles.pipelineSummaryPanel}`}
+              styles={{ body: { padding: '16px 24px 16px 16px' } }}
+            >
+              <Flex gap={12}>
+                <PipelineStatusIcon status={latestPipeline.status} />
+                <Flex vertical gap={8} style={{ flex: 1, minWidth: 0 }}>
+                  <Flex align="center" gap={4} wrap>
+                    <Text strong style={{ fontSize: 16 }}>
+                      {t('detail.pipelineTitle')}
+                    </Text>
+                    <button
+                      type="button"
+                      className={styles.pipelineNumberLink}
+                      onClick={() => onSelectPipeline?.(latestPipeline.iid, latestPipeline.refName)}
+                    >
+                      {t('detail.pipelineNumber', { iid: latestPipeline.iid })}
+                    </button>
+                    <Text strong style={{ fontSize: 16 }}>
+                      {t(`detail.pipelineStatus${latestPipeline.status.charAt(0).toUpperCase()}${latestPipeline.status.slice(1)}` as Parameters<TranslateFn>[0])}
+                    </Text>
+                  </Flex>
+                  <Flex align="center" gap={8} wrap>
+                    {sourceBranch && targetBranch && (
+                      <ShiTagBranchPair sourceBranch={sourceBranch} targetBranch={targetBranch} />
+                    )}
+                    <Text>{t(`detail.pipelineSummary.${latestPipeline.status}`)}</Text>
+                    {latestPipeline.startedAt && <Text>{formatRelativeOrDate(latestPipeline.startedAt, tCommon)}</Text>}
+                  </Flex>
                 </Flex>
-                {sourceBranch && targetBranch && (
-                  <ShiTagBranchPair sourceBranch={sourceBranch} targetBranch={targetBranch} />
-                )}
               </Flex>
-            </Flex>
-          </Card>
+            </Card>
+          </div>
         )}
 
-        <div className={styles.panelSequence}>
         {!isEditModeOnly && shouldShowSecurityPanel && (
-          <div className={`${styles.panelSequenceItem} ${styles.panelSequenceItemConnected}`}>
+          <div className={styles.panelSequenceItem}>
             <Card
               variant="borderless"
               className={`${styles.statusPanel} ${styles.securityPanel}`}
               styles={{ body: { padding: 0 } }}
             >
             <div className={styles.securityPanelHead}>
-                <Flex justify="space-between" align="center" gap={12}>
-                  <Flex gap={12} align="flex-start" style={{ flex: 1, minWidth: 0 }}>
+              <Flex justify="space-between" align="center" gap={12} wrap>
+                <Flex gap={12} align="center" style={{ minWidth: 0 }}>
                   <SecurityPanelIcon />
-                  <Flex gap={12} align="center">
+                  <Flex gap={12} align="center" wrap>
                     <Text strong style={{ fontSize: 16 }}>
-                      {securitySummary?.status ? t('detail.securityCompleted') : t('detail.securityPending')}
+                      {hasFindings
+                        ? t('detail.securityDetected', { count: findingCount })
+                        : securitySummary?.status ? t('detail.securityCompleted') : t('detail.securityPending')}
                     </Text>
+                    {hasFindings && (
+                      <Tag className={styles.securityReviewTag}>
+                        {t('detail.securityReviewSubmitted')}
+                      </Tag>
+                    )}
                   </Flex>
                 </Flex>
                 <Button
@@ -980,7 +1010,7 @@ export default function OverviewTab({
         )}
 
         {!isEditModeOnly && !shouldRenderTestApplyPanel && (
-          <div className={approvalPanelSequenceItemClassName}>
+          <div className={styles.panelSequenceItem}>
             <Card
               variant="borderless"
               className={styles.statusPanel}
@@ -1086,7 +1116,7 @@ export default function OverviewTab({
                       </Flex>
                       {mergePanelState === 'blocked' && isMergeBlockedByConflict && onOpenConflictGuide ? (
                         <Button
-                          size="middle"
+                          size="medium"
                           className={styles.statusPanelActionButton}
                           onClick={onOpenConflictGuide}
                         >
@@ -1144,6 +1174,7 @@ export default function OverviewTab({
                         type="primary"
                         size="large"
                         disabled
+                        data-cursor-tip="mr-merge"
                         className={styles.mergePrimaryActionButton}
                       >
                         {t('detail.merge')}
@@ -1159,6 +1190,7 @@ export default function OverviewTab({
                           size="large"
                           disabled={!canMergeNow}
                           loading={isMerging}
+                          data-cursor-tip="mr-merge"
                           onClick={onMerge}
                           className={styles.mergePrimaryActionButton}
                         >

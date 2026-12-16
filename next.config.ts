@@ -20,6 +20,16 @@ const isSvgRuleCandidate = (rule: unknown): rule is SvgRuleCandidate => {
 
 const pagesBuild = process.env.PAGES_BUILD === '1';
 const basePath = pagesBuild ? (process.env.PAGES_BASE_PATH ?? '') : '';
+const dev = process.env.NODE_ENV === 'development';
+const svgLoader = {
+  loader: '@svgr/webpack',
+  options: {
+    icon: true,
+    dimensions: false,
+    svgo: true,
+    svgoConfig: { plugins: [{ name: 'removeViewBox', active: false }] },
+  },
+};
 
 const nextConfig: NextConfig = {
   basePath,
@@ -29,7 +39,12 @@ const nextConfig: NextConfig = {
     trailingSlash: true,
     images: { unoptimized: true },
   }),
-  distDir: process.env.NEXT_DIST_DIR ?? '.next',
+  distDir: process.env.NEXT_DIST_DIR ?? (dev ? '.next-build' : '.next'),
+  turbopack: {
+    rules: {
+      '*.svg': { loaders: [svgLoader], as: '*.js' },
+    },
+  },
   typescript: { tsconfigPath: 'tsconfig.app.json' },
   transpilePackages: ['@gitsop/api-sdk', '@gitsop/pms-sdk', '@gitsop/mattermost-sdk'],
   experimental: {
@@ -53,24 +68,7 @@ const nextConfig: NextConfig = {
               /url/,
             ],
           },
-          use: [
-            {
-              loader: '@svgr/webpack',
-              options: {
-                icon: true,
-                dimensions: false,
-                svgo: true,
-                svgoConfig: {
-                  plugins: [
-                    {
-                      name: 'removeViewBox',
-                      active: false,
-                    },
-                  ],
-                },
-              },
-            },
-          ],
+          use: [svgLoader],
         },
       );
 

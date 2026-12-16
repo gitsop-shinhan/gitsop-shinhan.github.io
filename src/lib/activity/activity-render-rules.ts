@@ -355,7 +355,8 @@ export const resolveActivityRenderLayout = (
     variant,
     structuredCardKind,
     surface,
-    nodeStyle: rowLayout?.nodeStyle ?? aiCodeReviewCardLayout?.nodeStyle ?? resolvedCase.nodeStyle,
+    nodeStyle: variant === 'securityReview' ? 'securityAvatar32'
+      : rowLayout?.nodeStyle ?? aiCodeReviewCardLayout?.nodeStyle ?? resolvedCase.nodeStyle,
     iconTone: resolvedCase.iconTone,
     showSummaryInline: rowLayout?.showSummaryInline
       ?? aiCodeReviewCardLayout?.showSummaryInline

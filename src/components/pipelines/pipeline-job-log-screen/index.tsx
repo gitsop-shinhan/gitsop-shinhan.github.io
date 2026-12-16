@@ -11,7 +11,7 @@ import {
   VerticalAlignBottomOutlined,
   VerticalAlignTopOutlined,
 } from '@/components/common/icons';
-import { Button, Card, Empty, Input, Select, Space, Spin, Typography, message, theme } from 'antd';
+import { App, Button, Card, Empty, Input, Select, Space, Spin, Typography, theme } from 'antd';
 import { useTranslations } from 'next-intl';
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { getRelativeTime } from '@/lib/utils/date';
@@ -385,6 +385,7 @@ export interface PipelineJobLogScreenProps {
 }
 
 export default function PipelineJobLogScreen({ data, actions, loadPayload }: PipelineJobLogScreenProps) {
+  const { message } = App.useApp();
   const { token } = theme.useToken();
   const tCommon = useTranslations('pipeline.common');
   const tJobLog = useTranslations('pipeline.jobLog');

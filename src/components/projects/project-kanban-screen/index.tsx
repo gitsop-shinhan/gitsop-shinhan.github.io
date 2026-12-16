@@ -580,7 +580,7 @@ export default function ProjectKanbanScreen({ data, actions }: ProjectKanbanScre
             value={selectedProjectValue}
             placeholder={data.projectSelectPlaceholder}
             className={styles.projectSelect}
-            suffixIcon={projectSelectSuffixIcon}
+            suffix={projectSelectSuffixIcon}
             options={projectOptions}
             notFoundContent={data.projectEmptyMessage}
             allowClear
@@ -595,7 +595,7 @@ export default function ProjectKanbanScreen({ data, actions }: ProjectKanbanScre
             value={data.selectedFilterKey}
             placeholder={data.filterSelectPlaceholder}
             className={styles.filterSelect}
-            suffixIcon={filterSelectSuffixIcon}
+            suffix={filterSelectSuffixIcon}
             options={filterOptions}
             onOpenChange={setIsFilterSelectDropdownOpen}
             onChange={(nextFilterKey) => {

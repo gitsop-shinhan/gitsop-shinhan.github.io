@@ -37,12 +37,12 @@ This repository operates within a Git-based collaboration workflow.
 
 const changes = [
   ['examples', 'e7a2d4c', 'feat: add an interactive modal example', 0, 5],
-  ['public', 'b4e12c7', 'chore: optimize image assets', 13, 3],
+  ['public', 'b4e12c7', 'chore: optimize image assets', 13, 8],
   ['src', 'c6e13d8', 'feat: initial setup of core UI component structure', 360, 1],
   ['styles', 'af25c19', 'feat: define base gray color tokens', 480, 4],
-  ['docs', 'dd34a07', 'docs: add design system guide documentation', 5 * 1440, 0],
+  ['docs', 'dd34a07', 'docs: add design system guide documentation', 5 * 1440, 7],
   ['figma', 'be150a4', 'feat: update design mockups', 14 * 1440, 2],
-  ['README.md', 'a19fe36', 'docs: add project README', 21 * 1440, 5],
+  ['README.md', 'a19fe36', 'docs: add project README', 21 * 1440, 6],
 ] as const;
 
 const hash = (prefix: string) => prefix.repeat(6).slice(0, 40);
@@ -53,7 +53,7 @@ export const frontendCommits = changes.map(([, shortId, title, minutes, member],
   const parent = changes[index + 1];
   return {
     id: hash(shortId), short_id: shortId, title, message: title, parent_ids: parent ? [hash(parent[1])] : [],
-    author_name: author.name, author_initials: ['MJ', 'SJ', 'JH', 'HE', 'YJ', 'JH'][member],
+    author_name: author.name, author_initials: author.name.split(' ').map(part => part[0]).join(''),
     committer_name: author.name, author_email: author.userId + '@example.invalid',
     created_at: timestamp, authored_date: timestamp, committed_date: timestamp,
   };

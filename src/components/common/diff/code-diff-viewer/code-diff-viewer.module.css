@@ -23,7 +23,14 @@
   color: var(--diff-gutter-delete-text-color) !important;
 }
 
-.diffMarkerOnly :global(.diff-gutter-omit:before) {
-  margin-left: calc(0.75ch - 1px);
-  background-color: var(--diff-color-border-subtle) !important;
+.diffMarkerOnly :global(.diff-gutter-omit::before) {
+  content: none;
+}
+
+/* Shared blank lines have a normal gutter on both sides of a split diff. */
+.diffMarkerOnly :global(.diff-gutter:empty) {
+  background-image: linear-gradient(var(--diff-color-border-subtle) 0 100%);
+  background-position: center;
+  background-size: 2px 100%;
+  background-repeat: no-repeat;
 }

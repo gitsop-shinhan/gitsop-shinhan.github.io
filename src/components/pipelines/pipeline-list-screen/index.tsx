@@ -16,7 +16,7 @@ import {
   SearchOutlined,
   SettingFilled,
 } from '@/components/common/icons';
-import { Button, Empty, Input, Select, Space, Spin, Tabs, Typography, message, theme } from 'antd';
+import { App, Button, Empty, Input, Select, Space, Spin, Tabs, Typography, theme } from 'antd';
 import type { TabsProps } from 'antd';
 import { useTranslations } from 'next-intl';
 import { BasicModal } from '@/components/layout';
@@ -190,6 +190,7 @@ export default function PipelineListScreen({
   onFilterTabChange,
   onPageChange,
 }: PipelineListScreenProps) {
+  const { message } = App.useApp();
   const tPipeline = useTranslations('pipeline');
   const { token } = theme.useToken();
   const extendedToken = token as ExtendedPipelineListToken;

@@ -38,8 +38,8 @@ const repositorySeeds: RepositorySeed[] = [
   [112, 1, 'gitsop-backend', 'GitSOP application services', 35, 35, 23],
   [111, 0, 'gitsop-admin-frontend', 'GitSOP administration console', 21, 27, 17],
   [113, 1, 'gitsop-admin-backend', 'GitSOP administration services', 23, 47, 14],
-  [110, 3, 'gitsop-data', 'GitSOP reporting and analytics', 38, 2, 9],
-  [114, 0, 'sol-mobile-admin-frontend', 'Mobile operations console', 2, 2, 2],
+  [110, 3, 'gitsop-data', 'GitSOP reporting and analytics', 38, 5, 9],
+  [114, 0, 'sol-mobile-admin-frontend', 'Mobile operations console', 2, 3, 2],
   [115, 1, 'sol-mobile-admin-backend', 'Mobile operations services', 2, 4, 5],
   [116, 2, 'sol-mobile-frontend', 'Mobile banking client', 6, 4, 19],
   [117, 1, 'sol-mobile-backend', 'Mobile banking services', 8, 11, 23],
@@ -71,7 +71,7 @@ const catalog = repositorySeeds.map(([id, index, name, description, daysOld, bra
     projectId: String(id), projectNm: name, groupId: subgroup.id, groupNm: subgroup.name,
     parentGroupId: group.id, parentGroupNm: group.name, createUserId: currentUser.userId,
     createUser: currentUser, updateUser: members[1], createDttm: createdAt, updateDttm: lastActivityAt,
-    envGrpNm: currentUser.gitType, branchCnt, mrCount, commitCnt: id === frontendId ? frontendCommits.length : 8, mappingYn: 'Y', cicd: servers[0],
+    envGrpNm: currentUser.gitType, branchCnt: branchCnt + 1, mrCount: mrCount + 1, commitCnt: id === frontendId ? frontendCommits.length : 8, mappingYn: 'Y', cicd: servers[0],
     pmsInfo: { pmsId: isDesignProject ? 2 : 1, pmsName: isDesignProject ? 'GitSOP Design System' : 'Mobile Banking Redesign' },
   };
 });
@@ -143,16 +143,19 @@ function indexReviewFiles(project: Repository) {
     const commits = storyCommits(story);
     const snapshot = { changes, commits };
     refs.set(story.branch, snapshot);
-    story.changes.forEach(([path, , revision], index) => {
-      const commitVo = commits[index];
+    story.changes.forEach(([path, subject, revision], index) => {
+      const commitVo = commits[story.subjects?.indexOf(subject) ?? index];
       refs.set(commitVo.id, snapshot);
       refs.set(commitVo.short_id, snapshot);
       const segments = path.split('/');
       segments.forEach((name, depth) => {
         const key = segments.slice(0, depth + 1).join('/');
         const blob = key === path;
+        const blobId = story.subjects
+          ? commitVo.id.slice(0, 35) + index.toString(16).padStart(4, '0')
+          : commitVo.id.slice(0, 39);
         const entry = {
-          id: blob ? 'b' + commitVo.id.slice(0, 39) : 'tree:' + key,
+          id: blob ? 'b' + blobId : 'tree:' + key,
           name, path: key, type: blob ? 'blob' : 'tree', mode: blob ? '100644' : '040000',
           blame: { commitVo },
         };
@@ -177,6 +180,35 @@ export function repositorySnapshot(project: Repository, query: Query = {}) {
   const entries = snapshot ? new Map([...index.defaults, ...snapshot.changes]) : index.defaults;
   return { entries, blobs: index.blobs, commits: snapshot?.commits };
 }
+
+// Release candidates by branch, newest first. Revision 0 is the branch tip.
+// Small settings fixes only need a preview of the final change.
+const previewRevisions: Partial<Record<string, number[]>> = {
+  'feature/widgets': [0, 3, 5],
+  'feature/search': [0, 2, 3],
+  'fix/approval-badges': [0, 2],
+  'refactor/button-states': [0, 1, 3],
+  'feature/inbox-filters': [2, 3],
+  'feature/modal': [0, 2, 3],
+  'feature/review-workspace': [0, 1, 3, 6, 7, 8],
+  'feature/delivery-ledger': [1, 3, 4, 7, 10],
+  'feature/access-review': [0, 2, 3, 4, 7, 8, 9],
+  'feature/directory-sync': [0, 1, 4, 6, 7],
+  'feature/engineering-metrics': [0, 1, 2, 5, 6, 9, 11],
+  'feature/rollout-console': [0, 3, 4, 8],
+  'feature/campaign-dispatch': [1, 2, 5, 6, 7, 9],
+  'feature/transfer-journey': [0, 2, 4, 5, 8, 9],
+  'feature/settlement-tracking': [0, 1, 4, 5, 6, 9, 10],
+  'feature/partner-events': [0, 3, 5, 6, 10],
+  'feature/spending-insights': [0, 1, 3, 4, 5, 8, 10, 11],
+  'feature/component-catalog': [0, 1, 2, 5, 7, 8],
+  'feature/incident-desk': [1, 2, 4, 7, 8],
+  'feature/message-routing': [0, 2, 3, 6, 7, 10],
+  'feature/account-overview': [0, 1, 3, 4, 5, 8, 9],
+  'feature/wallet-timeline': [0, 2, 5, 6, 9],
+  'feature/payment-history': [0, 1, 4, 5, 7, 8],
+  'feature/service-health': [0, 1, 3, 4, 7, 8, 9, 12],
+};
 
 export function repositoryData(path: string, query: Query) {
   const [, , resource, key, section, kind, ref, action] = path.split('/');
@@ -222,13 +254,21 @@ export function repositoryData(path: string, query: Query) {
     return { branches: items };
   }
   if (kind === 'tags') {
-    if (isFrontend) {
-      const commit = history[0];
-      return { tags: [{ name: 'v1.0.0', commit, target: commit.id, message: commit.title, protect: true }] };
-    }
-    return { tags: ['v2.0.0', 'v1.2.0', 'v1.1.0', 'v1.0.0'].map((name, i) => ({
-      name, commit: commits[i * 2], target: sha(i * 2), message: commits[i * 2].title, protect: !i,
-    })) };
+    const releases = isFrontend ? ['v1.0.0'] : ['v2.0.0', 'v1.2.0', 'v1.1.0', 'v1.0.0'];
+    const tags = releases.map((name, i) => {
+      const commit = history[i * 2];
+      return { name, commit, target: commit.id, message: commit.title, protect: !i };
+    });
+    const previews = storiesFor(project).flatMap((story, index) => {
+      if (!story.pipeline || story.state === 'C') return [];
+      const revisions = previewRevisions[story.branch] ?? [0];
+      return storyCommits(story).filter((_, revision) => revisions.includes(revision)).map((commit, i, tagged) => {
+        const version = tagged.length - i;
+        const name = `v${isFrontend ? 1 : 2}.${index + 1}.0-rc.${version}`;
+        return { name, commit, target: commit.id, message: commit.title, protect: false };
+      });
+    });
+    return { tags: [...tags, ...previews] };
   }
   const headerMap = { 'x-page': '1', 'x-total-pages': '1', 'x-next-page': '' };
   if (kind === 'commits') {
@@ -236,9 +276,12 @@ export function repositoryData(path: string, query: Query) {
       for (const story of storiesFor(project)) {
         const related = storyCommits(story);
         const index = related.findIndex(commit => commit.id.startsWith(ref));
-        if (index >= 0) return action === 'diff'
-          ? { diffList: [storyDiff(story.changes[index])], headerMap }
-          : { commits: related[index], headerMap };
+        if (index < 0) continue;
+        if (action !== 'diff') return { commits: related[index], headerMap };
+        const changes = story.subjects
+          ? story.changes.filter(([, subject]) => subject === related[index].title)
+          : [story.changes[index]];
+        return { diffList: changes.map(storyDiff), headerMap };
       }
     }
     if (action === 'diff') return { diffList: isFrontend ? frontendDiff(ref) : diffList, headerMap };

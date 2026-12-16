@@ -1250,9 +1250,8 @@ export default function MRCreateScreen({ data, actions, loadPayload }: MRCreateS
                           className={`${styles.fieldTitleFormItem} ${styles.fieldLabel}`}
                         >
                           <Select
-                            showSearch
+                            showSearch={{ optionFilterProp: 'label' }}
                             placeholder={tMrCreate('form.branchSelectPlaceholder')}
-                            optionFilterProp="label"
                             className={styles.sidebarSelect}
                             classNames={sidebarSelectClassNames}
                             getPopupContainer={getSelectPopupContainer}
@@ -1282,9 +1281,8 @@ export default function MRCreateScreen({ data, actions, loadPayload }: MRCreateS
                           className={`${styles.fieldTitleFormItem} ${styles.fieldLabel}`}
                         >
                           <Select
-                            showSearch
+                            showSearch={{ optionFilterProp: 'label' }}
                             placeholder={tMrCreate('form.branchSelectPlaceholder')}
-                            optionFilterProp="label"
                             className={styles.sidebarSelect}
                             classNames={sidebarSelectClassNames}
                             getPopupContainer={getSelectPopupContainer}
@@ -1399,13 +1397,12 @@ export default function MRCreateScreen({ data, actions, loadPayload }: MRCreateS
                       <Select
                         mode="multiple"
                         allowClear
-                        showSearch
+                        showSearch={{ filterOption: matchesSelectSearch }}
                         maxTagCount="responsive"
                         placeholder={tMrCreate('sidebar.approverPlaceholder')}
                         className={styles.sidebarSelect}
                         classNames={sidebarSelectClassNames}
                         getPopupContainer={getSelectPopupContainer}
-                        filterOption={(inputValue, option) => matchesSelectSearch(inputValue, option)}
                         value={approverIds}
                         options={resolvedData.reviewerOptions}
                         tagRender={({ value, label, closable, onClose }) => (
@@ -1435,11 +1432,9 @@ export default function MRCreateScreen({ data, actions, loadPayload }: MRCreateS
                       {selectedTask ? (
                         <Select
                           allowClear
-                          showSearch
+                          showSearch={{ searchValue: taskSearchText, filterOption: false, onSearch: setTaskSearchText }}
                           labelInValue
                           open={taskSelectOpen}
-                          searchValue={taskSearchText}
-                          filterOption={false}
                           placeholder={tMrCreate('sidebar.ticketPlaceholder')}
                           className={styles.sidebarSelect}
                           classNames={sidebarSelectClassNames}
@@ -1455,9 +1450,6 @@ export default function MRCreateScreen({ data, actions, loadPayload }: MRCreateS
                           disabled={resolvedData.isTaskOptionsLoading}
                           notFoundContent={taskSelectNotFoundContent}
                           onOpenChange={handleTaskSelectOpenChange}
-                          onSearch={(value) => {
-                            setTaskSearchText(value);
-                          }}
                           onClear={clearTaskSelection}
                           onSelect={(selectedValue, option) => {
                             handleTaskOptionSelect(
@@ -1470,10 +1462,8 @@ export default function MRCreateScreen({ data, actions, loadPayload }: MRCreateS
                         <Select
                           mode="multiple"
                           allowClear
-                          showSearch
+                          showSearch={{ searchValue: taskSearchText, filterOption: false, onSearch: setTaskSearchText }}
                           open={taskSelectOpen}
-                          searchValue={taskSearchText}
-                          filterOption={false}
                           maxTagCount={1}
                           placeholder={tMrCreate('sidebar.ticketPlaceholder')}
                           className={styles.sidebarSelect}
@@ -1490,9 +1480,6 @@ export default function MRCreateScreen({ data, actions, loadPayload }: MRCreateS
                           disabled={resolvedData.isTaskOptionsLoading}
                           notFoundContent={taskSelectNotFoundContent}
                           onOpenChange={handleTaskSelectOpenChange}
-                          onSearch={(value) => {
-                            setTaskSearchText(value);
-                          }}
                           tagRender={({ value, closable, onClose }) => (
                             <span className={styles.taskSelectTag}>
                               <span>{taskSelectTagLabels.get(String(value)) ?? value}</span>

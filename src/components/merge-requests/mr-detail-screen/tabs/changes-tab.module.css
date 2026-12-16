@@ -372,20 +372,18 @@
   gap: 4px;
 }
 
-.gutterWrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  width: 100%;
-}
-
-.gutterWrapActive :global(.solgit-gutter-indicator) {
-  opacity: 0;
-}
-
 .layout :global(.diff) {
   --mr-gutter-width: 5.5ch;
+}
+
+.diffSection[data-comments='true'] :global(.diff) {
+  /* Keep the circle inside the clipped diff frame, clear of three-digit numbers. */
+  --mr-gutter-width: calc(3ch + 36px);
+  --comment-accent: var(--ant-purple-5, #9254de);
+}
+
+:global(html[data-theme='dark']) .lineCommentIcon {
+  --comment-outline: var(--ant-purple-7, #a37ce4);
 }
 
 .layout :global(.diff-gutter-col) {
@@ -434,58 +432,85 @@
   padding-inline: 2px 5px;
 }
 
-.layout :global(.solgit-gutter-indicator) {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 16px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-  opacity: 1;
-  transition: opacity 0.12s ease;
+.layout :global(.diff-gutter):has(> .gutterWrap) {
+  position: relative;
 }
 
-.layout :global(.solgit-gutter-indicator-add) {
+.gutterWrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 5px 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.gutterMarker,
+.lineCommentIcon {
+  position: absolute;
+  left: 15px;
+  top: 14px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+}
+
+.gutterMarker {
+  font-size: 11px;
+  font-weight: 700;
   color: var(--mr-changes-success);
 }
 
-.layout :global(.solgit-gutter-indicator-remove) {
+:global(.diff-gutter-delete) .gutterMarker {
   color: var(--mr-changes-error);
 }
 
-.layout .gutterWrap > :global(button.ant-btn.solgit-line-comment-button) {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 16px;
-  min-width: 16px;
-  height: 16px;
-  padding: 0;
+.lineCommentIcon {
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border: 1px solid var(--comment-outline, var(--comment-accent));
+  border-radius: 50%;
+  background: var(--mr-changes-surface-bg);
+  color: var(--comment-outline, var(--comment-accent));
+  font-size: 14px;
+  line-height: 1;
+  opacity: var(--comment-opacity, 0);
+  transition: opacity 100ms ease, background-color 100ms ease, color 100ms ease, box-shadow 100ms ease;
 }
 
-.layout :global(.solgit-line-comment-button) {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.12s ease;
+/* Follow the adjacent code cell. Unified deletions have an empty new-number cell. */
+.gutterWrap:is(:hover, :focus-visible, [aria-expanded='true']),
+:global(.diff-gutter:has(+ .diff-code:hover)) > .gutterWrap,
+:global(.diff-unified .diff-line:hover .diff-gutter-delete:has(+ .diff-gutter:empty)) > .gutterWrap {
+  --comment-opacity: 1;
 }
 
-.layout :global(.diff-line:hover .solgit-line-comment-button),
-.layout :global(.diff-line:focus-within .solgit-line-comment-button),
-.layout :global(.solgit-line-comment-button:focus-visible),
-.layout :global(.solgit-line-comment-button-active) {
-  opacity: 1;
-  pointer-events: auto;
+:global(.diff-gutter-normal) > .gutterWrap:is(:hover, :focus-visible, [aria-expanded='true']),
+:global(.diff-gutter-normal:has(+ .diff-code:hover)) > .gutterWrap {
+  background: linear-gradient(to right,
+    var(--mr-changes-surface-bg) 14px,
+    var(--mr-changes-border) 14px 15px,
+    var(--ant-purple-2, #efdbff) 15px);
 }
 
-.layout :global(.diff-line:hover .solgit-gutter-indicator),
-.layout :global(.diff-line:focus-within .solgit-gutter-indicator) {
-  opacity: 0;
+.gutterWrap:hover:not(:has(.lineCommentIcon:hover)) .lineNumber {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lineCommentIcon:hover,
+.gutterWrap:focus-visible .lineCommentIcon {
+  z-index: 1;
+  border-color: var(--comment-accent);
+  background: var(--comment-accent);
+  color: #fff;
+  box-shadow: 0 4px 4px rgb(0 0 0 / 25%);
 }
 
 .fileCommentPanel {
@@ -522,10 +547,10 @@
   box-sizing: border-box;
 }
 
+.layout :global(.diff-widget-content):has(> .inlineWidgetStandalone),
 .inlineWidgetStandalone {
-  width: 100%;
-  margin-left: 0;
-  background: var(--mr-changes-layout-bg);
+  padding: 0;
+  border: 0;
 }
 
 .inlineWidgetStackFromOld {

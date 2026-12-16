@@ -335,7 +335,7 @@ export default function ProjectEditScreen({
                     format="YYYY-MM-DD"
                     placeholder={t('projectStartDatePlaceholder')}
                     className={styles.datePicker}
-                    suffixIcon={datePickerSuffixIcon}
+                    suffix={datePickerSuffixIcon}
                   />
                 </Form.Item>
 
@@ -363,7 +363,7 @@ export default function ProjectEditScreen({
                     format="YYYY-MM-DD"
                     placeholder={t('projectEndDatePlaceholder')}
                     className={styles.datePicker}
-                    suffixIcon={datePickerSuffixIcon}
+                    suffix={datePickerSuffixIcon}
                   />
                 </Form.Item>
               </div>

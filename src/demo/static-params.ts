@@ -3,7 +3,7 @@ import { frontendId, frontendCommits } from './frontend-repository.ts';
 import { repositoryHistory } from './reviews.ts';
 import { storiesFor, storyCommits } from './review-stories.ts';
 import { buildData, jobIdFor, stages } from './builds.ts';
-import { projects, milestones, tasks, projectIdOffset } from './projects.ts';
+import { projects, projectMilestones, projectTasks } from './projects.ts';
 
 type RepoParams = { params: { repoCode: string } };
 function repository({ params }: RepoParams) {
@@ -53,9 +53,9 @@ export const buildParams = (input: RepoParams) => pipelineParams(input).map(({ p
 export const stageParams = () => stages.map(stage => ({ stageId: stage.id }));
 export const projectParams = () => projects.map(item => ({ pmsId: String(item.pmsId) }));
 export const milestoneParams = () => projects.flatMap(({ pmsId }) =>
-  milestones.map(item => ({ milestoneId: String(projectIdOffset(pmsId) + item.milestoneId) })),
+  projectMilestones(pmsId).map(item => ({ milestoneId: String(item.milestoneId) })),
 );
 export const taskParams = () => projects.flatMap(({ pmsId }) =>
-  tasks.map(item => ({ taskId: String(projectIdOffset(pmsId) + item.taskId) })),
+  projectTasks(pmsId).map(item => ({ taskId: String(item.taskId) })),
 );
 export const ticketParams = () => taskParams().map(({ taskId }) => ({ ticketId: taskId }));

@@ -811,7 +811,7 @@ export default function DashboardPage() {
                   type='default'
                   shape='round'
                   icon={isFavoritesExpanded ? <UpOutlined /> : <DownOutlined />}
-                  iconPosition='end'
+                  iconPlacement='end'
                   aria-expanded={isFavoritesExpanded}
                   className={styles.favoritesActionButton}
                   onClick={() => {

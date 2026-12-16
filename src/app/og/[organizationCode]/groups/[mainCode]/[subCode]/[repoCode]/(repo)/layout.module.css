@@ -11,6 +11,15 @@
   gap: 32px;
 }
 
+.pageContainer.mrCommitList {
+  width: min(100%, 1636px);
+  min-width: 0;
+}
+
+.mrCommitList .contentArea {
+  min-width: 0;
+}
+
 /* Repo header */
 .repoHeader {
   display: flex;

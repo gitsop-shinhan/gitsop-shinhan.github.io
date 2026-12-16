@@ -1,8 +1,8 @@
 'use client';
 
 import { useMemo } from 'react';
-import { Avatar, Button, Empty, Flex, Grid, List, Space, Typography, message, theme } from 'antd';
-import { CopyOutlined, FolderOpenOutlined, UserOutlined } from '@/components/common/icons';
+import { Button, Empty, Flex, Grid, Listy, Space, Tooltip, Typography, message, theme } from 'antd';
+import { CopyOutlined, FolderOpenOutlined } from '@/components/common/icons';
 import RepositoryEmptyStateImage from '@/components/common/repository-empty-state-image';
 import { useTranslations } from 'next-intl';
 import { formatRelativeOrDate } from '@/lib/utils/date';
@@ -34,7 +34,6 @@ export interface CommitListProps {
   actions?: CommitListActions;
   emptyMessage?: string;
   emptyClassName?: string;
-  useUnifiedAvatar?: boolean;
 }
 
 const toDayKey = (value: string) => {
@@ -59,14 +58,13 @@ const toGroupTitle = (
   return tCommon('commitList.groupTitle', { year, month, day });
 };
 
-const shortCommitId = (id: string) => id.slice(0, 8);
+const shortCommitId = (id: string) => id.slice(0, 7);
 
 export default function CommitList({
   items,
   actions,
   emptyMessage,
   emptyClassName,
-  useUnifiedAvatar = false,
 }: CommitListProps) {
   const tCommon = useTranslations('common');
   const tRepo = useTranslations('repository');
@@ -165,7 +163,7 @@ export default function CommitList({
           style={{
             display: 'flex',
             flexDirection: 'column',
-            gap: token.marginXS,
+            gap: token.margin,
           }}
         >
           <Text
@@ -178,55 +176,39 @@ export default function CommitList({
           >
             {group.title}
           </Text>
-          <List
-            bordered
-            dataSource={group.items}
-            renderItem={(item) => (
-              <List.Item
-                key={item.id}
+          <Listy
+            items={group.items}
+            rowKey="id"
+            rowHoverable
+            style={{
+              border: `${token.lineWidth}px ${token.lineType} ${token.colorBorder}`,
+              borderRadius: token.borderRadiusLG,
+              overflow: 'hidden',
+            }}
+            styles={{ item: { padding: 0, borderBottom: 0 } }}
+            itemRender={(item, index) => (
+              <Flex
+                vertical={isCompact}
+                gap={isCompact ? token.marginSM : token.margin}
+                align={isCompact ? 'stretch' : 'center'}
+                justify="space-between"
                 style={{
+                  borderBlockStart: index ? `${token.lineWidth}px ${token.lineType} ${token.colorSplit}` : undefined,
                   padding: `${token.padding}px ${token.paddingLG}px`,
                   minHeight: token.controlHeightLG * 2,
                 }}
               >
-                <Flex
-                  vertical={isCompact}
-                  gap={isCompact ? token.marginSM : token.margin}
-                  align={isCompact ? 'stretch' : 'center'}
-                  justify="space-between"
-                  style={{ width: '100%' }}
-                >
-                  <List.Item.Meta
-                    avatar={(
-                      useUnifiedAvatar ? (
-                        <ProfileAvatar
-                          name={item.authorName}
-                          avatarSrc={item.authorAvatarUrl}
-                          size={token.controlHeight}
-                        />
-                      ) : (
-                        <Avatar
-                          size={token.controlHeight}
-                          src={item.authorAvatarUrl}
-                          icon={<UserOutlined />}
-                          style={{
-                            background: token.colorPrimaryBg,
-                            color: token.colorPrimaryText,
-                            fontSize: 12,
-                            fontWeight: 700,
-                          }}
-                        >
-                          {item.authorName.slice(0, 1).toUpperCase()}
-                        </Avatar>
-                      )
-                    )}
-                    title={actions?.onSelectCommit ? (
+                <Flex align="center" gap={token.marginSM} style={{ flex: 1, minWidth: 0, maxWidth: '100%' }}>
+                  <ProfileAvatar name={item.authorName} avatarSrc={item.authorAvatarUrl} size={36} />
+                  <Flex vertical gap={token.marginXXS} style={{ flex: 1, minWidth: 0 }}>
+                    {actions?.onSelectCommit ? (
                       <Button
                         type="text"
                         onClick={() => {
                           void handleSelectCommit(item);
                         }}
                         style={{
+                          alignSelf: 'flex-start',
                           padding: 0,
                           height: 'auto',
                           color: token.colorText,
@@ -262,66 +244,64 @@ export default function CommitList({
                         {item.title}
                       </Text>
                     )}
-                    description={(
-                      <Text
-                        type="secondary"
-                        style={{
-                          fontSize: token.fontSize,
-                          lineHeight: `${metaLineHeight}px`,
-                        }}
-                      >
-                        {tRepo('commitAuthor', { name: item.authorName })} {formatRelativeOrDate(item.committedAt, tCommon)}
-                      </Text>
-                    )}
-                    style={{ margin: 0, minWidth: 0 }}
-                  />
+                    <Text
+                      style={{
+                        color: `color-mix(in srgb, ${token.colorTextSecondary} 40%, ${token.colorTextTertiary})`,
+                        fontSize: token.fontSize,
+                        lineHeight: `${metaLineHeight}px`,
+                      }}
+                    >
+                      {tRepo('commitAuthor', { name: item.authorName })} · {formatRelativeOrDate(item.committedAt, tCommon)}
+                    </Text>
+                  </Flex>
+                </Flex>
 
-                  <Flex
-                    wrap="wrap"
-                    gap={token.marginXS}
-                    align="center"
-                    justify={isCompact ? 'flex-start' : 'flex-end'}
-                  >
-                    {item.tags?.map((tag, index) => (
-                      <ShiTagLabel
-                        key={`${item.id}-tag-${tag}-${index}`}
-                        type="tag"
-                        value={tag}
-                      />
-                    ))}
-                    {item.pipelineStatus ? (
-                      <PipelineStatusTag status={item.pipelineStatus} />
-                    ) : null}
-                    <Space.Compact size="small">
-                      <Button
-                        size="small"
-                        style={{ color: token.colorTextSecondary }}
-                      >
-                        {shortCommitId(item.id)}
-                      </Button>
+                <Flex
+                  style={{ flexShrink: 0, maxWidth: '100%' }}
+                  wrap="wrap"
+                  gap={token.marginXS}
+                  align="center"
+                  justify={isCompact ? 'flex-start' : 'flex-end'}
+                >
+                  {item.pipelineStatus && <PipelineStatusTag status={item.pipelineStatus} />}
+                  {item.tags?.map((tag) => (
+                    <ShiTagLabel key={tag} type="tag" value={tag} />
+                  ))}
+                  <Space.Compact size="small">
+                    <Button
+                      size="small"
+                      style={{
+                        color: token.colorTextSecondary,
+                        background: token.colorBgLayout,
+                        fontFamily: 'var(--font-family-code-stack)',
+                        fontSize: token.fontSizeSM,
+                      }}
+                      onClick={() => void handleSelectCommit(item)}
+                      disabled={!actions?.onSelectCommit}
+                    >
+                      {shortCommitId(item.id)}
+                    </Button>
+                    <Tooltip title={tCommon('commitList.copyAriaLabel')}>
                       <Button
                         size="small"
                         aria-label={tCommon('commitList.copyAriaLabel')}
                         icon={<CopyOutlined />}
-                        onClick={() => {
-                          void handleCopyCommitId(item);
-                        }}
+                        onClick={() => void handleCopyCommitId(item)}
                       />
+                    </Tooltip>
+                    <Tooltip title={tCommon('commitList.viewFilesAriaLabel')}>
                       <Button
                         size="small"
                         aria-label={tCommon('commitList.viewFilesAriaLabel')}
                         disabled={!actions?.onViewFiles}
                         icon={<FolderOpenOutlined />}
-                        onClick={() => {
-                          void handleViewFiles(item);
-                        }}
+                        onClick={() => void handleViewFiles(item)}
                       />
-                    </Space.Compact>
-                  </Flex>
+                    </Tooltip>
+                  </Space.Compact>
                 </Flex>
-              </List.Item>
+              </Flex>
             )}
-            style={{ borderRadius: token.borderRadiusLG }}
           />
         </section>
       ))}

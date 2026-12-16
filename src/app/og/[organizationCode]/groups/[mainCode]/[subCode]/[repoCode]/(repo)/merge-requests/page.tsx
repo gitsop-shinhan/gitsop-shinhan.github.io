@@ -549,7 +549,7 @@ export default function MergeRequestsPage() {
   const paginatedRowsWithPipeline = useMemo(() => (
     paginatedRows.map((row, index) => {
       const response = pipelineQueries[index]?.data as { result?: { pipeline?: PipelineItem[] } } | undefined;
-      const matchedPipelines = (response?.result?.pipeline ?? [])
+      const matchedPipelines = [...(response?.result?.pipeline ?? [])]
         .sort((left, right) => Number(right.id ?? 0) - Number(left.id ?? 0));
       const pipelineStatus = matchedPipelines.length > 0
         ? toPipelineStatus(matchedPipelines[0])
@@ -558,6 +558,7 @@ export default function MergeRequestsPage() {
       return {
         ...row,
         pipelineStatus,
+        pipelineIid: matchedPipelines[0]?.id?.toString(),
       };
     })
   ), [paginatedRows, pipelineQueries]);
@@ -591,6 +592,11 @@ export default function MergeRequestsPage() {
     () => createTableMRActions({
       onSelectRow: (id) => {
         router.push(buildMrDetailPath(id));
+      },
+      onSelectPipeline: ({ pipelineIid, sourceBranch }) => {
+        if (!pipelineIid) return;
+        const query = sourceBranch ? `?branch=${encodeURIComponent(sourceBranch)}` : '';
+        router.push(`${basePath}/pipelines/${encodeURIComponent(pipelineIid)}${query}`);
       },
       onSelectJikirino: (row) => {
         const nextQuery = new URLSearchParams();

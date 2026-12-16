@@ -90,12 +90,10 @@ export default function RepositoryRefSelect({
       }}
       disabled={data.disabled}
       placeholder={placeholder}
-      showSearch
-      suffixIcon={dropdownOpen
+      showSearch={{ optionFilterProp: 'label', filterOption }}
+      suffix={dropdownOpen
         ? <SearchOutlined />
         : <DownOutlined />}
-      optionFilterProp="label"
-      filterOption={filterOption}
       notFoundContent={notFoundContent}
       onOpenChange={setDropdownOpen}
       onChange={handleChange}

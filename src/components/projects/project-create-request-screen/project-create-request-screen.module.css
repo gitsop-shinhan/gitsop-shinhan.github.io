@@ -216,19 +216,6 @@
   gap: 8px;
 }
 
-.memberList {
-  width: 100%;
-}
-
-.memberList :global(.ant-list-item) {
-  align-items: center;
-  padding: 12px 0;
-}
-
-.memberList :global(.ant-list-item-meta) {
-  align-items: center;
-}
-
 .memberSecondaryLabel {
   display: block;
 }

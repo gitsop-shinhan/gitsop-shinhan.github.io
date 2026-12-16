@@ -6,7 +6,6 @@ const ANT_PRESET_COLORS = [
   'cyan',
   'green',
   'magenta',
-  'pink',
   'red',
   'orange',
   'yellow',

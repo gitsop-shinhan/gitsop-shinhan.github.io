@@ -3,8 +3,9 @@ import { date, page, type Query } from './common.ts';
 import { projectData, projects } from './projects.ts';
 import { creationRequests, defaultFavorites, repositories, repositoryData, searchRepositories } from './repositories.ts';
 import { activities, reviewActivity } from './activities.ts';
-import { reviewData } from './reviews.ts';
+import { addReviewComment, editReviewComment, reviewData } from './reviews.ts';
 import { currentUser, members } from './team.ts';
+import { PROJECT_ROLE_CODES, PROJECT_ROLE_LABEL_BY_CODE } from '../lib/constants/auth.ts';
 
 function dailyStats(query: Query) {
   const start = Date.parse(String(query.from));
@@ -62,8 +63,9 @@ function gitData(path: string, query: Query) {
   }
   if (path.startsWith('/mgnt/code')) {
     const codeId = path.split('/')[3];
-    const options = [['PJM1', 'PM'], ['PJL1', 'PL'], ['DEV1', 'Developer']]
-      .map(([code, codeNm], i) => ({ codeId, code, codeNm, codeOrder: i + 1, useYn: 'Y' }));
+    const options = PROJECT_ROLE_CODES.map((code, i) => ({
+      codeId, code, codeNm: PROJECT_ROLE_LABEL_BY_CODE[code], codeOrder: i + 1, useYn: 'Y',
+    }));
     return { resultList: options, codeManagement: options };
   }
   if (path === '/project/mapping') {
@@ -92,6 +94,11 @@ function read(path: string, query: Query) {
 }
 
 export function demoResponse(method: string, path: string, query: Query = {}, body?: unknown) {
+  if (method === 'post' && path === '/git/projects/merge/review') addReviewComment(body);
+  if (method === 'put' && /^\/git\/projects\/merge\/reviews\/\d+$/.test(path)) {
+    editReviewComment(Number(path.split('/').at(-1)), body);
+  }
+
   // Keep star changes in this demo session only, without mutating the repository records.
   if (method === 'post' && path === '/user/favorites' && body && typeof body === 'object' && 'projectId' in body) {
     const id = String(body.projectId);

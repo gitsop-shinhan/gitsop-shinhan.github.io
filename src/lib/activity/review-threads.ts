@@ -52,6 +52,8 @@ export type ActivityListItem = {
   updateDttm?: string;
   comments?: ActivityCommentEntry;
   commit?: ActivityCommitInfo;
+  pipeline?: ActivityPipelineInfo;
+  securitySummary?: string;
 };
 
 export type ActivityCommitInfo = {
@@ -455,7 +457,7 @@ export const mapActivityListToReviewData = (
         || itemContext.branchName
         || baseContext.branchName
         || undefined,
-      securitySummary: itemContext.securitySummary ?? baseContext.securitySummary,
+      securitySummary: item.securitySummary ?? itemContext.securitySummary ?? baseContext.securitySummary,
       projectId,
       projectLabel: itemContext.projectLabel ?? baseContext.projectLabel,
       pmsLabel: itemContext.pmsLabel ?? baseContext.pmsLabel,
@@ -466,7 +468,7 @@ export const mapActivityListToReviewData = (
       repositoryLabel: itemContext.repositoryLabel ?? baseContext.repositoryLabel,
       summaryVariant: itemContext.summaryVariant ?? baseContext.summaryVariant,
       commits: item.commit ? [item.commit] : itemContext.commits ?? baseContext.commits,
-      latestPipeline: itemContext.latestPipeline ?? baseContext.latestPipeline,
+      latestPipeline: item.pipeline ?? itemContext.latestPipeline ?? baseContext.latestPipeline,
       latestSecurityPipeline: itemContext.latestSecurityPipeline ?? baseContext.latestSecurityPipeline,
     };
 

@@ -1,6 +1,6 @@
 // Each example keeps context once. A leading + or - marks a changed line.
 // The patch, file preview and inline review all use the same line positions.
-function revision(source: string, anchor?: string) {
+export function revision(source: string, anchor?: string) {
   const lines = source.trim().split('\n');
   const body = lines.map(line => /^[+-]/.test(line) ? line : ' ' + line);
   const current = body.filter(line => !line.startsWith('-'));
@@ -15,7 +15,7 @@ function revision(source: string, anchor?: string) {
   };
 }
 
-function added(source: string, anchor?: string) {
+export function added(source: string, anchor?: string) {
   return revision(source.trim().split('\n').map(line => '+' + line).join('\n'), anchor);
 }
 
@@ -80,7 +80,7 @@ describe('restoring a home layout', () => {
     expect(catalog[0]).toBe('accounts')
     expect(move(updated, 'spending', -1)).toBe(updated)
   })
-})`)
+})`, 'const saved =')
 
 export const keyboard = added(`
 import { expect, test } from '@playwright/test'
@@ -263,7 +263,7 @@ test.describe('search isolation', () => {
     stale.resolve(['Old loans'])
     await expect(palette.rows).toHaveText(['Latest balance'])
   })
-})`)
+})`, 'toHaveCount(0)')
 
 export const searchResults = revision(`
 import { useEffect, useRef, useState } from 'react'
@@ -378,7 +378,7 @@ for (const width of [320, 390, 768]) {
       await expect(row).toHaveScreenshot('approved-' + width + '.png')
     })
   })
-}`)
+}`, 'toHaveScreenshot')
 
 export const reviewRow = revision(`
 import { Avatar } from './Avatar'
@@ -472,7 +472,7 @@ export const sheet = revision(`
 +  .actions {
 +    flex-direction: column;
 +  }
-+}`)
++}`, 'safe-area-inset-bottom')
 
 export const buttonTests = added(`
 import { expect, test } from './fixtures'
@@ -637,7 +637,7 @@ export function EmptyState({ filter, clearFilters }: Props) {
 +      )}
 +    </section>
 +  )
-}`)
+}`, 'onClick={clearFilters}')
 
 export const setup = revision(`
 # Local development
@@ -759,7 +759,7 @@ type AmountProps = {
 +      {label}
 +    </strong>
   )
-}`)
+}`, 'Intl.NumberFormat')
 
 export const rail = revision(`
 .rail {
@@ -850,7 +850,7 @@ test.describe('dialog focus restoration', () => {
     await page.keyboard.press('Escape')
     expect(await requests.last.boundingBox()).toEqual(before)
   })
-})`)
+})`, 'expect(openMembers)')
 
 export const focusStack = revision(`
 -let activeTrigger: HTMLElement | null = null
@@ -1003,4 +1003,36 @@ export function resolveSettings(workspaceId: string) {
 +export function defaultSettings() {
 +  return { scope, ${option}, source: 'default' }
 +}`)
+}
+
+export function settingsTests(area: string, option: string, after: number) {
+  return added(`
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { readOverrides } from '../config'
+import { defaultSettings, hasOverride, resolveSettings } from './settings'
+
+vi.mock('../config', () => ({ readOverrides: vi.fn() }))
+const read = vi.mocked(readOverrides)
+
+describe('${area} settings', () => {
+  beforeEach(() => read.mockReset())
+
+  it('loads the new default without a workspace override', () => {
+    expect(defaultSettings().${option}).toBe(${after})
+    expect(resolveSettings('alpha').source).toBe('default')
+    expect(read).toHaveBeenCalledWith('alpha', '${area}')
+  })
+
+  it.each([0, -1, 1.5, Number.NaN])('ignores an invalid value of %s', value => {
+    read.mockReturnValue({ ${option}: value })
+    expect(hasOverride('alpha')).toBe(false)
+    expect(resolveSettings('alpha').${option}).toBe(${after})
+  })
+
+  it('keeps overrides local to the selected workspace', () => {
+    read.mockImplementation(id => id === 'alpha' ? { ${option}: ${after + 1} } : undefined)
+    expect(resolveSettings('alpha').${option}).toBe(${after + 1})
+    expect(resolveSettings('beta').${option}).toBe(${after})
+  })
+})`, 'it.each')
 }

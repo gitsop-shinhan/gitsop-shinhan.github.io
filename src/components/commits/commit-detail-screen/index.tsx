@@ -220,7 +220,7 @@ export default function CommitDetailScreen({
 
             <div className={styles.titleBlock}>
               {isMetaLoading ? (
-                <Skeleton.Input active block size="default" />
+                <Skeleton.Input active block size="medium" />
               ) : (
                 <Title level={2} className={styles.title}>
                   {data.title}

@@ -158,11 +158,9 @@ export default function MemberPickerField({
   return (
     <div className={styles.field}>
       <Select
-        showSearch
+        showSearch={{ searchValue, filterOption: false, onSearch: handleSearch }}
         allowClear
-        filterOption={false}
-        optionFilterProp="label"
-        suffixIcon={<SearchOutlined className={styles.searchIcon} />}
+        suffix={<SearchOutlined className={styles.searchIcon} />}
         placeholder={placeholder}
         loading={loading}
         notFoundContent={searchValue.trim() ? notFoundContent : null}
@@ -172,13 +170,11 @@ export default function MemberPickerField({
           title: option.secondaryLabel,
         }))}
         value={undefined}
-        searchValue={searchValue}
         className={styles.searchSelect}
         onClear={() => {
           setSearchValue('');
           void Promise.resolve(onSearch?.(''));
         }}
-        onSearch={handleSearch}
         optionRender={(option) => {
           const secondaryLabel = typeof option.data.title === 'string'
             ? option.data.title

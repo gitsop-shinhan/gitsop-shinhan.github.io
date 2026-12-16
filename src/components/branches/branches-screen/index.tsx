@@ -292,7 +292,7 @@ export default function BranchesScreen({ data, actions }: BranchesScreenProps) {
           dataSource={filteredItems}
           columns={columns}
           loading={data.isBranchListLoading}
-          size="middle"
+          size="medium"
           locale={{
             emptyText: data.isBranchListLoading ? null : (
               <div className='page-empty-state'>

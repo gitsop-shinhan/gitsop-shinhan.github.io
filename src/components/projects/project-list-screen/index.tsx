@@ -354,7 +354,7 @@ export default function ProjectListScreen({ data, actions }: ProjectListScreenPr
                 value={selectedStatusFilter}
                 options={statusFilterOptions}
                 className={styles.statusFilter}
-                suffixIcon={statusFilterSuffixIcon}
+                suffix={statusFilterSuffixIcon}
                 onChange={(value) => {
                   handleStatusFilterChange(value as ProjectListStatusFilter);
                 }}

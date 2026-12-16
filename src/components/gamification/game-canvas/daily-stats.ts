@@ -1,3 +1,4 @@
+import { currentUser } from '@/demo/team';
 import type {
   GameCanvasDailyStat,
   GameCanvasDailyStatsByDate,
@@ -64,8 +65,8 @@ export function createMockGameCanvasDailyStats(): GameCanvasDailyStat[] {
 
       return {
         periodStart,
-        gitsopId: '19102143',
-        username: 'Junho Hong',
+        gitsopId: currentUser.userId,
+        username: currentUser.name,
         commitCount: totalPointTemplate.commitCount,
         apiCallCount: (baseValue * 2) % 41,
         attendanceCount: totalPointTemplate.attendanceCount,

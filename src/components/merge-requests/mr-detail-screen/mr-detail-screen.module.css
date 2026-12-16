@@ -7,7 +7,7 @@
 .headerBlock {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   padding-bottom: 16px;
 }
 
@@ -21,7 +21,7 @@
 .titleLead {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -191,7 +191,6 @@
   flex-direction: column;
   gap: 18px;
   width: 100%;
-  padding-top: 6px;
 }
 
 .activitySectionHeader {
@@ -204,9 +203,9 @@
 
 .activitySectionTitle {
   margin: 0;
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 600;
-  line-height: 40px;
+  line-height: 38px;
   color: var(--color-text);
 }
 
@@ -274,7 +273,7 @@
 }
 
 .detailTabs {
-  margin-top: 4px;
+  margin-block: 0 16px;
 }
 
 .detailTabs :global(.ant-tabs-nav) {
@@ -282,27 +281,34 @@
 }
 
 .detailTabs :global(.ant-tabs-tab) {
-  border-radius: 10px 10px 0 0 !important;
+  border-radius: 12px 12px 0 0 !important;
   border: 1px solid transparent !important;
   background: transparent !important;
-  padding: 10px 16px !important;
-  height: 42px !important;
+  padding: 0 !important;
+  height: 46px !important;
   margin-right: 0 !important;
 }
 
-.detailTabs :global(.ant-tabs-tab + .ant-tabs-tab) {
-  border-left: none !important;
-}
-
 .detailTabs :global(.ant-tabs-tab-active) {
-  background: var(--mr-detail-surface-bg) !important;
-  border: 1px solid var(--mr-detail-border-secondary) !important;
-  border-bottom-color: transparent !important;
+  background: var(--ant-color-fill-secondary) !important;
+  border-color: var(--mr-detail-border-secondary) !important;
 }
 
 .detailTabs :global(.ant-tabs-tab-btn) {
+  font-family: var(--font-pretendard, var(--font-family));
   font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
   line-height: 22px;
+}
+
+.detailTabs :global(.ant-tabs-tab-active .ant-tabs-tab-btn) {
+  font-weight: 600;
+}
+
+.detailTabs [data-cursor-tip] {
+  display: block;
+  padding: 11px 16px;
 }
 
 .tabCard {
@@ -313,8 +319,8 @@
 
 .contentGrid {
   display: flex;
-  align-items: flex-start;
-  gap: 28px;
+  align-items: stretch;
+  gap: 16px;
 }
 
 .mainColumn {
@@ -322,11 +328,12 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 80px;
 }
 
 .sidebarColumn {
-  flex: 0 0 392px;
+  flex: 0 0 389px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -335,26 +342,26 @@
 .overviewMainStack {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 32px;
 }
 
 .panelSequence {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .panelSequenceItem {
   position: relative;
 }
 
-.panelSequenceItemConnected::after {
+.panelSequenceItem:not(:last-child)::after {
   content: '';
   position: absolute;
   left: 28px;
-  top: calc(100% + 2px);
+  top: 100%;
   width: 1px;
-  height: 18px;
+  height: 16px;
   background: var(--mr-detail-border-secondary);
 }
 
@@ -628,11 +635,10 @@
 .sidebarRail {
   display: flex;
   flex-direction: column;
-  gap: 0;
   padding: 24px;
-  border: 1px solid var(--mr-detail-border-secondary);
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--mr-detail-surface-muted);
+  flex: 1;
 }
 
 .sidebarRailSection {
@@ -664,7 +670,7 @@
 .sidebarReviewerBlock {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .sidebarReviewerList {
@@ -683,7 +689,7 @@
 .sidebarTicketPanel {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 20px;
 }
 
 .sidebarTicketRow {
@@ -692,9 +698,9 @@
   gap: 8px;
 }
 
-.sidebarFieldLabel {
-  font-size: 13px;
-  line-height: 20px;
+.sidebarRail .sidebarFieldLabel {
+  font-size: 14px;
+  line-height: 22px;
   font-weight: 600;
   color: var(--mr-detail-text);
 }
@@ -706,20 +712,28 @@
   gap: 8px;
 }
 
-.sidebarLinkValue {
+.sidebarRail .sidebarLinkValue {
   font-size: 14px;
   line-height: 22px;
   color: var(--mr-detail-link);
-  font-weight: 500;
+  font-weight: 400;
+  text-decoration: underline;
 }
 
-.sidebarStatusTag {
+.sidebarRail .sidebarLinkValue:hover,
+.sidebarRail .sidebarMilestoneName:hover {
+  color: var(--mr-detail-link-hover);
+  text-decoration: underline;
+}
+
+.sidebarRail .sidebarStatusTag:global(.ant-tag) {
   margin: 0;
-  padding: 2px 10px;
+  padding: 0 10px;
   border-radius: 999px;
   font-size: 12px;
   line-height: 20px;
   font-weight: 500;
+  flex-shrink: 0;
 }
 
 .sidebarStatusTagApproved {
@@ -740,20 +754,29 @@
   color: var(--mr-detail-error);
 }
 
-.sidebarStatusTagNeutral {
+.sidebarRail .sidebarStatusTagNeutral:global(.ant-tag) {
   border-color: var(--mr-detail-border);
   background: var(--mr-detail-surface-muted);
   color: var(--mr-detail-text-secondary);
 }
 
 .sidebarMilestoneCard {
+  --milestone-fill: var(--ant-color-fill-secondary);
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 16px;
   border: 1px solid var(--mr-detail-border);
   border-radius: 12px;
-  background: var(--mr-detail-surface-subtle);
+  background: var(--ant-color-bg-card, var(--mr-detail-panel-body-subtle-bg));
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--mr-detail-text);
+}
+
+:global(html[data-theme='dark']) .sidebarMilestoneCard {
+  --milestone-fill: var(--mr-detail-border-secondary);
 }
 
 .sidebarMilestoneRow {
@@ -764,8 +787,8 @@
 
 .sidebarMilestoneLabel {
   flex: 0 0 60px;
-  font-size: 13px;
-  line-height: 20px;
+  min-width: 0;
+  white-space: nowrap;
   font-weight: 600;
   color: var(--mr-detail-text);
 }
@@ -773,18 +796,30 @@
 .sidebarMilestoneValueGroup {
   display: flex;
   flex: 1 1 auto;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   min-width: 0;
+  max-width: 100%;
 }
 
 .sidebarMilestoneName {
+  flex: 1;
   min-width: 0;
-  font-size: 14px;
-  line-height: 22px;
   color: var(--mr-detail-link);
-  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  text-decoration: underline;
+}
+
+.sidebarMilestoneStatus {
+  flex: none;
+  padding: 1px 10px;
+  background: var(--milestone-fill);
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
 }
 
 .sidebarMilestoneProgressWrap {
@@ -801,7 +836,7 @@
   height: 8px;
   overflow: hidden;
   border-radius: 999px;
-  background: var(--mr-detail-surface-muted);
+  background: var(--milestone-fill);
 }
 
 .sidebarMilestoneProgressBar {
@@ -811,10 +846,12 @@
   background: var(--mr-detail-primary);
 }
 
+.sidebarMilestonePercent {
+  flex: 0 0 35px;
+}
+
 .sidebarMilestoneValue {
-  font-size: 14px;
-  line-height: 22px;
-  color: var(--mr-detail-text-secondary);
+  color: var(--mr-detail-text-tertiary);
 }
 
 .sidebarMilestoneEndWrap {
@@ -862,7 +899,6 @@
 .pluginOptionCopy {
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
 
 .pluginOptionTitle {
@@ -955,8 +991,8 @@
   box-shadow: none !important;
 }
 
-.pipelineSummaryPanel {
-  background: var(--mr-detail-surface-bg);
+.cardDense.pipelineSummaryPanel:global(.ant-card) {
+  background: var(--mr-detail-panel-header-emphasis-bg);
 }
 
 .securityPanel {
@@ -970,7 +1006,7 @@
 }
 
 .securityPanelBody {
-  padding: 16px 16px 16px 48px;
+  padding: 16px 24px;
   background: var(--mr-detail-panel-body-subtle-bg);
 }
 
@@ -992,9 +1028,10 @@
 }
 
 .securitySeverityLabel {
-  font-size: 12px;
-  line-height: 20px;
-  color: var(--mr-detail-panel-meta-text);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--mr-detail-text);
+  text-transform: capitalize;
 }
 
 .securitySeverityCount {
@@ -1029,7 +1066,7 @@
 .approvalHead {
   padding: 16px 24px 16px 16px;
   border-bottom: 1px solid var(--mr-detail-border);
-  background: var(--mr-detail-panel-header-neutral-bg);
+  background: var(--mr-detail-panel-header-emphasis-bg);
 }
 
 .approvalHeadCollapsed {
@@ -1134,28 +1171,30 @@
   color: var(--mr-detail-text);
 }
 
-.approvalStatusTag {
+.approvalEntryMain .approvalStatusTag:global(.ant-tag),
+.securityPanelHead .securityReviewTag:global(.ant-tag) {
   margin-inline-end: 0;
-  padding: 2px 10px;
+  padding: 0 10px;
   border-radius: 999px;
   font-size: 12px;
   line-height: 20px;
   white-space: nowrap;
 }
 
-.approvalStatusTagPending {
+.approvalEntryMain .approvalStatusTagPending:global(.ant-tag) {
   background: var(--ant-gold-2);
   border: 1px solid var(--ant-gold-5);
   color: var(--ant-gold-8);
 }
 
-.approvalStatusTagApproved {
+.approvalEntryMain .approvalStatusTagApproved:global(.ant-tag),
+.securityPanelHead .securityReviewTag:global(.ant-tag) {
   background: var(--ant-green-2);
   border: 1px solid var(--ant-green-5);
   color: var(--ant-green-8);
 }
 
-.approvalStatusTagRejected {
+.approvalEntryMain .approvalStatusTagRejected:global(.ant-tag) {
   background: var(--ant-red-2);
   border: 1px solid var(--ant-red-4);
   color: var(--ant-red-8);

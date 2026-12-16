@@ -173,23 +173,19 @@ function ProjectMembersField({
   return (
     <div className={styles.projectMembersField}>
       <Select
-        showSearch
+        showSearch={{ searchValue, filterOption: false, onSearch: handleSearchKeywordChange }}
         allowClear
-        filterOption={false}
-        optionFilterProp="label"
-        suffixIcon={<SearchOutlined className={styles.searchIcon} />}
+        suffix={<SearchOutlined className={styles.searchIcon} />}
         placeholder={placeholder}
         loading={loading}
         disabled={disabled === true}
         notFoundContent={searchValue.trim() ? notFoundContent : null}
         options={selectableOptions}
         value={null}
-        searchValue={searchValue}
         className={styles.searchSelect}
         onClear={() => {
           clearSearchKeyword();
         }}
-        onSearch={handleSearchKeywordChange}
         onSelect={(selectedValue, option) => {
           const normalizedValue = String(selectedValue);
           const selectedOption = selectableOptions.find((candidate) => candidate.value === normalizedValue)

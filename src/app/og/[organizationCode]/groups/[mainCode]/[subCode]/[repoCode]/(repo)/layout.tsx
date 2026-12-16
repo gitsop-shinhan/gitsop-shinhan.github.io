@@ -52,6 +52,7 @@ import FileTreeSidebar from '@/components/common/file-tree-sidebar';
 import lightFigmaTokens from '@/lib/theme/figmaTokens.json';
 import darkFigmaTokens from '@/lib/theme/figmaTokens.dark.json';
 import { useThemeOverride } from '@/lib/providers/theme-override-provider';
+import { MergeRequestTitleContext } from '@/components/merge-requests/mr-detail-screen/breadcrumb-context';
 import { TreeCollapseProvider } from './tree-collapse-context';
 import styles from './layout.module.css';
 
@@ -116,6 +117,7 @@ export default function RepoLayout({
   const branchParam = searchParams.get('branch');
   const normalizedBranchParam = branchParam?.trim();
   const shouldResolveDefaultBranch = !normalizedBranchParam;
+  const [mrTitle, setMrTitle] = useState('');
   const isMergeRequestDetailRoute = /\/merge-requests\/[^/]+\/?$/.test(pathname)
     && !pathname.endsWith('/merge-requests/new');
   const isCommitDetailRoute = /\/commits\/[^/]+\/?$/.test(pathname);
@@ -123,6 +125,7 @@ export default function RepoLayout({
   const isMergeRequestDetailChangesTabRoute = isMergeRequestDetailRoute && activeMrDetailTab === 'changes';
   const shouldUseFlexibleWidth = isMergeRequestDetailChangesTabRoute || isCommitDetailRoute;
   const pageWidthClassName = shouldUseFlexibleWidth ? 'content-flexible' : 'content-1604-fixed';
+  const isMrCommitList = isMergeRequestDetailRoute && activeMrDetailTab === 'commits';
   const projectIdLabel = projectId > 0 ? `Git Project ID: ${projectId}` : 'Git Project ID: -';
 
   const { data: branchListData, isLoading: isBranchListLoading } = useQuery({
@@ -405,8 +408,10 @@ export default function RepoLayout({
     },
     {
       label: repoCode,
+      href: isMergeRequestDetailRoute ? basePath : undefined,
     },
   ];
+  if (isMergeRequestDetailRoute && mrTitle) breadcrumbItems.push({ label: mrTitle });
 
   if (shouldResolveDefaultBranch && isBranchListLoading) {
     return (
@@ -418,7 +423,7 @@ export default function RepoLayout({
 
   return (
     <div className={styles.pageShell}>
-      <div className={`${styles.pageContainer} ${pageWidthClassName}`}>
+      <div className={`${styles.pageContainer} ${pageWidthClassName} ${isMrCommitList ? styles.mrCommitList : ''}`}>
       <Breadcrumb items={toAntdBreadcrumbItems(breadcrumbItems)} />
 
       {!isMergeRequestDetailRoute ? (
@@ -518,7 +523,9 @@ export default function RepoLayout({
 
               <div className={styles.contentArea}>
                 <TreeCollapseProvider value={treeCollapseValue}>
-                  {children}
+                  <MergeRequestTitleContext.Provider value={setMrTitle}>
+                    {children}
+                  </MergeRequestTitleContext.Provider>
                 </TreeCollapseProvider>
               </div>
             </div>

@@ -312,7 +312,7 @@ export default function ProjectDetailScreen({
                 <Select
                   value={data.selectedMemberRole}
                   options={data.memberRoleOptions}
-                  suffixIcon={memberRoleSuffixIcon}
+                  suffix={memberRoleSuffixIcon}
                   onOpenChange={setIsMemberRoleDropdownOpen}
                   onChange={(value) => {
                     void actions.onChangeMemberRole(value);

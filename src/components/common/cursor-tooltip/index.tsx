@@ -6,14 +6,14 @@ import { sitePath } from '@/lib/utils/site-path';
 import { positionTooltip } from './position';
 import styles from './index.module.css';
 
-type Tip = { title?: string; body: ReactNode };
+type Tip = { title?: string; body: ReactNode; width?: number };
 
 const symbol = { '--tooltip-symbol': `url("${sitePath('/assets/images/tooltip-symbol.svg')}")` } as CSSProperties;
 
 // Mount once on the page that owns the tips. Targets can also live in the shared header.
 export default function CursorTooltip({ tips }: { tips: Record<string, Tip> }) {
   const id = useId();
-  const [active, setActive] = useState<{ key: string; target: HTMLElement }>();
+  const [active, setActive] = useState<{ key: string; target: HTMLElement; autoDismiss?: () => void }>();
   const tip = active && tips[active.key];
   const tooltip = useRef<HTMLDivElement>(null);
   const pointer = useRef<{ x: number; y: number; cursor?: string }>({ x: 0, y: 0 });
@@ -54,7 +54,7 @@ export default function CursorTooltip({ tips }: { tips: Record<string, Tip> }) {
       target = trigger;
       described = event instanceof FocusEvent ? event.target : trigger;
       if (!described.hasAttribute('aria-describedby')) described.setAttribute('aria-describedby', id);
-      setActive({ key, target: trigger });
+      setActive({ key, target: trigger, autoDismiss: event instanceof PointerEvent ? hide : undefined });
     }
 
     function leave(event: PointerEvent | FocusEvent) {
@@ -105,7 +105,22 @@ export default function CursorTooltip({ tips }: { tips: Record<string, Tip> }) {
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     active.target.addEventListener('pointermove', move);
+    // Start once per hover. Keyboard users can keep reading until focus leaves.
+    let fade: Animation | undefined;
+    if (active.autoDismiss) {
+      fade = element.animate({ opacity: [1, 0] }, {
+        delay: 5000,
+        duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300,
+        easing: 'ease-out',
+        fill: 'forwards',
+      });
+      fade.onfinish = active.autoDismiss;
+    }
     return () => {
+      if (fade) {
+        fade.onfinish = null;
+        fade.cancel();
+      }
       observer.disconnect();
       active.target.removeEventListener('pointermove', move);
     };
@@ -113,7 +128,7 @@ export default function CursorTooltip({ tips }: { tips: Record<string, Tip> }) {
 
   if (!tip) return null;
   return createPortal(
-    <div ref={tooltip} id={id} role="tooltip" className={tip.title ? `${styles.tooltip} ${styles.withTitle}` : styles.tooltip}>
+    <div ref={tooltip} id={id} role="tooltip" style={{ width: tip.width }} className={tip.title ? `${styles.tooltip} ${styles.withTitle}` : styles.tooltip}>
       {tip.title && <div className={styles.heading} style={symbol}>{tip.title}</div>}
       <div className={styles.body}>{tip.body}</div>
     </div>,

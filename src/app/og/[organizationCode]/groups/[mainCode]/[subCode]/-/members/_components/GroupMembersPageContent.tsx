@@ -97,8 +97,7 @@ export default function GroupMembersPageContent() {
 
           <Select
             id='group-members-candidate-select'
-            showSearch
-            filterOption={false}
+            showSearch={{ searchValue: candidateSearchText, filterOption: false, onSearch: handleCandidateSearch }}
             placeholder={t('addSearchPlaceholder')}
             className={styles.candidateSelect}
             prefix={(
@@ -107,19 +106,17 @@ export default function GroupMembersPageContent() {
                 color='var(--ant-color-icon)'
               />
             )}
-            suffixIcon={(
+            suffix={(
               isCandidateDropdownOpen
                 ? <UpOutlined style={{ fontSize: 16 }} />
                 : <DownOutlined style={{ fontSize: 16 }} />
             )}
             options={candidateOptions}
             value={selectedCandidate ?? null}
-            searchValue={candidateSearchText}
             open={isCandidateDropdownOpen}
             loading={isCandidateSearching}
             notFoundContent={isCandidateKeywordEntered ? t('noMembers') : null}
             onOpenChange={setIsCandidateDropdownOpen}
-            onSearch={handleCandidateSearch}
             onInputKeyDown={handleCandidateInputKeyDown}
             onChange={handleCandidateChange}
           />
@@ -166,7 +163,7 @@ export default function GroupMembersPageContent() {
             options={roleOptions}
             className={styles.roleFilter}
             onOpenChange={setSortDropdownOpen}
-            suffixIcon={(
+            suffix={(
               sortDropdownOpen
                 ? <UpOutlined style={{ fontSize: 16 }} />
                 : <DownOutlined style={{ fontSize: 16 }} />

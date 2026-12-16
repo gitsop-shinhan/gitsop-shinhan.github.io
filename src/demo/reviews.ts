@@ -3,8 +3,9 @@ import { currentUser, members } from './team.ts';
 import { commits, repositories } from './repositories.ts';
 import { frontendCommits, frontendId } from './frontend-repository.ts';
 import { projects, projectTasks } from './projects.ts';
+import type { ReviewCreateRequest, ReviewItem } from '../types/review.ts';
 import {
-  eventMinutes, featured, storiesFor, storyCommits, storyDiff, updatedMinutes, type ReviewStory,
+  automatedReviewMinutes, eventMinutes, featured, storiesFor, storyCommits, storyDiff, updatedMinutes, type ReviewStory,
 } from './review-stories.ts';
 
 export function toRequest(story: ReviewStory) {
@@ -18,6 +19,7 @@ export function toRequest(story: ReviewStory) {
   const task = story.ticket ? projectTasks(project.pmsId).find(item => item.taskId === story.ticket) : undefined;
   return {
     mrInfoSeq: story.id, mergeRequestIid: String(story.id), envGrpNm: currentUser.gitType,
+    headSha: storyCommits(story)[0].id,
     prjId: repo.projectId, prjNm: repo.name, sourceBranchNm: story.branch,
     targetBranchNm: repo.id === frontendId ? 'dev' : story.id < 10000 ? 'develop' : 'main',
     mrTitle: story.title, mrDesc: story.description,
@@ -25,7 +27,7 @@ export function toRequest(story: ReviewStory) {
     approveStatus, mrRequesterId: requester.userId, mrRequesterNm: requester.name, requester,
     reviewerIds: reviewers.map(user => user.userId).join(','), reviewerId: reviewer.userId, reviewerNm: reviewer.name, reviewer,
     reviewerApproveStatus: approveStatus, delYn: 'N',
-    pluginsInfo: { aiAssistants: !!story.ai, rinoSec: !!story.scan, mattermost: story.changes.length > 1 },
+    pluginsInfo: { aiAssistants: true, rinoSec: !!story.scan, mattermost: story.changes.length > 1 },
     pmsInfo: task && {
       pmsId: task.pmsId, pmsCode: project.pmsCode, taskId: task.taskId, issuId: String(task.taskId),
       milestoneId: task.milestoneId, milestone: String(task.milestoneId),
@@ -51,17 +53,54 @@ function diffRefs(story: ReviewStory) {
   return { base_sha: base.id, start_sha: base.id, head_sha: storyCommits(story)[0].id };
 }
 
-export function commentsFor(story: ReviewStory) {
+type DemoComment = ReviewItem & { mergeRequestIid: string; createAt: string };
+
+// Shared by client-side routes. Reloading the page restores the original demo.
+const addedComments = new Map<number, DemoComment[]>();
+const commentEdits = new Map<number, { comment: string; updateAt: string }>();
+let nextCommentId = Date.now();
+
+export function addReviewComment(body: unknown) {
+  const request = body as Partial<ReviewCreateRequest> | undefined;
+  const id = Number(request?.mrInfoSeq);
+  const text = request?.reviewText;
+  if (!storyById(id) || !text?.comment?.trim()) throw new Error('Invalid MR comment');
+
+  const timestamp = date();
+  const comments = addedComments.get(id) ?? [];
+  comments.push({
+    id: nextCommentId++,
+    parentId: Number(request?.parentId) || 0,
+    mrInfoSeq: String(id),
+    mergeRequestIid: String(id),
+    userId: currentUser.userId,
+    userNm: currentUser.name,
+    userProfiles: currentUser.userProfiles,
+    reviewText: structuredClone(text),
+    createAt: timestamp,
+    updateAt: timestamp,
+  });
+  addedComments.set(id, comments);
+}
+
+export function editReviewComment(reviewId: number, body: unknown) {
+  const comment = (body as { comment?: string } | undefined)?.comment?.trim();
+  if (!comment) throw new Error('Invalid MR comment');
+  commentEdits.set(reviewId, { comment, updateAt: date() });
+}
+
+export function commentsFor(story: ReviewStory): DemoComment[] {
   const refs = diffRefs(story);
   const [file, , primary] = story.changes[0];
   const root = story.id * 100;
+  const at = (progress: number) => eventMinutes(story, progress);
   function comment(
-    index: number, author: { userId: string; name: string }, text: string, progress: number,
+    index: number, author: { userId: string; name: string }, text: string, minutesAgo: number,
     target?: { path: string; line: number }, parentId = 0,
-  ) {
-    const timestamp = date(0, eventMinutes(story, progress));
+  ): DemoComment {
+    const timestamp = date(0, minutesAgo);
     const position = target && {
-      positionType: 'text', oldPath: target.path, newPath: target.path, newLine: target.line,
+      positionType: 'text' as const, oldPath: target.path, newPath: target.path, newLine: target.line,
       baseSha: refs.base_sha, startSha: refs.start_sha, headSha: refs.head_sha,
     };
     return {
@@ -73,13 +112,18 @@ export function commentsFor(story: ReviewStory) {
     };
   }
   const author = members[story.author];
+  const [feedbackPath, , feedbackRevision] = story.changes[story.feedback.file];
+  const summary = story.ai.summary.map((line, i) => (i + 1) + '. ' + line).join('\n');
+  const review = ['### Summary', summary, '### AI Code Review', '`' + file + '`', story.ai.review].join('\n\n');
   const comments = [
-    comment(1, members[story.reviewers[0]], story.question, 0.68, { path: file, line: primary.line }),
-    comment(2, author, story.reply, story.pipeline === 'running' ? 0.995 : 0.74, undefined, root + 1),
+    comment(3, { name: 'Tech AI', userId: 'tech-ai' }, review, automatedReviewMinutes(story).aiReview),
+    comment(1, members[story.reviewers[0]], story.question, at(0.52), { path: file, line: primary.line }),
+    comment(2, author, story.reply, at(story.pipeline === 'running' ? 0.995 : 0.60), undefined, root + 1),
+    comment(9, members[story.reviewers[story.reviewers.length - 1]], story.feedback.text, at(0.63), {
+      path: feedbackPath, line: feedbackRevision.line,
+    }),
   ];
-  if (story.ai) comments.push(comment(3, { name: 'Tech AI', userId: 'tech-ai' },
-    '### AI Code Review\n\n**' + file + '**\n\n' + story.ai, 0.78));
-  if (story.note) comments.push(comment(4, members[story.reviewers[1]], story.note, 0.84));
+  if (story.note) comments.push(comment(4, members[story.reviewers[1]], story.note, at(0.84)));
   let thread = 0;
   for (const [path, , revision, discussion] of story.changes) {
     if (!discussion) continue;
@@ -87,12 +131,18 @@ export function commentsFor(story: ReviewStory) {
     const id = 5 + thread * 2;
     const progress = 0.48 - thread * 0.18;
     comments.push(
-      comment(id, reviewer, discussion.question, progress, { path, line: revision.line }),
-      comment(id + 1, author, discussion.reply, progress + 0.12, undefined, root + id),
+      comment(id, reviewer, discussion.question, at(progress), { path, line: revision.line }),
+      comment(id + 1, author, discussion.reply, at(progress + 0.12), undefined, root + id),
     );
     thread++;
   }
-  return comments.sort((a, b) => a.createAt.localeCompare(b.createAt));
+  comments.push(...(addedComments.get(story.id) ?? []));
+  return comments.sort((a, b) => a.createAt.localeCompare(b.createAt)).map(item => {
+    const edit = commentEdits.get(item.id);
+    return edit
+      ? { ...item, updateAt: edit.updateAt, reviewText: { ...item.reviewText, comment: edit.comment } }
+      : item;
+  });
 }
 
 export function reviewData(path: string, query: Query) {
@@ -142,7 +192,10 @@ export function reviewData(path: string, query: Query) {
   }
   if (Number(id)) return { mrInfo: request };
   const history = id === 'hist';
-  const source = history ? repositoryHistory(parts[3]) : requests;
+  const source = history ? repositoryHistory(parts[3]) : [
+    ...requests,
+    ...repositories.flatMap(repo => storiesFor(repo).filter(story => story.subjects).map(toRequest)),
+  ];
   const filtered = source.filter(item =>
     (!query.mrStatus || item.mrStatus === query.mrStatus)
     && (!query.approveStatus || item.approveStatus === query.approveStatus)

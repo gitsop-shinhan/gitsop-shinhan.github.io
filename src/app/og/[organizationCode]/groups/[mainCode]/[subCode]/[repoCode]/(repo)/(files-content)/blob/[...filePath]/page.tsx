@@ -354,7 +354,7 @@ export default function FileDetailPage() {
         <Alert
           showIcon
           type={gitlabCiAlertType}
-          message={gitlabCiAlertMessage}
+          title={gitlabCiAlertMessage}
           description={gitlabCiAlertDescription}
           className={styles.validationAlert}
         />

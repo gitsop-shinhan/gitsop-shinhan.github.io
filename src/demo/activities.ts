@@ -1,16 +1,18 @@
 import { date } from './common.ts';
-import { eventMinutes, featured, reviewRuns, storyCommits, type ReviewStory } from './review-stories.ts';
+import { automatedReviewMinutes, commitAuthor, commitPushMinutes, eventMinutes, featured, storyCommits, type ReviewStory } from './review-stories.ts';
+import { pipelineRuns, scanBreakdown } from './builds.ts';
+import { repositories } from './repositories.ts';
 import { commentsFor, requests, storyById, toRequest } from './reviews.ts';
 import { members } from './team.ts';
 import type { ActivityListItem } from '../lib/activity/review-threads.ts';
 
-const [minji, soojung, junho, haeun, , jinhyuk] = members;
+const [emma, maya, lucas, priya, mateo, felix] = members;
 const techAI: Author = { name: 'Tech AI', userId: 'tech-ai', actor: 'BOT' };
-const scanner: Author = { name: 'Jikirino', userId: 'jikirino', actor: 'SECURITY' };
+const scanner: Author = { name: 'RinoBot', userId: 'jikirino', actor: 'SECURITY' };
 const pipeline: Author = { name: 'Pipeline', userId: 'system', actor: 'SYSTEM' };
 
 type Activity = ActivityListItem & { object: string; action: string; projectId?: string; taskId?: string };
-type Author = Pick<typeof minji, 'name' | 'userId'> & { actor?: 'BOT' | 'SECURITY' | 'SYSTEM' };
+type Author = Pick<typeof emma, 'name' | 'userId'> & { actor?: 'BOT' | 'SECURITY' | 'SYSTEM' };
 
 function repositoryEvent(
   minutes: number, author: Author, request: typeof requests[number], object: string, action: string,
@@ -39,15 +41,31 @@ function timelineFor(story: ReviewStory) {
   const request = toRequest(story);
   const author = members[story.author];
   const events: Activity[] = [repositoryEvent(story.age, author, request, 'MR', 'CREATED')];
-  const commits = storyCommits(story);
-  for (const commit of commits) {
-    events.push({ ...repositoryEvent(0, author, request, 'BRANCH', 'PUSHED'), commit, createDttm: commit.created_at });
+  if (story.scan) {
+    const { scanStarted, scanFinished } = automatedReviewMinutes(story);
+    const levels = scanBreakdown(story.scan);
+    const result = levels.some(level => level.count > 0) ? 'DETECTED' : 'COMPLETED';
+    events.push(repositoryEvent(scanStarted, scanner, request, 'SECURITY', 'STARTED'), {
+      ...repositoryEvent(scanFinished, scanner, request, 'SECURITY', result),
+      securitySummary: levels.map(({ label, count }) => label + ' ' + count).join(', '),
+    });
   }
-  for (const { status, started } of reviewRuns(story)) {
-    events.push(repositoryEvent(started, pipeline, request, 'PIPELINE', 'STARTED'));
+  const commits = storyCommits(story);
+  commits.forEach((commit, index) => {
+    events.push({
+      ...repositoryEvent(commitPushMinutes(story, index), commitAuthor(story, index), request, 'BRANCH', 'PUSHED'),
+      commit,
+    });
+  });
+  const repo = repositories.find(item => item.id === story.projectId)!;
+  const runs = story.pipeline ? pipelineRuns(repo).filter(run => run.sha === commits[0].id) : [];
+  for (const { id, ref, status, started } of runs) {
+    if (status === 'pending') continue;
+    const run = { id: String(id), ref };
+    events.push({ ...repositoryEvent(started, pipeline, request, 'PIPELINE', 'STARTED'), pipeline: { ...run, status: 'running' } });
     if (status !== 'running') {
       const result = { success: 'SUCCEEDED', failed: 'FAILED', canceled: 'CANCELED' }[status];
-      events.push(repositoryEvent(started - 4, pipeline, request, 'PIPELINE', result));
+      events.push({ ...repositoryEvent(started - 4, pipeline, request, 'PIPELINE', result), pipeline: { ...run, status } });
     }
   }
   for (const comment of commentsFor(story)) {
@@ -55,7 +73,6 @@ function timelineFor(story: ReviewStory) {
     const event = repositoryEvent(0, actor, request, comment.reviewText.position ? 'DIFF_COMMENT' : 'COMMENT', 'CREATED', comment);
     events.push({ ...event, createDttm: comment.createAt });
   }
-  if (story.scan === 'review') events.push(repositoryEvent(eventMinutes(story, 0.85), scanner, request, 'SECURITY', 'DETECTED'));
   story.reviewers.slice(0, story.approved).forEach((index, i) => {
     const progress = 0.88 + (story.state === 'M' ? 0.08 : 0.12) * (i + 1) / story.approved;
     events.push(repositoryEvent(eventMinutes(story, progress), members[index], request, 'MR', 'APPROVED'));
@@ -85,18 +102,18 @@ const timeline: Activity[] = [
   highlight(4, 'COMMENT', 'CREATED', 'USER'),
   highlight(2, 'DIFF_COMMENT', 'CREATED'),
   highlight(1, 'COMMENT', 'CREATED', 'BOT'),
-  projectEvent(160, minji, 101, 'TICKET_COMMENT', 'CREATED', 'The inbox now keeps the selected filter when you return from a notification.'),
-  projectEvent(188, soojung, 2, 'MILESTONE', 'CHANGED'),
+  projectEvent(160, mateo, 101, 'TICKET_COMMENT', 'CREATED', 'The inbox now keeps the selected filter when you return from a notification.'),
+  projectEvent(188, maya, 2, 'MILESTONE', 'CHANGED'),
   highlight(5, 'MR', 'MERGED'),
   highlight(5, 'PIPELINE', 'SUCCEEDED'),
   highlight(5, 'PIPELINE', 'STARTED'),
   highlight(1, 'SECURITY', 'DETECTED'),
-  projectEvent(305, junho, 3, 'TICKET', 'CHANGED'),
-  projectEvent(362, haeun, 4, 'TICKET_COMMENT', 'CREATED', 'I added examples for keyboard focus and disabled buttons.'),
+  projectEvent(305, lucas, 3, 'TICKET', 'CHANGED'),
+  projectEvent(362, priya, 4, 'TICKET_COMMENT', 'CREATED', 'I added examples for keyboard focus and disabled buttons.'),
   highlight(0, 'MR', 'CREATED'),
-  repositoryEvent(421, minji, requests[0], 'BRANCH', 'CREATED'),
-  projectEvent(490, minji, 103, 'MILESTONE', 'CREATED'),
-  projectEvent(530, jinhyuk, 8, 'TICKET', 'CLOSED'),
+  repositoryEvent(421, emma, requests[0], 'BRANCH', 'CREATED'),
+  projectEvent(490, emma, 103, 'MILESTONE', 'CREATED'),
+  projectEvent(530, felix, 8, 'TICKET', 'CLOSED'),
   highlight(7, 'MR', 'CLOSED'),
 ];
 

@@ -44,7 +44,7 @@
       "empty": "No commits",
       "copy": "Copy",
       "viewFiles": "View files",
-      "copyAriaLabel": "Copy commit ID",
+      "copyAriaLabel": "Copy the full SHA",
       "viewFilesAriaLabel": "View changed files",
       "copySuccess": "Commit ID copied.",
       "copyFailed": "Failed to copy commit ID.",
@@ -146,6 +146,12 @@
       "title": "GitSOP Demo for Jury Review",
       "intro": "GitSOP is Shinhan Bank’s internal platform for managing software development.",
       "scope": "To protect the bank’s systems and data, this demo is limited to guided scenarios.",
+      "next": "Next",
+      "guideTitle": "Follow the Guide",
+      "guideIntro": "Hover over key interface elements to reveal tooltips.",
+      "guideScope": "Each tooltip gives a brief overview of the feature.",
+      "exampleTitle": "Demo Guide",
+      "exampleBody": "<strong>Hover over</strong> a feature to see a brief description.",
       "start": "Start Review"
     },
     "title": "Dashboard",
@@ -278,7 +284,44 @@
       },
       "gamification": {
         "pointStatusLabel": "Stat View",
-        "quarterNavAriaLabel": "Game quarter navigation"
+        "helpAriaLabel": "Game help",
+        "quarterNavAriaLabel": "Game quarter navigation",
+        "tutorial": {
+          "closeAriaLabel": "Close tutorial",
+          "previous": "Back",
+          "next": "Next",
+          "done": "Done",
+          "movement": {
+            "prefix": "Explore ",
+            "title": "the forest",
+            "firstLine": "Use the arrow keys or WASD to move.",
+            "secondLine": "Look for shortcuts around the map."
+          },
+          "score": {
+            "prefix": "Earn ",
+            "title": "activity points",
+            "firstLine": "Commits, reviews and comments earn points.",
+            "secondLine": "You can earn up to 14 points per day."
+          },
+          "growth": {
+            "prefix": "Watch ",
+            "title": "your forest grow",
+            "firstLine": "The more points you earn, the more plants grow.",
+            "secondLine": "Different flowers bloom each quarter."
+          },
+          "activity": {
+            "prefix": "",
+            "title": "Check your activity",
+            "firstLine": "Move onto a patch of grass to see",
+            "secondLine": "your activity for that day."
+          },
+          "quickLink": {
+            "prefix": "",
+            "title": "Use shortcuts",
+            "firstLine": "Walk up to a building and press Enter or Space",
+            "secondLine": "to open notices, merge requests or repositories."
+          }
+        }
       }
     }
   },
@@ -1695,7 +1738,7 @@
     "branchCreated": "Branch Created",
     "issueClosed": "Issue Closed",
     "noActivity": "No activity",
-    "viewSecurityResult": "View Jikirino result",
+    "viewSecurityResult": "View RinoBot result",
     "sentenceTemplates": {
       "basic": "{actorLabel} {action} {objectLabel}{objectID}.",
       "fieldChanged": "{actorLabel} {action} the {fieldLabel} of {objectLabel}{objectID}.",
@@ -1788,13 +1831,13 @@
         "summary": "{userLabel} changed pipeline {pipelineLabel}."
       },
       "SECURITY_STARTED": {
-        "summary": "Jikirino security scan started."
+        "summary": "RinoBot security scan started."
       },
       "SECURITY_COMPLETED": {
-        "summary": "Jikirino security scan completed."
+        "summary": "RinoBot security scan completed."
       },
       "SECURITY_FOUND": {
-        "summary": "Jikirino detected vulnerabilities {securityLink}.",
+        "summary": "RinoBot detected vulnerabilities {securityLink}.",
         "detail": "[{branchLabel} · {securitySummary}]"
       },
       "GROUP_MEMBER_ADDED": {
@@ -1987,13 +2030,13 @@
         "summary": "{userLabel} changed pipeline {pipelineLabel} in {repositoryLabel}."
       },
       "SECURITY_STARTED": {
-        "summary": "Jikirino started a security scan in {repositoryLabel}."
+        "summary": "RinoBot started a security scan in {repositoryLabel}."
       },
       "SECURITY_COMPLETED": {
-        "summary": "Jikirino completed the security scan in {repositoryLabel}."
+        "summary": "RinoBot completed the security scan in {repositoryLabel}."
       },
       "SECURITY_FOUND": {
-        "summary": "Jikirino detected vulnerabilities {securityLink} in {repositoryLabel}.",
+        "summary": "RinoBot detected vulnerabilities {securityLink} in {repositoryLabel}.",
         "detail": "[{branchLabel} · {securitySummary}]"
       },
       "GROUP_MEMBER_ADDED": {
@@ -2295,7 +2338,7 @@
       "actor": {
         "USER": "{actorName}",
         "BOT": "AI Review Bot",
-        "RINOBOT": "Jikirino",
+        "RINOBOT": "RinoBot",
         "SYSTEM": "",
         "SERVICE": "{serviceName}"
       },
@@ -2718,14 +2761,14 @@
         },
         "SECURITY_COMPLETED": {
           "summary": {
-            "base": "Jikirino security scan completed.",
-            "withRepository": "Jikirino completed the security scan in {repositoryLabel}."
+            "base": "RinoBot security scan completed.",
+            "withRepository": "RinoBot completed the security scan in {repositoryLabel}."
           }
         },
         "SECURITY_FOUND": {
           "summary": {
-            "base": "Jikirino detected vulnerabilities {securityLink}.",
-            "withRepository": "Jikirino detected vulnerabilities {securityLink} in {repositoryLabel}."
+            "base": "RinoBot detected vulnerabilities {securityLink}.",
+            "withRepository": "RinoBot detected vulnerabilities {securityLink} in {repositoryLabel}."
           },
           "detail": {
             "base": "[{branchLabel} · {securitySummary}]"
@@ -2733,8 +2776,8 @@
         },
         "SECURITY_STARTED": {
           "summary": {
-            "base": "Jikirino security scan started.",
-            "withRepository": "Jikirino started a security scan in {repositoryLabel}."
+            "base": "RinoBot security scan started.",
+            "withRepository": "RinoBot started a security scan in {repositoryLabel}."
           }
         },
         "SETTINGS_CHANGED": {
@@ -2984,8 +3027,8 @@
       "approvalMembersNeeded": "{remaining} more member approval(s) needed. ({approved}/{required})",
       "approvalApproversNeeded": "{remaining} more approver approval(s) needed. ({approved}/{required})",
       "approvalMembersRequired": "{required} member approval(s) are required. ({approved}/{required})",
-      "approvalApproversRequired": "{required} approver approval(s) are required. ({approved}/{required})",
-      "approvalPmPlRequired": "{required} PM or PL approval(s) are required. ({approved}/{required})",
+      "approvalApproversRequired": "Awaiting approval ({approved}/{required})",
+      "approvalPmPlRequired": "{required} Project Manager or PL approval(s) are required. ({approved}/{required})",
       "approvalsNeeded": "{remaining} more member approval(s) needed. ({approved}/{required})",
       "approvalDescription": "Only members assigned as reviewers can approve.",
       "approvalAllMembersDescription": "Any member in the Git project can approve this MR.",
@@ -3037,13 +3080,13 @@
       "filterAll": "All",
       "filterOpen": "Open",
       "filterResolved": "Resolved",
-      "activityAll": "All activities",
+      "activityAll": "All activity",
       "activityPartial": "Some activities",
       "activitySelectAll": "Select all",
       "activitySelectNone": "Clear all",
       "activityAuthorApprover": "Author/Approver activity",
       "activityProjectMemberComment": "Project member comments",
-      "activityJikirinoComment": "Jikirino comments",
+      "activityJikirinoComment": "RinoBot comments",
       "activitySpecificCodeComment": "Specific code comments",
       "activityModified": "Modified activity",
       "noReviewComments": "No review comments yet",
@@ -3068,6 +3111,7 @@
       "conflictGuideStep4": "Push again to the remote repository and check the MR detail status.",
       "mergeReady": "All approval requirements are met. You can merge now.",
       "mergeWaitingApprovals": "Waiting for approver approval.",
+      "mergeBlockedBySecurity": "RinoBot approval is required.",
       "mergeBlockedByRejection": "A user has blocked this MR.",
       "mergeBlockedByConflict": "Conflict detected.",
       "mergeBlockedHint": "Waiting for approver approval.",
@@ -3118,10 +3162,10 @@
       "linkedMilestoneEmpty": "No linked milestone",
       "milestonePlaceholder": "Select a milestone",
       "milestoneProgressLabel": "Progress",
-      "milestoneStartDateLabel": "Start date",
-      "milestoneEndDateLabel": "End date",
-      "milestoneStatusNotStarted": "Not started",
-      "milestoneStatusInProgress": "In progress",
+      "milestoneStartDateLabel": "Start Date",
+      "milestoneEndDateLabel": "End Date",
+      "milestoneStatusNotStarted": "Not Started",
+      "milestoneStatusInProgress": "In Progress",
       "milestoneStatusCompleted": "Completed",
       "milestoneStatusExpired": "Expired",
       "milestoneOverdueDays": "{days} day(s) overdue",
@@ -3150,7 +3194,7 @@
       "lineCommentSubmit": "Add line comment",
       "collapseFile": "Collapse file",
       "expandFile": "Expand file",
-      "commentCount": "{count} comments",
+      "commentCount": "{count, plural, one {# comment} other {# comments}}",
       "lastComment": "Last: {author} · {time}",
       "collapseComments": "Collapse",
       "expandComments": "Expand",
@@ -3167,7 +3211,8 @@
       "pipelineStatusFailed": "Failed",
       "pipelineStatusPending": "Pending",
       "pipelineStatusCanceled": "Canceled",
-      "securityDetected": "At least {count} new vulnerabilities detected in source code security scan.",
+      "securityDetected": "RinoBot detected {count, plural, one {# new vulnerability} other {about # new vulnerabilities}}",
+      "securityReviewSubmitted": "Review Submitted",
       "securitySeverityLabel": "{label} {count}",
       "securityPassed": "No new vulnerabilities found in security scan.",
       "securityRunning": "Security scan in progress",
@@ -3176,6 +3221,27 @@
       "securityViewResult": "View results",
       "noChanges": "No changes to display.",
       "activityTitle": "Activity",
+      "generalInformation": "General Information",
+      "approver": "Approver",
+      "pipelineStatusManual": "Manual",
+      "pipelineSummary": {
+        "success": "The pipeline succeeded.",
+        "failed": "The pipeline failed.",
+        "running": "The pipeline is running.",
+        "canceled": "The pipeline was canceled.",
+        "pending": "The pipeline is pending.",
+        "manual": "The pipeline requires a manual start."
+      },
+      "tips": {
+        "overview": "Get a summary of the merge request and see if it’s ready to merge.",
+        "commits": "See the commits that make up this merge request.",
+        "pipelines": "See how automated builds, tests, and other checks are progressing.",
+        "changes": "Review what would change if this request were merged.",
+        "mergeTitle": "Merge changes",
+        "merge": "Click <strong>Merge</strong> to combine the changes into the target branch.",
+        "commentTitle": "Comment on this merge request",
+        "comment": "Write your feedback below, then click <strong>Comment</strong> to post it."
+      },
       "tabs": {
         "overview": "Overview",
         "commits": "Commits",

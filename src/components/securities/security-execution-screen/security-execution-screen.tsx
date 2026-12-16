@@ -385,14 +385,9 @@ export default function SecurityExecutionScreen({ data, actions }: SecurityExecu
             column={1}
             size="small"
             className={styles.detailDescriptions}
-            labelStyle={{ width: 143 }}
-          >
-            {detailRows.map((row) => (
-              <Descriptions.Item key={row.label} label={row.label}>
-                {row.value}
-              </Descriptions.Item>
-            ))}
-          </Descriptions>
+            styles={{ label: { width: 143 } }}
+            items={detailRows.map(({ label, value }) => ({ key: label, label, children: value }))}
+          />
         </div>
       ) : data.visibleVulnerabilities.length === 0 ? (
         <div className={styles.emptyWrap}>
@@ -406,7 +401,7 @@ export default function SecurityExecutionScreen({ data, actions }: SecurityExecu
               dataSource={data.visibleVulnerabilities}
               columns={tableColumns}
               pagination={false}
-              size="middle"
+              size="medium"
               onRow={(record) => ({
                 onClick: () => {
                   void Promise.resolve(actions.onSelectVulnerability(record.vulnDataId)).catch(onActionError);

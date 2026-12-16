@@ -188,7 +188,7 @@ export default function TicketDetailContent({
                 value='all'
                 disabled
                 className={styles.ticketDetailActivityFilter}
-                suffixIcon={<DownOutlined className={styles.ticketDetailSelectIcon} />}
+                suffix={<DownOutlined className={styles.ticketDetailSelectIcon} />}
                 options={[{ value: 'all', label: panel.activityFilterLabel }]}
               />
             </div>

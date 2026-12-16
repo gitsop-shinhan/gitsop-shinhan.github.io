@@ -43,11 +43,6 @@ type PageShockwave = {
   y: number;
 };
 
-type WindSweep = {
-  key: number;
-  y: number;
-};
-
 function isSurfaceTypingKey(key: string) {
   return key.length === 1 || key === 'Backspace' || key === 'Delete';
 }
@@ -63,7 +58,6 @@ export default function LoginScreen({
   const password = Form.useWatch('password', form);
   const isAuthReady = Boolean(id && password);
   const [ripples, setRipples] = useState<SurfaceRipple[]>([]);
-  const [windSweep, setWindSweep] = useState<WindSweep | null>(null);
   const [pageShockwave, setPageShockwave] = useState<PageShockwave | null>(null);
   const rippleIdRef = useRef(0);
   const rippleTimeoutIdsRef = useRef<number[]>([]);
@@ -110,15 +104,6 @@ export default function LoginScreen({
     }));
   };
 
-  const spawnWindSweep = (y: number) => {
-    const clampedY = Math.min(Math.max(y, 4), 74);
-
-    setWindSweep((currentWindSweep) => ({
-      key: (currentWindSweep?.key ?? 0) + 1,
-      y: clampedY,
-    }));
-  };
-
   const handleKeyboardSurfaceMotion = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.nativeEvent.isComposing) return;
     if (!pageRef.current) return;
@@ -161,7 +146,6 @@ export default function LoginScreen({
     const y = ((event.clientY - pageRect.top) / pageRect.height) * 100;
 
     spawnPageShockwave(x, y);
-    spawnWindSweep(y - 13);
   };
 
   const handleImageDragStart = (event: DragEvent<HTMLDivElement>) => {
@@ -175,6 +159,7 @@ export default function LoginScreen({
     <div
       ref={pageRef}
       className={styles.page}
+      data-surface-motion={isSurfaceMotionEnabled}
       onMouseDown={isSurfaceMotionEnabled ? handlePageShockwaveClick : undefined}
       onDragStart={handleImageDragStart}
     >
@@ -196,17 +181,6 @@ export default function LoginScreen({
                 }}
               />
             ))}
-          </div>
-          <div className={styles.pageWindLayer} aria-hidden="true">
-            {windSweep ? (
-              <span
-                key={windSweep.key}
-                className={styles.pageWindSweep}
-                style={{
-                  top: `${windSweep.y}%`,
-                }}
-              />
-            ) : null}
           </div>
           <div className={styles.pageShockwaveLayer} aria-hidden="true">
             {pageShockwave ? (

@@ -248,132 +248,196 @@
 }
 
 .composerShell {
-  position: relative;
-  margin-top: 0;
-  padding: 16px 16px 16px 56px;
-  background: var(--mr-changes-surface-muted);
-}
-
-.composerShell::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 40px;
-  background: var(--mr-changes-surface-bg);
-  border-right: 1px solid var(--mr-changes-border-secondary);
-}
-
-.composerShellStandalone::before {
-  content: none;
+  padding: 16px;
+  background: var(--mr-changes-layout-bg);
+  box-shadow: inset 0 1px var(--mr-changes-border), inset 0 -1px var(--mr-changes-border);
 }
 
 .composerPanel {
-  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  font-family: var(--ant-font-family);
+  text-align: left;
 }
 
-.editorRoot {
-  width: 100%;
-  border: 1px solid var(--mr-changes-border);
-  border-radius: 12px;
+.composerPanel .editorRoot :global(.ck.ck-editor) {
   background: var(--mr-changes-surface-bg);
-  overflow: hidden;
-  box-sizing: border-box;
+  border-radius: 12px;
+  overflow: visible;
 }
 
-.editorRoot :global(.ck.ck-editor) {
-  width: 100%;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  overflow: visible;
-  box-sizing: border-box;
+.editorRoot :global(.ck.ck-editor)::after {
+  border-radius: 12px;
+  border-color: var(--mr-changes-border);
 }
 
 .editorRoot :global(.ck.ck-sticky-panel__content) {
-  border: none !important;
-  border-radius: 0 !important;
-  background: var(--mr-changes-surface-bg);
-  box-shadow: none !important;
-}
-
-.editorRoot :global(.ck.ck-toolbar) {
-  border: none !important;
-  border-bottom: 1px solid var(--mr-changes-border-secondary) !important;
-  padding: 8px 12px;
+  border: 0 !important;
   background: transparent;
   box-shadow: none !important;
 }
 
+.composerPanel .editorRoot :global(.ck.ck-toolbar) {
+  padding: 4px 7px 4px 12px;
+  border: 0 !important;
+  background: transparent;
+  box-shadow: inset 0 -1px var(--mr-changes-border-secondary);
+}
+
 .editorRoot :global(.ck.ck-toolbar .ck-toolbar__items) {
-  gap: 12px;
-}
-
-.editorRoot :global(.ck.ck-button) {
-  border-radius: 8px;
-}
-
-.editorRoot :global(.ck.ck-editor__main > .ck-editor__editable) {
-  border: none !important;
-  border-radius: 0 !important;
-  background: var(--mr-changes-surface-bg);
-  box-shadow: none !important;
-  color: var(--mr-changes-text);
-  padding: 14px 16px;
-  box-sizing: border-box;
-}
-
-.editorRoot :global(.ck.ck-editor__main) {
-  border: none;
-  border-radius: 0;
-  overflow: visible;
-}
-
-.editorRoot :global(.ck.ck-editor__editable_inline) {
-  min-height: 88px;
-}
-
-.editorRoot :global(.ck.ck-editor__editable_inline::before) {
-  border-radius: 0 !important;
-}
-
-.editorRoot :global(.ck-placeholder::before) {
-  color: var(--mr-changes-text-tertiary);
-}
-
-.composerFooterRow {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 0;
-  padding-top: 4px;
-}
-
-.counter {
-  color: var(--mr-changes-text-tertiary);
-  font-size: 12px;
-  line-height: 18px;
-  text-align: right;
+  gap: 4px 6px;
   margin: 0;
 }
 
-.counterError {
-  color: var(--mr-changes-error);
+.editorRoot :global(.ck.ck-toolbar .ck-toolbar__items > .ck) {
+  margin: 0;
+}
+
+.editorRoot :global(.ck.ck-toolbar .ck-toolbar__items > .ck-toolbar__separator) {
+  width: 20.57px;
+  height: 18px;
+  margin-inline: -3px;
+  background: var(--mr-changes-border-secondary);
+  mask: url('/icons/comment-editor/divider-vertical.svg') center no-repeat;
+}
+
+.editorRoot :global(.ck.ck-toolbar .ck-heading-dropdown + .ck-toolbar__separator) {
+  margin-left: 2px;
+}
+
+.editorRoot :global(.ck-toolbar__items > .ck-button),
+.editorRoot :global(.ck-toolbar__items > .ck-dropdown > .ck-dropdown__button .ck-button) {
+  min-width: 0;
+  min-height: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 6px;
+}
+
+.editorRoot :global(.ck.ck-heading-dropdown > .ck-button) {
+  width: 102px;
+  min-width: 102px;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+  justify-content: space-between;
+}
+
+.editorRoot :global(.ck.ck-dropdown.ck-heading-dropdown > .ck-button .ck-button__label) {
+  width: auto;
+  min-width: 0;
+  font: 400 12px/20px var(--app-ckeditor-font-family);
+}
+
+/* Match createBaseEditorConfig's toolbar order without relying on localized tooltips. */
+.editorRoot :global(.ck-toolbar__items > :nth-child(3)) { --tool-icon: url('/icons/comment-editor/bold.svg'); }
+.editorRoot :global(.ck-toolbar__items > :nth-child(4)) { --tool-icon: url('/icons/comment-editor/italic.svg'); }
+.editorRoot :global(.ck-toolbar__items > :nth-child(5)) { --tool-icon: url('/icons/comment-editor/link.svg'); }
+.editorRoot :global(.ck-toolbar__items > :nth-child(7)) { --tool-icon: url('/icons/comment-editor/unordered-list.svg'); }
+.editorRoot :global(.ck-toolbar__items > :nth-child(8)) { --tool-icon: url('/icons/comment-editor/ordered-list.svg'); }
+.editorRoot :global(.ck-toolbar__items > :nth-child(10)) { --tool-icon: url('/icons/comment-editor/double-quotes.svg'); }
+.editorRoot :global(.ck-toolbar__items > :nth-child(11)) { --tool-icon: url('/icons/comment-editor/code.svg'); }
+.editorRoot :global(.ck-code-block-dropdown) { --tool-icon: url('/icons/comment-editor/file-code-line.svg'); }
+
+.editorRoot :global(.ck.ck-toolbar .ck-toolbar__items > :nth-last-child(2)) {
+  --tool-icon: url('/icons/comment-editor/go-back.svg');
+  margin-left: auto;
+}
+
+.editorRoot :global(.ck.ck-toolbar .ck-toolbar__items > :last-child) {
+  --tool-icon: url('/icons/comment-editor/go-forward.svg');
+  margin-left: -4px;
+}
+
+.editorRoot :global(.ck-toolbar__items > .ck-button > .ck-button__icon),
+.editorRoot :global(.ck-code-block-dropdown .ck-splitbutton__action > .ck-button__icon),
+.editorRoot :global(.ck-heading-dropdown > .ck-button > .ck-dropdown__arrow) {
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask: var(--tool-icon) center no-repeat;
+}
+
+.editorRoot :global(.ck.ck-heading-dropdown > .ck-button > .ck-dropdown__arrow) {
+  --tool-icon: url('/icons/comment-editor/down.svg');
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+
+.editorRoot :global(.ck-toolbar__items > .ck-button.ck-disabled .ck-button__icon) {
+  color: var(--ant-color-text-quaternary, #b8c2d3);
+  opacity: 1;
+}
+
+/* Keep the language menu accessible without shifting the code block icon. */
+.editorRoot :global(.ck-code-block-dropdown) {
+  z-index: 1;
+}
+
+.editorRoot :global(.ck-code-block-dropdown .ck-splitbutton__arrow) {
+  position: absolute;
+  left: 100%;
+  max-width: 14px;
+  opacity: 0;
+}
+
+.editorRoot :global(.ck-code-block-dropdown:is(:hover, :focus-within) .ck-splitbutton__arrow) {
+  opacity: 1;
+}
+
+.composerPanel .editorRoot :global(.ck.ck-editor__main > .ck-editor__editable) {
+  padding: 8px 12px 8px 10px;
+  box-sizing: border-box;
+  border: 0 !important;
+  border-radius: 0 0 12px 12px;
+  box-shadow: none !important;
+  background: var(--mr-changes-surface-bg);
+  color: var(--mr-changes-text);
+  font: 400 14px/22px var(--app-ckeditor-font-family);
+}
+
+.editorRoot :global(.ck.ck-editor__editable_inline > :first-child) {
+  margin-top: 0;
+}
+
+.editorRoot :global(.ck.ck-editor__editable_inline > :last-child) {
+  margin-bottom: 0;
 }
 
 .composerActions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-top: 0;
 }
 
-.composerButton {
-  min-width: 48px;
-  height: 28px;
-  padding: 0 12px;
-  border-radius: 8px;
-  box-shadow: none !important;
+.composerActions .composerButton {
+  height: 36px;
+  padding-inline: 12px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.composerPanel .composerActions .composerButton:global(.ant-btn):disabled,
+.composerPanel .composerActions .composerButton:not(:hover, :focus-visible, :active) {
+  color: var(--mr-changes-text);
+  background: var(--mr-changes-surface-bg);
+  border-color: var(--mr-changes-border);
+}
+
+.counter,
+.counterError {
+  margin-left: auto;
+  color: var(--mr-changes-text-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.counterError {
+  color: var(--mr-changes-error);
 }

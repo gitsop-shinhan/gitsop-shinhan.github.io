@@ -48,7 +48,7 @@ export type AsyncSearchSelectProps<T> = {
   allowClear?: boolean;
   className?: string;
   style?: CSSProperties;
-  dropdownMatchSelectWidth?: boolean;
+  popupMatchSelectWidth?: boolean;
   /** 검색 결과 없을 때 표시 컨텐츠. */
   emptyText?: ReactNode;
   /** 에러 상태 표시 컨텐츠. */
@@ -78,7 +78,7 @@ const AsyncSearchSelect = <T,>({
   allowClear = true,
   className,
   style,
-  dropdownMatchSelectWidth = true,
+  popupMatchSelectWidth = true,
   emptyText = DEFAULT_EMPTY_TEXT,
   errorText,
 }: AsyncSearchSelectProps<T>) => {
@@ -316,7 +316,7 @@ const AsyncSearchSelect = <T,>({
         }
       : undefined;
 
-  const handleDropdownVisibleChange = (nextOpen: boolean) => {
+  const handleOpenChange = (nextOpen: boolean) => {
     if (!isInteractive) {
       return;
     }
@@ -339,12 +339,10 @@ const AsyncSearchSelect = <T,>({
       aria-disabled={disabled}
       mode={mode === 'multiple' ? 'multiple' : undefined}
       placeholder={placeholder}
-      showSearch={isInteractive}
-      filterOption={false}
+      showSearch={isInteractive && { filterOption: false, onSearch: handleSearch }}
       open={isInteractive ? open : false}
-      onDropdownVisibleChange={handleDropdownVisibleChange}
+      onOpenChange={handleOpenChange}
       onFocus={handleFocus}
-      onSearch={handleSearch}
       options={selectOptions}
       value={selectedValue}
       onChange={handleChange}
@@ -352,7 +350,7 @@ const AsyncSearchSelect = <T,>({
       onDeselect={handleDeselect}
       allowClear={allowClear && isInteractive}
       tagRender={tagRender}
-      dropdownMatchSelectWidth={dropdownMatchSelectWidth}
+      popupMatchSelectWidth={popupMatchSelectWidth}
       notFoundContent={notFoundContent}
       loading={loading}
     />

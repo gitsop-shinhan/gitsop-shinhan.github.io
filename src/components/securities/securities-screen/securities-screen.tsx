@@ -306,7 +306,7 @@ export default function SecuritiesScreen({
       dataSource={data.rows}
       columns={tableColumns}
       pagination={false}
-      size="middle"
+      size="medium"
       onRow={(record) => ({
         onClick: () => {
           void handleSelectExecution(record.id);
@@ -340,7 +340,7 @@ export default function SecuritiesScreen({
         }}
         className={styles.searchInput}
         allowClear
-        size="middle"
+        size="medium"
       />
     ))
     : null;
@@ -364,7 +364,7 @@ export default function SecuritiesScreen({
               onChange={handleBranchChange}
               className={styles.branchSelect}
               allowClear
-              size="middle"
+              size="medium"
             />
           ) : null}
         </div>

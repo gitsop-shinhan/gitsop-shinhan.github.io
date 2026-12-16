@@ -1,17 +1,19 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import {
   InfoCircleFilled,
   SettingOutlined,
 } from '@/components/common/icons';
-import { Button, Flex, Popover, Switch, Tabs, Typography, message, theme } from 'antd';
+import { App, Button, Flex, Popover, Switch, Tabs, Typography, theme } from 'antd';
 import BackButton from '@/components/common/back-button';
 import MergeRequestStatusTag from '@/components/common/shi-tag/mr-status';
 import { useTranslations } from 'next-intl';
 import { BasicModal } from '@/components/layout';
 import { PROJECT_ROLE_PL, PROJECT_ROLE_PM } from '@/lib/constants/auth';
-import { formatDateOnly, formatRelativeOrDate } from '@/lib/utils/date';
+import CursorTooltip from '@/components/common/cursor-tooltip';
+import { MergeRequestTitleContext } from './breadcrumb-context';
+import { formatRelativeOrDate } from '@/lib/utils/date';
 import { hasIdentity } from '@/lib/auth/user-identity';
 import { useUnsavedChangesGuard } from '@/lib/hooks/use-unsaved-changes-guard';
 import { resolveApprovalScope } from '@/lib/merge-requests/approval-scope';
@@ -478,6 +480,7 @@ export default function MRDetailScreen({
   const t = useTranslations('mr');
   const tCommon = useTranslations('common');
   const { token } = theme.useToken();
+  const { message } = App.useApp();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const hasAppliedInitialScrollRef = useRef(false);
   const loadDetail = actions.onLoadDetail;
@@ -497,6 +500,12 @@ export default function MRDetailScreen({
   const [deleteSourceBranchAfterMerge, setDeleteSourceBranchAfterMerge] = useState(false);
   const [squashCommits, setSquashCommits] = useState(false);
   const resolvedData = loadedData ?? data ?? EMPTY_DETAIL_DATA;
+  const setMrTitle = useContext(MergeRequestTitleContext);
+  useEffect(() => {
+    setMrTitle?.(resolvedData.mr.mrTitle ?? '');
+    return () => setMrTitle?.('');
+  }, [setMrTitle, resolvedData.mr.mrTitle]);
+
   const initialHasCurrentUserApproved = resolvedData.ui.hasCurrentUserApproved ?? false;
   const [approvedByCurrentUser, setApprovedByCurrentUser] = useState(
     initialHasCurrentUserApproved,
@@ -1507,7 +1516,7 @@ export default function MRDetailScreen({
       const errorMessage = error instanceof Error ? error.message : '페이지 이동에 실패했습니다.';
       message.error(errorMessage);
     });
-  }, []);
+  }, [message]);
 
   const handleTabChangeRequest = useCallback((nextTab: MRTabKey) => {
     if (isEditDirty) {
@@ -1835,7 +1844,7 @@ export default function MRDetailScreen({
       ? t('detail.rebaseRequiredLocalHint')
       : t('detail.rebaseRequiredHint') :
     hasRejectedApproval ? t('detail.mergeBlockedByRejection') :
-    !isSecurityMergeApproved ? t('detail.testApplyBlockedByRinoSec') :
+    !isSecurityMergeApproved ? t('detail.mergeBlockedBySecurity') :
     remainingApprovals > 0 ? t('detail.mergeWaitingApprovals') :
     t('detail.mergeBlockedHint');
 
@@ -2432,6 +2441,7 @@ export default function MRDetailScreen({
       commentInputPlaceholder={t('detail.commentInputPlaceholder')}
       submitLabel={isEditingReviewComment ? t('detail.commentUpdateSubmit') : undefined}
       reviewComposerFocusSignal={reviewComposerFocusSignal}
+      mrInfoSeq={resolvedData.mr.mrInfoSeq ?? loadPayload?.mrInfoSeq}
       linkedTicketSummary={linkedTicketSummary}
       linkedMilestoneSummary={linkedMilestoneSummary}
       selectOptions={selectOptions}
@@ -2513,6 +2523,22 @@ export default function MRDetailScreen({
 
   return (
     <div ref={rootRef} className={styles.page} style={detailStyleVars}>
+      <CursorTooltip tips={{
+        'mr-overview': { title: t('detail.tabs.overview'), body: t('detail.tips.overview'), width: 374 },
+        'mr-commits': { title: t('detail.tabs.commits'), body: t('detail.tips.commits'), width: 312 },
+        'mr-pipelines': { title: t('detail.tabs.pipelines'), body: t('detail.tips.pipelines'), width: 345 },
+        'mr-changes': { title: t('detail.tabs.changes'), body: t('detail.tips.changes'), width: 290 },
+        'mr-merge': {
+          title: t('detail.tips.mergeTitle'),
+          body: t.rich('detail.tips.merge', { strong: (text) => <strong>{text}</strong> }),
+          width: 375,
+        },
+        'mr-comment': {
+          title: t('detail.tips.commentTitle'),
+          body: t.rich('detail.tips.comment', { strong: (text) => <strong>{text}</strong> }),
+          width: 360,
+        },
+      }} />
       <Flex vertical gap={16}>
         <div className={styles.headerBlock}>
           <div className={styles.titleRow}>
@@ -2561,7 +2587,7 @@ export default function MRDetailScreen({
                   >
                     <Button
                       icon={<SettingOutlined />}
-                      size="middle"
+                      size="medium"
                     />
                   </Popover>
                 </>
@@ -2589,8 +2615,9 @@ export default function MRDetailScreen({
             <Text className={styles.metaDivider}>·</Text>
             <Text type="secondary">
               {t('detail.updatedAt', {
-                date: formatDateOnly(
+                date: formatRelativeOrDate(
                   resolvedData.ui.updatedAt ?? resolvedData.mr.reviewerDttm ?? (mrRaw.assigneeDttm as string | undefined),
+                  tCommon,
                 ),
               })}
             </Text>
@@ -2604,12 +2631,10 @@ export default function MRDetailScreen({
             onChange={(value) => handleTabChangeRequest(value as MRTabKey)}
             type="card"
             size="small"
-            items={[
-              { key: 'overview', label: t('detail.tabs.overview') },
-              { key: 'commits', label: t('detail.tabs.commits') },
-              { key: 'pipelines', label: t('detail.tabs.pipelines') },
-              { key: 'changes', label: t('detail.tabs.changes') },
-            ]}
+            items={(['overview', 'commits', 'pipelines', 'changes'] as const).map((key) => ({
+              key,
+              label: <span data-cursor-tip={`mr-${key}`}>{t(`detail.tabs.${key}`)}</span>,
+            }))}
           />
         ) : null}
 

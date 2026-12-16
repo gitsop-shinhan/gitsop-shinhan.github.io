@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "NEXT_TELEMETRY_DISABLED=1 next dev -p 3050",
+    "dev": "NEXT_TELEMETRY_DISABLED=1 node scripts/dev.mjs",
     "build": "NEXT_TELEMETRY_DISABLED=1 next build",
     "build:pages": "PAGES_BUILD=1 NEXT_TELEMETRY_DISABLED=1 next build && node scripts/verify-pages.mjs",
     "preview:pages": "node scripts/preview-pages.mjs",
@@ -30,7 +30,7 @@
     "@gitsop/pms-sdk": "file:./lib/pms-sdk",
     "@tanstack/react-query": "^5.90.20",
     "@xyflow/react": "^12.10.0",
-    "antd": "^6.0.0",
+    "antd": "^6.7.4",
     "ckeditor5": "46.0.3",
     "dayjs": "^1.11.13",
     "lucide-react": "^0.469.0",

@@ -364,7 +364,15 @@ const CSV_ACTIVITY_RENDER_RULES: readonly ActivityRuleEntry[] = [
   {
     actor: 'SECURITY',
     object: 'SECURITY',
-    action: ['STARTED', 'DETECTED', 'FOUND'],
+    action: 'STARTED',
+    context: REPOSITORY_OR_BLANK_CONTEXT,
+    renderType: '1a',
+    variant: 'securityReview',
+  },
+  {
+    actor: 'SECURITY',
+    object: 'SECURITY',
+    action: ['COMPLETED', 'SUCCEEDED', 'DETECTED', 'FOUND'],
     context: REPOSITORY_OR_BLANK_CONTEXT,
     renderType: '2c',
     variant: 'securityReview',

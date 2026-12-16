@@ -19,7 +19,7 @@ export type ProjectRoleCode = typeof PROJECT_ROLE_CODES[number];
 
 /** 프로젝트 역할 기본 라벨 */
 export const PROJECT_ROLE_LABEL_BY_CODE: Record<ProjectRoleCode, string> = {
-  [PROJECT_ROLE_PM]: 'PM',
+  [PROJECT_ROLE_PM]: 'Project Manager',
   [PROJECT_ROLE_PL]: 'PL',
   [PROJECT_ROLE_DEV]: 'Developer',
 };

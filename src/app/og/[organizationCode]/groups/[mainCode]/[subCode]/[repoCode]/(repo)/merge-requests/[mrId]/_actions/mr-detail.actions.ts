@@ -23,6 +23,13 @@ import type {
   MergeRequestTestApproveStatus,
 } from '@/components/merge-requests/mr-detail-screen/types';
 import {
+  getMatchedTagNames,
+  selectRepresentativePipelineStatus,
+  type BuildPipelineInfo,
+  type BuildPipelineItem,
+  type RepositoryTag,
+} from '@/lib/commits/commit-list-enrichment';
+import {
   getApiClient,
   getGitMergeRequestsRequestId,
   getGitMergeRequestsRequestIdApprover,
@@ -32,6 +39,7 @@ import {
   getGitProjectsProjectIdMergeRequestsRequestIdCommits,
   getGitProjectsProjectIdMergeRequestsRequestIdNewdiff,
   getGitProjectsProjectIdRepositoryBranches,
+  getGitProjectsProjectIdRepositoryTags,
   getGitProjectsMergeReviews,
   getUserActivity,
   getMgntUserUserIdByUserId,
@@ -2747,19 +2755,29 @@ export const createMRDetailPageActions = (
               new Set(mappedCommits.map((commit) => commit.authorName?.trim()).filter(Boolean) as string[]),
             );
             try {
-              const avatarUrlByAuthorName = commitAuthorNames.length > 0
-                ? await resolveProfilesByUserNames(commitAuthorNames, client)
-                : new Map<string, ResolvedProfileEntry>();
-              const mappedCommitsWithAvatar = mappedCommits.map((commit) => ({
+              const [profiles, tags, builds] = await Promise.all([
+                resolveProfilesByUserNames(commitAuthorNames, client),
+                getGitProjectsProjectIdRepositoryTags(client, { pathParams: { projectId } })
+                  .then(response => response?.result?.tags ?? []).catch(() => []),
+                getBuildPipelineProjectId(client, { pathParams: { projectId }, query: {} })
+                  .then(response => response?.result).catch(() => undefined),
+              ]);
+              const enrichedCommits = mappedCommits.map((commit) => ({
                 ...commit,
-                authorAvatarUrl: getAvatarUrlByUserNameFromResolvedProfiles(avatarUrlByAuthorName, commit.authorName),
+                authorAvatarUrl: getAvatarUrlByUserNameFromResolvedProfiles(profiles, commit.authorName),
+                tags: getMatchedTagNames(tags as RepositoryTag[], commit.id),
+                pipelineStatus: selectRepresentativePipelineStatus({
+                  pipelines: (builds?.pipeline ?? []) as BuildPipelineItem[],
+                  infos: (builds?.info ?? []) as BuildPipelineInfo[],
+                  commitId: commit.id,
+                }),
               }));
 
               applyUpdate((prev) => ({
                 ...prev,
                 ui: {
                   ...prev.ui,
-                  commits: mappedCommitsWithAvatar,
+                  commits: enrichedCommits,
                 },
               }));
             } catch {

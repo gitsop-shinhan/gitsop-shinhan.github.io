@@ -124,7 +124,7 @@ export default function CommitListScreen({ data, actions }: CommitListScreenProp
             value={data.selectedRefLabel ?? data.selectedBranch}
             options={data.branchOptions.map((branch) => ({ label: branch, value: branch }))}
             className={styles.branchSelect}
-            suffixIcon={isBranchSelectOpen ? <UpOutlined /> : <DownOutlined />}
+            suffix={isBranchSelectOpen ? <UpOutlined /> : <DownOutlined />}
             onOpenChange={setIsBranchSelectOpen}
             onChange={(value) => {
               void actions.onChangeBranch?.(value);
@@ -138,7 +138,7 @@ export default function CommitListScreen({ data, actions }: CommitListScreenProp
             value={authorName}
             options={authorOptions}
             className={styles.authorSelect}
-            suffixIcon={isAuthorSelectOpen ? <UpOutlined /> : <DownOutlined />}
+            suffix={isAuthorSelectOpen ? <UpOutlined /> : <DownOutlined />}
             onOpenChange={setIsAuthorSelectOpen}
             onChange={setAuthorName}
           />
@@ -189,7 +189,6 @@ export default function CommitListScreen({ data, actions }: CommitListScreenProp
             }}
             emptyMessage={t('emptyMessage')}
             emptyClassName='page-empty-state'
-            useUnifiedAvatar
           />
         )}
         {data.infinite.isLoadMoreError ? (

@@ -171,15 +171,14 @@ export default function ProjectInfoSection({
           name="itbpiProject"
         >
           <Select
-            showSearch
+            showSearch={{ optionFilterProp: 'label' }}
             allowClear
             disabled={isItbpiProjectDisabled === true}
-            optionFilterProp="label"
             options={itbpiProjectOptions}
             loading={isItbpiProjectLoading === true}
             placeholder={itbpiProjectPlaceholder}
             notFoundContent={noDataLabel}
-            suffixIcon={itbpiProjectSuffixIcon}
+            suffix={itbpiProjectSuffixIcon}
             onOpenChange={setIsItbpiProjectSelectOpen}
             onChange={onChangeItbpiProject}
           />
@@ -217,7 +216,7 @@ export default function ProjectInfoSection({
                 placeholder={projectStartDatePlaceholder}
                 className={styles.fullWidthControl}
                 disabled={projectStartDateDisabled}
-                suffixIcon={datePickerSuffixIcon}
+                suffix={datePickerSuffixIcon}
               />
             </Form.Item>
           </div>
@@ -234,7 +233,7 @@ export default function ProjectInfoSection({
                 placeholder={projectEndDatePlaceholder}
                 className={styles.fullWidthControl}
                 disabled={projectEndDateDisabled}
-                suffixIcon={datePickerSuffixIcon}
+                suffix={datePickerSuffixIcon}
               />
             </Form.Item>
           </div>
@@ -314,14 +313,13 @@ export default function ProjectInfoSection({
           extra={<Typography.Text type="secondary">{kanbanTemplateCaption}</Typography.Text>}
         >
           <Select
-            showSearch
+            showSearch={{ optionFilterProp: 'label' }}
             allowClear
             disabled={isKanbanTemplateDisabled}
-            optionFilterProp="label"
             options={kanbanTemplateOptions}
             placeholder={kanbanTemplatePlaceholder}
             notFoundContent={noDataLabel}
-            suffixIcon={kanbanTemplateSuffixIcon}
+            suffix={kanbanTemplateSuffixIcon}
             onOpenChange={setIsKanbanTemplateSelectOpen}
           />
         </Form.Item>

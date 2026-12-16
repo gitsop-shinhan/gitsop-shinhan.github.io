@@ -24,7 +24,7 @@ const jetbrainsMono = localFont({
 })
 
 export const metadata: Metadata = {
-  title: 'GitSop',
+  title: 'GitSOP',
   description: 'A GitLab-like project management platform',
   icons: {
     icon: sitePath('/assets/images/solgit-logo-symbol.svg'),

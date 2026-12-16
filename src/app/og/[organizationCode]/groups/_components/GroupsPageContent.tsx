@@ -230,7 +230,7 @@ export default function GroupsPageContent() {
                 options={sortOptions}
                 className={styles.sortSelect}
                 onOpenChange={setIsSortDropdownOpen}
-                suffixIcon={isSortDropdownOpen
+                suffix={isSortDropdownOpen
                   ? <UpOutlined style={{ fontSize: 16, color: sortSelectIconColor }} />
                   : <DownOutlined style={{ fontSize: 16, color: sortSelectIconColor }} />}
               />

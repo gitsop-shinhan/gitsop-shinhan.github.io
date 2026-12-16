@@ -68,6 +68,7 @@ const BasicModal = Object.assign(function BasicModal({
       footer={footer ?? null}
       width={width}
       centered
+      transitionName="ant-fade"
       closable={false}
       mask={{ closable: maskClosable }}
       destroyOnHidden={destroyOnHidden}

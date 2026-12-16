@@ -15,7 +15,7 @@ import {
   Empty,
   Flex,
   Input,
-  List,
+  Listy,
   message,
   Select,
   Space,
@@ -127,7 +127,7 @@ export default function TagsScreen({ data, actions }: TagsScreenProps) {
 
   const rowMetaSplit = useMemo(() => (
     <Divider
-      type="vertical"
+      orientation="vertical"
       style={{
         borderColor: token.colorSplit,
         margin: 0,
@@ -178,8 +178,8 @@ export default function TagsScreen({ data, actions }: TagsScreenProps) {
     handleSelectItem(item);
   };
 
-  const getRowStyle = (itemId: string): CSSProperties => ({
-    alignItems: 'center',
+  const getRowStyle = (itemId: string, index: number): CSSProperties => ({
+    borderBlockStart: index ? `${token.lineWidth}px ${token.lineType} ${token.colorSplit}` : undefined,
     background: hoveredItemId === itemId ? token.controlItemBgHover : 'transparent',
     cursor: 'pointer',
     paddingBlock: token.paddingSM,
@@ -205,7 +205,7 @@ export default function TagsScreen({ data, actions }: TagsScreenProps) {
             options={sortOptions}
             onChange={setSortOption}
             className={styles.sortSelect}
-            suffixIcon={isSortSelectOpen ? <UpOutlined /> : <DownOutlined />}
+            suffix={isSortSelectOpen ? <UpOutlined /> : <DownOutlined />}
             onOpenChange={setIsSortSelectOpen}
           />
           <Button
@@ -223,11 +223,13 @@ export default function TagsScreen({ data, actions }: TagsScreenProps) {
               <Empty image={(<RepositoryEmptyStateImage />)} description={t('empty')} />
             </div>
           ) : (
-            <List
-              dataSource={filteredItems}
-              renderItem={(item) => (
-                <List.Item
-                  key={item.id}
+            <Listy
+              items={filteredItems}
+              rowKey="id"
+              rowHoverable={false}
+              styles={{ item: { padding: 0, borderBottom: 0 } }}
+              itemRender={(item, index) => (
+                <div
                   role="button"
                   tabIndex={0}
                   onClick={() => handleSelectItem(item)}
@@ -236,7 +238,7 @@ export default function TagsScreen({ data, actions }: TagsScreenProps) {
                   onMouseLeave={() => setHoveredItemId((current) => (
                     current === item.id ? null : current
                   ))}
-                  style={getRowStyle(item.id)}
+                  style={getRowStyle(item.id, index)}
                 >
                   <Flex
                     align="center"
@@ -290,7 +292,7 @@ export default function TagsScreen({ data, actions }: TagsScreenProps) {
                       </Dropdown>
                     </Flex>
                   </Flex>
-                </List.Item>
+                </div>
               )}
             />
           )}

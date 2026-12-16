@@ -30,17 +30,17 @@ import {
   type ReactFlowInstance,
 } from '@xyflow/react';
 import {
+  App,
   Button,
   Card,
   Empty,
   Input,
-  List,
+  Listy,
   Space,
   Spin,
   Tabs,
   Tag,
   Typography,
-  message,
   theme,
 } from 'antd';
 import RepositoryEmptyStateImage from '@/components/common/repository-empty-state-image';
@@ -225,6 +225,7 @@ export interface PipelineDatailScreenProps {
 }
 
 export default function PipelineDatailScreen({ data, actions, loadPayload }: PipelineDatailScreenProps) {
+  const { message } = App.useApp();
   const { token } = theme.useToken();
   const tCommon = useTranslations('common');
   const tPipelineCommon = useTranslations('pipeline.common');
@@ -843,89 +844,90 @@ export default function PipelineDatailScreen({ data, actions, loadPayload }: Pip
             <Text strong>{tDetail('jobsTable.stage')}</Text>
           </div>
 
-          <List
-            dataSource={resolvedData.jobs}
-            renderItem={(job) => (
-              <List.Item className={styles.jobListItem}>
-                <div
-                  className={styles.jobsRow}
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => handleSelectJob(job.id)}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault();
-                      handleSelectJob(job.id);
-                    }
-                  }}
-                  style={{ cursor: 'pointer' }}
-                >
-                  <div className={styles.jobsColStatus}>
-                    <div className={`${styles.jobsCellLine} ${styles.jobsStatusLine}`}>
-                      <JobStatusTag status={job.status} />
-                    </div>
-                    <div className={styles.jobsCellLine}>
-                      <Space size={6}>
-                        <FieldTimeOutlined className={styles.jobsMetaIcon} />
-                        <Text>{formatDuration(job.durationSec)}</Text>
-                      </Space>
-                    </div>
-                    <div className={styles.jobsCellLine}>
-                      <Space size={6}>
-                        <CalendarOutlined className={styles.jobsMetaIcon} />
-                        <Text>{getRelativeTime(job.startedAt ?? '', tCommon)}</Text>
-                      </Space>
-                    </div>
+          <Listy
+            items={resolvedData.jobs}
+            rowKey="id"
+            rowHoverable={false}
+            classNames={{ item: styles.jobListItem }}
+            itemRender={(job) => (
+              <div
+                className={styles.jobsRow}
+                role="button"
+                tabIndex={0}
+                onClick={() => handleSelectJob(job.id)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    handleSelectJob(job.id);
+                  }
+                }}
+                style={{ cursor: 'pointer' }}
+              >
+                <div className={styles.jobsColStatus}>
+                  <div className={`${styles.jobsCellLine} ${styles.jobsStatusLine}`}>
+                    <JobStatusTag status={job.status} />
                   </div>
-
-                  <div className={styles.jobsColInfo}>
-                    <div className={styles.jobsCellLine}>
-                      <Text strong>{job.name}</Text>
-                    </div>
-                    <div className={styles.jobsCellLine}>
-                      <Space size={6} wrap>
-                        <button
-                          type="button"
-                          className={styles.tagActionButton}
-                          onClick={(event) => handleOpenBranchTag(event, resolvedData.refName)}
-                        >
-                          <ShiTagLabel
-                            type="branch_single"
-                            value={resolvedData.refName || '-'}
-                            className={styles.jobsInfoLabel}
-                          />
-                        </button>
-                        <button
-                          type="button"
-                          className={styles.tagActionButton}
-                          onClick={(event) => handleOpenCommitTag(event, resolvedData.commitSha, resolvedData.refName)}
-                        >
-                          <ShiTagLabel
-                            type="commit"
-                            value={resolvedData.commitSha ? resolvedData.commitSha.slice(0, 8) : '-'}
-                            className={styles.jobsInfoLabel}
-                          />
-                        </button>
-                      </Space>
-                    </div>
-                    <div className={styles.jobsCellLine}>
-                      <span className={styles.jobsLinePlaceholder} />
-                    </div>
+                  <div className={styles.jobsCellLine}>
+                    <Space size={6}>
+                      <FieldTimeOutlined className={styles.jobsMetaIcon} />
+                      <Text>{formatDuration(job.durationSec)}</Text>
+                    </Space>
                   </div>
-
-                  <div className={styles.jobsColStage}>
-                    <div className={styles.jobsCellLine}>
-                      <span className={styles.jobsLinePlaceholder} />
-                    </div>
-                    <div className={styles.jobsCellLine}>
-                      <Text className={styles.jobsStageName}>{job.stage}</Text>
-                    </div>
-                    <div className={styles.jobsCellLine}>
-                      <span className={styles.jobsLinePlaceholder} />
-                    </div>
+                  <div className={styles.jobsCellLine}>
+                    <Space size={6}>
+                      <CalendarOutlined className={styles.jobsMetaIcon} />
+                      <Text>{getRelativeTime(job.startedAt ?? '', tCommon)}</Text>
+                    </Space>
                   </div>
                 </div>
-              </List.Item>
+
+                <div className={styles.jobsColInfo}>
+                  <div className={styles.jobsCellLine}>
+                    <Text strong>{job.name}</Text>
+                  </div>
+                  <div className={styles.jobsCellLine}>
+                    <Space size={6} wrap>
+                      <button
+                        type="button"
+                        className={styles.tagActionButton}
+                        onClick={(event) => handleOpenBranchTag(event, resolvedData.refName)}
+                      >
+                        <ShiTagLabel
+                          type="branch_single"
+                          value={resolvedData.refName || '-'}
+                          className={styles.jobsInfoLabel}
+                        />
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.tagActionButton}
+                        onClick={(event) => handleOpenCommitTag(event, resolvedData.commitSha, resolvedData.refName)}
+                      >
+                        <ShiTagLabel
+                          type="commit"
+                          value={resolvedData.commitSha ? resolvedData.commitSha.slice(0, 8) : '-'}
+                          className={styles.jobsInfoLabel}
+                        />
+                      </button>
+                    </Space>
+                  </div>
+                  <div className={styles.jobsCellLine}>
+                    <span className={styles.jobsLinePlaceholder} />
+                  </div>
+                </div>
+
+                <div className={styles.jobsColStage}>
+                  <div className={styles.jobsCellLine}>
+                    <span className={styles.jobsLinePlaceholder} />
+                  </div>
+                  <div className={styles.jobsCellLine}>
+                    <Text className={styles.jobsStageName}>{job.stage}</Text>
+                  </div>
+                  <div className={styles.jobsCellLine}>
+                    <span className={styles.jobsLinePlaceholder} />
+                  </div>
+                </div>
+              </div>
             )}
           />
         </div>
@@ -938,7 +940,7 @@ export default function PipelineDatailScreen({ data, actions, loadPayload }: Pip
       <section className={styles.panel}>
         <div className={styles.panelHeader}>
           <div className={styles.panelHeaderInner}>
-            <Space direction="vertical" size={10} className={styles.headerStack}>
+            <Space orientation="vertical" size={10} className={styles.headerStack}>
               <div className={styles.titleRow}>
                 <BackButton
                   ariaLabel={tCommon('back')}

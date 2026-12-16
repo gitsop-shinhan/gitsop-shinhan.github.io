@@ -42,7 +42,8 @@ const computeLineDiff = (oldLines: string[], newLines: string[]): DiffOp[] => {
       continue;
     }
 
-    if (j < newLength && (i === oldLength || dp[i][j + 1] >= dp[i + 1][j])) {
+    // Prefer deletions on ties so replacements show the old block first.
+    if (j < newLength && (i === oldLength || dp[i][j + 1] > dp[i + 1][j])) {
       ops.push({ type: 'insert', value: newLines[j] });
       j += 1;
       continue;

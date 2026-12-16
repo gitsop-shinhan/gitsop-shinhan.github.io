@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Button, Empty, Input, Spin, Typography, message } from 'antd';
+import { App, Button, Empty, Input, Spin, Typography } from 'antd';
 import SolPagination from '@/components/common/sol-pagination';
 import PipelineListTable from '@/components/pipelines/common/pipeline-list-table';
 import type { PipelineListItem } from '@/components/pipelines/pipeline-list-screen/types';
@@ -53,6 +53,7 @@ export default function PipelinesTab({
   onRetry,
   actions,
 }: PipelinesTabProps) {
+  const { message } = App.useApp();
   const t = useTranslations('mr');
   const router = useRouter();
   const pathname = usePathname();

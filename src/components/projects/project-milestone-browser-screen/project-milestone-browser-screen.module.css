@@ -651,7 +651,7 @@
   width: 16px;
   transform: translateX(-50%);
   z-index: 5;
-  cursor: default;
+  cursor: pointer;
 }
 
 .timelineBodyRow {

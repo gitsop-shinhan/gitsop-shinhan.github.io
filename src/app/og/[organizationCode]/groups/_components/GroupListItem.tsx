@@ -94,7 +94,7 @@ export default function GroupListItem({
 
       <Button
         type="text"
-        size="middle"
+        size="medium"
         shape="circle"
         className={styles.favoriteButton}
         icon={

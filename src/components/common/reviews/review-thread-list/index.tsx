@@ -306,6 +306,7 @@ export default function ReviewThreadList({
   const activityBodyRefCallbackByKeyRef = useRef<Record<string, (node: HTMLDivElement | null) => void>>({});
   const { token } = theme.useToken();
   const tRepo = useTranslations('repository');
+  const tDetail = useTranslations('mr.detail');
   const tActivity = useTranslations('activity');
   const tCommon = useTranslations('common');
   const tRepoWithHas = tRepo as typeof tRepo & { has?: (key: string) => boolean };
@@ -348,8 +349,7 @@ export default function ReviewThreadList({
   const isDraftOverLimit = typeof draftMaxLength === 'number'
     ? isMrTextOverLimit(draft, draftMaxLength)
     : false;
-  const resolveCommentCountLabel = (count: number) =>
-    resolveRepoMessage('commentCount', `${count} comments`, { count });
+  const resolveCommentCountLabel = (count: number) => tDetail('commentCount', { count });
   const showEmpty = threads.length === 0 && !showComposer;
   const isCenteredEmptyState = showEmpty && emptyStateLayout === 'centered';
   const resolvedActivityRenderPreset: ActivityRenderPreset = activityRenderPreset
@@ -1566,6 +1566,7 @@ export default function ReviewThreadList({
       className={isMrDetailFigmaPreset ? styles.mrDetailComposer : undefined}
     >
       <div
+        data-cursor-tip={isMrDetailFigmaPreset && !forceMarkdownEditor ? 'mr-comment' : undefined}
         className={isMrDetailFigmaPreset
         ? [
           styles.composerEditorShell,
@@ -2140,7 +2141,7 @@ export default function ReviewThreadList({
       : participants.slice(0, 2);
     const hiddenParticipantCount = Math.max(0, participants.length - visibleParticipants.length);
     const replySummaryCount = Math.max(0, thread.reviews.length - 1);
-    const commentSummaryCountLabel = `${replySummaryCount}개의 코멘트`;
+    const commentSummaryCountLabel = resolveCommentCountLabel(replySummaryCount);
     const footerLabel = shouldShowCommentSummaryFooter
       ? options.isCollapsed
         ? options.variant === 'collapsedCommentThread'

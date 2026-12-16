@@ -544,7 +544,7 @@ export default function ProjectTaskCreateScreen({
         mode={data.enableMultipleAssignees ? 'multiple' : undefined}
         maxTagCount={data.enableMultipleAssignees ? 'responsive' : undefined}
         allowClear={data.matchMrApproverExperience === true}
-        showSearch={data.matchMrApproverExperience === true}
+        showSearch={data.matchMrApproverExperience === true && { filterOption: matchesSelectSearch }}
         className={[
           styles.select,
           data.matchMrApproverExperience === true ? styles.assigneeSelect : '',
@@ -555,9 +555,6 @@ export default function ProjectTaskCreateScreen({
         popupMatchSelectWidth={false}
         listHeight={180}
         getPopupContainer={data.matchMrApproverExperience === true ? getSelectPopupContainer : undefined}
-        filterOption={data.matchMrApproverExperience === true
-          ? ((inputValue, option) => matchesSelectSearch(inputValue, option))
-          : undefined}
         tagRender={data.matchMrApproverExperience === true
           ? ({ value, label, closable, onClose }) => (
             <Tag

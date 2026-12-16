@@ -1,3 +1,4 @@
+import { members } from '@/demo/team';
 import type { MRCreateScreenData } from './types';
 
 const twoHoursAgo = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString();
@@ -20,7 +21,8 @@ export const mockMRCreateScreenData: MRCreateScreenData = {
       label: 'feature/ui-mr-create',
       commit: {
         title: 'feat: add merge request create screen skeleton',
-        authorName: 'Kim San',
+        authorName: members[2].name,
+        authorAvatarUrl: members[2].userProfiles,
         tag: 'frontend',
         authoredAt: twoHoursAgo,
         sha: '7e14d75400000000000000000000000000000001',
@@ -34,8 +36,8 @@ export const mockMRCreateScreenData: MRCreateScreenData = {
       label: 'feature/no-change',
       commit: {
         title: 'chore: sync branch metadata',
-        authorName: 'Lee Jisu',
-        authorAvatarUrl: '',
+        authorName: members[1].name,
+        authorAvatarUrl: members[1].userProfiles,
         tag: 'chore',
         authoredAt: yesterday,
         sha: 'a12bc3de00000000000000000000000000000002',
@@ -65,7 +67,8 @@ export const mockMRCreateScreenData: MRCreateScreenData = {
       label: 'master',
       commit: {
         title: 'fix: stabilize dashboard SSR hydration',
-        authorName: 'Park Mina',
+        authorName: members[3].name,
+        authorAvatarUrl: members[3].userProfiles,
         tag: 'fix',
         authoredAt: twoHoursAgo,
         sha: '44aa92cc00000000000000000000000000000004',
@@ -79,8 +82,8 @@ export const mockMRCreateScreenData: MRCreateScreenData = {
       label: 'develop',
       commit: {
         title: 'feat: update notifications panel',
-        authorName: 'Choi Wooseok',
-        authorAvatarUrl: '',
+        authorName: members[4].name,
+        authorAvatarUrl: members[4].userProfiles,
         tag: 'feature',
         authoredAt: yesterday,
         sha: '2087bb1900000000000000000000000000000005',
@@ -90,11 +93,9 @@ export const mockMRCreateScreenData: MRCreateScreenData = {
       },
     },
   ],
-  reviewerOptions: [
-    { value: 'kim-san', label: '김산한 (kim-san)', tagLabel: '김산한' },
-    { value: 'lee-san', label: '이산한 (lee-san)', tagLabel: '이산한' },
-    { value: 'park-san', label: '박산한 (park-san)', tagLabel: '박산한' },
-  ],
+  reviewerOptions: members.slice(1, 4).map(({ userId, name }) => ({
+    value: userId, label: `${name} (${userId})`, tagLabel: name,
+  })),
   taskOptions: [
     {
       value: '101:1234',
@@ -188,7 +189,7 @@ export const mockMRCreateScreenData: MRCreateScreenData = {
     targetBranch: 'master',
     title: '',
     description: '',
-    approverIds: ['kim-san', 'lee-san'],
+    approverIds: [members[1].userId, members[2].userId],
     taskValue: '101:1234',
     deleteSourceBranch: false,
     isDraft: false,

@@ -327,7 +327,7 @@ export default function TableMR({
         columns={visibleColumns}
         dataSource={data}
         pagination={false}
-        size="middle"
+        size="medium"
         scroll={{ x: 1280 }}
         locale={{ emptyText: emptyContent }}
         onChange={handleTableChange}
