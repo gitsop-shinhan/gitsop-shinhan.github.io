@@ -25,7 +25,7 @@ import {
 } from '@/components/pipelines/common/pipeline-status';
 import { copyToClipboard } from '@/lib/utils/clipboard';
 import {
-  PIPELINE_RUNNING_REFRESH_INTERVAL_MS,
+  startPipelinePolling,
   shouldRefreshPipelineJobLogWhileRunning,
 } from '@/lib/pipelines/refresh-policy';
 import darkFigmaTokens from '@/lib/theme/figmaTokens.dark.json';
@@ -548,13 +548,11 @@ export default function PipelineJobLogScreen({ data, actions, loadPayload }: Pip
       }
     };
 
-    const intervalId = window.setInterval(() => {
-      void pollJobLog();
-    }, PIPELINE_RUNNING_REFRESH_INTERVAL_MS);
+    const stopPolling = startPipelinePolling(pollJobLog);
 
     return () => {
       canceled = true;
-      window.clearInterval(intervalId);
+      stopPolling();
     };
   }, [actions.onLoadJobLog, applyLoadedData, isLoadingJobLog, loadPayload, shouldAutoRefreshJobLog]);
 

@@ -33,7 +33,7 @@ import type {
 } from './actions';
 import { toPipelineDisplayIid } from '@/lib/normalizers/pipeline-route';
 import {
-  PIPELINE_RUNNING_REFRESH_INTERVAL_MS,
+  startPipelinePolling,
   shouldRefreshPipelineListWhileRunning,
 } from '@/lib/pipelines/refresh-policy';
 import { canPlayManualPipelineJob } from '@/lib/pipelines/manual-job-play';
@@ -370,13 +370,11 @@ export default function PipelineListScreen({
       }
     };
 
-    const intervalId = window.setInterval(() => {
-      void pollList();
-    }, PIPELINE_RUNNING_REFRESH_INTERVAL_MS);
+    const stopPolling = startPipelinePolling(pollList);
 
     return () => {
       canceled = true;
-      window.clearInterval(intervalId);
+      stopPolling();
     };
   }, [actions.onLoadList, isLoadingList, loadPayload, shouldAutoRefreshList]);
 

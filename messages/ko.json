@@ -140,8 +140,7 @@
     "passwordPlaceholder": "비밀번호를 입력해 주세요.",
     "loginFailed": "아이디 또는 비밀번호가 올바르지 않습니다.",
     "loginError": "로그인할 수 없습니다. 다시 시도해 주세요.",
-    "footerText": "Shinhan DevSecOps Platform",
-    "testLogin": "테스트"
+    "footerText": "Shinhan DevSecOps Platform"
   },
   "dashboard": {
     "juryWelcome": {
@@ -755,7 +754,6 @@
           "milestoneName": "마일스톤 이름",
           "milestoneId": "마일스톤 ID"
         },
-        "exportButtonLabel": "CSV Export",
         "empty": "마일스톤이 없습니다.",
         "emptyProjectTitle": "프로젝트를 선택해 주세요.",
         "actionFailed": "요청 처리에 실패했습니다.",
@@ -1208,7 +1206,6 @@
           "assignee": "이슈 담당자"
         },
         "commentAction": "의견 작성",
-        "export": "Export",
         "commentModal": {
           "title": "의견 작성",
           "readonlyTitle": "의견 확인",
@@ -3537,7 +3534,6 @@
     "pipelineLog": "Pipeline job log context가 없습니다. onLoadJobLog를 먼저 호출해주세요.",
     "pipelineList": "Pipeline list context가 없습니다. onLoadList를 먼저 호출해주세요.",
     "pipelineBranch": "branch가 비어 있어 Pipeline 실행을 요청할 수 없습니다.",
-    "download": "현재는 다운로드 할 수 없습니다.",
     "securityDetail": "Security pipeline detail context가 없습니다.",
     "securityPipeline": "보안 파이프라인",
     "securityLog": "Security pipeline job log context가 없습니다.",

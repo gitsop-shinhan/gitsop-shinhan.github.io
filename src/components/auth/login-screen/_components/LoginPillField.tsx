@@ -1,8 +1,10 @@
 'use client';
 
 import type { ChangeEvent, HTMLAttributes, KeyboardEvent, ReactNode } from 'react';
-import { EyeInvisibleOutlined, EyeOutlined } from '@ant-design/icons';
+import { EyeOutlined } from '@ant-design/icons';
 import { Form, Input } from 'antd';
+import Image from 'next/image';
+import { sitePath } from '@/lib/utils/site-path';
 import { joinClassNames } from '../_lib/joinClassNames';
 import styles from '../login-screen.module.css';
 
@@ -25,9 +27,9 @@ type LoginPillFieldProps = {
 };
 
 function buildPasswordIcon(visible: boolean) {
-  const Icon = visible ? EyeOutlined : EyeInvisibleOutlined;
-
-  return <Icon className={styles.passwordVisibilityIcon} />;
+  return visible ? <EyeOutlined className={styles.passwordVisibilityIcon} /> : (
+    <Image src={sitePath('/assets/images/login/eye-invisible.svg')} alt="" width={16} height={16} />
+  );
 }
 
 export default function LoginPillField({
@@ -49,6 +51,7 @@ export default function LoginPillField({
 }: LoginPillFieldProps) {
   const sharedProps = {
     size: 'large' as const,
+    'aria-label': placeholder,
     placeholder,
     disabled,
     value,

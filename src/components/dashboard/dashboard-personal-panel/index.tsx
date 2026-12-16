@@ -181,13 +181,19 @@ function DashboardPersonalPanelGamificationTutorialOverlay({ onClose }: { onClos
         </button>
         <div className={styles.tutorialContent}>
           <div className={styles.tutorialStage}>
-            <Image
-              src={step.imageSrc}
-              alt=''
-              fill
-              aria-hidden
-              className={styles.tutorialStageImage}
-            />
+            {GAMIFICATION_TUTORIAL_STEPS.map(({ key, imageSrc }, index) => (
+              <Image
+                key={key}
+                src={imageSrc}
+                alt=''
+                fill
+                sizes='406px'
+                loading='eager'
+                hidden={index !== stepIndex}
+                aria-hidden
+                className={styles.tutorialStageImage}
+              />
+            ))}
           </div>
           <div className={styles.tutorialTextBlock} aria-live="polite">
             <p className={styles.tutorialTitle}>

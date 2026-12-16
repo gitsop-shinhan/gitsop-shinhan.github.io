@@ -58,7 +58,7 @@ import { copyToClipboard } from '@/lib/utils/clipboard';
 import { formatRelativeOrDateAfterYear } from '@/lib/utils/date';
 import { toPipelineDisplayIid } from '@/lib/normalizers/pipeline-route';
 import {
-  PIPELINE_RUNNING_REFRESH_INTERVAL_MS,
+  startPipelinePolling,
   shouldRefreshPipelineDetailWhileRunning,
 } from '@/lib/pipelines/refresh-policy';
 import { canPlayManualPipelineJob } from '@/lib/pipelines/manual-job-play';
@@ -357,13 +357,11 @@ export default function PipelineDatailScreen({ data, actions, loadPayload }: Pip
       }
     };
 
-    const intervalId = window.setInterval(() => {
-      void pollDetail();
-    }, PIPELINE_RUNNING_REFRESH_INTERVAL_MS);
+    const stopPolling = startPipelinePolling(pollDetail);
 
     return () => {
       canceled = true;
-      window.clearInterval(intervalId);
+      stopPolling();
     };
   }, [actions.onLoadDetail, isLoadingDetail, loadPayload, shouldAutoRefreshDetail]);
 

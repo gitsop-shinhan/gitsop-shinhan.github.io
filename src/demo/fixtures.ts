@@ -37,7 +37,8 @@ function gitData(path: string, query: Query) {
   if (path === '/user/activity') {
     const feed = query.mrinfoseq ? reviewActivity(Number(query.mrinfoseq))
       : query.taskId ? ticketActivity(Number(query.taskId)) : activities;
-    const list = feed.filter(item => (!query.object || String(query.object).split(',').includes(item.object))
+    const objects = query.object ? new Set(String(query.object).split(',')) : null;
+    const list = feed.filter(item => (!objects || objects.has(item.object))
       && (!query.projectId || String(query.projectId) === item.projectId)
       && (!query.mrinfoseq || String(query.mrinfoseq) === item.mrInfoSeq)
       && (!query.taskId || String(query.taskId) === item.taskId));
@@ -95,7 +96,6 @@ function read(path: string, query: Query) {
   if (/^\/(projects|templates)(\/|$)/.test(path) || path === '/project/my') return projectData(path, query);
   if (path === '/game/api/v1/stats/daily') return dailyStats(query);
   if (path.startsWith('/api/v4/channels/')) return { id: path.split('/').pop(), name: 'mobile', display_name: 'Mobile Banking' };
-  if (path.endsWith('/download')) return new Blob(['GitSOP demo report']);
   const result = gitData(path, query);
   if (typeof result === 'string' || result === undefined) return result;
   return { resultCode: 200, resultMessage: 'OK', result };

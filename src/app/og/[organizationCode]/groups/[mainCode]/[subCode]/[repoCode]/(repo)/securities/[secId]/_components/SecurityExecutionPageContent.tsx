@@ -1,6 +1,5 @@
 'use client';
 
-import { clientFeedback } from '@/i18n/client-feedback';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
@@ -18,10 +17,8 @@ import {
   normalizeSecurityExecutionDetail,
   pickSecurityVulnerability,
 } from '@/lib/normalizers/security';
-import { downloadBlob } from '@/lib/utils/download-file';
 import { resolveProfilesByUserIds } from '@/lib/utils/user-profile-avatar';
 import {
-  downloadSecurityVulnerabilityReport,
   getApiClient,
   getMngtSecSecId,
   postMngtSecSecId,
@@ -267,26 +264,6 @@ export default function SecurityExecutionPageContent({ secId }: SecurityExecutio
           `${basePath}/securities/${encodeURIComponent(decodedSecId)}/pipelines/${encodeURIComponent(pipelineBuildId)}${query ? `?${query}` : ''}`,
         );
       },
-      onDownload: async () => {
-        const downloadVulnId = detail.vulnId?.trim();
-        if (!downloadVulnId) {
-          throw new Error(clientFeedback('download'));
-        }
-
-        try {
-          const response = await downloadSecurityVulnerabilityReport(getApiClient(), downloadVulnId);
-          const blob = response.data instanceof Blob
-            ? response.data
-            : new Blob([response.data]);
-
-          downloadBlob({
-            blob,
-            filename: `security-execution-${decodedSecId}.csv`,
-          });
-        } catch {
-          throw new Error(clientFeedback('download'));
-        }
-      },
       onLoadCommentState: async () => {
         if (projectId <= 0) {
           throw new Error(tList('projectIdMissing'));
@@ -355,7 +332,6 @@ export default function SecurityExecutionPageContent({ secId }: SecurityExecutio
       decodedSecId,
       detail.branchName,
       detail.systemEnv,
-      detail.vulnId,
       detail.vulnType,
       organizationCode,
       pipelineBuildId,

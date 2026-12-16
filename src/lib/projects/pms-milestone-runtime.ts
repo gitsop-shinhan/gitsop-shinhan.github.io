@@ -80,26 +80,9 @@ export const buildPmsTaskCode = (task: PmsTaskItem) => {
   return `TICKET-${String(task.taskId)}`;
 };
 
-export const parsePmsAssigneeNames = (
-  assigneeId: string,
-  members: PmsProjectMemberItem[],
-  resolvedAssigneeMaps?: PmsResolvedAssigneeMaps,
-) => {
-  const memberById = new Map(
-    members.map((member) => [member.userId, member.userNm?.trim() || member.userId]),
-  );
-
-  return parsePmsAssigneeIds(assigneeId)
-    .map((userId) => (
-      resolvedAssigneeMaps?.displayNameByUserId?.get(userId)
-      ?? memberById.get(userId)
-      ?? userId
-    ));
-};
-
 const resolvePmsMilestoneAuthorName = (
   milestone: PmsMilestoneItem,
-  members: PmsProjectMemberItem[],
+  memberNames: ReadonlyMap<string, string>,
   resolvedAssigneeMaps?: PmsResolvedAssigneeMaps,
 ) => {
   const creatorUserName = milestone.creatorUserName?.trim();
@@ -117,7 +100,7 @@ const resolvePmsMilestoneAuthorName = (
     return resolvedName;
   }
 
-  const memberName = members.find((member) => member.userId === createdByUserId)?.userNm?.trim();
+  const memberName = memberNames.get(createdByUserId);
   if (memberName) {
     return memberName;
   }
@@ -128,7 +111,7 @@ const resolvePmsMilestoneAuthorName = (
 const toMilestoneTicket = (
   task: PmsTaskItem,
   milestone: PmsMilestoneItem,
-  members: PmsProjectMemberItem[],
+  memberNames: ReadonlyMap<string, string>,
   columns: PmsKanbanColumnItem[],
   resolvedAssigneeMaps?: PmsResolvedAssigneeMaps,
 ): MilestoneTicket => {
@@ -148,7 +131,9 @@ const toMilestoneTicket = (
     progressStatus: resolvePmsTaskProgressStatus(task.statusColumnId, columns) as MilestoneTicketProgressStatus,
     statusColumnId: task.statusColumnId,
     statusColumnName,
-    assigneeNames: parsePmsAssigneeNames(task.assigneeId, members, resolvedAssigneeMaps),
+    assigneeNames: assigneeIds.map((id) => (
+      resolvedAssigneeMaps?.displayNameByUserId?.get(id) ?? memberNames.get(id) ?? id
+    )),
     assigneeAvatarSrc: assigneeIds[0]
       ? resolvedAssigneeMaps?.avatarSrcByUserId?.get(assigneeIds[0])
       : undefined,
@@ -160,35 +145,35 @@ const toMilestoneTicket = (
 const toMilestoneSummary = (
   resource: PmsMilestoneProjectResource,
   milestone: PmsMilestoneItem,
+  milestoneTasks: PmsTaskItem[],
+  memberNames: ReadonlyMap<string, string>,
   now: Date,
   resolvedAssigneeMaps?: PmsResolvedAssigneeMaps,
 ): MilestoneSummary => {
-  const milestoneTasks = resource.tasks
-    .filter((task) => task.milestoneId === milestone.milestoneId)
-    .sort((left, right) => {
-      const leftCreatedAt = toSortableTimestamp(left.createdAt);
-      const rightCreatedAt = toSortableTimestamp(right.createdAt);
+  milestoneTasks.sort((left, right) => {
+    const leftCreatedAt = toSortableTimestamp(left.createdAt);
+    const rightCreatedAt = toSortableTimestamp(right.createdAt);
 
-      if (typeof leftCreatedAt === 'number' && typeof rightCreatedAt === 'number') {
-        const createdAtDiff = rightCreatedAt - leftCreatedAt;
-        if (createdAtDiff !== 0) {
-          return createdAtDiff;
-        }
-      } else if (typeof leftCreatedAt === 'number') {
-        return -1;
-      } else if (typeof rightCreatedAt === 'number') {
-        return 1;
+    if (typeof leftCreatedAt === 'number' && typeof rightCreatedAt === 'number') {
+      const createdAtDiff = rightCreatedAt - leftCreatedAt;
+      if (createdAtDiff !== 0) {
+        return createdAtDiff;
       }
+    } else if (typeof leftCreatedAt === 'number') {
+      return -1;
+    } else if (typeof rightCreatedAt === 'number') {
+      return 1;
+    }
 
-      return right.taskId - left.taskId;
-    });
+    return right.taskId - left.taskId;
+  });
 
   const tickets = milestoneTasks.map((task) => (
-    toMilestoneTicket(task, milestone, resource.members, resource.columns, resolvedAssigneeMaps)
+    toMilestoneTicket(task, milestone, memberNames, resource.columns, resolvedAssigneeMaps)
   ));
-  const authorName = resolvePmsMilestoneAuthorName(milestone, resource.members, resolvedAssigneeMaps);
+  const authorName = resolvePmsMilestoneAuthorName(milestone, memberNames, resolvedAssigneeMaps);
   const progressPercent = getMilestoneProgressPercent(tickets);
-  const status = getMilestoneStatus({
+  const record = {
     id: String(milestone.milestoneId),
     code: buildPmsMilestoneCode(milestone),
     projectId: String(resource.project.pmsId),
@@ -201,24 +186,12 @@ const toMilestoneSummary = (
     authorRole: '-',
     createdAt: milestone.createdAt ?? '',
     updatedAt: milestone.updatedAt ?? '',
-  }, tickets, now);
+  };
+  const status = getMilestoneStatus(record, tickets, now);
   const assigneeNames = getMilestoneAssigneeNames(tickets);
 
   return {
-    milestone: {
-      id: String(milestone.milestoneId),
-      code: buildPmsMilestoneCode(milestone),
-      projectId: String(resource.project.pmsId),
-      name: milestone.name,
-      description: milestone.description ?? '',
-      startDate: milestone.startDate,
-      endDate: milestone.endDate,
-      ticketIds: tickets.map((ticket) => ticket.id),
-      authorName,
-      authorRole: '-',
-      createdAt: milestone.createdAt ?? '',
-      updatedAt: milestone.updatedAt ?? '',
-    },
+    milestone: record,
     project: {
       id: String(resource.project.pmsId),
       code: buildPmsMilestoneProjectCode(resource.project),
@@ -239,7 +212,20 @@ export const buildPmsMilestoneSummaries = (
   now: Date = new Date(),
   resolvedAssigneeMaps?: PmsResolvedAssigneeMaps,
 ) => {
+  const memberNames = new Map(
+    resource.members.map((member) => [member.userId, member.userNm?.trim() || member.userId]),
+  );
+  const tasksByMilestone = new Map<number, PmsTaskItem[]>();
+  for (const task of resource.tasks) {
+    if (task.milestoneId == null) continue;
+    const group = tasksByMilestone.get(task.milestoneId);
+    if (group) group.push(task);
+    else tasksByMilestone.set(task.milestoneId, [task]);
+  }
+
   return resource.milestones
-    .map((milestone) => toMilestoneSummary(resource, milestone, now, resolvedAssigneeMaps))
+    .map((milestone) => toMilestoneSummary(
+      resource, milestone, tasksByMilestone.get(milestone.milestoneId) ?? [], memberNames, now, resolvedAssigneeMaps,
+    ))
     .sort(compareMilestones);
 };

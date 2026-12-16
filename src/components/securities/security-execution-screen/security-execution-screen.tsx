@@ -1,6 +1,6 @@
 'use client';
 
-import { DownloadOutlined, FormOutlined } from '@ant-design/icons';
+import { FormOutlined } from '@ant-design/icons';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import BackButton from '@/components/common/back-button';
 import ProfileAvatar from '@/components/common/profile-avatar';
@@ -58,7 +58,6 @@ export default function SecurityExecutionScreen({ data, actions }: SecurityExecu
   const lockRef = useRef(false);
   const isDetailMode = Boolean(data.selectedVulnerability);
   const isPipelineNavigable = Boolean(data.summary.pipelineBuildId);
-  const isDownloadDisabled = Boolean(data.isLoading || data.isLoadingMore);
   const isReadonlyCommentModal = commentModalState?.mode === 'readonly';
   const isReadonlyCommentAction = data.summary.approveCheck === true;
   const commentActionLabel = isReadonlyCommentAction ? t('commentModal.readonlyTitle') : t('commentAction');
@@ -105,10 +104,6 @@ export default function SecurityExecutionScreen({ data, actions }: SecurityExecu
   const onActionError = useCallback((error: unknown) => {
     messageApi.error(error instanceof Error ? error.message : t('actionFailed'));
   }, [messageApi, t]);
-
-  const handleDownload = useCallback(() => {
-    void Promise.resolve(actions.onDownload()).catch(onActionError);
-  }, [actions, onActionError]);
 
   const handleCloseCommentModal = useCallback(() => {
     setCommentModalState(null);
@@ -308,24 +303,14 @@ export default function SecurityExecutionScreen({ data, actions }: SecurityExecu
           </Title>
         </div>
         {!isDetailMode ? (
-          <div className={styles.titleActions}>
-            <Button
-              icon={<DownloadOutlined />}
-              className={styles.downloadActionButton}
-              disabled={isDownloadDisabled}
-              onClick={handleDownload}
-            >
-              {t('export')}
-            </Button>
-            <Button
-              icon={<FormOutlined />}
-              className={styles.commentActionButton}
-              loading={isCommentStateLoading}
-              onClick={handleOpenCommentModal}
-            >
-              {commentActionLabel}
-            </Button>
-          </div>
+          <Button
+            icon={<FormOutlined />}
+            className={styles.commentActionButton}
+            loading={isCommentStateLoading}
+            onClick={handleOpenCommentModal}
+          >
+            {commentActionLabel}
+          </Button>
         ) : null}
       </div>
 

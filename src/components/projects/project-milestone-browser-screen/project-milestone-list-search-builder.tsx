@@ -229,8 +229,9 @@ export default function ProjectMilestoneListSearchBuilder({
     <Dropdown
       open={isDropdownOpen}
       trigger={['click']}
-      onOpenChange={(nextOpen) => {
-        setIsDropdownOpen(nextOpen);
+      onOpenChange={(nextOpen, { source }) => {
+        // Selecting a field should keep the menu open for its values.
+        if (source === 'trigger') setIsDropdownOpen(nextOpen);
       }}
       menu={{
         items: menuItems,
@@ -249,12 +250,6 @@ export default function ProjectMilestoneListSearchBuilder({
           placeholder={!hasAppliedCriteria && !pendingField ? placeholder : ''}
           aria-label={searchAriaLabel}
           value={draftKeyword}
-          onClick={() => {
-            setIsDropdownOpen(true);
-          }}
-          onFocus={() => {
-            setIsDropdownOpen(true);
-          }}
           onChange={(event) => {
             setDraftKeyword(event.target.value);
             setIsDropdownOpen(true);

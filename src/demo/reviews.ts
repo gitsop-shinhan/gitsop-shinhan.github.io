@@ -2,12 +2,12 @@ import { date, page, type Query } from './common.ts';
 import { currentUser, members } from './team.ts';
 import { commits, repositories } from './repositories.ts';
 import { frontendCommits, frontendId } from './frontend-repository.ts';
-import { projects, projectTasks } from './projects.ts';
+import { findProjectTask, projects } from './projects.ts';
 import type { MergeRequestPmsInfo } from '../lib/merge-requests/mr-pms-info.ts';
 import type { PostGitMergeRequestsRequestIdApproverRequestBody } from '../../lib/api-sdk/src/types/git.ts';
 import type { ReviewCreateRequest, ReviewItem } from '../types/review.ts';
 import {
-  automatedReviewMinutes, eventMinutes, featured, storiesFor, storyCommits, storyDiff, updatedMinutes, type ReviewStory,
+  automatedReviewMinutes, eventMinutes, featured, storiesFor, storyCommitId, storyCommits, storyDiff, updatedMinutes, type ReviewStory,
 } from './review-stories.ts';
 
 type ReviewEdit = {
@@ -61,10 +61,10 @@ export function toRequest(story: ReviewStory) {
   const approveStatus = story.state === 'M' ? 'RM' : story.state === 'C' ? 'R1'
     : process.processing === reviewers.length ? 'RP' : 'R';
   const project = projects.find(item => item.pmsId === repo.pmsInfo.pmsId)!;
-  const task = story.ticket ? projectTasks(project.pmsId).find(item => item.taskId === story.ticket) : undefined;
+  const task = story.ticket ? findProjectTask(story.ticket, project.pmsId) : undefined;
   return {
     mrInfoSeq: story.id, mergeRequestIid: String(story.id), envGrpNm: currentUser.gitType,
-    headSha: storyCommits(story)[0].id,
+    headSha: storyCommitId(story),
     prjId: repo.projectId, prjNm: repo.name, sourceBranchNm: story.branch,
     targetBranchNm: repo.id === frontendId ? 'dev' : story.id < 10000 ? 'develop' : 'main',
     mrTitle: story.title, mrDesc: edit?.mrDesc ?? story.description,
@@ -95,7 +95,7 @@ export function storyById(id: number) {
 
 function diffRefs(story: ReviewStory) {
   const base = story.projectId === frontendId ? frontendCommits[0] : commits[1];
-  return { base_sha: base.id, start_sha: base.id, head_sha: storyCommits(story)[0].id };
+  return { base_sha: base.id, start_sha: base.id, head_sha: storyCommitId(story) };
 }
 
 type DemoComment = ReviewItem & { mergeRequestIid: string; createAt: string };
@@ -217,8 +217,8 @@ export function reviewData(path: string, query: Query) {
     const { items, paginationInfo } = page(comments, query);
     return { mrReviews: items, paginationInfo };
   }
-  const request = toRequest(story);
   if (path.startsWith('/git/project/')) {
+    const request = toRequest(story);
     return { mr: {
       id: story.id, iid: story.id, projectId: story.projectId,
       title: request.mrTitle, description: request.mrDesc, author: request.requester,
@@ -228,7 +228,7 @@ export function reviewData(path: string, query: Query) {
       mergeStatus: 'can_be_merged', hasConflicts: false, rebase: false,
     } };
   }
-  if (Number(id)) return { mrInfo: request };
+  if (Number(id)) return { mrInfo: toRequest(story) };
   const history = id === 'hist';
   const source = history ? repositoryHistory(parts[3]) : [
     ...featured.map(toRequest),

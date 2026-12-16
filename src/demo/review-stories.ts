@@ -813,8 +813,9 @@ export function reviewRuns(story: ReviewStory) {
 
 // The author pushes the final revision. Earlier work is shared by the branch contributors.
 export function commitAuthor(story: ReviewStory, index: number) {
+  if (index % 3 === 0) return members[story.author];
   const contributors = members.filter((_, id) => id !== story.author && !story.reviewers.includes(id));
-  return index % 3 === 0 || !contributors.length
+  return !contributors.length
     ? members[story.author]
     : contributors[(story.id + index - 1) % contributors.length];
 }
@@ -825,10 +826,13 @@ export function commitPushMinutes(story: ReviewStory, index: number) {
   return index === 0 ? pushMinutes(story) : eventMinutes(story, progress);
 }
 
-export function storyCommits(story: ReviewStory) {
+export function storyCommitId(story: ReviewStory, index = 0) {
   // Preserve the original commit links and reserve a larger range for grouped changes.
   const seed = story.id * (story.subjects ? 100 : 10);
-  const hash = (index: number) => ((Math.imul(seed + index, 0x9e3779b1) >>> 0).toString(16).padStart(8, '0')).repeat(5);
+  return (Math.imul(seed + index, 0x9e3779b1) >>> 0).toString(16).padStart(8, '0').repeat(5);
+}
+
+export function storyCommits(story: ReviewStory) {
   const subjects = story.subjects ?? story.changes.map(([, title]) => title);
   return subjects.map((title, i) => {
     const author = commitAuthor(story, i);
@@ -838,9 +842,10 @@ export function storyCommits(story: ReviewStory) {
       ? Math.max(story.age, pushMinutes(story) + 1440) + (i - 1) * 35
       : commitPushMinutes(story, i);
     const timestamp = date(0, minutes);
+    const id = storyCommitId(story, i);
     return {
-      id: hash(i), short_id: hash(i).slice(0, 8), title, message: title,
-      parent_ids: i + 1 < subjects.length ? [hash(i + 1)] : [],
+      id, short_id: id.slice(0, 8), title, message: title,
+      parent_ids: i + 1 < subjects.length ? [storyCommitId(story, i + 1)] : [],
       author_name: author.name, committer_name: author.name, author_email: author.userId + '@example.invalid',
       created_at: timestamp, authored_date: timestamp, committed_date: timestamp,
     };

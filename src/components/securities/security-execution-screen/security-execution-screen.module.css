@@ -18,18 +18,10 @@
   gap: 16px;
 }
 
-.titleActions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
 .title {
   margin: 0 !important;
 }
 
-.downloadActionButton,
 .commentActionButton {
   flex-shrink: 0;
   border-radius: var(--ant-border-radius-lg, 12px);
@@ -239,13 +231,6 @@
     flex-direction: column;
   }
 
-  .titleActions {
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .downloadActionButton,
   .commentActionButton {
     width: 100%;
   }

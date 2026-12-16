@@ -1,4 +1,4 @@
-import { automatedReviewMinutes, commitPushMinutes, reviewRuns, storiesFor, storyCommits, type ReviewStory } from './review-stories.ts';
+import { automatedReviewMinutes, commitPushMinutes, reviewRuns, storiesFor, storyCommitId, storyCommits, type ReviewStory } from './review-stories.ts';
 import { date, type Query } from './common.ts';
 import { frontendBranches, frontendId } from './frontend-repository.ts';
 import { branches, repositories, servers } from './repositories.ts';
@@ -29,7 +29,19 @@ function earlierBuildStatus(
   return 'success';
 }
 
+// Only the seeded runs are stable. Resolve timestamps and filters for each request.
+const runsByRepository = new WeakMap<Repository, ReturnType<typeof buildPipelineRuns>>();
+
 export function pipelineRuns(repo: Repository) {
+  let runs = runsByRepository.get(repo);
+  if (!runs) {
+    runs = buildPipelineRuns(repo);
+    runsByRepository.set(repo, runs);
+  }
+  return runs;
+}
+
+function buildPipelineRuns(repo: Repository) {
   const refs = repo.id === frontendId ? frontendBranches : branches;
   const reviews = storiesFor(repo).filter(story => story.pipeline);
   return [
@@ -37,7 +49,7 @@ export function pipelineRuns(repo: Repository) {
       ref: branch.name, sha: branch.commit.id, status: 'success' as const, started: i * 1440 + 10,
     })),
     ...reviews.flatMap(story => reviewRuns(story).map(attempt => ({
-      ...attempt, ref: story.branch, sha: storyCommits(story)[0].id, author: members[story.author].name,
+      ...attempt, ref: story.branch, sha: storyCommitId(story), author: members[story.author].name,
     }))),
     ...refs.slice(2 + reviews.length).map((branch, i) => ({
       ref: branch.name, sha: branch.commit.id, status: 'success' as const, started: (i + 2) * 1440,
@@ -134,19 +146,19 @@ export function buildData(path: string, query: Query) {
     return { secList };
   }
   const runs = pipelineRuns(repo);
-  const pipeline = runs.map(({ id, ref, sha, status, started }) => ({
+  const toPipeline = ({ id, ref, sha, status, started }: (typeof runs)[number]) => ({
     id, project_id: repo.id, sha, ref, status,
     created_at: date(0, started), updated_at: date(0, Math.max(0, started - 4)),
     projectNm: repo.name, jobName: repo.name,
     builds: [{ id: String(id), displayName: '#' + id, timestamp: Date.parse(date(0, started)),
       result: status === 'success' ? 'SUCCESS' : status === 'failed' ? 'FAILURE' : status === 'canceled' ? 'ABORTED' : null,
       inProgress: status === 'running', actions: [{ parameters: [{ name: 'BRANCH', value: ref }] }] }],
-  }));
+  });
   if (parts.length >= 6) {
     const isJob = parts[5] === 'job';
     const buildId = isJob ? parts[6].slice(0, -1) : parts[5];
-    const run = pipeline.find(item => String(item.id) === buildId) ?? pipeline[0];
-    const source = runs[pipeline.indexOf(run)];
+    const source = runs.find(item => String(item.id) === buildId) ?? runs[0];
+    const run = toPipeline(source);
     const triggeredBy = 'author' in source ? source.author : currentUser.name;
     const steps = stages.map((stage, index) => {
       const status = run.status === 'pending' ? 'pending'
@@ -178,7 +190,7 @@ export function buildData(path: string, query: Query) {
       triggeredBy, stages: steps,
     } };
   }
-  const matched = pipeline.filter(run => !query.sha || run.sha === query.sha);
+  const matched = runs.filter(run => !query.sha || run.sha === query.sha).map(toPipeline);
   return {
     pipeline: matched, pipelineCnt: matched.length,
     info: [{ ...servers[0], projectId: repo.projectId, projectNm: repo.name, pipelineNm: repo.name }],

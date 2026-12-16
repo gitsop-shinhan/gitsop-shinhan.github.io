@@ -45,7 +45,6 @@ export type ProjectMilestoneBrowserScreenActions = {
   onMoveTimelineMilestone: (milestoneId: string, startDate: string, endDate: string) => Promise<void> | void;
   onMoveTimelineTicket: (ticketId: string, targetMilestoneId: string) => Promise<void> | void;
   onLoadMore: () => Promise<void> | void;
-  onExportCsv: () => Promise<void> | void;
 };
 
 export const createProjectMilestoneBrowserScreenActions = (
@@ -77,6 +76,5 @@ export const createProjectMilestoneBrowserScreenActions = (
   onMoveTimelineMilestone: async () => {},
   onMoveTimelineTicket: async () => {},
   onLoadMore: async () => {},
-  onExportCsv: async () => {},
   ...overrides,
 });

@@ -63,7 +63,6 @@
   flex-direction: column;
 }
 
-.listToolbar,
 .timelineToolbar {
   display: flex;
   align-items: center;

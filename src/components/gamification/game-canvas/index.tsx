@@ -83,14 +83,6 @@ const removeHeldDirectionByKey = (
   return heldDirections.filter((entry) => entry.key !== normalizedKey);
 };
 
-function updateFrameState(_payload: GameCanvasFramePayload) {
-  void _payload;
-}
-
-function drawFrame(_payload: GameCanvasFramePayload) {
-  drawGameCanvasFrame(_payload);
-}
-
 export interface GameCanvasProps {
   actions?: GameCanvasActions;
   paused?: boolean;
@@ -116,7 +108,7 @@ export default function GameCanvas({
 
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const contextRef = useRef<CanvasRenderingContext2D | null>(null);
+  const requestFrameRef = useRef<(() => void) | null>(null);
   const characterPositionRef = useRef<GameCanvasCharacterPosition>(
     initialCharacterPosition ?? resolveDefaultGameCanvasInitialCharacterPosition(),
   );
@@ -140,12 +132,8 @@ export default function GameCanvas({
   const lastSelectInputAtRef = useRef<number | null>(null);
   const actionsRef = useRef(actions);
   const dailyStatsRef = useRef(dailyStats ?? []);
-  const dailyStatsByDateRef = useRef<GameCanvasDailyStatsByDate>(
-    createGameCanvasDailyStatsByDate(dailyStats ?? []),
-  );
-  const farmTilesRef = useRef<GameCanvasFarmTile[]>(
-    createGameCanvasFarmTiles(mapTiles, targetYear),
-  );
+  const dailyStatsByDateRef = useRef<GameCanvasDailyStatsByDate>({});
+  const farmTilesRef = useRef<GameCanvasFarmTile[]>([]);
 
   useEffect(() => {
     actionsRef.current = actions;
@@ -180,6 +168,10 @@ export default function GameCanvas({
     lastDirectionInputAtRef.current = null;
     lastSelectInputAtRef.current = null;
   }, [targetQuarter]);
+
+  useEffect(() => {
+    requestFrameRef.current?.();
+  }, [dailyStats, targetQuarter, targetYear]);
 
   useEffect(() => {
     if (spriteStatus !== 'loading') return;
@@ -219,15 +211,18 @@ export default function GameCanvas({
       return;
     }
 
-    contextRef.current = canvasElement.getContext('2d');
+    const context = canvasElement.getContext('2d');
+    if (!context) {
+      setSpriteStatus('error');
+      return;
+    }
+
+    const releaseKeys = () => {
+      heldDirectionsRef.current = [];
+      heldSelectKeysRef.current.clear();
+    };
 
     const runFrame = () => {
-      const context = contextRef.current;
-      if (!context) {
-        frameTimeoutRef.current = window.setTimeout(runFrame, FRAME_INTERVAL_MS);
-        return;
-      }
-
       const frameStart = startGameCanvasFrame(
         performance.now(),
         frameStartedAtRef.current,
@@ -334,9 +329,15 @@ export default function GameCanvas({
         width: CANVAS_SIZE,
       };
 
-      updateFrameState(framePayload);
-      drawFrame(framePayload);
+      drawGameCanvasFrame(framePayload);
       frameNumberRef.current += 1;
+
+      // A stationary scene only needs a new frame on input or a change of data.
+      if (!isCharacterMoving) {
+        frameTimeoutRef.current = null;
+        frameStartedAtRef.current = null;
+        return;
+      }
 
       const frameEnd = finishGameCanvasFrame({
         frameStartedAtMs: frameStart.frameStartedAtMs,
@@ -348,14 +349,19 @@ export default function GameCanvas({
       frameTimeoutRef.current = window.setTimeout(runFrame, frameEnd.nextFrameDelayMs);
     };
 
+    requestFrameRef.current = () => {
+      if (frameTimeoutRef.current === null) runFrame();
+    };
+    window.addEventListener('blur', releaseKeys);
     runFrame();
 
     return () => {
+      window.removeEventListener('blur', releaseKeys);
       if (frameTimeoutRef.current !== null) {
         window.clearTimeout(frameTimeoutRef.current);
       }
       frameTimeoutRef.current = null;
-      contextRef.current = null;
+      requestFrameRef.current = null;
       frameStartedAtRef.current = null;
       frameEndedAtRef.current = null;
       frameNumberRef.current = 0;
@@ -367,8 +373,7 @@ export default function GameCanvas({
         cellSize: CELL_SIZE,
         characterPosition: characterPositionRef.current,
       });
-      heldDirectionsRef.current = [];
-      heldSelectKeysRef.current = new Set();
+      releaseKeys();
     };
   }, [spriteStatus]);
 
@@ -451,6 +456,7 @@ export default function GameCanvas({
         lastDirectionInputAtRef.current = now;
         moveCharacterByDirection(direction);
       }
+      requestFrameRef.current?.();
 
       return;
     }

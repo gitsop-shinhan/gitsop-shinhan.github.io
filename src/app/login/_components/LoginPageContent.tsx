@@ -17,18 +17,13 @@ export default function LoginPageContent() {
   const [error, setError] = useState('');
   const [pending, setPending] = useState(false);
 
-  const enterDemo = () => {
-    setPending(true);
-    startSession();
-    const destination = getCallbackUrlFromSearch(searchParams.toString());
-    router.replace(destination?.startsWith('/og/') ? destination : DASHBOARD_PATH);
-  };
-
   const login = async (id: string, password: string) => {
     setPending(true);
     try {
       if (await matchesJuryAccount(id, password)) {
-        enterDemo();
+        startSession();
+        const destination = getCallbackUrlFromSearch(searchParams.toString());
+        router.replace(destination?.startsWith('/og/') ? destination : DASHBOARD_PATH);
         return;
       }
       setError(t('loginFailed'));
@@ -44,14 +39,12 @@ export default function LoginPageContent() {
         idPlaceholder: t('idPlaceholder'),
         passwordPlaceholder: t('passwordPlaceholder'),
         login: t('login'),
-        testLogin: t('testLogin'),
         footerText: t('footerText'),
       }}
       pending={pending}
       error={error}
       onEdit={() => setError('')}
       onLogin={login}
-      onTest={enterDemo}
     />
   );
 }

@@ -13,10 +13,8 @@ import type {
 import type { ProjectMilestoneFormValues } from '@/components/projects/project-milestone-form-screen/types';
 import type { ProjectMilestoneTicketFormValues } from '@/components/projects/project-milestone-ticket-form-screen/types';
 import {
-  buildMilestoneCsv,
   shiftTimelineWindow,
   type MilestoneStatus,
-  type MilestoneSummary,
   type MilestoneTimelineScale,
   type MilestoneViewMode,
 } from '@/lib/projects/milestone-model';
@@ -26,7 +24,6 @@ import {
   toDateYmd,
 } from '@/lib/projects/pms-form-helpers';
 import { buildPmsMilestoneQueryString } from '@/lib/projects/pms-milestone-route';
-import { downloadTextFile } from '@/lib/utils/download-file';
 import {
   normalizePmsTaskPriority,
   resolvePmsTaskPriorityCode,
@@ -39,10 +36,7 @@ import {
   type PmsTaskItem,
 } from '@/services/pms-api';
 import { postPmsTicketComment } from '@/services/pms-ticket-detail-api';
-import {
-  formatMilestoneBrowserDateKey,
-  MILESTONE_BROWSER_LIST_PAGE_SIZE,
-} from '../_components/project-milestone-browser-list.model';
+import { MILESTONE_BROWSER_LIST_PAGE_SIZE } from '../_components/project-milestone-browser-list.model';
 
 type ProjectMilestoneBrowserTranslateFn = (
   key: string,
@@ -51,7 +45,6 @@ type ProjectMilestoneBrowserTranslateFn = (
 
 type CreateProjectMilestoneBrowserPageActionsOptions = {
   canManageMilestones: boolean;
-  filteredListSummaries: MilestoneSummary[];
   navigate: (href: string) => void;
   organizationCode: string;
   projectMilestones?: PmsMilestoneItem[];
@@ -97,7 +90,6 @@ const extractTaskIds = (ticketIds?: string[]) => {
 
 export const createProjectMilestoneBrowserPageActions = ({
   canManageMilestones,
-  filteredListSummaries,
   navigate,
   organizationCode,
   projectMilestones,
@@ -434,16 +426,6 @@ export const createProjectMilestoneBrowserPageActions = ({
     },
     onLoadMore: async () => {
       setVisibleCount((current) => current + MILESTONE_BROWSER_LIST_PAGE_SIZE);
-    },
-    onExportCsv: async () => {
-      const csvContent = buildMilestoneCsv(filteredListSummaries, tMilestoneBrowser);
-      const now = new Date();
-      downloadTextFile({
-        content: csvContent,
-        filename: `milestones-${formatMilestoneBrowserDateKey(now)}.csv`,
-        mimeType: 'text/csv;charset=utf-8',
-        includeUtf8Bom: true,
-      });
     },
   });
 };

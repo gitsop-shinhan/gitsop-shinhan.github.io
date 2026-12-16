@@ -581,7 +581,6 @@ export default function ProjectMilestoneBrowserPageContent() {
       { value: 'completed', label: t('status.completed') },
     ],
     listStatusFilters,
-    exportButtonLabel: t('exportButtonLabel'),
     emptyDescription: t('empty'),
     listRows: visibleListRows,
     listInfinite: {
@@ -659,7 +658,6 @@ export default function ProjectMilestoneBrowserPageContent() {
   const actions = useMemo(() => {
     return {
       ...createProjectMilestoneBrowserPageActions({
-        filteredListSummaries,
         navigate: (href) => router.push(href),
         canManageMilestones: canManageMilestone,
         organizationCode,
@@ -724,7 +722,6 @@ export default function ProjectMilestoneBrowserPageContent() {
     };
   }, [
     canManageMilestone,
-    filteredListSummaries,
     organizationCode,
     projectResourceQuery.data?.milestones,
     projectResourceQuery.data?.tasks,

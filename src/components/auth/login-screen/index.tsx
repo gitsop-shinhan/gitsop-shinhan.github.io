@@ -1,7 +1,7 @@
 'use client';
 
 import { sitePath } from '@/lib/utils/site-path';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import type { DragEvent, KeyboardEvent, MouseEvent } from 'react';
 import Image from 'next/image';
 import { Form } from 'antd';
@@ -15,27 +15,22 @@ export interface LoginScreenProps {
     idPlaceholder: string;
     passwordPlaceholder: string;
     login: string;
-    testLogin: string;
     footerText: string;
   };
   pending?: boolean;
   error?: string;
   onEdit?: () => void;
   onLogin: (id: string, password: string) => void;
-  onTest: () => void;
 }
 
 const RIPPLE_OFFSETS = [-16, -8, 0, 9, 17];
 const RIPPLE_HEIGHTS = [42, 46, 40, 48, 44];
-const INPUT_RIPPLE_DURATION_MS = 2400;
 const SURFACE_CLICK_IGNORE_SELECTOR = 'button, input, textarea, select, a, [role="button"]';
 
 type SurfaceRipple = {
   id: number;
   x: number;
   y: number;
-  size: number;
-  durationMs: number;
 };
 
 type PageShockwave = {
@@ -49,7 +44,7 @@ function isSurfaceTypingKey(key: string) {
 }
 
 export default function LoginScreen({
-  labels, pending = false, error, onEdit, onLogin, onTest,
+  labels, pending = false, error, onEdit, onLogin,
 }: LoginScreenProps) {
   const isSurfaceMotionEnabled = env.NEXT_PUBLIC_ENABLE_LOGIN_SURFACE_MOTION !== 'false';
   const pageRef = useRef<HTMLDivElement | null>(null);
@@ -61,40 +56,10 @@ export default function LoginScreen({
   const [ripples, setRipples] = useState<SurfaceRipple[]>([]);
   const [pageShockwave, setPageShockwave] = useState<PageShockwave | null>(null);
   const rippleIdRef = useRef(0);
-  const rippleTimeoutIdsRef = useRef<number[]>([]);
-  useEffect(() => () => {
-    rippleTimeoutIdsRef.current.forEach((timeoutId) => {
-      window.clearTimeout(timeoutId);
-    });
-    rippleTimeoutIdsRef.current = [];
-  }, []);
 
-  const spawnRipple = (
-    x: number,
-    y: number,
-    size: number,
-    durationMs: number,
-  ) => {
-    rippleIdRef.current += 1;
-    const rippleId = rippleIdRef.current;
-    const nextRipple = {
-      id: rippleId,
-      x,
-      y,
-      size,
-      durationMs,
-    };
-
-    setRipples((currentRipples) => [...currentRipples.slice(-6), nextRipple]);
-
-    const timeoutId = window.setTimeout(() => {
-      setRipples((currentRipples) => currentRipples.filter((ripple) => ripple.id !== rippleId));
-      rippleTimeoutIdsRef.current = rippleTimeoutIdsRef.current.filter(
-        (currentTimeoutId) => currentTimeoutId !== timeoutId,
-      );
-    }, durationMs);
-
-    rippleTimeoutIdsRef.current.push(timeoutId);
+  const spawnRipple = (x: number, y: number) => {
+    const ripple = { id: ++rippleIdRef.current, x, y };
+    setRipples((current) => [...current.slice(-6), ripple]);
   };
 
   const spawnPageShockwave = (x: number, y: number) => {
@@ -106,7 +71,7 @@ export default function LoginScreen({
   };
 
   const handleKeyboardSurfaceMotion = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.nativeEvent.isComposing) return;
+    if (event.nativeEvent.isComposing || !isSurfaceTypingKey(event.key)) return;
     if (!pageRef.current) return;
     if (!buttonRowRef.current) return;
 
@@ -133,8 +98,7 @@ export default function LoginScreen({
       (clampedY - pageRect.top) / pageRect.height
     ) * 100 + (RIPPLE_HEIGHTS[rippleIndex] - 44) * 0.18;
 
-    if (!isSurfaceTypingKey(event.key)) return;
-    spawnRipple(x + RIPPLE_OFFSETS[rippleIndex] * 0.06, y, 14, INPUT_RIPPLE_DURATION_MS);
+    spawnRipple(x + RIPPLE_OFFSETS[rippleIndex] * 0.06, y);
   };
 
   const handlePageShockwaveClick = (event: MouseEvent<HTMLDivElement>) => {
@@ -164,8 +128,14 @@ export default function LoginScreen({
       onMouseDown={isSurfaceMotionEnabled ? handlePageShockwaveClick : undefined}
       onDragStart={handleImageDragStart}
     >
-      <div className={styles.backgroundGlowPrimary} aria-hidden="true" />
-      <div className={styles.backgroundGlowSecondary} aria-hidden="true" />
+      <Image
+        src={sitePath('/assets/images/login/glow.svg')}
+        alt=""
+        width={1976}
+        height={1941}
+        priority
+        className={styles.backgroundGlow}
+      />
       {isSurfaceMotionEnabled ? (
         <>
           <div className={styles.inputMotionLayer} aria-hidden="true">
@@ -173,12 +143,10 @@ export default function LoginScreen({
               <span
                 key={ripple.id}
                 className={styles.inputRipple}
+                onAnimationEnd={() => setRipples((current) => current.filter((item) => item.id !== ripple.id))}
                 style={{
                   left: `${ripple.x}%`,
                   top: `${ripple.y}%`,
-                  width: `${ripple.size}%`,
-                  height: `${ripple.size}%`,
-                  animationDuration: `${ripple.durationMs}ms`,
                 }}
               />
             ))}
@@ -188,6 +156,7 @@ export default function LoginScreen({
               <span
                 key={pageShockwave.key}
                 className={styles.pageShockwave}
+                onAnimationEnd={() => setPageShockwave(null)}
                 style={{
                   left: `${pageShockwave.x}%`,
                   top: `${pageShockwave.y}%`,
@@ -201,7 +170,7 @@ export default function LoginScreen({
       <div className={styles.stage}>
         <div className={styles.logoWrap}>
           <Image
-            src={sitePath('/assets/images/solgit-logo-full.svg')}
+            src={sitePath('/assets/images/login/gitsop.svg')}
             alt="GitSOP"
             width={468}
             height={110}
@@ -239,16 +208,15 @@ export default function LoginScreen({
             <LoginAuthButton htmlType="submit" disabled={!isAuthReady || pending}>
               {labels.login}
             </LoginAuthButton>
-            {/* Temporary jury preview. Remove this button and onTest together. */}
-            <LoginAuthButton htmlType="button" disabled={pending} onClick={onTest}>
-              {labels.testLogin}
-            </LoginAuthButton>
           </div>
           {error && <div role="alert" className={styles.error}>{error}</div>}
         </Form>
       </div>
 
-      <footer className={styles.platformFooter}>{labels.footerText}</footer>
+      <footer className={styles.platformFooter}>
+        <Image src={sitePath('/assets/images/login/shinhan-bank.svg')} alt="Shinhan Bank" width={141} height={22} />
+        {labels.footerText}
+      </footer>
     </div>
   );
 }

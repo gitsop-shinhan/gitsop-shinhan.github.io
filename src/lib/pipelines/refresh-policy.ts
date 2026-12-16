@@ -25,7 +25,28 @@ type PipelineJobLogLike = {
   } | null> | null;
 };
 
-export const PIPELINE_RUNNING_REFRESH_INTERVAL_MS = 5_000;
+const PIPELINE_RUNNING_REFRESH_INTERVAL_MS = 5_000;
+
+export function startPipelinePolling(poll: () => Promise<void>) {
+  let interval: number | undefined;
+  const syncTimer = () => {
+    window.clearInterval(interval);
+    if (!document.hidden) {
+      interval = window.setInterval(poll, PIPELINE_RUNNING_REFRESH_INTERVAL_MS);
+    }
+  };
+  const onVisibilityChange = () => {
+    syncTimer();
+    if (!document.hidden) void poll();
+  };
+
+  syncTimer();
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  return () => {
+    window.clearInterval(interval);
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+  };
+}
 
 const isRunningStatus = (status?: string | null) => status === 'running';
 

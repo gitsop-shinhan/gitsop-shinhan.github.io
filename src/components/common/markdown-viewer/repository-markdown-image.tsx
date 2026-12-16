@@ -74,14 +74,13 @@ export default function RepositoryMarkdownImage({
           responseType: 'blob',
         });
 
+        if (isDisposed) return;
         const blob = /\.svg$/i.test(assetTarget.filePath)
           ? new Blob([response.data], { type: 'image/svg+xml' })
           : response.data;
         objectUrl = URL.createObjectURL(blob);
 
-        if (!isDisposed) {
-          setResolvedSrc(objectUrl);
-        }
+        setResolvedSrc(objectUrl);
       } catch {
         if (!isDisposed) {
           setResolvedSrc(undefined);

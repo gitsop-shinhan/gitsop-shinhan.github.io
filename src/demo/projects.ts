@@ -276,21 +276,28 @@ export function projectMilestones(pmsId: number) {
   return boards.get(pmsId)?.milestones ?? [];
 }
 
-export function findProjectTask(taskId: number) {
+export function findProjectTask(taskId: number, pmsId?: number) {
+  if (pmsId !== undefined) return boards.get(pmsId)?.tasks.find(item => item.taskId === taskId);
   for (const board of boards.values()) {
     const task = board.tasks.find(item => item.taskId === taskId);
     if (task) return task;
   }
 }
 
-export function projectTasks(pmsId: number) {
-  const board = boards.get(pmsId);
-  if (!board) return [];
-  return board.tasks.map(task => ({
+type ProjectTask = ReturnType<typeof seedTasks>[number];
+
+function taskDetails(task: ProjectTask) {
+  const board = boards.get(task.pmsId);
+  return {
     ...task,
-    statusColumnName: board.columns.find(column => column.columnId === task.statusColumnId)?.name,
+    statusColumnName: board?.columns.find(column => column.columnId === task.statusColumnId)?.name,
     commentCount: ticketCommentEvents(task.taskId).length,
-  }));
+  };
+}
+
+export function projectTasks(pmsId: number, matches?: (task: ProjectTask) => boolean) {
+  const tasks = boards.get(pmsId)?.tasks ?? [];
+  return (matches ? tasks.filter(matches) : tasks).map(taskDetails);
 }
 
 // Partial updates omit untouched fields. Empty strings and null explicitly clear a value.
@@ -357,7 +364,7 @@ export function editProjectData(method: string, path: string, body: unknown) {
     updateRecord(task, changes, ['title', 'description', 'type', 'priority', 'assigneeId',
       'milestoneId', 'statusColumnId', 'orderNo', 'lastMovedAt']);
     if (action === 'move' || previousColumn !== task.statusColumnId) task.lastMovedAt = task.updatedAt;
-    return projectTasks(pmsId).find(item => item.taskId === task.taskId);
+    return taskDetails(task);
   }
 }
 
@@ -370,8 +377,8 @@ export function projectData(path: string, query: Query) {
   }
   if (path === '/project/my') {
     const active = projects.filter(item => item.status === 'APPROVED');
-    const myTasks = active.flatMap(item => projectTasks(item.pmsId))
-      .filter(task => task.assigneeId.split(',').includes(currentUser.userId) && task.statusColumnId === 2);
+    const myTasks = active.flatMap(item => projectTasks(item.pmsId, task =>
+      task.statusColumnId === 2 && task.assigneeId.split(',').includes(currentUser.userId)));
     return { projectCount: active.length, taskCount: myTasks.length, tasks: myTasks };
   }
   if (!key) return projects.filter(p => !query.status || p.status === query.status);
@@ -386,9 +393,13 @@ export function projectData(path: string, query: Query) {
   }
   if (section === 'tasks' || key === 'tasks') {
     const taskId = key === 'tasks' ? section : id;
-    const list = projectTasks(pmsId).filter(task => taskId !== 'my' || task.assigneeId.split(',').includes(currentUser.userId));
-    if (taskId && taskId !== 'my') return list.find(item => item.taskId === Number(taskId));
-    return list.filter(item => !query.milestoneId || item.milestoneId === Number(query.milestoneId));
+    if (taskId && taskId !== 'my') {
+      const task = findProjectTask(Number(taskId), pmsId);
+      return task && taskDetails(task);
+    }
+    return projectTasks(pmsId, task =>
+      (!query.milestoneId || task.milestoneId === Number(query.milestoneId))
+      && (taskId !== 'my' || task.assigneeId.split(',').includes(currentUser.userId)));
   }
   return project;
 }

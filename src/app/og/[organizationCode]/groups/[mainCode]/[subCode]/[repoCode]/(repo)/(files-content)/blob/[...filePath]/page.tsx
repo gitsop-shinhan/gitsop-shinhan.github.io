@@ -123,10 +123,8 @@ export default function FileDetailPage() {
       && fileDisplay.isPreviewableText,
   });
 
-  // 이미지 미리보기용 raw 파일 URL 생성
-  const [blobUrl, setBlobUrl] = useState<string | null>(null);
-  const { isLoading: isImageLoading, isError: isImageError } = useQuery({
-    queryKey: ['repositoryFileRaw', projectId, branch, currentSha ?? '', fullFilePath],
+  const { data: imageBlob, isLoading: isImageLoading, isError: isImageError } = useQuery({
+    queryKey: ['repositoryImageBlob', projectId, branch, currentSha ?? '', fullFilePath],
     queryFn: async () => {
       const client = getApiClient();
       const encodedPath = encodeURIComponent(encodeURIComponent(fullFilePath));
@@ -140,22 +138,25 @@ export default function FileDetailPage() {
         },
         responseType: 'blob',
       });
-      const blob = isSvg
+      return isSvg
         ? new Blob([response.data], { type: 'image/svg+xml' })
         : response.data;
-      const url = URL.createObjectURL(blob);
-      setBlobUrl(url);
-      return url;
     },
     enabled: isImage && projectId > 0 && filePathSegments.length > 0,
   });
 
-  // blob object URL cleanup
+  // Keep the temporary URL scoped to the mounted preview, even for cached results.
+  const [preview, setPreview] = useState<{ blob: Blob; url: string } | null>(null);
   useEffect(() => {
-    return () => {
-      if (blobUrl) URL.revokeObjectURL(blobUrl);
-    };
-  }, [blobUrl]);
+    if (!imageBlob) {
+      setPreview(null);
+      return;
+    }
+    const url = URL.createObjectURL(imageBlob);
+    setPreview({ blob: imageBlob, url });
+    return () => URL.revokeObjectURL(url);
+  }, [imageBlob]);
+  const blobUrl = preview?.blob === imageBlob ? preview?.url : undefined;
 
   const rawFile = blobData?.result?.file;
   const fileContentStr = typeof rawFile === 'string'
@@ -371,14 +372,9 @@ export default function FileDetailPage() {
         {isImage ? (
           blobUrl ? (
             <Flex justify="center" style={{ padding: 16 }}>
-              <Image
-                src={blobUrl}
-                alt={fileName}
-                width={1200}
-                height={800}
-                unoptimized
-                style={{ maxWidth: '100%', maxHeight: '70vh', objectFit: 'contain' }}
-              />
+              <div style={{ position: 'relative', width: '100%', maxWidth: 1200, height: 'min(800px, 70vh)' }}>
+                <Image src={blobUrl} alt={fileName} fill unoptimized style={{ objectFit: 'contain' }} />
+              </div>
             </Flex>
           ) : (
             <Empty image={(<RepositoryEmptyStateImage />)} description={tRepo('noContent')} />

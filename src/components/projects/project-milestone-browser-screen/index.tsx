@@ -61,7 +61,6 @@ import {
   CheckCircleOutlined,
   CloseOutlined,
   DownOutlined,
-  ExportOutlined,
   LeftOutlined,
   PlusOutlined,
   RightOutlined,
@@ -3188,26 +3187,16 @@ export default function ProjectMilestoneBrowserScreen({
                 {data.activeProjectTitle ?? t('emptyProjectTitle')}
               </Title>
 
-              <div className={styles.listToolbar}>
-                <div className={styles.listSearchInput}>
-                  <ProjectMilestoneListSearchBuilder
-                    placeholder={data.listSearchPlaceholder}
-                    criteria={data.listSearchCriteria}
-                    suggestions={data.listSearchSuggestions}
-                    searchAriaLabel={tCommon('search')}
-                    onSubmit={(criteria) => {
-                      void runAction(() => actions.onSearchList(criteria));
-                    }}
-                  />
-                </div>
-                <Button
-                  icon={<ExportOutlined />}
-                  onClick={() => {
-                    void runAction(() => actions.onExportCsv());
+              <div className={styles.listSearchInput}>
+                <ProjectMilestoneListSearchBuilder
+                  placeholder={data.listSearchPlaceholder}
+                  criteria={data.listSearchCriteria}
+                  suggestions={data.listSearchSuggestions}
+                  searchAriaLabel={tCommon('search')}
+                  onSubmit={(criteria) => {
+                    void runAction(() => actions.onSearchList(criteria));
                   }}
-                >
-                  {data.exportButtonLabel}
-                </Button>
+                />
               </div>
             </div>
 

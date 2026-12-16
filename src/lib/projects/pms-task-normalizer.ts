@@ -135,8 +135,9 @@ export const resolvePmsTaskProgressStatus = (
   statusColumnId: number | undefined,
   columns: PmsTaskColumnLike[],
 ): PmsTaskProgressStatus => {
-  const columnsById = new Map(columns.map((column) => [column.columnId, column]));
-  const targetColumn = columnsById.get(statusColumnId ?? 0);
+  const targetColumn = columns.find((column) => column.columnId === (statusColumnId ?? 0));
+  if (!targetColumn) return 'in_progress';
+
   const matchedStatus = resolveProgressStatusFromColumn(targetColumn);
 
   if (matchedStatus) {
@@ -144,9 +145,6 @@ export const resolvePmsTaskProgressStatus = (
   }
 
   const sortedColumns = [...columns].sort((left, right) => left.orderNo - right.orderNo);
-  if (!targetColumn || sortedColumns.length === 0) {
-    return 'in_progress';
-  }
 
   const firstColumnId = sortedColumns[0]?.columnId;
   const lastColumnId = sortedColumns[sortedColumns.length - 1]?.columnId;

@@ -45,17 +45,6 @@ export async function deleteGitProjectsProjectIdRepositoryBranches(
   return response.data as DeleteGitProjectsProjectIdRepositoryBranchesResponse;
 }
 
-export async function downloadSecurityVulnerabilityReport(
-  client: ReturnType<typeof getApiClient>,
-  vulnId: string,
-) {
-  return client.request<Blob>({
-    method: 'GET',
-    url: `/mgnt/sec/${encodeURIComponent(vulnId)}/download`,
-    responseType: 'blob',
-  });
-}
-
 const getProjectItbpiMembersCompat = getProjectItbpiMembersRaw as unknown as (
   client: ReturnType<typeof getApiClient>,
   params: Parameters<typeof getProjectItbpiMembersRaw>[1],

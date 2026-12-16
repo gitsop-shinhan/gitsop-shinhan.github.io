@@ -143,6 +143,7 @@ export default function AppHeader({
               alt="GitSOP"
               width={HEADER_LOGO_SYMBOL_WIDTH}
               height={32}
+              priority
               style={{ flexShrink: 0 }}
             />
           ) : (
@@ -151,6 +152,7 @@ export default function AppHeader({
               alt="GitSOP"
               width={HEADER_LOGO_FULL_WIDTH}
               height={32}
+              priority
               style={{ flexShrink: 0 }}
             />
           )}

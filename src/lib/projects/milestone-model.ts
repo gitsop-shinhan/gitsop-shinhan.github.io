@@ -341,26 +341,6 @@ export const toTimelineBarMetrics = (
   };
 };
 
-export const buildMilestoneCsv = (summaries: MilestoneSummary[], t: (key: string) => string) => {
-  const header = [
-    t('columns.name'), t('searchFields.milestoneId'), t('columns.startDate'), t('columns.endDate'),
-    t('columns.status'), t('columns.ticketCount'), t('columns.progress'),
-  ];
-  const rows = summaries.map((summary) => [
-    summary.milestone.name,
-    summary.milestone.code,
-    summary.milestone.startDate,
-    summary.milestone.endDate,
-    summary.status,
-    String(summary.ticketCount),
-    String(summary.progressPercent),
-  ]);
-
-  return [header, ...rows]
-    .map((cells) => cells.map((cell) => `"${cell.replaceAll('"', '""')}"`).join(','))
-    .join('\n');
-};
-
 export const buildDefaultMilestoneDates = () => {
   const startDate = addDays(new Date().toISOString().slice(0, 10), 0);
   const endDate = addDays(startDate, 14);

@@ -140,8 +140,7 @@
     "passwordPlaceholder": "Enter your password",
     "loginFailed": "Incorrect ID or password.",
     "loginError": "Unable to log in. Please try again.",
-    "footerText": "Shinhan DevSecOps Platform",
-    "testLogin": "Test login"
+    "footerText": "Shinhan DevSecOps Platform"
   },
   "dashboard": {
     "juryWelcome": {
@@ -755,7 +754,6 @@
           "milestoneName": "Milestone Name",
           "milestoneId": "Milestone ID"
         },
-        "exportButtonLabel": "CSV Export",
         "empty": "No milestones to display.",
         "emptyProjectTitle": "Select a project.",
         "actionFailed": "Failed to process the request.",
@@ -1208,7 +1206,6 @@
           "assignee": "Assignee"
         },
         "commentAction": "Write Comment",
-        "export": "Export",
         "commentModal": {
           "title": "Write Comment",
           "readonlyTitle": "View Comment",
@@ -3537,7 +3534,6 @@
     "pipelineLog": "Load the job log first.",
     "pipelineList": "Load the pipeline list first.",
     "pipelineBranch": "Select a branch to run the pipeline.",
-    "download": "Download is currently unavailable.",
     "securityDetail": "Security pipeline details are unavailable.",
     "securityPipeline": "Security pipeline",
     "securityLog": "The security pipeline job log is unavailable.",

@@ -76,7 +76,7 @@ export default function StatsCharacter({ paused }: { paused: boolean }) {
       </div>
       {(phase === 'cheer' || phase === 'sleep') && (
         <div className={styles.scene} style={{ animationDuration: `${durationMs[phase]}ms` }} aria-hidden="true">
-          <Image src={`${assets}supi-${phase}.gif`} alt="" width={608} height={608} unoptimized loading="eager" />
+          <Image src={`${assets}supi-${phase}.gif`} alt="" fill unoptimized loading="eager" />
           <p className={styles.caption}>
             {phase === 'cheer' ? <>{t('congratulations')}<br />{t('commitMilestone')}</> : t('goodnight')}
           </p>

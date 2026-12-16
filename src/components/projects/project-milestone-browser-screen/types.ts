@@ -161,7 +161,6 @@ export interface ProjectMilestoneBrowserScreenData {
   listSearchPlaceholder: string;
   listStatusOptions: ProjectMilestoneOption[];
   listStatusFilters: ProjectMilestoneListRow['status'][];
-  exportButtonLabel: string;
   emptyDescription: string;
   listRows: ProjectMilestoneListRow[];
   listInfinite: {
