@@ -1174,7 +1174,6 @@ export default function OverviewTab({
                         type="primary"
                         size="large"
                         disabled
-                        data-cursor-tip="mr-merge"
                         className={styles.mergePrimaryActionButton}
                       >
                         {t('detail.merge')}
@@ -1190,7 +1189,6 @@ export default function OverviewTab({
                           size="large"
                           disabled={!canMergeNow}
                           loading={isMerging}
-                          data-cursor-tip="mr-merge"
                           onClick={onMerge}
                           className={styles.mergePrimaryActionButton}
                         >

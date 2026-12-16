@@ -11,7 +11,6 @@ import MergeRequestStatusTag from '@/components/common/shi-tag/mr-status';
 import { useTranslations } from 'next-intl';
 import { BasicModal } from '@/components/layout';
 import { PROJECT_ROLE_PL, PROJECT_ROLE_PM } from '@/lib/constants/auth';
-import CursorTooltip from '@/components/common/cursor-tooltip';
 import { MergeRequestTitleContext } from './breadcrumb-context';
 import { formatRelativeOrDate } from '@/lib/utils/date';
 import { hasIdentity } from '@/lib/auth/user-identity';
@@ -2523,22 +2522,6 @@ export default function MRDetailScreen({
 
   return (
     <div ref={rootRef} className={styles.page} style={detailStyleVars}>
-      <CursorTooltip tips={{
-        'mr-overview': { title: t('detail.tabs.overview'), body: t('detail.tips.overview'), width: 374 },
-        'mr-commits': { title: t('detail.tabs.commits'), body: t('detail.tips.commits'), width: 312 },
-        'mr-pipelines': { title: t('detail.tabs.pipelines'), body: t('detail.tips.pipelines'), width: 345 },
-        'mr-changes': { title: t('detail.tabs.changes'), body: t('detail.tips.changes'), width: 290 },
-        'mr-merge': {
-          title: t('detail.tips.mergeTitle'),
-          body: t.rich('detail.tips.merge', { strong: (text) => <strong>{text}</strong> }),
-          width: 375,
-        },
-        'mr-comment': {
-          title: t('detail.tips.commentTitle'),
-          body: t.rich('detail.tips.comment', { strong: (text) => <strong>{text}</strong> }),
-          width: 360,
-        },
-      }} />
       <Flex vertical gap={16}>
         <div className={styles.headerBlock}>
           <div className={styles.titleRow}>
@@ -2633,7 +2616,7 @@ export default function MRDetailScreen({
             size="small"
             items={(['overview', 'commits', 'pipelines', 'changes'] as const).map((key) => ({
               key,
-              label: <span data-cursor-tip={`mr-${key}`}>{t(`detail.tabs.${key}`)}</span>,
+              label: <span className={styles.tabLabel}>{t(`detail.tabs.${key}`)}</span>,
             }))}
           />
         ) : null}

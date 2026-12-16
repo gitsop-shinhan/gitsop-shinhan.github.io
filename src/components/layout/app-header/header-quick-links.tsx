@@ -25,7 +25,6 @@ import styles from './header-quick-links.module.css';
 
 type HeaderQuickLinksProps = {
   items?: HeaderQuickLinkItem[];
-  showDashboardTip?: boolean;
   defaultExpanded?: boolean;
   defaultOpenServiceKey?: string;
   ariaLabel?: string;
@@ -94,7 +93,6 @@ const getAbsoluteMattermostHref = () => {
 
 export default function HeaderQuickLinks({
   items = [],
-  showDashboardTip = false,
   defaultExpanded = true,
   defaultOpenServiceKey,
   ariaLabel = 'Quick access',
@@ -201,7 +199,6 @@ export default function HeaderQuickLinks({
   return (
     <div
       ref={rootRef}
-      data-cursor-tip={showDashboardTip && !openServiceKey ? 'quickLinks' : undefined}
       className={styles.root}
       style={rootStyle}
     >
@@ -231,7 +228,7 @@ export default function HeaderQuickLinks({
                   aria-label={item.serviceName}
                   target={item.openInNewTab ? '_blank' : undefined}
                   rel={item.openInNewTab ? 'noreferrer noopener' : undefined}
-                  title={showDashboardTip ? undefined : item.serviceName}
+                  title={item.serviceName}
                   onClick={() => {
                     setOpenServiceKey(null);
                   }}
@@ -279,7 +276,7 @@ export default function HeaderQuickLinks({
                     currentOpenKey === item.key ? null : item.key
                   ));
                 }}
-                title={showDashboardTip ? undefined : item.serviceName}
+                title={item.serviceName}
               >
                 {item.icon ? serviceIcons[item.icon] : imageUrl
                   ? (

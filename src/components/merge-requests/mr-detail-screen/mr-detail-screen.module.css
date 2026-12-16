@@ -306,7 +306,7 @@
   font-weight: 600;
 }
 
-.detailTabs [data-cursor-tip] {
+.tabLabel {
   display: block;
   padding: 11px 16px;
 }

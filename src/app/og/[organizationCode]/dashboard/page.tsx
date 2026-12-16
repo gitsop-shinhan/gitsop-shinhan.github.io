@@ -4,7 +4,6 @@ import { Button, Flex, Typography, Spin } from 'antd';
 import { DownOutlined, UpOutlined } from '@/components/common/icons';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import ShiCard_Git, { type ShiCardGitFavoriteProps } from '@/components/common/shi-card/git';
-import CursorTooltip from '@/components/common/cursor-tooltip';
 import ShiDashboardMrMain from '@/components/common/shi-dashboardmr-main';
 import ShiDashboardMrSub from '@/components/common/shi-dashboardmr-sub';
 import DashboardActivityThreadPanel from '@/components/dashboard/dashboard-activity-thread-panel';
@@ -713,15 +712,6 @@ export default function DashboardPage() {
   return (
     <div className={`${styles.container} content-1604-fixed`}>
       <JuryWelcomeModal open={showJuryWelcome} onStart={startReview} />
-      <CursorTooltip tips={{
-        search: { body: t.rich('tooltips.search', { strong: text => <strong>{text}</strong> }) },
-        quickLinks: { title: t('tooltips.quickLinksTitle'), body: t('tooltips.quickLinks') },
-        mergeRequests: { title: t('tooltips.mergeRequestsTitle'), body: t('tooltips.mergeRequests') },
-        activity: {
-          title: t('tooltips.activityTitle'),
-          body: t.rich('tooltips.activity', { strong: text => <strong>{text}</strong> }),
-        },
-      }} />
       {/* 인사말 영역 */}
       <div className={styles.header}>
         <div className={styles.headerLeft}>
@@ -738,7 +728,7 @@ export default function DashboardPage() {
         <div className={styles.leftColumn}>
           {/* MR 카드 4개 */}
           <div className={`${styles.mrSection} ${styles.moduleReveal} ${styles.revealCards}`}>
-            <div className={`${styles.mrCardWrap} ${styles.mrCardWrapMain}`} data-cursor-tip="mergeRequests">
+            <div className={`${styles.mrCardWrap} ${styles.mrCardWrapMain}`}>
               <ShiDashboardMrMain
                 title={t('mrStatus.mergeableTitle')}
                 count={mergeableDisplayCount}
@@ -753,7 +743,7 @@ export default function DashboardPage() {
                 </div>
               ) : null}
             </div>
-            <div className={styles.mrCardWrap} data-cursor-tip="mergeRequests">
+            <div className={styles.mrCardWrap}>
               <ShiDashboardMrSub
                 title={t('mrStatus.approvalNeededTitle')}
                 count={approvalNeededDisplayCount}
@@ -768,7 +758,7 @@ export default function DashboardPage() {
                 </div>
               ) : null}
             </div>
-            <div className={styles.mrCardWrap} data-cursor-tip="mergeRequests">
+            <div className={styles.mrCardWrap}>
               <ShiDashboardMrSub
                 title={t('mrStatus.myCreatedTitle')}
                 count={myCreatedDisplayCount}

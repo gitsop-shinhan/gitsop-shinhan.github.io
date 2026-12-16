@@ -391,5 +391,5 @@ export default function SecuritiesPageContent() {
     );
   }
 
-  return <SecuritiesScreen data={data} actions={actions} />;
+  return <SecuritiesScreen data={data} actions={actions} variant="repository" />;
 }

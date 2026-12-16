@@ -144,25 +144,10 @@
     "testLogin": "Test login"
   },
   "dashboard": {
-    "tooltips": {
-      "search": "Press <strong>/</strong> to open search.",
-      "quickLinksTitle": "Quick Links",
-      "quickLinks": "Open Shinhan’s internal tools from GitSOP.",
-      "mergeRequestsTitle": "Merge requests at a glance",
-      "mergeRequests": "Click a card to see request statuses and what needs your attention.",
-      "activityTitle": "Activity feed",
-      "activity": "Click <strong>View all</strong> to browse the full history of commits, merge requests, and comments."
-    },
     "juryWelcome": {
       "title": "GitSOP Demo for Jury Review",
       "intro": "GitSOP is Shinhan Bank’s internal platform for managing software development.",
       "scope": "To protect the bank’s systems and data, this demo is limited to guided scenarios.",
-      "next": "Next",
-      "guideTitle": "Follow the Guide",
-      "guideIntro": "Hover over key interface elements to reveal tooltips.",
-      "guideScope": "Each tooltip gives a brief overview of the feature.",
-      "exampleTitle": "Demo Guide",
-      "exampleBody": "<strong>Hover over</strong> a feature to see a brief description.",
       "start": "Start Review"
     },
     "title": "Dashboard",
@@ -272,7 +257,7 @@
     },
     "forest": {
       "title": "My Stats",
-      "switch": "Stat View",
+      "switch": "Forest View",
       "notice": "Notice",
       "emptyMessage": "There is no forest data to display.",
       "errorMessage": "Failed to load forest data.",
@@ -3260,16 +3245,6 @@
         "canceled": "The pipeline was canceled.",
         "pending": "The pipeline is pending.",
         "manual": "The pipeline requires a manual start."
-      },
-      "tips": {
-        "overview": "Get a summary of the merge request and see if it’s ready to merge.",
-        "commits": "See the commits that make up this merge request.",
-        "pipelines": "See how automated builds, tests, and other checks are progressing.",
-        "changes": "Review what would change if this request were merged.",
-        "mergeTitle": "Merge changes",
-        "merge": "Click <strong>Merge</strong> to combine the changes into the target branch.",
-        "commentTitle": "Comment on this merge request",
-        "comment": "Write your feedback below, then click <strong>Comment</strong> to post it."
       },
       "tabs": {
         "overview": "Overview",

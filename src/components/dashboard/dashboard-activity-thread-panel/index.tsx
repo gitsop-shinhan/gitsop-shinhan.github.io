@@ -47,7 +47,6 @@ export default function DashboardActivityThreadPanel({
               type="default"
               shape="round"
               className={styles.actionButton}
-              data-cursor-tip="activity"
               onClick={() => {
                 void actions.onViewAll?.();
               }}

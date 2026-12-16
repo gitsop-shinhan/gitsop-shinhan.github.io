@@ -2,7 +2,7 @@
 
 import { sitePath } from '@/lib/utils/site-path';
 import Image from 'next/image';
-import { useState, useTransition, type CSSProperties } from 'react';
+import { useState, useTransition, type CSSProperties, type ReactNode } from 'react';
 import { Button, Flex, Spin, theme } from 'antd';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
@@ -107,34 +107,21 @@ function DashboardPersonalPanelGamificationHeader({
   title,
   noticeLabel,
   pointStatusLabel,
-  periodLabel,
-  targetYear,
+  quarterNav,
   onOpenNotice,
   onOpenTutorial,
   helpButtonAriaLabel,
-  onShiftQuarter,
   onToggleView,
-  quarterNavAriaLabel,
-  previousQuarterAriaLabel,
-  nextQuarterAriaLabel,
-  isPreviousQuarterDisabled,
 }: {
   title: string;
   noticeLabel: string;
   pointStatusLabel: string;
-  periodLabel: string;
-  targetYear: number;
+  quarterNav: ReactNode;
   onOpenNotice: () => void;
   onOpenTutorial: () => void;
   helpButtonAriaLabel: string;
-  onShiftQuarter: (delta: number) => void;
   onToggleView?: () => void;
-  quarterNavAriaLabel: string;
-  previousQuarterAriaLabel: string;
-  nextQuarterAriaLabel: string;
-  isPreviousQuarterDisabled: boolean;
 }) {
-  void targetYear;
   return (
     <div className={joinClassNames(styles.header, styles.gamificationHeader)}>
       <div className={styles.gamificationHeaderMeta}>
@@ -149,30 +136,7 @@ function DashboardPersonalPanelGamificationHeader({
             <QuestionCircleOutlined />
           </button>
         </div>
-        <div className={styles.gamificationQuarterButton} aria-label={quarterNavAriaLabel} role='group'>
-          <button
-            type='button'
-            className={styles.gamificationQuarterIconButton}
-            aria-label={previousQuarterAriaLabel}
-            disabled={isPreviousQuarterDisabled}
-            onClick={() => {
-              onShiftQuarter(-1);
-            }}
-          >
-            <LeftOutlined />
-          </button>
-          <span className={styles.gamificationQuarterButtonLabel}>{periodLabel}</span>
-          <button
-            type='button'
-            className={styles.gamificationQuarterIconButton}
-            aria-label={nextQuarterAriaLabel}
-            onClick={() => {
-              onShiftQuarter(1);
-            }}
-          >
-            <RightOutlined />
-          </button>
-        </div>
+        {quarterNav}
       </div>
       <div className={joinClassNames(styles.headerActions, styles.gamificationHeaderPrimaryActions)}>
         <Button
@@ -437,7 +401,29 @@ function DashboardPersonalPanelForestView({
         : 'ready';
   const characterSrc = CHARACTER_ASSET_BY_VARIANT[activeData.characterVariant];
   const isGamificationView = activeViewKey === 'gamification';
-  const formattedPeriodLabel = formatForestQuarterLabel(period);
+  const quarterNav = (
+    <div className={styles.quarterNav} role="group" aria-label={isGamificationView ? resolvedGamificationQuarterNavAriaLabel : resolvedTitle}>
+      <button
+        type="button"
+        className={styles.quarterNavButton}
+        aria-label={resolvedPreviousQuarterAriaLabel}
+        disabled={isPreviousQuarterDisabled}
+        onClick={() => handleChangeQuarter(-1)}
+      >
+        <LeftOutlined />
+      </button>
+      <span className={styles.periodLabel} aria-live="polite">{formatForestQuarterLabel(period)}</span>
+      <button
+        type="button"
+        className={styles.quarterNavButton}
+        aria-label={resolvedNextQuarterAriaLabel}
+        disabled={isQuarterLoading}
+        onClick={() => handleChangeQuarter(1)}
+      >
+        <RightOutlined />
+      </button>
+    </div>
+  );
   const handleOpenNotice = () => {
     setNoticeModalOpen(true);
   };
@@ -449,22 +435,14 @@ function DashboardPersonalPanelForestView({
           title={resolvedTitle}
           noticeLabel={resolvedNoticeLabel}
           pointStatusLabel={resolvedGamificationPointStatusLabel}
-          periodLabel={formattedPeriodLabel}
-          targetYear={period.year}
+          quarterNav={quarterNav}
           onOpenNotice={handleOpenNotice}
           onOpenTutorial={() => setTutorialOpen(true)}
           helpButtonAriaLabel={tDashboard('forest.gamification.helpAriaLabel')}
-          onShiftQuarter={(delta) => {
-            handleChangeQuarter(delta);
-          }}
           onToggleView={() => {
             setTutorialOpen(false);
             onToggleView?.();
           }}
-          quarterNavAriaLabel={resolvedGamificationQuarterNavAriaLabel}
-          previousQuarterAriaLabel={resolvedPreviousQuarterAriaLabel}
-          nextQuarterAriaLabel={resolvedNextQuarterAriaLabel}
-          isPreviousQuarterDisabled={isPreviousQuarterDisabled}
         />
       ) : (
         <div className={styles.header}>
@@ -530,33 +508,7 @@ function DashboardPersonalPanelForestView({
           </div>
         ) : (
           <>
-            <div className={styles.periodNav}>
-              <Button
-                type="default"
-                size="small"
-                shape="round"
-                icon={<LeftOutlined />}
-                aria-label={resolvedPreviousQuarterAriaLabel}
-                className={styles.quarterNavButton}
-                disabled={isPreviousQuarterDisabled}
-                onClick={() => {
-                  handleChangeQuarter(-1);
-                }}
-              />
-              <p className={styles.periodLabel}>{formattedPeriodLabel}</p>
-              <Button
-                type="default"
-                size="small"
-                shape="round"
-                icon={<RightOutlined />}
-                aria-label={resolvedNextQuarterAriaLabel}
-                className={styles.quarterNavButton}
-                disabled={isQuarterLoading}
-                onClick={() => {
-                  handleChangeQuarter(1);
-                }}
-              />
-            </div>
+            <div className={styles.periodNav}>{quarterNav}</div>
             <div className={styles.contentRow}>
               <div className={styles.statsColumn}>
                 <div className={styles.statCard}>

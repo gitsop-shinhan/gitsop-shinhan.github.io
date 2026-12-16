@@ -144,25 +144,10 @@
     "testLogin": "테스트"
   },
   "dashboard": {
-    "tooltips": {
-      "search": "<strong>/</strong> 키를 눌러 검색창을 여세요.",
-      "quickLinksTitle": "빠른 접근",
-      "quickLinks": "GitSOP에서 신한은행의 내부 도구를 열 수 있습니다.",
-      "mergeRequestsTitle": "병합 요청 한눈에 보기",
-      "mergeRequests": "카드를 클릭해 병합 요청 상태와 확인이 필요한 항목을 살펴보세요.",
-      "activityTitle": "활동 피드",
-      "activity": "<strong>전체보기</strong>를 클릭해 커밋, 병합 요청, 댓글의 전체 기록을 확인하세요."
-    },
     "juryWelcome": {
       "title": "심사위원을 위한 GitSOP 데모",
       "intro": "GitSOP은 신한은행의 소프트웨어 개발을 관리하는 내부 플랫폼입니다.",
       "scope": "은행의 시스템과 데이터를 보호하기 위해 정해진 시나리오만 체험할 수 있습니다.",
-      "next": "다음",
-      "guideTitle": "데모 이용 안내",
-      "guideIntro": "화면의 주요 항목에 마우스를 올려보세요.",
-      "guideScope": "툴팁에서 각 기능에 대한 간단한 설명을 확인할 수 있습니다.",
-      "exampleTitle": "데모 가이드",
-      "exampleBody": "기능에 <strong>마우스를 올리면</strong> 간단한 설명이 나타납니다.",
       "start": "심사 시작"
     },
     "title": "대시보드",
@@ -3260,16 +3245,6 @@
         "canceled": "파이프라인이 취소되었습니다.",
         "pending": "파이프라인이 대기 중입니다.",
         "manual": "파이프라인을 수동으로 시작해야 합니다."
-      },
-      "tips": {
-        "overview": "머지 요청의 요약과 병합 준비 상태를 확인하세요.",
-        "commits": "이 머지 요청에 포함된 커밋을 확인하세요.",
-        "pipelines": "자동 빌드와 테스트 등 각 검사 단계의 진행 상황을 확인하세요.",
-        "changes": "병합하면 어떤 코드가 달라지는지 검토하세요.",
-        "mergeTitle": "변경 사항 병합",
-        "merge": "<strong>병합</strong>을 클릭하면 변경 사항이 대상 브랜치에 반영됩니다.",
-        "commentTitle": "머지 요청에 댓글 작성",
-        "comment": "아래에 의견을 작성한 뒤 <strong>댓글</strong>을 클릭해 등록하세요."
       },
       "tabs": {
         "overview": "Overview",

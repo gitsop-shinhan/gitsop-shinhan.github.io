@@ -1578,7 +1578,6 @@ export default function ReviewThreadList({
       className={isMrDetailFigmaPreset ? styles.mrDetailComposer : undefined}
     >
       <div
-        data-cursor-tip={isMrDetailFigmaPreset && !forceMarkdownEditor ? 'mr-comment' : undefined}
         className={isMrDetailFigmaPreset
         ? [
           styles.composerEditorShell,

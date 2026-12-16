@@ -29,6 +29,7 @@ import styles from './securities-screen.module.css';
 export interface SecuritiesScreenProps {
   data: SecuritiesScreenData;
   actions: SecuritiesScreenActions;
+  variant?: 'organization' | 'repository';
   customSearchControl?: ReactNode;
 }
 
@@ -38,6 +39,7 @@ const SCAN_TYPE_ORDER = ['sast', 'opensource', 'dast', 'container'] as const;
 export default function SecuritiesScreen({
   data,
   actions,
+  variant = 'organization',
   customSearchControl,
 }: SecuritiesScreenProps) {
   const t = useTranslations('repository.securityPage');
@@ -353,7 +355,7 @@ export default function SecuritiesScreen({
     <div className={styles.screen}>
       {contextHolder}
 
-      <div className={styles.titleRow}>
+      <div className={styles.titleRow} data-variant={variant}>
         <div className={styles.titleBlock}>
           <Title level={2} className={styles.title}>{resolvedTitle}</Title>
           {showBranchSelect ? (

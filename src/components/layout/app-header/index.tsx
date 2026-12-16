@@ -230,7 +230,6 @@ export default function AppHeader({
         >
           <HeaderQuickLinks
             items={quickLinks}
-            showDashboardTip={/\/dashboard\/?$/.test(pathname)}
             ariaLabel={tDashboard('quickAccess')}
             disabled={quickLinksError}
             labels={{

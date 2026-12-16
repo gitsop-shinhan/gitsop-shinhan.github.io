@@ -20,10 +20,10 @@ const resolveLatestPipeline = (pipelines: Array<{
   id?: number | string;
   status?: string;
   ref?: string;
-}>): ActivityPipelineInfo | undefined => {
+}>): ActivityPipelineInfo | null => {
   const latest = [...pipelines].sort((a, b) => Number(b.id ?? 0) - Number(a.id ?? 0))[0];
   if (!latest) {
-    return undefined;
+    return null;
   }
 
   return {

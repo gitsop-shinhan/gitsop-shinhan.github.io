@@ -109,11 +109,11 @@
 @media (prefers-reduced-motion: no-preference) {
   .page[data-surface-motion='true'] .backgroundGlowPrimary,
   .page[data-surface-motion='true'] .backgroundGlowSecondary {
-    animation: glowPulse 5s ease-in-out -2.5s infinite alternate;
+    animation: glowPulse 4s ease-in-out -2s infinite alternate;
   }
 
   .page[data-surface-motion='true'] .backgroundGlowSecondary {
-    animation-delay: -1.25s;
+    animation-delay: -1s;
   }
 }
 

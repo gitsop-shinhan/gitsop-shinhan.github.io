@@ -37,6 +37,15 @@
   margin: 0 !important;
 }
 
+.titleRow[data-variant='repository'] {
+  align-items: flex-start;
+}
+
+.titleRow[data-variant='repository'] .title {
+  font-size: var(--ant-font-size-heading-4, 20px);
+  line-height: var(--ant-line-height-heading-4, 1.4);
+}
+
 .runSecurityPipelineButton {
   min-width: 136px;
 }

@@ -573,7 +573,6 @@ export default function HeaderRepositorySearch({
     <div ref={containerRef} className={styles.root} style={styleVars}>
       <div
         className={isDropdownOpen ? `${styles.field} ${styles.panel}` : styles.field}
-        data-cursor-tip={isDropdownOpen ? undefined : 'search'}
       >
         <Input
           readOnly={!isClientReady}

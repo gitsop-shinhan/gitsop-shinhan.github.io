@@ -71,54 +71,48 @@
   color: var(--forest-button-color);
 }
 
-.gamificationQuarterButton {
+.quarterNav {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  flex-shrink: 0;
+  width: 145px;
   height: 36px;
-  min-width: 145px;
-  padding-inline: 12px;
+  padding-inline: 4px;
   border: 1px solid var(--forest-button-border);
   border-radius: 9999px;
   background: var(--forest-button-bg);
   color: var(--forest-button-color);
-  box-shadow: none;
-  flex-shrink: 0;
 }
 
-.gamificationQuarterButtonIcon {
+.quarterNavButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
-  font-size: 14px;
-}
-
-.gamificationQuarterIconButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--forest-button-color);
+  border-radius: 50%;
+  color: inherit;
+  font-size: 12px;
   cursor: pointer;
 }
 
-.gamificationQuarterIconButton:hover,
-.gamificationQuarterIconButton:focus {
-  color: var(--forest-button-color);
+.quarterNavButton:not(:disabled):hover {
+  background: var(--ant-color-fill-tertiary);
 }
 
-.gamificationQuarterButtonLabel {
-  display: inline-flex;
-  align-items: center;
-  min-width: 0;
+.quarterNavButton:disabled {
+  color: var(--ant-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.periodLabel {
   font-size: 14px;
   line-height: 22px;
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -156,33 +150,6 @@
 .headerActionButton:hover {
   border-color: var(--forest-button-border-hover) !important;
   color: var(--forest-button-color) !important;
-}
-
-.quarterNavButton {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  width: 28px !important;
-  min-width: 28px !important;
-  height: 28px !important;
-  padding-inline: 0 !important;
-  border-color: var(--forest-button-border) !important;
-  background: var(--forest-button-bg) !important;
-  color: var(--forest-button-color) !important;
-  box-shadow: none !important;
-}
-
-.quarterNavButton:not(:disabled):hover,
-.quarterNavButton:not(:disabled):focus,
-.quarterNavButton:not(:disabled):active {
-  border-color: var(--forest-button-border) !important;
-  background: var(--forest-button-bg) !important;
-  color: var(--forest-button-color) !important;
-}
-
-.quarterNavButton :global(.ant-btn-icon) {
-  font-size: 14px;
-  color: inherit;
 }
 
 .headerSwitchButton {
@@ -259,10 +226,6 @@
 .startGuide:focus-visible {
   outline: 2px solid var(--ant-color-primary);
   outline-offset: -2px;
-}
-
-.root:has(.startGuide) .gamificationQuarterButton {
-  display: none;
 }
 
 .tutorialOverlay {
@@ -448,17 +411,7 @@
 
 .periodNav {
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 12px;
-}
-
-.periodLabel {
-  margin: 0;
-  font-size: var(--forest-title-font-size);
-  font-weight: var(--forest-title-font-weight);
-  line-height: var(--forest-title-line-height);
-  color: var(--forest-title-color);
 }
 
 .contentRow {

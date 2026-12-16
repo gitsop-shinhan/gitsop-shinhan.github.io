@@ -238,9 +238,9 @@ export default function CommitsPage() {
             infos,
             commitId: item.id,
             selectedBranch,
-          });
+          }) ?? null;
         } catch {
-          return undefined;
+          return null;
         }
       },
     })),
