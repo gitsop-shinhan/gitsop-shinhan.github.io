@@ -1,0 +1,74 @@
+.character {
+  position: relative;
+  isolation: isolate;
+  width: 214px;
+  height: 221px;
+  flex: none;
+  pointer-events: none;
+}
+
+.character img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: none;
+  object-fit: cover;
+}
+
+.sparkle {
+  opacity: 0;
+  /* Keep the two transparent images at full combined opacity during the fade. */
+  mix-blend-mode: plus-lighter;
+}
+
+.character[data-sparkling='true'] img {
+  animation: fadeCharacter 180ms ease-in-out both;
+}
+
+.character[data-sparkling='true'] img:first-child {
+  animation-direction: reverse;
+}
+
+@keyframes fadeCharacter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  animation: fadeScene ease-in-out both;
+}
+
+.scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caption {
+  position: absolute;
+  top: 8%;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  color: #fff;
+  font-size: 38px;
+  line-height: 46px;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 0 1px 6px rgb(20 58 153 / 30%);
+}
+
+@keyframes fadeScene {
+  0%, 100% {
+    opacity: 0;
+  }
+
+  11%, 89% {
+    opacity: 1;
+  }
+}

@@ -1,4 +1,5 @@
 .root {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -93,8 +94,8 @@
   height: 32px;
   padding: 0;
   border: 0;
-  background: transparent;
   border-radius: 50%;
+  background: transparent;
   color: inherit;
   font-size: 12px;
   cursor: pointer;
@@ -111,8 +112,8 @@
 
 .periodLabel {
   font-size: 14px;
-  line-height: 22px;
   font-weight: 500;
+  line-height: 22px;
   white-space: nowrap;
 }
 
@@ -152,15 +153,14 @@
   color: var(--forest-button-color) !important;
 }
 
-.headerSwitchButton {
-  border-color: var(--forest-switch-button-border) !important;
+.headerActionButton.headerSwitchButton {
+  min-width: 120px;
+  padding-inline: 11px !important;
+  gap: 6px !important;
+  font-weight: 400;
+  border-color: var(--color-primary) !important;
   background: var(--forest-switch-button-bg) !important;
-}
-
-.headerSwitchButton:hover,
-.headerSwitchButton:focus {
-  border-color: var(--forest-switch-button-border) !important;
-  background: var(--forest-switch-button-bg) !important;
+  filter: drop-shadow(0 6px 6px #6593fd66);
 }
 
 .switchButtonIconWrap {
@@ -415,11 +415,10 @@
 }
 
 .contentRow {
-  margin-top: 35px;
+  margin: 26px 9px 0;
   display: grid;
-  grid-template-columns: 155px minmax(180px, 1fr) 155px;
+  grid-template-columns: 155px 1fr 155px;
   align-items: center;
-  column-gap: 26px;
 }
 
 .statsColumn {
@@ -431,18 +430,12 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 236px;
-}
-
-.characterImage {
-  width: 214px;
-  height: 221px;
-  object-fit: contain;
+  min-height: 221px;
 }
 
 .statCard {
   min-height: 92px;
-  padding: 16px 16px 20px;
+  padding: 12px 8px;
   border: 1px solid var(--ant-color-border-secondary);
   border-radius: 20px;
   background: var(--forest-stat-bg);
@@ -451,7 +444,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 4px;
 }
 
 .statLabel {
@@ -474,7 +467,7 @@
 
 .heatmapSection {
   position: relative;
-  margin-top: 26px;
+  margin-top: 32px;
   padding-top: 26px;
 }
 
@@ -542,7 +535,7 @@
   background: var(--forest-heatmap-level-5);
 }
 
-@media (max-width: 1440px) {
+@container (width < 608px) {
   .contentRow {
     grid-template-columns: 1fr 220px 1fr;
     column-gap: 20px;
@@ -554,7 +547,7 @@
   }
 }
 
-@media (max-width: 1200px) {
+@container (width < 560px) {
   .panel {
     padding: 32px 20px 24px;
     min-height: auto;
@@ -583,7 +576,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@container (width < 400px) {
   .header {
     flex-direction: column;
     align-items: flex-start;

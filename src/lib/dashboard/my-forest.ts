@@ -109,12 +109,9 @@ export const canShiftForestQuarterPeriod = (
   delta: number,
   referencePeriod: ForestQuarterPeriod = getCurrentForestQuarterPeriod(),
 ) => {
-  if (delta >= 0) {
-    return true;
-  }
-
-  const nextPeriod = shiftForestQuarterPeriod(period, delta);
-  return toForestQuarterIndex(nextPeriod) >= toForestQuarterIndex(getMinimumForestQuarterPeriod(referencePeriod));
+  const nextIndex = toForestQuarterIndex(period) + delta;
+  return nextIndex >= toForestQuarterIndex(getMinimumForestQuarterPeriod(referencePeriod))
+    && nextIndex <= toForestQuarterIndex(referencePeriod);
 };
 
 export const formatForestQuarterLabel = (period: ForestQuarterPeriod) => (

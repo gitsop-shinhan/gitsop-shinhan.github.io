@@ -27,6 +27,7 @@ import { useThemeOverride } from '@/lib/providers/theme-override-provider';
 import { getPaletteTokenValue } from '@/lib/theme/paletteToken';
 import { createDashboardPersonalPanelActions } from './actions';
 import type { DashboardPersonalPanelProps, DashboardPersonalPanelViewKey } from './types';
+import StatsCharacter from './stats-character';
 import DashboardNoticeBoardModal from './dashboard-notice-board-modal';
 import styles from './dashboard-personal-panel.module.css';
 
@@ -34,14 +35,6 @@ const GameCanvas = dynamic(() => import('@/components/gamification/game-canvas')
   ssr: false,
   loading: () => <Spin />,
 });
-
-const CHARACTER_ASSET_BY_VARIANT = {
-  points0To100: sitePath('/assets/images/my-forest/character-0-100.png'),
-  points101To250: sitePath('/assets/images/my-forest/character-101-250.png'),
-  points251To500: sitePath('/assets/images/my-forest/character-251-500.png'),
-  points501To750: sitePath('/assets/images/my-forest/character-501-750.png'),
-  points751Plus: sitePath('/assets/images/my-forest/character-751-plus.png'),
-} as const;
 
 const MONTH_MARKER_OFFSET_PX = 39;
 const FOREST_SWITCH_BUTTON_ICON_SRC = sitePath('/assets/images/my-forest/forest-switch-button-icon.svg');
@@ -240,6 +233,7 @@ function DashboardPersonalPanelGamificationTutorialOverlay({ onClose }: { onClos
 
 function DashboardPersonalPanelForestView({
   activeViewKey = 'forest',
+  pauseAnimation,
   className,
   userId,
   initialPeriod,
@@ -265,9 +259,13 @@ function DashboardPersonalPanelForestView({
     shiColorNeutral0?: string;
   };
   const isDarkTheme = resolvedThemeMode === 'dark';
-  const [period, setPeriod] = useState<ForestQuarterPeriod>(
-    initialPeriod ?? data?.period ?? getCurrentForestQuarterPeriod(),
+  const currentQuarterPeriod = getCurrentForestQuarterPeriod();
+  const [selectedPeriod, setPeriod] = useState<ForestQuarterPeriod>(
+    initialPeriod ?? data?.period ?? currentQuarterPeriod,
   );
+  const period = canShiftForestQuarterPeriod(selectedPeriod, 0, currentQuarterPeriod)
+    ? selectedPeriod
+    : currentQuarterPeriod;
   const [isPending, startTransition] = useTransition();
   const [noticeModalOpen, setNoticeModalOpen] = useState(false);
   const [tutorialOpen, setTutorialOpen] = useState(false);
@@ -282,7 +280,6 @@ function DashboardPersonalPanelForestView({
   const resolvedLoadingMessage = loadingMessage ?? tDashboard('forest.loadingMessage');
   const resolvedGamificationPointStatusLabel = tDashboard('forest.gamification.pointStatusLabel');
   const resolvedGamificationQuarterNavAriaLabel = tDashboard('forest.gamification.quarterNavAriaLabel');
-  const resolvedCharacterAlt = tDashboard('forest.characterAlt');
   const attendanceLabel = tDashboard('forest.stats.attendance');
   const commitPointsLabel = tDashboard('forest.stats.commitPoints');
   const mrPointsLabel = tDashboard('forest.stats.mrPoints');
@@ -354,8 +351,7 @@ function DashboardPersonalPanelForestView({
     ['--forest-button-border' as string]: 'var(--color-border-strong)',
     ['--forest-button-border-hover' as string]: token.colorPrimaryBorderHover,
     ['--forest-button-color' as string]: token.colorText,
-    ['--forest-switch-button-bg' as string]: getPaletteTokenValue('blue.2', isDarkTheme),
-    ['--forest-switch-button-border' as string]: getPaletteTokenValue('blue.5', isDarkTheme),
+    ['--forest-switch-button-bg' as string]: getPaletteTokenValue('shiColorNeutral2', isDarkTheme),
     ['--forest-message-color' as string]: token.colorTextSecondary,
     ['--forest-stat-bg' as string]: extendedToken.shiColorNeutral0 ?? token.colorBgContainer,
     ['--forest-stat-shadow' as string]: extendedToken.boxShadowTertiary ?? 'none',
@@ -374,21 +370,21 @@ function DashboardPersonalPanelForestView({
     ['--forest-heatmap-level-5' as string]: getPaletteTokenValue('blue.7', isDarkTheme),
   };
 
-  const currentQuarterPeriod = getCurrentForestQuarterPeriod();
+  const isQuarterLoading = isPending || query.isFetching;
+  const canChangeQuarter = (delta: number) =>
+    !isQuarterLoading && canShiftForestQuarterPeriod(period, delta, currentQuarterPeriod);
 
   const handleChangeQuarter = (delta: number) => {
-    if (delta < 0 && !canShiftForestQuarterPeriod(period, delta, currentQuarterPeriod)) {
+    if (!canChangeQuarter(delta)) {
       return;
     }
 
     startTransition(() => {
-      setPeriod((previous) => shiftForestQuarterPeriod(previous, delta));
+      setPeriod(shiftForestQuarterPeriod(period, delta));
     });
   };
 
   const activeData = data ?? query.data ?? createEmptyForestPanelData(period, new Date());
-  const isQuarterLoading = isPending || query.isFetching;
-  const isPreviousQuarterDisabled = isQuarterLoading || !canShiftForestQuarterPeriod(period, -1, currentQuarterPeriod);
   const resolvedErrorMessage = query.error instanceof Error && query.error.message
     ? query.error.message
     : resolvedErrorMessageFallback;
@@ -399,7 +395,6 @@ function DashboardPersonalPanelForestView({
       : !data && query.isPending && !query.data
         ? 'loading'
         : 'ready';
-  const characterSrc = CHARACTER_ASSET_BY_VARIANT[activeData.characterVariant];
   const isGamificationView = activeViewKey === 'gamification';
   const quarterNav = (
     <div className={styles.quarterNav} role="group" aria-label={isGamificationView ? resolvedGamificationQuarterNavAriaLabel : resolvedTitle}>
@@ -407,7 +402,7 @@ function DashboardPersonalPanelForestView({
         type="button"
         className={styles.quarterNavButton}
         aria-label={resolvedPreviousQuarterAriaLabel}
-        disabled={isPreviousQuarterDisabled}
+        disabled={!canChangeQuarter(-1)}
         onClick={() => handleChangeQuarter(-1)}
       >
         <LeftOutlined />
@@ -417,7 +412,7 @@ function DashboardPersonalPanelForestView({
         type="button"
         className={styles.quarterNavButton}
         aria-label={resolvedNextQuarterAriaLabel}
-        disabled={isQuarterLoading}
+        disabled={!canChangeQuarter(1)}
         onClick={() => handleChangeQuarter(1)}
       >
         <RightOutlined />
@@ -522,14 +517,7 @@ function DashboardPersonalPanelForestView({
               </div>
 
               <div className={styles.centerStage}>
-                <Image
-                  src={characterSrc}
-                  alt={resolvedCharacterAlt}
-                  width={214}
-                  height={221}
-                  className={styles.characterImage}
-                  priority
-                />
+                <StatsCharacter paused={pauseAnimation || noticeModalOpen} />
               </div>
 
               <div className={styles.statsColumn}>

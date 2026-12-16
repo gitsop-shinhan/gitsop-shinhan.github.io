@@ -867,6 +867,7 @@ export default function DashboardPage() {
             />
             <DashboardPersonalPanel
               className={styles.myForestSection}
+              pauseAnimation={showJuryWelcome}
               userId={currentUserIdentity?.userId}
               title={t('forest.title')}
               switchLabel={t('forest.switch')}

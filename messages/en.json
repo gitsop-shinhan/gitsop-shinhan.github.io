@@ -271,7 +271,10 @@
       "loadingMessage": "Loading my forest data.",
       "previousQuarterAriaLabel": "Previous quarter",
       "nextQuarterAriaLabel": "Next quarter",
-      "characterAlt": "My forest character",
+      "characterAlt": "Supi",
+      "congratulations": "Congratulations!",
+      "commitMilestone": "Commit ×10",
+      "goodnight": "See you Tomorrow",
       "stats": {
         "attendance": "Attendance",
         "commitPoints": "Commit Points",

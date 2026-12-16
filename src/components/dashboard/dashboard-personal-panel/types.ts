@@ -22,6 +22,7 @@ export type DashboardPersonalPanelProps = {
   className?: string;
   userId?: string;
   initialViewKey?: DashboardPersonalPanelViewKey;
+  pauseAnimation?: boolean;
   initialPeriod?: ForestQuarterPeriod;
   title?: string;
   switchLabel?: string;

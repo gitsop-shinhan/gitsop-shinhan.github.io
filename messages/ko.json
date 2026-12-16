@@ -271,7 +271,10 @@
       "loadingMessage": "나의 숲 데이터를 불러오는 중입니다.",
       "previousQuarterAriaLabel": "이전 분기",
       "nextQuarterAriaLabel": "다음 분기",
-      "characterAlt": "나의 숲 캐릭터",
+      "characterAlt": "수피",
+      "congratulations": "축하해요!",
+      "commitMilestone": "커밋 10회",
+      "goodnight": "내일 또 만나요",
       "stats": {
         "attendance": "출석",
         "commitPoints": "Commit 포인트",
