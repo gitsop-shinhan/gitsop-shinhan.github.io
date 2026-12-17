@@ -165,9 +165,9 @@
 }
 
 .form {
-  position: relative;
   width: min(395px, 100%);
-  padding-bottom: 56px;
+  /* Reserve space for feedback so the centered inputs stay put on failure. */
+  min-height: calc(3 * var(--login-field-height) + 2 * 24px + 56px);
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -285,12 +285,18 @@
   background: #1a1a1a !important;
 }
 
+.passwordField {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .error {
-  position: absolute;
-  inset: auto 0 32px;
-  text-align: center;
-  color: #842033;
+  text-align: left;
+  color: var(--color-error);
   font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
 }
 
 .platformFooter {

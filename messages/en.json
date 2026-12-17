@@ -138,7 +138,7 @@
     "login": "Login",
     "idPlaceholder": "Enter your ID",
     "passwordPlaceholder": "Enter your password",
-    "loginFailed": "Incorrect ID or password.",
+    "loginFailed": "Incorrect ID or Password",
     "loginError": "Unable to log in. Please try again.",
     "footerText": "Shinhan DevSecOps Platform"
   },

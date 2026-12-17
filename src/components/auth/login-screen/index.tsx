@@ -195,21 +195,23 @@ export default function LoginScreen({
             autoComplete="username"
             onKeyDown={isSurfaceMotionEnabled ? handleKeyboardSurfaceMotion : undefined}
           />
-          <LoginPillField
-            name="password"
-            placeholder={labels.passwordPlaceholder}
-            disabled={pending}
-            password
-            autoComplete="current-password"
-            onKeyDown={isSurfaceMotionEnabled ? handleKeyboardSurfaceMotion : undefined}
-          />
+          <div className={styles.passwordField}>
+            <LoginPillField
+              name="password"
+              placeholder={labels.passwordPlaceholder}
+              disabled={pending}
+              password
+              autoComplete="current-password"
+              onKeyDown={isSurfaceMotionEnabled ? handleKeyboardSurfaceMotion : undefined}
+            />
+            {error && <div role="alert" className={styles.error}>{error}</div>}
+          </div>
 
           <div ref={buttonRowRef} className={styles.buttonRow}>
             <LoginAuthButton htmlType="submit" disabled={!isAuthReady || pending}>
               {labels.login}
             </LoginAuthButton>
           </div>
-          {error && <div role="alert" className={styles.error}>{error}</div>}
         </Form>
       </div>
 
