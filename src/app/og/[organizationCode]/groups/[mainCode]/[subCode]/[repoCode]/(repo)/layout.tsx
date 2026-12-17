@@ -477,7 +477,7 @@ export default function RepoLayout({
           />
 
           {!isCommitDetailRoute ? (
-            <div className={styles.bodyFiles}>
+            <div className={styles.bodyFiles} data-tab={activeTab}>
               {activeTab === 'files' && !isTreeCollapsed && (
                 <div className={styles.treeSidebar} style={treeSidebarStyleVars}>
                   <div className={styles.treeHeader}>

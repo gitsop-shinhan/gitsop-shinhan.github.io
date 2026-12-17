@@ -201,7 +201,7 @@
   display: none !important;
 }
 
-/* Tab + Body wrapper (no gap between tabs and content) */
+/* Tab + Body wrapper */
 .tabAndBody {
   display: flex;
   flex-direction: column;
@@ -218,6 +218,11 @@
   flex: 1;
   overflow: visible;
   padding-top: 18px;
+}
+
+.bodyFiles[data-tab='files'],
+.bodyFiles[data-tab='files'] > .contentArea {
+  padding-top: 16px;
 }
 
 .commitDetailContentShell {
