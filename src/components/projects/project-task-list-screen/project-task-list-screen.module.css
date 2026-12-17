@@ -136,6 +136,10 @@
   min-width: 0;
 }
 
+.assigneeWrap :global(.ant-avatar-group) {
+  vertical-align: middle;
+}
+
 .errorAlert {
   margin: 12px;
 }

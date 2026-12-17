@@ -1756,20 +1756,18 @@
   border-radius: 12px;
   background: var(--milestone-grid-bg);
   padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.ticketDetailMilestoneRow {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(60px, max-content) minmax(0, 1fr);
   align-items: center;
   gap: 12px;
 }
 
+.ticketDetailMilestoneRow {
+  display: contents;
+}
+
 .ticketDetailMilestoneLabel {
-  width: 60px;
-  flex: 0 0 auto;
+  white-space: nowrap;
   color: var(--milestone-timeline-bar-text);
   font-size: 14px;
   font-weight: 600;
@@ -2000,17 +1998,6 @@
 .boardTicketDrawer .ticketDetailMilestoneCard {
   border-color: var(--kanban-border);
   padding: 15px;
-  display: grid;
-  grid-template-columns: minmax(60px, max-content) minmax(0, 1fr);
-}
-
-.boardTicketDrawer .ticketDetailMilestoneRow {
-  display: contents;
-}
-
-.boardTicketDrawer .ticketDetailMilestoneLabel {
-  width: auto;
-  white-space: nowrap;
 }
 
 .boardTicketDrawer .ticketDetailMilestoneHeader {

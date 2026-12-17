@@ -95,7 +95,6 @@
 
 .infoTable {
   border-collapse: collapse;
-  table-layout: fixed;
   width: 100%;
 }
 
@@ -108,7 +107,12 @@
 
 .infoLabelCell {
   padding-right: 16px;
-  width: 112px;
+  width: 1%;
+  white-space: nowrap;
+}
+
+.infoValueCell {
+  overflow-wrap: anywhere;
 }
 
 .infoRow:last-child .infoLabelCell,

@@ -398,7 +398,7 @@ export default function ProjectTaskListScreen({ data, actions }: ProjectTaskList
         title: <HeaderLabel label={t('columns.progressStatus')} />,
         dataIndex: 'progressStatus',
         key: 'progressStatus',
-        width: 120,
+        width: 144,
         filterDropdown: createTableMultiFilterDropdown({
           options: data.filterOptions.progressStatus,
           resetLabel,

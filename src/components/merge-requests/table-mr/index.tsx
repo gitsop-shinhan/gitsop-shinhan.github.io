@@ -178,7 +178,7 @@ export default function TableMR({
       title: <span className={styles.headerText}>{t('table.author')}</span>,
       dataIndex: 'author',
       key: 'author',
-      width: 240,
+      width: 200,
       filterDropdown: createTableMultiFilterDropdown({
         options: authorFilterOptions,
         resetLabel,
@@ -224,7 +224,7 @@ export default function TableMR({
       title: <span className={styles.headerText}>{t('table.approvalStatus')}</span>,
       dataIndex: 'approvalStatus',
       key: 'approvalStatus',
-      width: 140,
+      width: 160,
       filterDropdown: createTableMultiFilterDropdown({
         options: approvalFilterOptions,
         resetLabel,
@@ -244,7 +244,7 @@ export default function TableMR({
       title: <span className={styles.headerText}>{t('table.approvalProgress')}</span>,
       dataIndex: 'approvalProgress',
       key: 'approvalProgress',
-      width: 100,
+      width: 152,
       align: 'center',
       render: (progress?: string) => (
         <div className={styles.cellProgress}>
